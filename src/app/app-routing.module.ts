@@ -26,6 +26,7 @@ import {LoginComponent} from "./components/auth/login/login.component";
                     { path: 'documentation', loadChildren: () => import('./components/documentation/documentation.module').then(m => m.DocumentationModule) },
                     { path: 'blocks', loadChildren: () => import('./components/primeblocks/primeblocks.module').then(m => m.PrimeBlocksModule) },
                     { path: 'pages', loadChildren: () => import('./components/pages/pages.module').then(m => m.PagesModule) },
+                    { path: 'company', loadChildren: () => import('./components/company/company.module').then(m => m.CompanyModule) },
                 ],
             },
             { path: 'auth', loadChildren: () => import('./components/auth/auth.module').then(m => m.AuthModule) },
