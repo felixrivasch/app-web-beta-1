@@ -1,3 +1,5 @@
+import {CommercialItem} from "./commercial-item";
+
 export class Company {
     id?: number;
     name?: string;
@@ -8,7 +10,8 @@ export class Company {
     email?: string;
     ruc?: string;
     urlLogo?: string;
-    // commercialItem?: CommercialItem;
+    commercialItem?: CommercialItem;
+    active?: boolean;
     // accessModules?: ModuleAccess[];
 
 }

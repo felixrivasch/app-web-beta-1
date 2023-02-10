@@ -12,7 +12,7 @@
                 </ng-template>
 
                 <ng-template pTemplate="right">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2"  ></button>
+                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2"  (click)="open()"></button>
                 </ng-template>
             </p-toolbar>
             <p-table #dt1 [value]="companies" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
@@ -44,7 +44,7 @@
                         </td>
 
                         <td style="min-width: 12rem;">
-                            <span [class]="'company-badge status-' + company.serviceStatus">{{company.serviceStatus?'ACTIVO':'INACTIVO'}}</span>
+                            <span [class]="'company-badge status-' + company.active">{{company.serviceStatus?'ACTIVO':'INACTIVO'}}</span>
                         </td>
                         <td class="text-center" style="min-width: 8rem;">
                             <div class="flex">
@@ -70,38 +70,46 @@
             </p-table>
         </div>
 
-<!--        <p-dialog [(visible)]="dialog" [style]="{width: '450px', height: '550px'}" header="Usuario" [modal]="true" class="p-fluid">-->
+        <p-dialog [(visible)]="dialog" [style]="{width: '450px', height: '550px'}" header="Empresa" [modal]="true" class="p-fluid">
 
-<!--            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>-->
-<!--                <div class="field">-->
-<!--                    <label for="name">Puerta</label>-->
-<!--                    <input type="text" pInputText id="name" formControlName="name" required autofocus />-->
-<!--                </div>-->
+            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
+                <div class="field">
+                    <label for="profile">Rubro</label>
+                    <p-dropdown id="profile" [options]="commercialItems" optionLabel="name" formControlName="commercialItem"  placeholder="Seleccione rubro">
+                    </p-dropdown>
+                </div>
+                <div class="field">
+                    <label for="name">Ruc</label>
+                    <input type="text" pInputText id="ruc" formControlName="ruc" required autofocus />
+                </div>
 
-<!--                <div class="field">-->
-<!--                    <label for="profile">Tipo</label>-->
-<!--                    <p-dropdown id="profile" [options]="types" optionLabel="label" formControlName="gateType"  placeholder="Seleccione tipo">-->
-<!--                    </p-dropdown>-->
-<!--                </div>-->
-<!--                <div class="field">-->
-<!--                    <label class="mb-3">Estado</label>-->
-<!--                    <div class="formgrid grid">-->
-<!--                        <div class="field-radiobutton col-6">-->
-<!--                            <p-inputSwitch formControlName="active"></p-inputSwitch>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
+                <div class="field">
+                    <label for="name">Razon Social</label>
+                    <input type="text" pInputText id="businessName" formControlName="businessName" required autofocus />
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="text" pInputText id="email" formControlName="email" required autofocus />
+                </div>
+                <div class="field">
+                    <label class="mb-3">Estado</label>
+                    <div class="formgrid grid">
+                        <div class="field-radiobutton col-6">
+                            <p-inputSwitch formControlName="active"></p-inputSwitch>
+                        </div>
+                    </div>
+                </div>
 
 
-<!--            </form>-->
+            </form>
 
-<!--            <ng-template pTemplate="footer">-->
-<!--                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>-->
-<!--                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>-->
-<!--            </ng-template>-->
-<!--        </p-dialog>-->
+            <ng-template pTemplate="footer">
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+            </ng-template>
+        </p-dialog>
 
-        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteCompany">
         </p-confirmDialog>
 
     </div>

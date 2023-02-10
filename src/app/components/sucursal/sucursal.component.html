@@ -1,0 +1,126 @@
+<div class="grid">
+    <div class="col-12">
+        <p-toast key="tst" [baseZIndex]="99999"></p-toast>
+        <div class="card">
+            <h5>Sucursales</h5>
+
+            <p-toolbar styleClass="mb-4" >
+                <ng-template pTemplate="left">
+                    <div class="my-2">
+
+                    </div>
+                </ng-template>
+
+                <ng-template pTemplate="right">
+                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2"  (click)="open()"></button>
+                </ng-template>
+            </p-toolbar>
+            <p-table #dt1 [value]="sucursales" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+                     [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
+                     [totalRecords]="totalRecords" >
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="createdOn"> <p-sortIcon field="createdOn"></p-sortIcon>Fecha registro</th>
+                        <th pSortableColumn="name"> <p-sortIcon field="name"></p-sortIcon>Nombre</th>
+                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Direccion</th>
+                        <th pSortableColumn="active"> <p-sortIcon field="active"></p-sortIcon>Estado</th>
+                        <th style="width: 8rem">
+                            <div class="flex justify-content-between align-items-center">
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-sucursal>
+                    <tr>
+                        <td style="min-width: 12rem;">
+                            {{sucursal.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
+                        </td>
+                        <td style="min-width: 12rem;">
+                            <span class="image-text ml-2">{{sucursal.name}}</span>
+                        </td>
+                        <td style="min-width: 10rem;">
+                            <span class="image-text ml-2">{{sucursal.address}}</span>
+                        </td>
+
+                        <td style="min-width: 12rem;">
+                            <span [class]="'sucursal-badge status-' + sucursal.active">{{sucursal.active?'ACTIVO':'INACTIVO'}}</span>
+                        </td>
+                        <td class="text-center" style="min-width: 8rem;">
+                            <div class="flex">
+                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(sucursal)"
+                                ></button>
+                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(sucursal)"
+                                ></button>
+                            </div>
+                        </td>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="7">No se encontraron sucursales.</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="loadingbody">
+                    <tr>
+                        <td colspan="7">Cargando sucursales. Por favor esperar.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+        <p-dialog [(visible)]="dialog" [style]="{width: '450px', height: '550px'}" header="Sucursal" [modal]="true" class="p-fluid">
+
+            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
+                <div class="field">
+                    <label for="name">Nombre</label>
+                    <input type="text" pInputText id="name" formControlName="name" required autofocus />
+                </div>
+                <div class="p-field p-col">
+                    <label for="name">Ciudad(*)</label>
+                    <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="cities" (completeMethod)="filterCitiesByName($event)" placeholder="Ingrese ubigeo" [minLength]="1">
+                        <ng-template let-d pTemplate="item">
+                            {{d.description}}
+                        </ng-template>
+                    </p-autoComplete>
+                    <small class="p-error" *ngIf="ubigee.errors?.['required']">Ingrese ciudad.</small>
+                </div>
+
+                <div class="field">
+                    <label for="address">Dirección</label>
+                    <input type="text" pInputText id="address" formControlName="address" required autofocus />
+                </div>
+                <div class="field">
+                    <label for="cellphone">Celular</label>
+                    <input type="text" pInputText id="cellphone" formControlName="cellphone"  />
+                </div>
+                <div class="field">
+                    <label for="phone">Telefono</label>
+                    <input type="text" pInputText id="phone" formControlName="phone"  />
+                </div>
+
+                <div class="field">
+                    <label class="mb-3">Estado</label>
+                    <div class="formgrid grid">
+                        <div class="field-radiobutton col-6">
+                            <p-inputSwitch formControlName="active"></p-inputSwitch>
+                        </div>
+                    </div>
+                </div>
+
+
+            </form>
+
+            <ng-template pTemplate="footer">
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+            </ng-template>
+        </p-dialog>
+
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteSucursal">
+        </p-confirmDialog>
+
+    </div>
+
+</div>

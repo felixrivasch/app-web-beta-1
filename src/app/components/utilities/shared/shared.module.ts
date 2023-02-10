@@ -3,13 +3,18 @@ import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
 import {ButtonModule} from "primeng/button";
 import {CheckboxModule} from "primeng/checkbox";
-import {FormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {PasswordModule} from "primeng/password";
 import {ToastModule} from "primeng/toast";
 import {ConfirmDialogModule} from "primeng/confirmdialog";
 import {InputNumberModule} from 'primeng/inputnumber';
 import {TableModule} from 'primeng/table';
 import {ToolbarModule} from 'primeng/toolbar';
+import {DialogModule} from "primeng/dialog";
+import {InputSwitchModule} from "primeng/inputswitch";
+import {DropdownModule} from "primeng/dropdown";
+import {MultiSelectModule} from "primeng/multiselect";
+import {AutoCompleteModule} from 'primeng/autocomplete';
 
 @NgModule({
     imports: [
@@ -23,7 +28,13 @@ import {ToolbarModule} from 'primeng/toolbar';
         ConfirmDialogModule,
         InputNumberModule,
         TableModule,
-        ToolbarModule
+        ToolbarModule,
+        DialogModule,
+        ReactiveFormsModule,
+        InputSwitchModule,
+        MultiSelectModule,
+        DropdownModule,
+        AutoCompleteModule
     ], exports: [
         CommonModule,
         ButtonModule,
@@ -35,7 +46,13 @@ import {ToolbarModule} from 'primeng/toolbar';
         ConfirmDialogModule,
         InputNumberModule,
         TableModule,
-        ToolbarModule
+        ToolbarModule,
+        DialogModule,
+        ReactiveFormsModule,
+        InputSwitchModule,
+        MultiSelectModule,
+        DropdownModule,
+        AutoCompleteModule
     ]
 })
 export class SharedModule { }

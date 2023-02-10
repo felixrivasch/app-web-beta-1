@@ -1,4 +1,4 @@
-import {CUSTOM_ELEMENTS_SCHEMA,NgModule} from '@angular/core';
+import {CUSTOM_ELEMENTS_SCHEMA, NgModule} from '@angular/core';
 import {HashLocationStrategy, LocationStrategy} from '@angular/common';
 import {AppComponent} from './app.component';
 import {AppRoutingModule} from './app-routing.module';
@@ -21,7 +21,10 @@ import {LoaderRequestService} from "./service/loader-request.service";
 import {ProfileService} from "./service/profile.service";
 import {LoaderComponent} from "./layout/loader/loader.component";
 import {NgxSpinnerModule} from "ngx-spinner";
-import {CompanyService} from "./layout/service/company.service";
+import {CompanyService} from "./service/company.service";
+import {CommercialItemService} from "./service/commercial-item.service";
+import {SucursalService} from "./service/sucursal.service";
+import {UbigeeService} from "./service/ubigee.service";
 
 @NgModule({
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -42,7 +45,8 @@ import {CompanyService} from "./layout/service/company.service";
         },
         CountryService, CustomerService, EventService, IconService, NodeService,
         PhotoService, ProductService,UserService, AuthService, LocalStorageService,
-        LoaderRequestService, MessageService, ProfileService, ConfirmationService, CompanyService
+        LoaderRequestService, MessageService, ProfileService, ConfirmationService, CompanyService,CommercialItemService,
+        SucursalService, UbigeeService
     ],
     bootstrap: [AppComponent]
 })

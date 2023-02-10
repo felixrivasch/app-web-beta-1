@@ -1,8 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
-import {CompanyService} from "../../layout/service/company.service";
+import {CompanyService} from "../../service/company.service";
 import {Company} from "../../model/company";
 import {Constants} from "../utilities/shared/constants";
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {CommercialItemService} from "../../service/commercial-item.service";
+import {CommercialItem} from "../../model/commercial-item";
+import {findIndexById} from "../utilities/shared/function";
 
 @Component({
   selector: 'app-company',
@@ -17,21 +21,52 @@ export class CompanyComponent implements OnInit {
     cols: any[] = [];
     dialog: boolean = false;
     dialogModule: boolean = false;
-    submitted: boolean = false;
     companies: Company[] = [];
     company: Company;
-    // commercialItems: CommercialItem[] = [];
+    modelForm: FormGroup;
+    commercialItems: CommercialItem[] = [];
     // modulesAccess: ModuleAccess[] =[];
     // modulesAccessClone: ModuleAccess[] =[];
     // draggedModule: ModuleAccess;
     // selectedModules: ModuleAccess[] = [];
     nameCompany: string | undefined;
 
-  constructor(private readonly companyService: CompanyService,
+  constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService) { }
 
   ngOnInit(): void {
+      this.loadCommercialItem();
   }
+
+    builderForm() {
+        this.modelForm = this.fb.group({
+            commercialItem: ['', [Validators.required]],
+            ruc: ['', [Validators.required]],
+            active: [true, [Validators.required]],
+            businessName: ['', [Validators.required]],
+            email: ['', [Validators.email]],
+        });
+    }
+
+    formToModel(): void {
+        this.company.commercialItem = this.modelForm.value.commercialItem;
+        this.company.ruc = this.modelForm.value.ruc;
+        this.company.businessName = this.modelForm.value.businessName;
+        this.company.email = this.modelForm.value.email;
+        this.company.name = this.modelForm.value.businessName;
+    }
+
+    modelToForm(model: Company): void {
+        this.modelForm.patchValue({
+            commercialItem: model.commercialItem,
+            ruc: model.ruc,
+            active: model.active,
+            businessName: model.businessName,
+            email: model.email,
+        });
+
+    }
+
 
     // loadModules(){
     //     this.moduleAccessService.findAll().subscribe((data: ModuleAccess[]) => {
@@ -48,11 +83,11 @@ export class CompanyComponent implements OnInit {
     //         });
     // }
 
-    // loadCommercialItem() {
-    //     this.commercialItemService.findAll().subscribe((data: CommercialItem[]) => {
-    //         this.commercialItems = data;
-    //     });
-    // }
+    loadCommercialItem() {
+        this.commercialItemService.findAll().subscribe((data: CommercialItem[]) => {
+            this.commercialItems = data;
+        });
+    }
 
     loadLazy(event: LazyLoadEvent) {
         const params = [];
@@ -86,17 +121,18 @@ export class CompanyComponent implements OnInit {
     hideDialog() {
         this.dialog = false;
         this.dialogModule = false;
-        this.submitted = false;
     }
 
     open() {
         this.company = {};
-        this.submitted = false;
         this.dialog = true;
+        this.builderForm();
     }
 
     edit(company: Company) {
         this.company = {...company};
+        this.builderForm();
+        this.modelToForm(company);
         this.dialog = true;
     }
 
@@ -143,16 +179,15 @@ export class CompanyComponent implements OnInit {
     // }
 
 
+
     save() {
-        this.submitted = true;
-        // @ts-ignore
-        if (this.company.name !== undefined) {
-            //this.company.accessModules = this.selectedModules;
-            // @ts-ignore
+        console.log(this.modelForm)
+        if (this.modelForm.valid) {
+            this.formToModel();
             const companyId = this.company.id;
             this.companyService.save(this.company).subscribe((data: Company) => {
                 if (companyId){
-                    this.companies[this.findIndexById(data.id)] = data;
+                    this.companies[findIndexById(data.id, this.companies)] = data;
                 } else {
                     this.companies.push(data);
                 }
@@ -174,9 +209,10 @@ export class CompanyComponent implements OnInit {
 
     delete(company: Company) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar la Empresa '.concat(<string>company.name).concat(' ?'),
+            message: 'Esta seguro de eliminar la Empresa '.concat(company.name).concat(' ?'),
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
+            key: 'deleteCompany',
             accept: () => {
                 this.company = {};
                 this.companyService.delete(company.id).subscribe(data => {
@@ -194,16 +230,6 @@ export class CompanyComponent implements OnInit {
         });
     }
 
-    findIndexById(id: number | undefined): number {
-        let index = -1;
-        for (let i = 0; i < this.companies.length; i++) {
-            if (this.companies[i].id === id) {
-                index = i;
-                break;
-            }
-        }
-        return index;
-    }
 
     // findIndexModule(module: ModuleAccess) {
     //     let index = -1;

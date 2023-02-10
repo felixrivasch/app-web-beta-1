@@ -1,0 +1,39 @@
+import {Observable} from 'rxjs';
+import {Injectable} from '@angular/core';
+import {environment} from 'src/environments/environment';
+import {HttpClient} from '@angular/common/http';
+import {Sucursal} from "../model/sucursal";
+import {Page} from "../model/page";
+
+@Injectable()
+export class SucursalService {
+    constructor(private http: HttpClient) {
+    }
+    baseUrl: string = environment.END_POINT + 'api/v1/sucursal';
+
+    findById(id: number): Observable<Sucursal> {
+        return this.http.get<Sucursal>(`${this.baseUrl}/${id}`);
+    }
+
+    findAllPage(params: any): Observable<Page<Sucursal>>  {
+        return this.http.get<Page<Sucursal>>(`${this.baseUrl}?${params}`);
+    }
+
+    findAll(): Observable<Sucursal[]> {
+        return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all`);
+    }
+
+    save(model: Sucursal): Observable<Sucursal> {
+        if (model.id === undefined) {
+            return this.http.post<Sucursal>(`${this.baseUrl}`, model);
+        } else {
+            return this.http.put<Sucursal>(`${this.baseUrl}`, model);
+        }
+    }
+
+    delete(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    }
+
+
+}

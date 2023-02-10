@@ -24,6 +24,7 @@ export class AppMenuComponent implements OnInit {
                 label: 'Administración',
                 items: [
                     { label: 'Empresas', icon: 'pi pi-fw pi-building', routerLink: ['/main/company'], badge: 'NEW' },
+                    { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], badge: 'NEW' },
                     { label: 'Usuarios', icon: 'pi pi-fw pi-users', url: ['https://www.primefaces.org/primeblocks-ng'], target: '_blank' },
                     { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', url: ['https://www.primefaces.org/primeblocks-ng'], target: '_blank' },
                 ]
