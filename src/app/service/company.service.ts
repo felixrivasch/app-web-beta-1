@@ -19,8 +19,8 @@ export class CompanyService {
         return this.http.get<Company[]>(this.baseUrl + '?' + params);
     }
 
-    findAll() {
-        return this.http.get(this.baseUrl + '/find-all');
+    findAll():Observable<Company[]> {
+        return this.http.get<Company[]> (this.baseUrl + '/find-all');
     }
 
     save(model: Company | undefined) {

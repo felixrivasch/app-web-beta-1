@@ -1,0 +1,345 @@
+import { Component, OnInit } from '@angular/core';
+import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {AccessProfile} from "../../model/access-profile";
+import {Permission} from "../../model/permission";
+import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
+import {Company} from "../../model/company";
+import {Router} from "@angular/router";
+import {CompanyService} from "../../service/company.service";
+import {LocalStorageService} from "../../service/local-storage.service";
+import {AccessProfileService} from "../../service/access-profile.service";
+import {Constants} from "../utilities/shared/constants";
+import {ModuleAccess} from "../../model/module-access";
+import {ModuleAccessService} from "../../service/module-access.service";
+import {log} from "util";
+
+@Component({
+  selector: 'app-access-profile',
+  templateUrl: './access-profile.component.html',
+  styleUrls: ['./access-profile.component.scss']
+})
+export class AccessProfileComponent implements OnInit {
+
+    totalRecords: number;
+    perPage = 20;
+    lazyLoadEvent: LazyLoadEvent;
+    cols: any[];
+    listProfile: AccessProfile[] = [];
+    profile: AccessProfile;
+    dialog: boolean;
+    submitted: boolean;
+    //roles: Role[] = [];
+    listRoles: string[] = [];
+    token: any;
+    authorities: string[] = [];
+    //rolesAccess: Role[] = [];
+    permissions: Permission[] = [];
+    modulesAccess: ModuleAccess[] =[];
+    modelForm: FormGroup;
+    companies: Company[] = [];
+    isSuperUser = false;
+    isValidateForm = false;
+    user: any =  this.localStorageService.get('user')['user'];
+    companySelected: Company;
+    constructor(private readonly accessProfileService: AccessProfileService, private readonly messageService: MessageService,
+                private readonly confirmationService: ConfirmationService, private readonly router: Router,
+               // private readonly permissionService: PermissionService,
+                public fb: FormBuilder, private readonly companyService: CompanyService, private readonly localStorageService: LocalStorageService,
+                private readonly moduleAccessService: ModuleAccessService) { }
+
+    ngOnInit(): void {
+        // this.token = localStorage.getItem('userLogin');
+        // const user = JSON.parse(this.token);
+        // this.rolesAccess = user.roles;
+        // this.rolesAccess.forEach(rol => {
+        //   this.authorities.push(rol.name);
+        // });
+        // const exist = this.authorities.includes(RoleName[RoleName.ROLE_PERFIL]);
+        // if (!exist) {
+        //   this.router.navigate(['/main/forbidden']);
+        // }
+
+        this.loadModules();
+
+        this.cols = [
+            { field: 'name', header: 'Nombre', width: '100px' },
+            { field: 'permissions', header: 'Permisos', width: '450px' },
+            { field: 'company.name', header: 'Empresa', width: '100px' },
+            { field: 'accion', header: '', width: '100px' }
+        ];
+    }
+
+    loadModules() {
+        this.moduleAccessService.findByCompany().subscribe((data: ModuleAccess[]) => {
+                this.modulesAccess = data;
+                this.modulesAccess.forEach(m => {
+                    if (m.name.endsWith('Super usuario')) {
+                        this.isSuperUser = true;
+                        this.loadCompanies();
+                    }
+                });
+                this.builderForm();
+            },
+            error => {
+                this.modulesAccess = [];
+                const errorMessage =
+                    error.message !== undefined
+                        ? error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
+
+    loadCompanies() {
+        this.companies = [];
+        this.companyService.findAll().subscribe((data: Company[]) => {
+            this.companies = data;
+        }, error => {
+            this.companies = [];
+            const errorMessage =
+                error.message !== undefined
+                    ? error.message
+                    : Constants.ERROR_MESSAGE;
+            console.log(errorMessage);
+        });
+    }
+
+    builderForm() {
+        this.modelForm = this.fb.group({
+            name: ['', [Validators.required]],
+            route: [null, [Validators.required]],
+            permissions: this.fb.array([], [Validators.required]),
+        });
+        this.initializeForm();
+    }
+
+    initializeForm() {
+        this.modulesAccess.forEach(m => {
+            m.permissions.forEach(per => {
+                this.modelForm.addControl(`${per.id}`, this.fb.control(false, undefined));
+            });
+        });
+    }
+
+
+    get perfil() {
+        return this.modelForm.get('profile');
+    }
+
+    get company() {
+        return this.modelForm.get('company');
+    }
+
+    get permission() {
+        return this.modelForm.get('permissions') as FormArray;
+    }
+
+    modelToForm(model: AccessProfile): void {
+        this.builderForm();
+        const module = this.modulesAccess.filter(p=> p.route === model.route)[0];
+        this.modelForm.patchValue({
+            name: model.name,
+            route: module
+        });
+        model.permissions.forEach(per => {
+            const permiso = {};
+            permiso[`${per.id}`] = true;
+            this.modelForm.patchValue(permiso);
+        });
+    }
+
+    formToModel(): void {
+        if (!this.profile) {
+            this.profile = {};
+        }
+        this.profile.name = this.modelForm.value.name;
+        this.profile.route = this.modelForm.value.route.route;
+        const reducer = (a1: any, a2: any) => a1.concat(a2);
+        const permissions: Permission[] = [];
+        this.modulesAccess.map(m => m.permissions).reduce(reducer).forEach(per => {
+            if (this.modelForm.get(`${per.id}`).value) {
+                permissions.push(per);
+            }
+        });
+
+        this.profile.permissions = permissions;
+    }
+
+    changeSelectorModule(m: ModuleAccess, e: any) {
+        m.permissions.forEach(per => {
+            const permiso = {};
+            permiso[`${per.id}`] = e.checked;
+            this.modelForm.patchValue(permiso);
+        });
+
+        if (e.checked) {
+            const permisionSelected = this.modelForm.controls['permissions'].value.map((it:any) =>  it.id);
+            m.permissions.forEach(per => {
+                if (!permisionSelected.includes(per.id)) {
+                    const control = new FormControl(per, [Validators.required]);
+                    (<FormArray>this.modelForm.get('permissions')).push(control);
+                }
+
+            });
+
+        } else {
+            m.permissions.forEach( per =>{
+                const control = this.permission.controls.findIndex(it => it.value.id == per.id);
+                this.permission.removeAt(control);
+
+            })
+        }
+
+
+    }
+
+    changePermisionSelector(m: Permission, e: any){
+        if (e.checked) {
+            const control = new FormControl(m, [Validators.required]);
+            (<FormArray>this.modelForm.get('permissions')).push(control);
+        } else {
+            (<FormArray>this.modelForm.get('permissions')).controls
+                .forEach((control, index)=> {
+                    if (control.value.id == m.id){
+                        const control = <FormArray>this.modelForm.controls['permissions'];
+                        control.removeAt(index);
+                    }
+                })
+        }
+    }
+
+    loadLazy(event: LazyLoadEvent) {
+        const params = [];
+        this.lazyLoadEvent = event;
+        const pageNumber = event.first / this.perPage;
+
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+
+
+        if (this.user.profile === 'SUPER ADMINISTRADOR') {
+            console.log(this.companySelected);
+            if (this.companySelected) {
+                params.push(`companyId=${this.companySelected.id}`);
+            }
+        }else {
+            params.push(`companyId=${this.user.idCompany}`);
+        }
+        this.listProfile = [];
+        this.accessProfileService.findAllPage(params.join('&')).subscribe(data => {
+                this.listProfile = data['content'];
+                this.totalRecords = data['totalElements'];
+            },error => {
+                this.listProfile = [];
+                const errorMessage =
+                    error.message !== undefined
+                        ? error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
+
+    edit(profile: AccessProfile) {
+        this.profile = { ...profile };
+        this.dialog = true;
+        this.listRoles = [];
+        this.modelToForm(profile);
+
+    }
+
+    hideDialog() {
+        this.dialog = false;
+        this.submitted = false;
+        this.listRoles = [];
+    }
+
+
+    open() {
+        this.builderForm();
+        this.profile = {};
+        this.submitted = false;
+        this.dialog = true;
+        this.listRoles = [];
+    }
+
+    delete(profile: AccessProfile) {
+        this.confirmationService.confirm({
+            message: 'Esta seguro de eliminar el perfil '.concat(profile.name).concat(' ?'),
+            header: 'Confirmar',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.profile = {};
+                this.accessProfileService.delete(profile.id).subscribe(() => {
+                    this.showMsg('success', 'Se eliminó correctamente', 'Perfil');
+                    this.refreshTable();
+                }, error => {
+                    const errorMessage =
+                        error.error.mensaje !== undefined
+                            ? error.error.mensaje
+                            : Constants.ERROR_MESSAGE;
+                    this.showMsg('error', errorMessage, 'Perfil');
+
+                });
+            }
+        });
+    }
+
+    validateForm(): boolean {
+        this.isValidateForm = false;
+        if (this.isSuperUser) {
+            if (this.profile.name !== undefined && this.profile.name !== '' && this.profile.company !== null) {
+                this.isValidateForm = true;
+            }
+        } else {
+            if (this.profile.name !== undefined && this.profile.name !== '') {
+                this.isValidateForm = true;
+            }
+        }
+        return this.isValidateForm;
+    }
+
+    save() {
+
+        this.submitted = true;
+        if (this.modelForm.valid) {
+            this.formToModel();
+            this.accessProfileService.save(this.profile).subscribe(() => {
+                this.showMsg('success', 'Se guardo correctamente', 'Perfil');
+                this.refreshTable();
+                this.dialog = false;
+            }, error => {
+                const errorMessage =
+                    error.message !== undefined
+                        ? error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage, 'Perfil');
+            });
+            this.profile = {};
+        }
+    }
+
+    refreshTable() {
+        if (this.lazyLoadEvent) {
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
+    search() {
+        if (this.lazyLoadEvent) {
+            this.lazyLoadEvent.first = 0;
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
+    showMsg(type: string, msg: string, title: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
+    }
+
+}

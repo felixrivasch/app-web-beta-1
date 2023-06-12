@@ -1,0 +1,36 @@
+import {Injectable} from '@angular/core';
+import {environment} from 'src/environments/environment';
+import {HttpClient} from '@angular/common/http';
+import {AccessProfile} from "../model/access-profile";
+import {Observable} from "rxjs";
+import {Page} from "../model/page";
+
+@Injectable()
+export class AccessProfileService {
+    constructor(private http: HttpClient) {
+    }
+    baseUrl: string = environment.END_POINT + 'api/v1/access-profile';
+
+    findAll() {
+        return this.http.get(this.baseUrl + '/company');
+    }
+
+    findAllPage(params: any): Observable<Page<AccessProfile>> {
+        return this.http.get<Page<AccessProfile>>(this.baseUrl + '?' + params);
+    }
+
+    save(model: AccessProfile) {
+        if (model.id === undefined) {
+            return this.http.post(this.baseUrl, model);
+        } else {
+            return this.http.put(this.baseUrl, model);
+        }
+    }
+
+    delete(id: number) {
+        return this.http.delete(this.baseUrl + '/' + id);
+    }
+
+
+
+}

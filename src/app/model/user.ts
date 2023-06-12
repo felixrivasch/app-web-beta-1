@@ -1,11 +1,11 @@
-import {Profile} from "./profile.model";
+import {AccessProfile} from "./access-profile";
 
 
 export class User {
     id?: number;
     username?: string;
     active?: boolean;
-    profile?: Profile;
+    accessProfile?: AccessProfile;
     name?: string;
     lastName?: string;
     email?: string;

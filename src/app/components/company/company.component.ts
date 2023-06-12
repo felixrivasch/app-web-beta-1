@@ -3,10 +3,15 @@ import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
 import {CompanyService} from "../../service/company.service";
 import {Company} from "../../model/company";
 import {Constants} from "../utilities/shared/constants";
-import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {CommercialItemService} from "../../service/commercial-item.service";
 import {CommercialItem} from "../../model/commercial-item";
 import {findIndexById} from "../utilities/shared/function";
+import {UbigeeService} from "../../service/ubigee.service";
+import {Ubigee} from "../../model/ubigee";
+import {ModuleAccess} from "../../model/module-access";
+import {ModuleAccessService} from "../../service/module-access.service";
+import {log} from "util";
 
 @Component({
   selector: 'app-company',
@@ -25,17 +30,20 @@ export class CompanyComponent implements OnInit {
     company: Company;
     modelForm: FormGroup;
     commercialItems: CommercialItem[] = [];
-    // modulesAccess: ModuleAccess[] =[];
-    // modulesAccessClone: ModuleAccess[] =[];
+    ubigees: Ubigee[] = [];
+    modulesAccess: ModuleAccess[] =[];
+    modulesAccessSelected: ModuleAccess[] =[];
     // draggedModule: ModuleAccess;
     // selectedModules: ModuleAccess[] = [];
     nameCompany: string | undefined;
 
   constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
-              private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService) { }
+              private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
+              private readonly ubiggeService: UbigeeService, private moduleAccessService: ModuleAccessService) { }
 
   ngOnInit(): void {
       this.loadCommercialItem();
+      this.loadModules();
   }
 
     builderForm() {
@@ -45,6 +53,19 @@ export class CompanyComponent implements OnInit {
             active: [true, [Validators.required]],
             businessName: ['', [Validators.required]],
             email: ['', [Validators.email]],
+            ubigee: [null, [Validators.required]],
+            address: ['', [Validators.required]],
+            cellphone: [null, [Validators.required]],
+            accessModules: this.fb.array([], [Validators.required]),
+        });
+        this.initializeForm();
+    }
+
+    initializeForm() {
+        this.modulesAccess.forEach(m => {
+            m.permissions.forEach(per => {
+                this.modelForm.addControl(`${per.id}`, this.fb.control(false, undefined));
+            });
         });
     }
 
@@ -54,6 +75,9 @@ export class CompanyComponent implements OnInit {
         this.company.businessName = this.modelForm.value.businessName;
         this.company.email = this.modelForm.value.email;
         this.company.name = this.modelForm.value.businessName;
+        this.company.ubigee = this.modelForm.value.ubigee;
+        this.company.address = this.modelForm.value.address;
+        this.company.accessModules = this.modelForm.value.accessModules;
     }
 
     modelToForm(model: Company): void {
@@ -63,25 +87,37 @@ export class CompanyComponent implements OnInit {
             active: model.active,
             businessName: model.businessName,
             email: model.email,
+            address: model.address,
+            cellphone: model.cellphone
         });
 
+        model.accessModules.forEach(per => {
+            const module = {};
+            module[`${per.id}`] = true;
+            this.modelForm.patchValue(module);
+            const control = new FormControl(per, [Validators.required]);
+            (<FormArray>this.modelForm.get('accessModules')).push(control);
+        });
+
+        this.getCity(model.ubigee);
     }
 
 
-    // loadModules(){
-    //     this.moduleAccessService.findAll().subscribe((data: ModuleAccess[]) => {
-    //             this.modulesAccess = data;
-    //             this.modulesAccessClone = data;
-    //         },
-    //         error => {
-    //             this.modulesAccess = [];
-    //             const errorMessage =
-    //                 error.message !== undefined
-    //                     ? error.message
-    //                     : Constants.ERROR_MESSAGE;
-    //             console.log(errorMessage);
-    //         });
-    // }
+
+    loadModules(){
+        this.moduleAccessService.findAll().subscribe((data: ModuleAccess[]) => {
+                this.modulesAccess = data;
+            console.log(data)
+                //this.modulesAccessClone = data;
+            }, error => {
+                this.modulesAccess = [];
+                const errorMessage =
+                    error.message !== undefined
+                        ? error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
 
     loadCommercialItem() {
         this.commercialItemService.findAll().subscribe((data: CommercialItem[]) => {
@@ -181,7 +217,6 @@ export class CompanyComponent implements OnInit {
 
 
     save() {
-        console.log(this.modelForm)
         if (this.modelForm.valid) {
             this.formToModel();
             const companyId = this.company.id;
@@ -258,6 +293,47 @@ export class CompanyComponent implements OnInit {
 
     showMsg(type: string, msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Empresa', detail: msg });
+    }
+
+    filterCitiesByNombre(event: any) {
+        const query = event.query;
+        this.ubiggeService.findCity(query).subscribe(data => {
+            this.ubigees = data;
+        });
+    }
+
+    getCity(ubigeo: Ubigee) {
+        const params = [
+            `departmentCode=${ubigeo.departmentCode}`,
+            `provinceCode=${ubigeo.provinceCode}`,
+            `districtCode=${ubigeo.districtCode}`
+        ];
+        this.ubiggeService.getCity(params.join('&')).subscribe(
+            data => {
+                if (data != null) {
+                    this.modelForm.patchValue({
+                        ubigee: data
+                    });
+                }
+
+            }
+        );
+
+    }
+
+    changeSelectorModule(m: ModuleAccess, e: any) {
+        if (e.checked) {
+            const control = new FormControl(m, [Validators.required]);
+            (<FormArray>this.modelForm.get('accessModules')).push(control);
+        } else {
+            (<FormArray>this.modelForm.get('accessModules')).controls
+                .forEach((control, index)=> {
+                    if (control.value.id == m.id){
+                        const control = <FormArray>this.modelForm.controls['accessModules'];
+                        control.removeAt(index);
+                    }
+                })
+        }
     }
 
 }

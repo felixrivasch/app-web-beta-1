@@ -12,7 +12,7 @@ export class AuthGuard implements CanActivate {
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): boolean {
     if (!localStorage.getItem('user')) {
-      this.router.navigateByUrl('/login');
+      this.router.navigateByUrl('/auth');
       return false;
     }
     return true;

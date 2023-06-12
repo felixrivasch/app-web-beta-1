@@ -1,4 +1,6 @@
 import {CommercialItem} from "./commercial-item";
+import {Ubigee} from "./ubigee";
+import {ModuleAccess} from "./module-access";
 
 export class Company {
     id?: number;
@@ -12,6 +14,7 @@ export class Company {
     urlLogo?: string;
     commercialItem?: CommercialItem;
     active?: boolean;
-    // accessModules?: ModuleAccess[];
+    ubigee?: Ubigee;
+    accessModules?: ModuleAccess[];
 
 }

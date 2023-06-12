@@ -46,21 +46,16 @@ export class LoaderInterceptor implements HttpInterceptor {
     }
 
     validateError(errorResponse: any) {
-
-        if (errorResponse && errorResponse.error && errorResponse.error['message']) {
-            this.messageService.add({ severity: 'error', summary: 'Error', detail: errorResponse.error['message'] });
-        } else {
-            if (errorResponse) {
-                if (errorResponse.error !==null) {
-                    this.messageService.add({ severity: 'error', summary: 'Error', detail: errorResponse.error.message });
-                }
-
-                if (errorResponse.status === 401) {
-                    this.router.navigateByUrl('/auth');
-                }
-            } else {
-                this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Ocurrió un error' });
+        if (errorResponse) {
+            if (errorResponse.error !==null) {
+                this.messageService.add({ severity: 'error', summary: 'Error', detail: errorResponse.error.message });
             }
+
+            if (errorResponse.status === 401) {
+                this.router.navigateByUrl('/auth');
+            }
+        } else {
+            this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Ocurrió un error' });
         }
 
     }
