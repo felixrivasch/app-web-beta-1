@@ -37,14 +37,27 @@ export class CompanyComponent implements OnInit {
     // selectedModules: ModuleAccess[] = [];
     nameCompany: string | undefined;
 
-  constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
+    constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
               private readonly ubiggeService: UbigeeService, private moduleAccessService: ModuleAccessService) { }
 
-  ngOnInit(): void {
-      this.loadCommercialItem();
-      this.loadModules();
-  }
+    ngOnInit(): void {
+        this.loadCommercialItem();
+        this.loadModules();
+        this.buildColsTable();
+    }
+
+    buildColsTable() {
+        this.cols = [
+            { field: 'createdOn', header: 'Fecha registro', width: '10rem', minWidth: '8rem' },
+            { field: 'name', header: 'Razon social', width: '10rem', minWidth: '8rem' },
+            { field: 'ruc', header: 'RUC', width: '8rem', minWidth: '8rem' },
+            { field: 'city', header: 'Ciudad', width: '9rem', minWidth: '7rem' },
+            { field: 'address', header: 'Dirección', width: '13rem', minWidth: '10rem' },
+            { field: 'status', header: 'Estado', width: '6rem', minWidth: '5rem' },
+            { field: 'actions', header: '', width: '8rem', minWidth: '6rem' }
+        ];
+    }
 
     builderForm() {
         this.modelForm = this.fb.group({
