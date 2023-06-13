@@ -19,3 +19,16 @@
 .text_center {
     text-align: center !important;
 }
+
+.p-panel-titlebar {
+    background-color: red !important;
+}
+.form_company__modules {
+    border: solid;
+    border-width: 1px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    border-color: #ced4da;
+    padding: 1rem 1rem;
+}

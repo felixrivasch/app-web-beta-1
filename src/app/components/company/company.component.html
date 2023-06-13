@@ -67,31 +67,32 @@
             </p-table>
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '750px'}" header="Empresa" [modal]="true" class="p-fluid">
+        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '700px'}" header="Empresa" [modal]="true" class="p-fluid"
+                [draggable]="false">
 
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="grid">
                     <div class="col-6">
-                        <div class="field">
+                        <div >
                             <label for="profile">Rubro</label>
                             <p-dropdown id="profile" [options]="commercialItems" optionLabel="name" formControlName="commercialItem"  placeholder="Seleccione rubro">
                             </p-dropdown>
                         </div>
                     </div>
                     <div class="col-6">
-                        <div class="field">
+                        <div >
                             <label for="name">Razon Social</label>
                             <input type="text" pInputText id="businessName" formControlName="businessName" required autofocus />
                         </div>
                     </div>
                     <div class="col-6">
-                        <div class="field">
+                        <div >
                             <label for="name">Ruc</label>
                             <input type="text" pInputText id="ruc" formControlName="ruc" required autofocus />
                         </div>
                     </div>
                     <div class="col-6">
-                        <div class="field">
+                        <div >
                             <label for="email">Ciudad</label>
                             <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees" (completeMethod)="filterCitiesByNombre($event)" placeholder="Ingrese ubigeo" [minLength]="1">
                                 <ng-template let-d pTemplate="item">
@@ -101,13 +102,13 @@
                         </div>
                     </div>
                     <div class="col-12">
-                        <div class="field">
+                        <div >
                             <label for="email">Dirección</label>
                             <input type="text" pInputText id="address" formControlName="address" required autofocus />
                         </div>
                     </div>
                     <div class="col-6">
-                        <div class="field">
+                        <div >
                             <label for="email">Email</label>
                             <span class="p-input-icon-left">
                             <i class="pi pi-inbox"></i>
@@ -116,7 +117,7 @@
                         </div>
                     </div>
                     <div class="col-6">
-                        <div class="field">
+                        <div >
                             <label for="cellphone">Telefono</label>
                             <span class="p-input-icon-left">
                             <i class="pi pi-phone"></i>
@@ -125,22 +126,43 @@
 
                         </div>
                     </div>
+                    <div class="col-6">
+                        <div >
+                            <label for="cellphone">Fecha Inicio servicio</label>
+                            <span class="p-input-icon-left">
+                            <i class="pi pi-phone"></i>
+                                <p-calendar inputId="calendarStart" formControlName="serviceStartDate" [showTime]="true">
+                                </p-calendar>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div >
+                            <label for="cellphone">Fecha Fin servicio</label>
+                            <span class="p-input-icon-left">
+                            <i class="pi pi-phone"></i>
+                                <p-calendar inputId="calendarEnd" formControlName="serviceEndDate" [showTime]="true">
+                                </p-calendar>
+                            </span>
+                        </div>
+                    </div>
                     <div class="col-12">
-                        <div class="field">
-                            <p-panel header="Modulos">
+                        <div >
+                            <label for="modules">Módulos</label>
+                            <div id="modules" class="form_company__modules">
                                 <div class="grid">
-                                    <div *ngFor="let module of modulesAccess" class="p-col-12 md:col-3" >
-                                        <label class="label-form" for="module">{{module.name}}</label>
+                                    <div *ngFor="let module of modulesAccess" class="col-3 sm:col-4 md:col-3 lg:col-2 xl:col-2" >
+                                        <label class="label-form" for="module">{{module.name == 'Perfil de Acceso' ? 'Perfil' : module.name}}</label>
                                         <div>
                                             <p-inputSwitch (onChange)="changeSelectorModule(module, $event)" name="{{module.id}}" formControlName="{{module.id}}" ></p-inputSwitch>
                                         </div>
                                     </div>
                                 </div>
-                            </p-panel>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="col-6">
+                    <!-- <div class="col-6">
                         <div class="field">
                             <label class="mb-3">Estado</label>
                             <div class="formgrid grid">
@@ -149,7 +171,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
 
                 </div>
             </form>

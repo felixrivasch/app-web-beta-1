@@ -69,6 +69,8 @@ export class CompanyComponent implements OnInit {
             ubigee: [null, [Validators.required]],
             address: ['', [Validators.required]],
             cellphone: [null, [Validators.required]],
+            serviceStartDate: [new Date(), [Validators.required]],
+            serviceEndDate: [new Date(), [Validators.required]],
             accessModules: this.fb.array([], [Validators.required]),
         });
         this.initializeForm();
@@ -91,6 +93,8 @@ export class CompanyComponent implements OnInit {
         this.company.ubigee = this.modelForm.value.ubigee;
         this.company.address = this.modelForm.value.address;
         this.company.accessModules = this.modelForm.value.accessModules;
+        this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
+        this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
     }
 
     modelToForm(model: Company): void {
@@ -101,7 +105,9 @@ export class CompanyComponent implements OnInit {
             businessName: model.businessName,
             email: model.email,
             address: model.address,
-            cellphone: model.cellphone
+            cellphone: model.cellphone,
+            serviceStartDate: model.serviceStartDate,
+            serviceEndDate: model.serviceEndDate
         });
 
         model.accessModules.forEach(per => {

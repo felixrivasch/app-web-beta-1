@@ -14,7 +14,11 @@ export class Company {
     urlLogo?: string;
     commercialItem?: CommercialItem;
     active?: boolean;
+    createdAt?: Date;
     ubigee?: Ubigee;
+    serviceStartDate?: Date;
+    serviceEndDate?: Date;
+    trialMode?: boolean;
     accessModules?: ModuleAccess[];
 
 }
