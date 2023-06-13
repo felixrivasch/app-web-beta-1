@@ -37,11 +37,12 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-company>
                     <tr>
-                        <td>{{company.createdAt | date: 'dd/MM/yyyy HH:mm:ss'}}</td>
+                        <td>{{company.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                         <td>{{company.name}}</td>
                         <td>{{company.ruc}}</td>
                         <td>{{company.ubigee!=null?company.ubigee.name:null}}</td>
                         <td>{{company.address}}</td>
+                        <td>{{company.serviceStartDate | date: 'dd-MM-yyyy'}} - {{company.serviceEndDate | date: 'dd-MM-yyyy'}}</td>
                         <td>
                             <span [class]="'company-badge status-' + company.active">{{company.serviceStatus?'ACTIVO':'INACTIVO'}}</span>
                         </td>
@@ -67,95 +68,86 @@
             </p-table>
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '700px'}" header="Empresa" [modal]="true" class="p-fluid"
+        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '630px'}" header="Empresa" [modal]="true" class="p-fluid"
                 [draggable]="false">
 
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="grid">
-                    <div class="col-6">
-                        <div >
-                            <label for="profile">Rubro</label>
-                            <p-dropdown id="profile" [options]="commercialItems" optionLabel="name" formControlName="commercialItem"  placeholder="Seleccione rubro">
-                            </p-dropdown>
-                        </div>
+                    
+                    <div class="col-3">
+                        <label for="name">Ruc</label>
+                        <input type="text" pInputText id="ruc" formControlName="ruc" required autofocus />
+                        <!-- <p-inputNumber id="ruc" formControlName="ruc" [required]="true" [size]="11">
+                        </p-inputNumber> -->
                     </div>
                     <div class="col-6">
-                        <div >
-                            <label for="name">Razon Social</label>
-                            <input type="text" pInputText id="businessName" formControlName="businessName" required autofocus />
-                        </div>
+                        <label for="name">Razon Social</label>
+                        <input type="text" pInputText id="businessName" formControlName="businessName" required autofocus />
+                    </div>
+                    <div class="col-3">
+                        <label for="cellphone">Telefono</label>
+                        <span class="p-input-icon-left">
+                        <i class="pi pi-phone"></i>
+                            <input type="text" pInputText id="cellphone" formControlName="cellphone" required autofocus />
+                        </span>
+                    </div>
+                    <div class="col-12">
+                        <label for="email">Dirección</label>
+                        <input type="text" pInputText id="address" formControlName="address" required autofocus />
                     </div>
                     <div class="col-6">
-                        <div >
-                            <label for="name">Ruc</label>
-                            <input type="text" pInputText id="ruc" formControlName="ruc" required autofocus />
-                        </div>
+                        <label for="profile">Rubro</label>
+                        <p-dropdown id="profile" [options]="commercialItems" optionLabel="name" formControlName="commercialItem"  placeholder="Seleccione rubro">
+                        </p-dropdown>
                     </div>
                     <div class="col-6">
-                        <div >
-                            <label for="email">Ciudad</label>
-                            <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees" (completeMethod)="filterCitiesByNombre($event)" placeholder="Ingrese ubigeo" [minLength]="1">
-                                <ng-template let-d pTemplate="item">
-                                    {{d.description}}
-                                </ng-template>
-                            </p-autoComplete>
+                        <label for="email">Ciudad</label>
+                        <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees" (completeMethod)="filterCitiesByNombre($event)" placeholder="Ingrese ubigeo" [minLength]="1">
+                            <ng-template let-d pTemplate="item">
+                                {{d.description}}
+                            </ng-template>
+                        </p-autoComplete>
+                    </div>
+                    
+                    <div class="col-6">
+                        <label for="email">Email</label>
+                        <span class="p-input-icon-left">
+                        <i class="pi pi-inbox"></i>
+                            <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required autofocus />
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <div class="grid">
+                            <div class="col-6">
+                                <label for="cellphone">Fecha Inicio Servicio</label>
+                                <span class="p-input-icon-left">
+                                <i class="pi pi-phone"></i>
+                                    <p-calendar inputId="calendarStart" [showTime]="false"
+                                                dateFormat="yy-mm-dd"
+                                                formControlName="serviceStartDate">
+                                    </p-calendar>
+                                </span>
+                            </div>
+                            <div class="col-6">
+                                <label for="cellphone">Fecha Fin Servicio</label>
+                                <span class="p-input-icon-left">
+                                <i class="pi pi-phone"></i>
+                                    <p-calendar inputId="calendarEnd" [showTime]="false"
+                                                dateFormat="yy-mm-dd"
+                                                formControlName="serviceEndDate">
+                                    </p-calendar>
+                                </span>
+                            </div>
                         </div>
                     </div>
                     <div class="col-12">
-                        <div >
-                            <label for="email">Dirección</label>
-                            <input type="text" pInputText id="address" formControlName="address" required autofocus />
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div >
-                            <label for="email">Email</label>
-                            <span class="p-input-icon-left">
-                            <i class="pi pi-inbox"></i>
-                                <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required autofocus />
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div >
-                            <label for="cellphone">Telefono</label>
-                            <span class="p-input-icon-left">
-                            <i class="pi pi-phone"></i>
-                                <input type="text" pInputText id="cellphone" formControlName="cellphone" required autofocus />
-                            </span>
-
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div >
-                            <label for="cellphone">Fecha Inicio servicio</label>
-                            <span class="p-input-icon-left">
-                            <i class="pi pi-phone"></i>
-                                <p-calendar inputId="calendarStart" formControlName="serviceStartDate" [showTime]="true">
-                                </p-calendar>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div >
-                            <label for="cellphone">Fecha Fin servicio</label>
-                            <span class="p-input-icon-left">
-                            <i class="pi pi-phone"></i>
-                                <p-calendar inputId="calendarEnd" formControlName="serviceEndDate" [showTime]="true">
-                                </p-calendar>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div >
-                            <label for="modules">Módulos</label>
-                            <div id="modules" class="form_company__modules">
-                                <div class="grid">
-                                    <div *ngFor="let module of modulesAccess" class="col-3 sm:col-4 md:col-3 lg:col-2 xl:col-2" >
-                                        <label class="label-form" for="module">{{module.name == 'Perfil de Acceso' ? 'Perfil' : module.name}}</label>
-                                        <div>
-                                            <p-inputSwitch (onChange)="changeSelectorModule(module, $event)" name="{{module.id}}" formControlName="{{module.id}}" ></p-inputSwitch>
-                                        </div>
+                        <label for="modules">Módulos</label>
+                        <div id="modules" class="form_company__modules">
+                            <div class="grid">
+                                <div *ngFor="let module of modulesAccess" class="col-3 sm:col-4 md:col-3 lg:col-2 xl:col-2" >
+                                    <label class="label-form" for="module">{{module.name == 'Perfil de Acceso' ? 'Perfil' : module.name}}</label>
+                                    <div>
+                                        <p-inputSwitch (onChange)="changeSelectorModule(module, $event)" name="{{module.id}}" formControlName="{{module.id}}" ></p-inputSwitch>
                                     </div>
                                 </div>
                             </div>
@@ -178,7 +170,9 @@
 
             <ng-template pTemplate="footer">
                 <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
-                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" 
+                        [disabled]="modelForm.invalid" (click)="save()">
+                </button>
             </ng-template>
         </p-dialog>
 

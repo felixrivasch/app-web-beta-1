@@ -54,6 +54,7 @@ export class CompanyComponent implements OnInit {
             { field: 'ruc', header: 'RUC', width: '8rem', minWidth: '8rem' },
             { field: 'city', header: 'Ciudad', width: '9rem', minWidth: '7rem' },
             { field: 'address', header: 'Dirección', width: '13rem', minWidth: '10rem' },
+            { field: 'periodOfValidity', header: 'Periodo de vigencia', width: '14rem', minWidth: '8rem' },
             { field: 'status', header: 'Estado', width: '6rem', minWidth: '5rem' },
             { field: 'actions', header: '', width: '8rem', minWidth: '6rem' }
         ];
@@ -62,7 +63,7 @@ export class CompanyComponent implements OnInit {
     builderForm() {
         this.modelForm = this.fb.group({
             commercialItem: ['', [Validators.required]],
-            ruc: ['', [Validators.required]],
+            ruc: ['', [Validators.required, Validators.maxLength(11), Validators.minLength(11), Validators.pattern(/^[0-9]+\.?[0-9]*$/)]],
             active: [true, [Validators.required]],
             businessName: ['', [Validators.required]],
             email: ['', [Validators.email]],
@@ -93,7 +94,7 @@ export class CompanyComponent implements OnInit {
         this.company.ubigee = this.modelForm.value.ubigee;
         this.company.address = this.modelForm.value.address;
         this.company.accessModules = this.modelForm.value.accessModules;
-        this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
+        this.company.serviceStartDate = this.modelForm.value.serviceStartDate;
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
     }
 
@@ -236,29 +237,27 @@ export class CompanyComponent implements OnInit {
 
 
     save() {
-        if (this.modelForm.valid) {
-            this.formToModel();
-            const companyId = this.company.id;
-            this.companyService.save(this.company).subscribe((data: Company) => {
-                if (companyId){
-                    this.companies[findIndexById(data.id, this.companies)] = data;
-                } else {
-                    this.companies.push(data);
-                }
-                this.showMsg('success', 'Se guardo correctamente');
-            }, error => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            });
+        this.formToModel();
+        const companyId = this.company.id;
+        this.companyService.save(this.company).subscribe((data: Company) => {
+            if (companyId){
+                this.companies[findIndexById(data.id, this.companies)] = data;
+            } else {
+                this.companies.push(data);
+            }
+            this.showMsg('success', 'Se guardo correctamente');
+        }, error => {
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+        });
 
-            this.companies = [...this.companies];
-            this.dialog = false;
-            this.dialogModule = false;
-            this.company = {};
-        }
+        this.companies = [...this.companies];
+        this.dialog = false;
+        this.dialogModule = false;
+        this.company = {};
     }
 
     delete(company: Company) {
