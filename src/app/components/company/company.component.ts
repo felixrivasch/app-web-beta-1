@@ -36,6 +36,10 @@ export class CompanyComponent implements OnInit {
     // draggedModule: ModuleAccess;
     // selectedModules: ModuleAccess[] = [];
     nameCompany: string | undefined;
+    isVisible: boolean = false;
+    userForm: FormGroup;
+    sexItems: any[] = [];
+    licenceOptions: any[] = [];
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
@@ -45,6 +49,7 @@ export class CompanyComponent implements OnInit {
         this.loadCommercialItem();
         this.loadModules();
         this.buildColsTable();
+        this.builderUserForm();
     }
 
     buildColsTable() {
@@ -64,10 +69,12 @@ export class CompanyComponent implements OnInit {
         this.modelForm = this.fb.group({
             commercialItem: ['', [Validators.required]],
             ruc: ['', [Validators.required, Validators.maxLength(11), Validators.minLength(11), Validators.pattern(/^[0-9]+\.?[0-9]*$/)]],
-            active: [true, [Validators.required]],
+            active: [{value: false, disabled: true}, []],
             businessName: ['', [Validators.required]],
+            companyName: ['', [Validators.required]],
             email: ['', [Validators.email]],
             ubigee: [null, [Validators.required]],
+            licenceItem: [null, []],
             address: ['', [Validators.required]],
             cellphone: [null, [Validators.required]],
             serviceStartDate: [new Date(), [Validators.required]],
@@ -75,6 +82,18 @@ export class CompanyComponent implements OnInit {
             accessModules: this.fb.array([], [Validators.required]),
         });
         this.initializeForm();
+    }
+
+    builderUserForm() {
+        this.userForm = this.fb.group({
+            firstname: [''],
+            lastname: [''],
+            dni: [''],
+            email: [''],
+            phone: [''],
+            birthdate: [''],
+            sex: ['']
+        })
     }
 
     initializeForm() {
@@ -89,10 +108,11 @@ export class CompanyComponent implements OnInit {
         this.company.commercialItem = this.modelForm.value.commercialItem;
         this.company.ruc = this.modelForm.value.ruc;
         this.company.businessName = this.modelForm.value.businessName;
+        this.company.name = this.modelForm.value.companyName;
         this.company.email = this.modelForm.value.email;
-        this.company.name = this.modelForm.value.businessName;
         this.company.ubigee = this.modelForm.value.ubigee;
         this.company.address = this.modelForm.value.address;
+        this.company.cellphone = this.modelForm.value.cellphone;
         this.company.accessModules = this.modelForm.value.accessModules;
         this.company.serviceStartDate = this.modelForm.value.serviceStartDate;
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
@@ -102,13 +122,15 @@ export class CompanyComponent implements OnInit {
         this.modelForm.patchValue({
             commercialItem: model.commercialItem,
             ruc: model.ruc,
-            active: model.active,
+            active: model.active || false,
             businessName: model.businessName,
+            companyName: model.name,
             email: model.email,
+            ubigee: model.ubigee,
             address: model.address,
             cellphone: model.cellphone,
-            serviceStartDate: model.serviceStartDate,
-            serviceEndDate: model.serviceEndDate
+            serviceStartDate: new Date(model.serviceStartDate),
+            serviceEndDate: new Date(model.serviceEndDate)
         });
 
         model.accessModules.forEach(per => {
@@ -118,7 +140,8 @@ export class CompanyComponent implements OnInit {
             const control = new FormControl(per, [Validators.required]);
             (<FormArray>this.modelForm.get('accessModules')).push(control);
         });
-
+        console.log('form: ', this.modelForm);
+        
         this.getCity(model.ubigee);
     }
 
@@ -188,6 +211,8 @@ export class CompanyComponent implements OnInit {
     edit(company: Company) {
         this.company = {...company};
         this.builderForm();
+        this.modelForm.get('active').enable();
+        this.modelForm.get('active').addValidators([Validators.required]);
         this.modelToForm(company);
         this.dialog = true;
     }
@@ -354,4 +379,7 @@ export class CompanyComponent implements OnInit {
         }
     }
 
+    updateCompany() {
+        
+    }
 }
