@@ -7,6 +7,8 @@ import {SharedModule} from "../utilities/shared/shared.module";
 import {PanelModule} from "primeng/panel";
 import {FieldsetModule} from 'primeng/fieldset';
 import {CalendarModule} from 'primeng/calendar';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { DirectiveModule } from 'src/app/directive/directive.module';
 
 @NgModule({
   declarations: [CompanyComponent],
@@ -16,7 +18,9 @@ import {CalendarModule} from 'primeng/calendar';
         SharedModule,
         PanelModule,
         FieldsetModule,
-        CalendarModule
+        CalendarModule,
+        InputNumberModule,
+        DirectiveModule
     ]
 })
 export class CompanyModule { }

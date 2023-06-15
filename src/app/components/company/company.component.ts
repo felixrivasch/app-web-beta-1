@@ -12,6 +12,7 @@ import {Ubigee} from "../../model/ubigee";
 import {ModuleAccess} from "../../model/module-access";
 import {ModuleAccessService} from "../../service/module-access.service";
 import {log} from "util";
+import { Observable, of } from 'rxjs';
 
 @Component({
   selector: 'app-company',
@@ -68,17 +69,25 @@ export class CompanyComponent implements OnInit {
     builderForm() {
         this.modelForm = this.fb.group({
             commercialItem: ['', [Validators.required]],
-            ruc: ['', [Validators.required, Validators.maxLength(11), Validators.minLength(11), Validators.pattern(/^[0-9]+\.?[0-9]*$/)]],
+            ruc: ['', [ Validators.required, 
+                        Validators.maxLength(11), Validators.minLength(11),
+                        Validators.pattern(/^[0-9]+\.?[0-9]*$/)
+                    ]
+            ],
             active: [{value: false, disabled: true}, []],
-            businessName: ['', [Validators.required]],
-            companyName: ['', [Validators.required]],
-            email: ['', [Validators.email]],
-            ubigee: [null, [Validators.required]],
-            licenceItem: [null, []],
-            address: ['', [Validators.required]],
-            cellphone: [null, [Validators.required]],
+            businessName: ['', [Validators.required, Validators.maxLength(150)]],
+            companyName: ['', [Validators.required, Validators.maxLength(150)]],
+            email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
+            ubigee: [null, [Validators.required, Validators.maxLength(150)]],
+            licenceItem: [{value: null, disabled: true}, []],
+            address: ['', [Validators.required, Validators.maxLength(150)]],
+            cellphone: [null, [ Validators.required,
+                                Validators.minLength(7), Validators.maxLength(9),
+                                Validators.pattern(/^[0-9]+\.?[0-9]*$/)
+                            ]
+            ],
             serviceStartDate: [new Date(), [Validators.required]],
-            serviceEndDate: [new Date(), [Validators.required]],
+            serviceEndDate: [new Date(), [  Validators.required]],
             accessModules: this.fb.array([], [Validators.required]),
         });
         this.initializeForm();
@@ -140,7 +149,6 @@ export class CompanyComponent implements OnInit {
             const control = new FormControl(per, [Validators.required]);
             (<FormArray>this.modelForm.get('accessModules')).push(control);
         });
-        console.log('form: ', this.modelForm);
         
         this.getCity(model.ubigee);
     }
@@ -204,14 +212,13 @@ export class CompanyComponent implements OnInit {
 
     open() {
         this.company = {};
-        this.dialog = true;
         this.builderForm();
+        this.dialog = true;
     }
 
     edit(company: Company) {
         this.company = {...company};
         this.builderForm();
-        this.modelForm.get('active').enable();
         this.modelForm.get('active').addValidators([Validators.required]);
         this.modelToForm(company);
         this.dialog = true;
@@ -260,8 +267,23 @@ export class CompanyComponent implements OnInit {
     // }
 
 
+    markLikeTouched(form: FormGroup) {
+        Object.keys(form.controls).forEach(control => {
+            form.controls[control].markAsDirty();
+        });
+    }
 
     save() {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
+            return;
+        }
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.')
+            return;
+        }
+
         this.formToModel();
         const companyId = this.company.id;
         this.companyService.save(this.company).subscribe((data: Company) => {
@@ -334,7 +356,7 @@ export class CompanyComponent implements OnInit {
         }
     }
 
-    showMsg(type: string, msg: string) {
+    showMsg(type: 'info'|'warn'|'error'|'success', msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Empresa', detail: msg });
     }
 
@@ -381,5 +403,42 @@ export class CompanyComponent implements OnInit {
 
     updateCompany() {
         
+    }
+
+    isFromValid() {
+        if (this.modelForm.invalid) {
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
+            return;
+        }
+    }
+
+    isValidField(field: string) {
+        return  this.modelForm.controls[field].errors && 
+                this.modelForm.controls[field].touched;
+    }
+    getFieldMessageError(field: string): string | null {
+        if (!this.modelForm.controls[field]) return null;
+        const errors = this.modelForm.controls[field].errors || {};
+        for (const key of Object.keys(errors)) {
+            switch(key) {
+                case 'required':
+                    return '*Este campo es requido';
+                case 'minlength':
+                    return `Mínimo ${ errors['minlength'].requiredLength } caracteres.`;
+                case 'maxlength':
+                    return `Máximo ${ errors['maxlength'].requiredLength } caracteres.`;
+                case 'pattern':
+                    return `Solo digite números`;
+                case 'email':
+                    return `Ingrese un email válido`;
+                case 'min':
+                    return `Debe ser mayor`;
+                case 'max':
+                    return `Debe ser menor`;
+                default :
+                    return null;
+            }
+        }
+        return null;
     }
 }
