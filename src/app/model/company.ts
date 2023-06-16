@@ -19,5 +19,4 @@ export class Company {
     serviceEndDate?: Date;
     trialMode?: boolean;
     accessModules?: ModuleAccess[];
-
 }

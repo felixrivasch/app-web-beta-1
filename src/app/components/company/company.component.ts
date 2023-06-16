@@ -69,16 +69,17 @@ export class CompanyComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            1: [{value: true, disabled: true}],
-            2: [{value: true, disabled: true}],
-            3: [{value: true, disabled: true}],
-            4: [{value: true, disabled: true}],
+            // 1: [{value: true, disabled: true}],
+            // 2: [{value: true, disabled: true}],
+            // 3: [{value: true, disabled: true}],
+            // 4: [{value: true, disabled: true}],
             commercialItem: ['', [Validators.required ] ],
             ruc: ['', [ Validators.required, this.validatorWhiteSpaces,
                         Validators.pattern(/^[1-9]\d*$/), this.ValidatorRuc
                     ]
             ],
-            active:         [{value: true, disabled: false} ],
+            active:         [{value: false, disabled: false}],
+            trialMode:          [{value: false, disabled: false}],
             businessName:   ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
             companyName:    ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
             email:          ['', [ Validators.required, Validators.email, Validators.maxLength(150) ] ],
@@ -90,10 +91,11 @@ export class CompanyComponent implements OnInit {
             ],
             serviceStartDate: [new Date(), [ Validators.required ] ],
             serviceEndDate: [new Date(), [ Validators.required ] ],
-            accessModules: this.fb.array<Company>([], [ Validators.required]),
+            accessModules: this.fb.array([
+               
+            ], [ Validators.required]),
         });
-        this.initializeForm();
-        this.modelForm.get('active').setValue(false);
+        // this.initializeForm();
     }
 
     builderUserForm() {
@@ -109,11 +111,46 @@ export class CompanyComponent implements OnInit {
     }
 
     initializeForm() {
-        this.modulesAccess.forEach(m => {
-            m.permissions.forEach(per => {
-                this.modelForm.addControl(`${per.id}`, this.fb.control(false));
-            });
+        // this.modulesAccess.forEach(m => {
+        //     m.permissions.forEach(per => {
+        //         this.modelForm.addControl(`${per.id}`, this.fb.control(false));
+        //         if (per.id <= 4) {
+        //             this.modelForm.get(`${per.id}`).setValue(true);
+        //         } else {
+        //             this.modelForm.get(`${per.id}`).setValue(false);
+        //         }
+        //     });
+        // });
+
+        // this.modulesAccess.forEach(per => {
+        //     const module = {};
+        //     module[`${per.id}`] = true;
+        //     // this.modelForm.patchValue(module);
+        //     let control: FormControl;
+        //     if (per.id <= 4) {
+        //         control = new FormControl({value: per, disabled: true}, [Validators.required]);;
+        //     } else {
+        //         control = new FormControl({value: null, disabled: false}, []);;
+        //     }
+        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
+        // });
+
+        this.modulesAccess.forEach(per => {
+            const module = {};
+            module[`${per.id}`] = true;
+            // this.modelForm.patchValue(module);
+            let control: FormControl;
+            if (per.id <= 4) {
+                control = new FormControl({value: null, disabled: false}, [Validators.required]);;
+                (<FormArray>this.modelForm.get('accessModules')).push(control);
+            } else {
+                control = new FormControl({value: null, disabled: false}, []);;
+                (<FormArray>this.modelForm.get('accessModules')).push(control);
+            }
+            
         });
+
+
     }
 
     formToModel(): void {
@@ -127,10 +164,15 @@ export class CompanyComponent implements OnInit {
         this.company.ubigee = this.modelForm.value.ubigee;
         this.company.address = this.modelForm.value.address;
         this.company.cellphone = this.modelForm.value.cellphone;
-        this.company.accessModules = this.modelForm.value.accessModules;
+
+        this.company.accessModules = this.modelForm.value.accessModules.filter((modules:ModuleAccess) => modules != null);
+
         this.company.serviceStartDate = this.modelForm.value.serviceStartDate;
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
-        this.company.active = this.modelForm.value.active;
+        this.company.active = this.modelForm.get('active').value; //for disable field use get('')
+        this.company.trialMode = this.modelForm.value.trialMode; //for enable field use can use value
+        
+        // this.company.active = this.modelForm.value.active;
     }
 
     modelToForm(model: Company): void {
@@ -140,6 +182,7 @@ export class CompanyComponent implements OnInit {
             commercialItem: model.commercialItem,
             ruc: model.ruc,
             active: model.active,
+            trialMode: model.trialMode,
             businessName: model.businessName,
             companyName: model.name,
             email: model.email,
@@ -150,18 +193,42 @@ export class CompanyComponent implements OnInit {
             serviceEndDate: new Date(model.serviceEndDate)
         });
 
-        model.accessModules.forEach(per => {
-            const module = {};
-            module[`${per.id}`] = true;
-            this.modelForm.patchValue(module);
-            const control = new FormControl(per, [Validators.required]);
-            (<FormArray>this.modelForm.get('accessModules')).push(control);
-        });
+        // model.accessModules.forEach(per => {
+        //     const module = {};
+        //     module[`${per.id}`] = true;
+        //     this.modelForm.patchValue(module);
+        //     const control = new FormControl(per, [Validators.required]);
+        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
+        // });
         
+        // model.accessModules.forEach(per => {
+        //     const module = {};
+        //     module[`${per.id}`] = true;
+        //     // this.modelForm.patchValue(module);
+        //     const control = new FormControl(per, [Validators.required]);
+        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
+            
+        // });
+        const modulesAccessModel = this.modulesAccess.map(moduleAccess => {
+            let control: FormControl;
+            if (model.accessModules.includes(moduleAccess)) {
+                control = new FormControl({value: moduleAccess, disabled: false}, [Validators.required]);
+                (<FormArray>this.modelForm.get('accessModules')).push(control);
+            } else {
+                control = new FormControl({value: null, disabled: false}, []);
+                (<FormArray>this.modelForm.get('accessModules')).push(control);
+            }
+        })
+        // this.modulesAccess.forEach(per => {
+        //     const module = {};
+        //     module[`${per.id}`] = true;
+        //     // this.modelForm.patchValue(module);
+        //     let control = new FormControl({value: null, disabled: false}, [Validators.required]);;
+        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
+        // });
+
         this.getCity(model.ubigee);
     }
-
-
 
     loadModules(){
         this.moduleAccessService.findAll().subscribe((data: ModuleAccess[]) => {
@@ -219,15 +286,16 @@ export class CompanyComponent implements OnInit {
 
     open() {
         this.company = {};
-        this.builderForm();
         this.dialog = true;
+        this.builderForm();
+        this.initializeForm();
     }
 
     edit(company: Company) {
         // const active = company.active ? true : false;
         this.company = {...company};
         this.builderForm();
-        // this.modelForm.get('active').addValidators([Validators.required]);
+        // this.modelForm.controls['active'].enable({emitEvent:false});
         this.modelToForm(company);
         this.dialog = true;
     }
@@ -313,6 +381,7 @@ export class CompanyComponent implements OnInit {
                 this.companies.push(data);
             }
             this.showMsg('success', 'Se guardo correctamente');
+            this.modelForm.reset();
         }, (error: HttpErrorResponse) => {
             const errorMessage: {code: string, messages: {}[]} =
                 error.error.message !== undefined
@@ -322,7 +391,8 @@ export class CompanyComponent implements OnInit {
             errorMessage.messages.forEach((message: any) => {
                 let key = Object.keys(message)[0];
                 this.showMsg('error', `${key} ${message[key]}`);
-            })
+            });
+            this.modelForm.reset();
         });
 
         this.companies = [...this.companies];
@@ -436,11 +506,12 @@ export class CompanyComponent implements OnInit {
         }
     }
 
-    isValidField(field: string) {
+    isValidField(field: string | number) {
         return  this.modelForm.controls[field].errors && 
                 this.modelForm.controls[field].touched;
     }
-    getFieldMessageError(field: string): string | null {
+
+    getFieldMessageError(field: string | number): string | null {
         if (!this.modelForm.controls[field]) return null;
         const errors = this.modelForm.controls[field].errors || {};
         for (const key of Object.keys(errors)) {
@@ -458,7 +529,7 @@ export class CompanyComponent implements OnInit {
                 case 'rucLength':
                     return `*El Ruc debe contener 11 dígitos`;
                 case 'phoneLength':
-                    return `*El teléfono debe tener 7 o 9 dígitos`;
+                    return `*El celular debe tener 9 dígitos`;
                 case 'cellphoneStart':
                     return `*El número de celular debe inicar con 9`;
                 case 'minlength':
@@ -473,10 +544,15 @@ export class CompanyComponent implements OnInit {
         }
         return null;
     }
+
     get modulesArray(): FormArray {
         return <FormArray>this.modelForm.get('accessModules');
     }
+
     isValidFieldInArray(formArray: FormArray, index: number) {
+        if (index >= 4) {
+            return null;
+        }
         return formArray.controls[index].errors &&
                 formArray.controls[index].touched
     }
@@ -513,9 +589,9 @@ export class CompanyComponent implements OnInit {
 
     ValidatorPhone(control: FormControl) {
         const valueString = String(control.value);
-        if(![7, 9].includes(valueString.length)) {
+        if(valueString.length != 9) {
             return {
-                phoneLength: 'Should contain 7 or 9 digits'
+                phoneLength: '9 digits'
             }
         }
         if (valueString.length == 9 && !valueString.startsWith('9')) {
