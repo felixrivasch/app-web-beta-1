@@ -78,7 +78,8 @@ export class CompanyComponent implements OnInit {
                         Validators.pattern(/^[1-9]\d*$/), this.ValidatorRuc
                     ]
             ],
-            active:         [{value: false, disabled: true}],
+            active:         [{value: false, disabled: false}],
+            trialMode:          [{value: false, disabled: false}],
             businessName:   ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
             companyName:    ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
             email:          ['', [ Validators.required, Validators.email, Validators.maxLength(150) ] ],
@@ -168,7 +169,9 @@ export class CompanyComponent implements OnInit {
 
         this.company.serviceStartDate = this.modelForm.value.serviceStartDate;
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
-        this.company.active = this.modelForm.get('active').value;
+        this.company.active = this.modelForm.get('active').value; //for disable field use get('')
+        this.company.trialMode = this.modelForm.value.trialMode; //for enable field use can use value
+        
         // this.company.active = this.modelForm.value.active;
     }
 
@@ -179,6 +182,7 @@ export class CompanyComponent implements OnInit {
             commercialItem: model.commercialItem,
             ruc: model.ruc,
             active: model.active,
+            trialMode: model.trialMode,
             businessName: model.businessName,
             companyName: model.name,
             email: model.email,
@@ -291,7 +295,7 @@ export class CompanyComponent implements OnInit {
         // const active = company.active ? true : false;
         this.company = {...company};
         this.builderForm();
-        // this.modelForm.get('active').addValidators([Validators.required]);
+        // this.modelForm.controls['active'].enable({emitEvent:false});
         this.modelToForm(company);
         this.dialog = true;
     }
@@ -377,6 +381,7 @@ export class CompanyComponent implements OnInit {
                 this.companies.push(data);
             }
             this.showMsg('success', 'Se guardo correctamente');
+            this.modelForm.reset();
         }, (error: HttpErrorResponse) => {
             const errorMessage: {code: string, messages: {}[]} =
                 error.error.message !== undefined
@@ -386,7 +391,8 @@ export class CompanyComponent implements OnInit {
             errorMessage.messages.forEach((message: any) => {
                 let key = Object.keys(message)[0];
                 this.showMsg('error', `${key} ${message[key]}`);
-            })
+            });
+            this.modelForm.reset();
         });
 
         this.companies = [...this.companies];
@@ -523,7 +529,7 @@ export class CompanyComponent implements OnInit {
                 case 'rucLength':
                     return `*El Ruc debe contener 11 dígitos`;
                 case 'phoneLength':
-                    return `*El teléfono debe tener 7 o 9 dígitos`;
+                    return `*El celular debe tener 9 dígitos`;
                 case 'cellphoneStart':
                     return `*El número de celular debe inicar con 9`;
                 case 'minlength':
@@ -583,9 +589,9 @@ export class CompanyComponent implements OnInit {
 
     ValidatorPhone(control: FormControl) {
         const valueString = String(control.value);
-        if(![7, 9].includes(valueString.length)) {
+        if(valueString.length != 9) {
             return {
-                phoneLength: 'Should contain 7 or 9 digits'
+                phoneLength: '9 digits'
             }
         }
         if (valueString.length == 9 && !valueString.startsWith('9')) {

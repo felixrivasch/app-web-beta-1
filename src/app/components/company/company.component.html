@@ -112,7 +112,7 @@
                         </span>
                     </div>
                     <div class="col-3">
-                        <label for="cellphone">Teléfono</label>
+                        <label for="cellphone">Celular</label>
                         <span class="p-input-icon-left">
                         <i class="pi pi-phone"></i>
                             <input type="text" pInputText id="cellphone" formControlName="cellphone" />
@@ -176,7 +176,7 @@
                             {{ getFieldMessageError('serviceEndDate') }}
                         </span>
                     </div>
-                    <div class="col-4">
+                    <div class="col-2">
                         <label for="licence">Tipo de plan</label>
                         <p-dropdown id="licence" [options]="licenceOptions" optionLabel="name" formControlName="licenceItem"  placeholder="Seleccione">
                         </p-dropdown>
@@ -185,7 +185,18 @@
                         </span>
                     </div>
                     <div class="col-2">
-                        <label class="mb-3">Estado</label>
+                        <label class="mb-3">Modo trial</label>
+                        <div class="formgrid grid">
+                            <div class="field-radiobutton col-6">
+                                <p-inputSwitch formControlName="trialMode"></p-inputSwitch>
+                            </div>
+                        </div>
+                        <!-- <span class="from_company__invalid" *ngIf="isValidField('trial')">
+                            {{getFieldMessageError('trial')}}
+                        </span> -->
+                    </div>
+                    <div class="col-2">
+                        <label class="mb-3">Estado empresa</label>
                         <div class="formgrid grid">
                             <div class="field-radiobutton col-6">
                                 <p-inputSwitch formControlName="active"></p-inputSwitch>
