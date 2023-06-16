@@ -1,4 +1,6 @@
 import {AccessProfile} from "./access-profile";
+import {Person} from "./person";
+import {Sucursal} from "./sucursal";
 
 
 export class User {
@@ -9,4 +11,6 @@ export class User {
     name?: string;
     lastName?: string;
     email?: string;
+    person?: Person ={};
+    sucursals?: Sucursal[]
 }
