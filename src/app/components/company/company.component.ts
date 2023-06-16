@@ -3,7 +3,7 @@ import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
 import {CompanyService} from "../../service/company.service";
 import {Company} from "../../model/company";
 import {Constants} from "../utilities/shared/constants";
-import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
+import {AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {CommercialItemService} from "../../service/commercial-item.service";
 import {CommercialItem} from "../../model/commercial-item";
 import {findIndexById} from "../utilities/shared/function";
@@ -13,6 +13,7 @@ import {ModuleAccess} from "../../model/module-access";
 import {ModuleAccessService} from "../../service/module-access.service";
 import {log} from "util";
 import { Observable, of } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-company',
@@ -68,29 +69,31 @@ export class CompanyComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            commercialItem: ['', [Validators.required]],
-            ruc: ['', [ Validators.required, 
-                        Validators.maxLength(11), Validators.minLength(11),
-                        Validators.pattern(/^[0-9]+\.?[0-9]*$/)
+            1: [{value: true, disabled: true}],
+            2: [{value: true, disabled: true}],
+            3: [{value: true, disabled: true}],
+            4: [{value: true, disabled: true}],
+            commercialItem: ['', [Validators.required ] ],
+            ruc: ['', [ Validators.required, this.validatorWhiteSpaces,
+                        Validators.pattern(/^[1-9]\d*$/), this.ValidatorRuc
                     ]
             ],
-            active: [{value: false, disabled: true}, []],
-            businessName: ['', [Validators.required, Validators.maxLength(150)]],
-            companyName: ['', [Validators.required, Validators.maxLength(150)]],
-            email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
-            ubigee: [null, [Validators.required, Validators.maxLength(150)]],
-            licenceItem: [{value: null, disabled: true}, []],
-            address: ['', [Validators.required, Validators.maxLength(150)]],
-            cellphone: [null, [ Validators.required,
-                                Validators.minLength(7), Validators.maxLength(9),
-                                Validators.pattern(/^[0-9]+\.?[0-9]*$/)
-                            ]
+            active:         [{value: true, disabled: false} ],
+            businessName:   ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
+            companyName:    ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
+            email:          ['', [ Validators.required, Validators.email, Validators.maxLength(150) ] ],
+            ubigee:         ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
+            licenceItem:    [{value: null, disabled: true}, [ ] ],
+            address:        ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
+            cellphone:      ['', [ Validators.required, this.validatorWhiteSpaces,
+                                   Validators.pattern(/^[1-9]\d*$/), this.ValidatorPhone]
             ],
-            serviceStartDate: [new Date(), [Validators.required]],
-            serviceEndDate: [new Date(), [  Validators.required]],
-            accessModules: this.fb.array([], [Validators.required]),
+            serviceStartDate: [new Date(), [ Validators.required ] ],
+            serviceEndDate: [new Date(), [ Validators.required ] ],
+            accessModules: this.fb.array<Company>([], [ Validators.required]),
         });
         this.initializeForm();
+        this.modelForm.get('active').setValue(false);
     }
 
     builderUserForm() {
@@ -108,12 +111,14 @@ export class CompanyComponent implements OnInit {
     initializeForm() {
         this.modulesAccess.forEach(m => {
             m.permissions.forEach(per => {
-                this.modelForm.addControl(`${per.id}`, this.fb.control(false, undefined));
+                this.modelForm.addControl(`${per.id}`, this.fb.control(false));
             });
         });
     }
 
     formToModel(): void {
+        console.log('this.modelForm.value: ', this.modelForm.value);
+        
         this.company.commercialItem = this.modelForm.value.commercialItem;
         this.company.ruc = this.modelForm.value.ruc;
         this.company.businessName = this.modelForm.value.businessName;
@@ -125,13 +130,16 @@ export class CompanyComponent implements OnInit {
         this.company.accessModules = this.modelForm.value.accessModules;
         this.company.serviceStartDate = this.modelForm.value.serviceStartDate;
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
+        this.company.active = this.modelForm.value.active;
     }
 
     modelToForm(model: Company): void {
+        console.log('model: ', model);
+        
         this.modelForm.patchValue({
             commercialItem: model.commercialItem,
             ruc: model.ruc,
-            active: model.active || false,
+            active: model.active,
             businessName: model.businessName,
             companyName: model.name,
             email: model.email,
@@ -158,7 +166,6 @@ export class CompanyComponent implements OnInit {
     loadModules(){
         this.moduleAccessService.findAll().subscribe((data: ModuleAccess[]) => {
                 this.modulesAccess = data;
-            console.log(data)
                 //this.modulesAccessClone = data;
             }, error => {
                 this.modulesAccess = [];
@@ -217,9 +224,10 @@ export class CompanyComponent implements OnInit {
     }
 
     edit(company: Company) {
+        // const active = company.active ? true : false;
         this.company = {...company};
         this.builderForm();
-        this.modelForm.get('active').addValidators([Validators.required]);
+        // this.modelForm.get('active').addValidators([Validators.required]);
         this.modelToForm(company);
         this.dialog = true;
     }
@@ -273,7 +281,19 @@ export class CompanyComponent implements OnInit {
         });
     }
 
+    trimAllControls() {
+        const modelFromConst = this.modelForm;
+        Object.keys(modelFromConst.controls).forEach(control => {
+            if (modelFromConst.get(control).value instanceof String) {
+                this.modelForm.get(control).setValue((modelFromConst.get(control).value).trim());
+            }
+        });
+    }
+
     save() {
+        console.log('this.modelForm: ', this.modelForm);
+        console.log('this.modelForm.invalid: ', this.modelForm.invalid);
+        
         if (this.modelForm.invalid) {
             this.modelForm.markAllAsTouched();
             this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
@@ -293,12 +313,16 @@ export class CompanyComponent implements OnInit {
                 this.companies.push(data);
             }
             this.showMsg('success', 'Se guardo correctamente');
-        }, error => {
-            const errorMessage =
+        }, (error: HttpErrorResponse) => {
+            const errorMessage: {code: string, messages: {}[]} =
                 error.error.message !== undefined
-                    ? error.error.message
+                    ? JSON.parse(error.error.message)
                     : Constants.ERROR_MESSAGE;
-            this.showMsg('error', errorMessage);
+            if(errorMessage instanceof String) return;
+            errorMessage.messages.forEach((message: any) => {
+                let key = Object.keys(message)[0];
+                this.showMsg('error', `${key} ${message[key]}`);
+            })
         });
 
         this.companies = [...this.companies];
@@ -422,23 +446,84 @@ export class CompanyComponent implements OnInit {
         for (const key of Object.keys(errors)) {
             switch(key) {
                 case 'required':
-                    return '*Este campo es requido';
-                case 'minlength':
-                    return `Mínimo ${ errors['minlength'].requiredLength } caracteres.`;
-                case 'maxlength':
-                    return `Máximo ${ errors['maxlength'].requiredLength } caracteres.`;
+                    return '*Este campo es requerido';
+                case 'whiteSpaces':
+                    return `*El campo no puede contener solo espacios`;
+                case 'startWhiteSpace':
+                    return `*El campo no puede iniciar con espacios`
                 case 'pattern':
-                    return `Solo digite números`;
+                    return `*Solo digite números`;
+                case 'ruc':
+                    return `*El Ruc debe inicar con 10 o 20`;
+                case 'rucLength':
+                    return `*El Ruc debe contener 11 dígitos`;
+                case 'phoneLength':
+                    return `*El teléfono debe tener 7 o 9 dígitos`;
+                case 'cellphoneStart':
+                    return `*El número de celular debe inicar con 9`;
+                case 'minlength':
+                    return `*Mínimo ${ errors['minlength'].requiredLength } caracteres.`;
+                case 'maxlength':
+                    return `*Máximo ${ errors['maxlength'].requiredLength } caracteres.`;
                 case 'email':
-                    return `Ingrese un email válido`;
-                case 'min':
-                    return `Debe ser mayor`;
-                case 'max':
-                    return `Debe ser menor`;
+                    return `*Ingrese un email válido`;
                 default :
                     return null;
             }
         }
         return null;
     }
+    get modulesArray(): FormArray {
+        return <FormArray>this.modelForm.get('accessModules');
+    }
+    isValidFieldInArray(formArray: FormArray, index: number) {
+        return formArray.controls[index].errors &&
+                formArray.controls[index].touched
+    }
+
+    validatorWhiteSpaces(control: FormControl) {
+        const valueString = String(control.value);
+        if (valueString.trim() == '') {
+            return {
+                whiteSpaces: 'Not enable full blank'
+            }
+        }
+        if (control.value != valueString.trimStart()) {
+            return {
+                startWhiteSpace: 'Not enable start blank'
+            }
+        }
+        return null;
+    }
+    
+    ValidatorRuc(control: FormControl) {
+        const isValidStart = control.value.startsWith(20) || control.value.startsWith(10);
+        if(!isValidStart) {
+            return {
+                ruc: 'Should start with 10 or 20'
+            }
+        }
+        if (control.value.length !== 11) {
+            return {
+                rucLength: 'Should have 11 digits'
+            }
+        }
+        return null;
+    }
+
+    ValidatorPhone(control: FormControl) {
+        const valueString = String(control.value);
+        if(![7, 9].includes(valueString.length)) {
+            return {
+                phoneLength: 'Should contain 7 or 9 digits'
+            }
+        }
+        if (valueString.length == 9 && !valueString.startsWith('9')) {
+            return {
+                cellphoneStart: 'Should start with 9'
+            }
+        }
+        return null;
+    }
+
 }

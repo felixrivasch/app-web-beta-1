@@ -44,7 +44,7 @@
                         <td>{{company.address}}</td>
                         <td>{{company.serviceStartDate | date: 'dd-MM-yyyy'}} - {{company.serviceEndDate | date: 'dd-MM-yyyy'}}</td>
                         <td>
-                            <span [class]="'company-badge status-' + company.active">{{company.serviceStatus?'ACTIVO':'INACTIVO'}}</span>
+                            <span [class]="'company-badge status-' + company.active">{{company.active?'ACTIVO':'INACTIVO'}}</span>
                         </td>
                         <td>
                             <div class="flex">
@@ -203,7 +203,12 @@
                                 <div *ngFor="let module of modulesAccess" class="col-3 sm:col-4 md:col-3 lg:col-2 xl:col-2" >
                                     <label class="label-form" for="module">{{module.name == 'Perfil de Acceso' ? 'Perfil' : module.name}}</label>
                                     <div>
-                                        <p-inputSwitch (onChange)="changeSelectorModule(module, $event)" name="{{module.id}}" formControlName="{{module.id}}" ></p-inputSwitch>
+                                        <p-inputSwitch *ngIf="[1,2,3,4].includes(module.id)" name="{{module.id}}"
+                                                        (onChange)="changeSelectorModule(module, $event)" formControlName="{{module.id}}" >
+                                        </p-inputSwitch>
+                                        <p-inputSwitch *ngIf="![1,2,3,4].includes(module.id)" name="{{module.id}}"
+                                                        (onChange)="changeSelectorModule(module, $event)" formControlName="{{module.id}}" >
+                                        </p-inputSwitch>
                                     </div>
                                 </div>
                             </div>
