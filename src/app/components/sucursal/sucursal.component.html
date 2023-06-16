@@ -13,6 +13,7 @@
 
                 <ng-template pTemplate="right">
                     <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2"  (click)="open()"></button>
+                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
                 </ng-template>
             </p-toolbar>
             <p-table #dt1 [value]="sucursales" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
@@ -24,6 +25,8 @@
                         <th pSortableColumn="createdOn"> <p-sortIcon field="createdOn"></p-sortIcon>Fecha registro</th>
                         <th pSortableColumn="name"> <p-sortIcon field="name"></p-sortIcon>Nombre</th>
                         <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Direccion</th>
+                        <th pSortableColumn="cellphone"> <p-sortIcon field="cellphone"></p-sortIcon>Celular</th>
+                        <th pSortableColumn="phone"> <p-sortIcon field="phone"></p-sortIcon>Telefono</th>
                         <th pSortableColumn="active"> <p-sortIcon field="active"></p-sortIcon>Estado</th>
                         <th style="width: 8rem">
                             <div class="flex justify-content-between align-items-center">
@@ -42,15 +45,21 @@
                         <td style="min-width: 10rem;">
                             <span class="image-text ml-2">{{sucursal.address}}</span>
                         </td>
+                        <td style="min-width: 10rem;">
+                            <span class="image-text ml-2">{{sucursal.cellphone}}</span>
+                        </td>
+                        <td style="min-width: 10rem;">
+                            <span class="image-text ml-2">{{sucursal.phone}}</span>
+                        </td>
 
                         <td style="min-width: 12rem;">
                             <span [class]="'sucursal-badge status-' + sucursal.active">{{sucursal.active?'ACTIVO':'INACTIVO'}}</span>
                         </td>
                         <td class="text-center" style="min-width: 8rem;">
                             <div class="flex">
-                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(sucursal)"
+                                <button *ngIf="sucursal.name != 'Principal'"  pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(sucursal)"
                                 ></button>
-                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(sucursal)"
+                                <button  *ngIf="sucursal.name != 'Principal'" pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(sucursal)"
                                 ></button>
                             </div>
                         </td>

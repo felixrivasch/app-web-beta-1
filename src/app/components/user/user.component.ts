@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
 import {User} from "../../model/user";
 import {AccessProfile} from "../../model/access-profile";
-import {FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {EmailValidator, FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Sucursal} from "../../model/sucursal";
 import {Company} from "../../model/company";
 import {UserService} from "../../service/user.service";
@@ -13,6 +13,8 @@ import {SucursalService} from "../../service/sucursal.service";
 import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
 import {LocalStorageService} from "../../service/local-storage.service";
+import {DocumentTypeService} from "../../service/document-type.service";
+import {DocumentType} from "../../model/document-type";
 
 @Component({
   selector: 'app-user',
@@ -35,19 +37,22 @@ export class UserComponent implements OnInit {
     token: any;
     authorities: string[] = [];
     modelForm: FormGroup;
-    officesSource: Sucursal[] = [];
+    listSucursal: Sucursal[] = [];
     // officesSourceClone: Office[] =[];
     // officesTarget: Office[] = [];
     companies: Company[] = [];
     dialogClient: boolean;
     isSuperUser = false;
+    documentsType: DocumentType[] = []
     constructor(private readonly userService: UserService, private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
                 private readonly profileService: AccessProfileService, private readonly router: Router, public fb: FormBuilder,
-                private readonly officeService: SucursalService, private readonly companyService: CompanyService) { }
+                private readonly sucursalService: SucursalService, private readonly companyService: CompanyService,
+                private readonly documentTypeService: DocumentTypeService) { }
 
     ngOnInit(): void {
         this.loadProfiles();
-        this.loadOffices();
+        this.loadSucursales();
+        this.loadDocumentType()
         //this.loadCompanies();
         // if (this.userLogueo.profile === 'SUPER ADMINISTRADOR') {
         //     this.isSuperUser = true;
@@ -78,11 +83,18 @@ export class UserComponent implements OnInit {
         });
     }
 
-    loadOffices() {
-        this.officeService.findAll().subscribe( data => {
-            this.officesSource = data;
+    loadSucursales() {
+        this.sucursalService.findAll().subscribe( data => {
+            this.listSucursal = data;
             // this.officesSourceClone = data;
             // this.officesTarget = [];
+        });
+    }
+
+
+    loadDocumentType() {
+        this.documentTypeService.findAll().subscribe( data => {
+            this.documentsType = data;
         });
     }
 
@@ -140,15 +152,19 @@ export class UserComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            username: ['', [Validators.required, Validators.email]],
-            profile: ['', [Validators.required]],
+            accessProfile: [null, [Validators.required]],
             name: ['', [Validators.required]],
-            lastName: ['', [Validators.required]],
+            fatherLastName: ['', [Validators.required]],
+            motherLastName: ['', [Validators.required]],
+            email: ['', [Validators.email]],
             cellphone: [null, [Validators.required]],
-            phone: [''],
-            offices: this.fb.array([], [Validators.required]),
+            documentType: [null, [Validators.required]],
+            documentNumber: ['', [Validators.required]],
+            active: [false, [Validators.required]],
+            sucursals: [[], [Validators.required]],
         });
     }
+
 
     get usuario() {
         return this.modelForm.get('username');
@@ -171,26 +187,33 @@ export class UserComponent implements OnInit {
     }
 
     get offices(): FormArray {
-        return this.modelForm.get('offices') as FormArray;
+        return this.modelForm.get('sucursales') as FormArray;
     }
 
     formToModel(): void {
-        this.user.username = this.modelForm.value.username;
-        this.user.name = this.modelForm.value.name;
-        this.user.lastName = this.modelForm.value.lastName;
+        this.user.person.name = this.modelForm.value.name;
+        this.user.person.fatherLastName = this.modelForm.value.fatherLastName;
+        this.user.person.motherLastName = this.modelForm.value.motherLastName;
+        this.user.person.email = this.modelForm.value.email;
+        this.user.person.documentType = this.modelForm.value.documentType;
+        this.user.person.cellphone = this.modelForm.value.cellphone;
         this.user.accessProfile = this.modelForm.value.accessProfile;
-      //  this.user.cellphone = this.modelForm.value.cellphone;
-        //this.user.offices = this.officesTarget;
+        this.user.person.documentNumber = this.modelForm.value.documentNumber;
+        this.user.sucursals= this.modelForm.value.sucursals;
 
     }
 
     modelToForm(model: User): void {
         this.modelForm.patchValue({
-            username: model.username,
-            name: model.name,
-            lastName: model.lastName,
+            name: model.person.name,
+            fatherLastName: model.person.fatherLastName,
+            motherLastName: model.person.motherLastName,
             accessProfile: model.accessProfile,
-           // cellphone: model.cellphone,
+            email: model.person.email,
+            documentType: model.person.documentType,
+            cellphone: model.person.cellphone,
+            documentNumber: model.person.documentNumber,
+            sucursals: model.sucursals
         });
 
     }
@@ -199,22 +222,7 @@ export class UserComponent implements OnInit {
 
     edit(user: User) {
         this.user = { ...user };
-       // this.officesTarget = [];
-        // const offices = [];
-        // let codes = [];
-        // codes =  user.offices.map(m => {
-        //     this.officesTarget.push(m);
-        //     return m.id;
-        // });
-        // this.officesSourceClone.map(m => {
-        //     const existe = codes.includes(m.id);
-        //     if (!existe){
-        //         offices.push(m);
-        //     }
-        // });
-        //this.officesSource = offices;
         this.builderForm();
-        this.addOffice();
         this.modelToForm(user);
         this.dialog = true;
     }
@@ -227,15 +235,15 @@ export class UserComponent implements OnInit {
 
     open() {
         this.user = {};
+        this.user.person = {};
         this.builderForm();
-        this.loadOffices();
         this.dialog = true;
     }
 
     openClient() {
         this.user = {};
         this.builderForm();
-        this.loadOffices();
+        this.loadSucursales();
         this.dialogClient = true;
     }
 
@@ -299,13 +307,14 @@ export class UserComponent implements OnInit {
 
     delete(model: User) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar \n'.concat(model.username).concat(' ?'),
+            message: 'Esta seguro de eliminar al usuario \n'.concat(model.username).concat(' ?'),
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
+            key: 'deleteUser',
             accept: () => {
                 this.users = this.users.filter(val => val.id !== model.id);
                 this.user = {};
-                this.userService.delete(model.id).subscribe(data => {
+                this.userService.delete(model.id).subscribe(() => {
                     this.showMsg('success', 'Se eliminó correctamente', 'Usuario');
                 }, error => {
                     const errorMessage =
