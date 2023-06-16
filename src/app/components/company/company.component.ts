@@ -134,14 +134,17 @@ export class CompanyComponent implements OnInit {
         //     }
         //     (<FormArray>this.modelForm.get('accessModules')).push(control);
         // });
-
+        const modulesRequired: string[] = ['Usuarios', 'Perfiles', 'Sucursal'];
         this.modulesAccess.forEach(per => {
             const module = {};
             module[`${per.id}`] = true;
             // this.modelForm.patchValue(module);
             let control: FormControl;
-            if (per.id <= 4) {
+            if (modulesRequired.includes(per.name)) {
                 control = new FormControl({value: null, disabled: false}, [Validators.required]);;
+                (<FormArray>this.modelForm.get('accessModules')).push(control);
+            } else if(per.name == 'Empresa') {
+                control = new FormControl({value: null, disabled: true}, [Validators.required]);;
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             } else {
                 control = new FormControl({value: null, disabled: false}, []);;
@@ -154,8 +157,6 @@ export class CompanyComponent implements OnInit {
     }
 
     formToModel(): void {
-        console.log('this.modelForm.value: ', this.modelForm.value);
-        
         this.company.commercialItem = this.modelForm.value.commercialItem;
         this.company.ruc = this.modelForm.value.ruc;
         this.company.businessName = this.modelForm.value.businessName;
@@ -176,8 +177,6 @@ export class CompanyComponent implements OnInit {
     }
 
     modelToForm(model: Company): void {
-        console.log('model: ', model);
-        
         this.modelForm.patchValue({
             commercialItem: model.commercialItem,
             ruc: model.ruc,
@@ -193,26 +192,13 @@ export class CompanyComponent implements OnInit {
             serviceEndDate: new Date(model.serviceEndDate)
         });
 
-        // model.accessModules.forEach(per => {
-        //     const module = {};
-        //     module[`${per.id}`] = true;
-        //     this.modelForm.patchValue(module);
-        //     const control = new FormControl(per, [Validators.required]);
-        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
-        // });
-        
-        // model.accessModules.forEach(per => {
-        //     const module = {};
-        //     module[`${per.id}`] = true;
-        //     // this.modelForm.patchValue(module);
-        //     const control = new FormControl(per, [Validators.required]);
-        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
-            
-        // });
         const modulesAccessModel = this.modulesAccess.map(moduleAccess => {
             let control: FormControl;
             if (model.accessModules.includes(moduleAccess)) {
                 control = new FormControl({value: moduleAccess, disabled: false}, [Validators.required]);
+                (<FormArray>this.modelForm.get('accessModules')).push(control);
+            } else if (moduleAccess.name == 'Empresa') {
+                control = new FormControl({value: null, disabled: true}, []);
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             } else {
                 control = new FormControl({value: null, disabled: false}, []);
@@ -292,7 +278,6 @@ export class CompanyComponent implements OnInit {
     }
 
     edit(company: Company) {
-        // const active = company.active ? true : false;
         this.company = {...company};
         this.builderForm();
         // this.modelForm.controls['active'].enable({emitEvent:false});
@@ -359,9 +344,6 @@ export class CompanyComponent implements OnInit {
     }
 
     save() {
-        console.log('this.modelForm: ', this.modelForm);
-        console.log('this.modelForm.invalid: ', this.modelForm.invalid);
-        
         if (this.modelForm.invalid) {
             this.modelForm.markAllAsTouched();
             this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
@@ -381,7 +363,6 @@ export class CompanyComponent implements OnInit {
                 this.companies.push(data);
             }
             this.showMsg('success', 'Se guardo correctamente');
-            this.modelForm.reset();
         }, (error: HttpErrorResponse) => {
             const errorMessage: {code: string, messages: {}[]} =
                 error.error.message !== undefined
@@ -392,7 +373,6 @@ export class CompanyComponent implements OnInit {
                 let key = Object.keys(message)[0];
                 this.showMsg('error', `${key} ${message[key]}`);
             });
-            this.modelForm.reset();
         });
 
         this.companies = [...this.companies];
@@ -497,13 +477,6 @@ export class CompanyComponent implements OnInit {
 
     updateCompany() {
         
-    }
-
-    isFromValid() {
-        if (this.modelForm.invalid) {
-            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
-            return;
-        }
     }
 
     isValidField(field: string | number) {
