@@ -8,10 +8,10 @@ import {SharedModule} from "../utilities/shared/shared.module";
 
 @NgModule({
   declarations: [SupplierComponent],
-  imports: [
-    CommonModule,
-    SupplierRoutingModule,
-      SharedModule
-  ]
+    imports: [
+        CommonModule,
+        SupplierRoutingModule,
+        SharedModule,
+    ]
 })
 export class SupplierModule { }

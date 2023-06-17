@@ -28,6 +28,7 @@ export class SupplierComponent implements OnInit {
     filterGlobal: string;
     document: string;
     filteredCities: Ubigee[] = [];
+    ubigees: Ubigee[] = [];
     constructor(private readonly supplierService: SupplierService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) { }
@@ -59,7 +60,7 @@ export class SupplierComponent implements OnInit {
 
     formToModel(): void {
         this.supplier.name = this.modelForm.value.name;
-        this.supplier.fatherLastName = this.modelForm.value.lastName;
+        this.supplier.fatherLastName = this.modelForm.value.fatherLastName;
         this.supplier.motherLastName = this.modelForm.value.motherLastName;
         this.supplier.documentNumber = this.modelForm.value.documentNumber;
         this.supplier.documentType = this.modelForm.value.documentType;
@@ -73,7 +74,7 @@ export class SupplierComponent implements OnInit {
     modelToForm(model: Supplier): void {
         this.modelForm.patchValue({
             name: model.name,
-            lastName: model.fatherLastName,
+            fatherLastName: model.fatherLastName,
             motherLastName: model.motherLastName,
             documentNumber: model.documentNumber,
             documentType: model.documentType,
@@ -84,6 +85,14 @@ export class SupplierComponent implements OnInit {
         });
 
         this.getCity(model.ubigee);
+    }
+
+
+    filterCitiesByNombre(event: any) {
+        const query = event.query;
+        this.ubiggeService.findCity(query).subscribe(data => {
+            this.ubigees = data;
+        });
     }
 
 
@@ -160,6 +169,7 @@ export class SupplierComponent implements OnInit {
     }
 
     save() {
+        console.log(this.modelForm)
         if (this.modelForm.valid) {
             this.formToModel();
             const supplierId = this.supplier.id;

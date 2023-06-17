@@ -16,6 +16,7 @@ import {DropdownModule} from "primeng/dropdown";
 import {MultiSelectModule} from "primeng/multiselect";
 import {AutoCompleteModule} from 'primeng/autocomplete';
 import {FieldsetModule} from "primeng/fieldset";
+import {InputMaskModule} from "primeng/inputmask";
 
 @NgModule({
     imports: [
@@ -36,7 +37,8 @@ import {FieldsetModule} from "primeng/fieldset";
         MultiSelectModule,
         DropdownModule,
         AutoCompleteModule,
-        FieldsetModule
+        FieldsetModule,
+        InputMaskModule
     ], exports: [
         CommonModule,
         ButtonModule,
@@ -55,7 +57,8 @@ import {FieldsetModule} from "primeng/fieldset";
         MultiSelectModule,
         DropdownModule,
         AutoCompleteModule,
-        FieldsetModule
+        FieldsetModule,
+        InputMaskModule
     ]
 })
 export class SharedModule { }

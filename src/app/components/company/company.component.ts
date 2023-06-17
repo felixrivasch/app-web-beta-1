@@ -92,7 +92,7 @@ export class CompanyComponent implements OnInit {
             serviceStartDate: [new Date(), [ Validators.required ] ],
             serviceEndDate: [new Date(), [ Validators.required ] ],
             accessModules: this.fb.array([
-               
+
             ], [ Validators.required]),
         });
         // this.initializeForm();
@@ -150,7 +150,7 @@ export class CompanyComponent implements OnInit {
                 control = new FormControl({value: null, disabled: false}, []);;
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             }
-            
+
         });
 
 
@@ -172,7 +172,7 @@ export class CompanyComponent implements OnInit {
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
         this.company.active = this.modelForm.get('active').value; //for disable field use get('')
         this.company.trialMode = this.modelForm.value.trialMode; //for enable field use can use value
-        
+
         // this.company.active = this.modelForm.value.active;
     }
 
@@ -476,11 +476,11 @@ export class CompanyComponent implements OnInit {
     }
 
     updateCompany() {
-        
+
     }
 
     isValidField(field: string | number) {
-        return  this.modelForm.controls[field].errors && 
+        return  this.modelForm.controls[field].errors &&
                 this.modelForm.controls[field].touched;
     }
 
@@ -544,7 +544,7 @@ export class CompanyComponent implements OnInit {
         }
         return null;
     }
-    
+
     ValidatorRuc(control: FormControl) {
         const isValidStart = control.value.startsWith(20) || control.value.startsWith(10);
         if(!isValidStart) {

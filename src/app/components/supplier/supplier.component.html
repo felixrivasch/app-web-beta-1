@@ -22,15 +22,15 @@
 
                 <ng-template pTemplate="header">
                     <tr>
-                        <th pSortableColumn="createdOn"> <p-sortIcon field="createdOn"></p-sortIcon>Fecha registro</th>
+                        <th pSortableColumn="createdAt"> <p-sortIcon field="createdOn"></p-sortIcon>Fecha registro</th>
                         <th pSortableColumn="name"> <p-sortIcon field="name"></p-sortIcon>Nombre</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Apellido Paterno</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Apellido Materno</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Tipo documento</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Documento</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Dirección</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Celular</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Email</th>
+                        <th pSortableColumn="fatherLastName"> <p-sortIcon field="gateType"></p-sortIcon>Apellido Paterno</th>
+                        <th pSortableColumn="motherLastName"> <p-sortIcon field="gateType"></p-sortIcon>Apellido Materno</th>
+                        <th pSortableColumn="documentType"> <p-sortIcon field="gateType"></p-sortIcon>Tipo documento</th>
+                        <th pSortableColumn="documentNumber"> <p-sortIcon field="gateType"></p-sortIcon>Documento</th>
+                        <th pSortableColumn="address"> <p-sortIcon field="gateType"></p-sortIcon>Dirección</th>
+                        <th pSortableColumn="cellphone"> <p-sortIcon field="gateType"></p-sortIcon>Celular</th>
+                        <th pSortableColumn="email"> <p-sortIcon field="gateType"></p-sortIcon>Email</th>
                         <th style="width: 8rem">
                             <div class="flex justify-content-between align-items-center">
                             </div>
@@ -40,7 +40,7 @@
                 <ng-template pTemplate="body" let-supplier>
                     <tr>
                         <td>
-                            {{supplier.createdAt}}
+                            {{supplier.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
                         </td>
                         <td>
                             {{supplier.name}}
@@ -85,81 +85,81 @@
             </p-table>
         </div>
 
-<!--        <p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '600px'}" header="Usuario" [modal]="true" class="p-fluid">-->
+        <p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '600px'}" header="Proveedor" [modal]="true" class="p-fluid">
 
-<!--            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>-->
-<!--                <div class="grid">-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="accessProfile">Perfil</label>-->
-<!--                            <p-dropdown id="accessProfile" [options]="listProfile" optionLabel="name" formControlName="accessProfile"  placeholder="Seleccione perfil">-->
-<!--                            </p-dropdown>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="sucursales">Sucursales</label>-->
-<!--                            <p-multiSelect id="sucursales" [options]="listSucursal" formControlName="sucursals" defaultLabel="Seleccione sucursal" optionLabel="name"-->
-<!--                                           selectedItemsLabel="{0} sucursales seleccionadas" scrollHeight="100px"></p-multiSelect>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-4">-->
-<!--                        <div class="field">-->
-<!--                            <label for="name">Nombres</label>-->
-<!--                            <input type="text" pInputText id="name" formControlName="name" required autofocus />-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-4">-->
-<!--                        <div class="field">-->
-<!--                            <label for="fatherLastName">Apellido paterno</label>-->
-<!--                            <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName" required autofocus />-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-4">-->
-<!--                        <div class="field">-->
-<!--                            <label for="motherLastName">Apellido materno</label>-->
-<!--                            <input type="text" pInputText id="motherLastName" formControlName="motherLastName" required autofocus />-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="profile">Tipo documento</label>-->
-<!--                            <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"  placeholder="Seleccione tipo documento">-->
-<!--                            </p-dropdown>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="documentNumber">Documento</label>-->
-<!--                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus />-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="email">Email</label>-->
-<!--                            <span class="p-input-icon-left">-->
-<!--                            <i class="pi pi-inbox"></i>-->
-<!--                                <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required autofocus />-->
-<!--                            </span>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="cellphone">Celular</label>-->
-<!--                            <span class="p-input-icon-left">-->
-<!--                            <i class="pi pi-phone"></i>-->
-<!--                                <input type="text" pInputText id="cellphone" formControlName="cellphone"  />-->
-<!--                            </span>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </form>-->
+            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
+                <div class="grid">
+                    <div class="col-4">
+                        <div class="field">
+                            <label for="name">Nombres(*)</label>
+                            <input type="text" pInputText id="name" formControlName="name" required autofocus  />
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="field">
+                            <label for="fatherLastName">Apellido paterno(*)</label>
+                            <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"  required autofocus />
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="field">
+                            <label for="motherLastName">Apellido materno(*)</label>
+                            <input type="text" pInputText id="motherLastName"  formControlName="motherLastName" required autofocus />
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="profile">Tipo documento</label>
+                            <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"  placeholder="Seleccione tipo documento">
+                            </p-dropdown>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="documentNumber">Documento</label>
+                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus />
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="address">Dirección</label>
+                            <input type="text" pInputText id="address" formControlName="address"  />
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="address">Email</label>
+                            <input type="text" pInputText id="email" formControlName="email"  placeholder="example@mail.com" />
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="cellphone">Celular</label>
+                            <div class="p-inputgroup">
+                                <span class="p-inputgroup-addon"><i class="pi pi-phone"></i></span>
+                                <p-inputNumber formControlName="cellphone" mode="decimal" inputId="withoutgrouping" [useGrouping]="false">
+                                </p-inputNumber>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <label for="email">Ciudad</label>
+                        <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
+                                        placeholder="Ingrese ubigeo" [minLength]="1"
+                                        (completeMethod)="filterCitiesByNombre($event)">
+                            <ng-template let-d pTemplate="item">
+                                {{d.description}}
+                            </ng-template>
+                        </p-autoComplete>
+                    </div>
+                </div>
+            </form>
 
-<!--            <ng-template pTemplate="footer">-->
-<!--                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>-->
-<!--                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>-->
-<!--            </ng-template>-->
-<!--        </p-dialog>-->
+            <ng-template pTemplate="footer">
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+            </ng-template>
+        </p-dialog>
 
         <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
         </p-confirmDialog>
