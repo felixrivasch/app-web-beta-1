@@ -192,10 +192,19 @@ export class CompanyComponent implements OnInit {
             serviceEndDate: new Date(model.serviceEndDate)
         });
 
-        const modulesAccessModel = this.modulesAccess.map(moduleAccess => {
+        const accessModulesNamesRequired: string[] = ['Usuarios', 'Perfiles', 'Sucursal'];
+        const accessModulesNames = model.accessModules.map(module => module.name);
+
+        this.modulesAccess.map(moduleAccess => {
             let control: FormControl;
-            if (model.accessModules.includes(moduleAccess)) {
+            if (accessModulesNames.includes(moduleAccess.name) && accessModulesNamesRequired.includes(moduleAccess.name)) {
                 control = new FormControl({value: moduleAccess, disabled: false}, [Validators.required]);
+                (<FormArray>this.modelForm.get('accessModules')).push(control);
+            } else if (accessModulesNames.includes(moduleAccess.name) && !accessModulesNamesRequired.includes(moduleAccess.name)) {
+                control = new FormControl({value: moduleAccess, disabled: false}, []);
+                (<FormArray>this.modelForm.get('accessModules')).push(control);
+            } else if (!accessModulesNames.includes(moduleAccess.name) && accessModulesNamesRequired.includes(moduleAccess.name)) {
+                control = new FormControl({value: null, disabled: false}, [Validators.required]);
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             } else if (moduleAccess.name == 'Empresa') {
                 control = new FormControl({value: null, disabled: true}, []);
@@ -205,13 +214,17 @@ export class CompanyComponent implements OnInit {
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             }
         })
-        // this.modulesAccess.forEach(per => {
-        //     const module = {};
-        //     module[`${per.id}`] = true;
-        //     // this.modelForm.patchValue(module);
-        //     let control = new FormControl({value: null, disabled: false}, [Validators.required]);;
+
+        // if (model.accessModules.includes(moduleAccess)) {
+        //     control = new FormControl({value: moduleAccess, disabled: false}, [Validators.required]);
         //     (<FormArray>this.modelForm.get('accessModules')).push(control);
-        // });
+        // } else if (moduleAccess.name == 'Empresa') {
+        //     control = new FormControl({value: null, disabled: true}, []);
+        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
+        // } else {
+        //     control = new FormControl({value: null, disabled: false}, []);
+        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
+        // }
 
         this.getCity(model.ubigee);
     }

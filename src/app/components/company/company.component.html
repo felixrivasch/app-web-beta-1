@@ -196,7 +196,7 @@
                         </span> -->
                     </div>
                     <div class="col-2">
-                        <label class="mb-3">Estado empresa</label>
+                        <label class="mb-3">Estado</label>
                         <div class="formgrid grid">
                             <div class="field-radiobutton col-6">
                                 <p-inputSwitch formControlName="active"></p-inputSwitch>
@@ -229,7 +229,7 @@
                     <div class="col-12">
                         <label for="modules">Módulos</label>
                         <div id="modules" class="form_company__modules">
-                            <div class="grid" *ngIf="modelForm" formArrayName="accessModules">
+                            <div class="grid" formArrayName="accessModules">
                                 <div *ngFor="let module of modulesArray.controls; let index = index" class="col-3 sm:col-4 md:col-3 lg:col-2 xl:col-2" >
                                     <!-- <label class="label-form" for="module">{{module[index].value.name}}</label> -->
                                     <label class="label-form" for="module">{{modulesAccess[index].name}}</label>
