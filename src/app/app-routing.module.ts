@@ -30,6 +30,7 @@ import {LoginComponent} from "./components/auth/login/login.component";
                     { path: 'sucursal', loadChildren: () => import('./components/sucursal/sucursal.module').then(m => m.SucursalModule) },
                     { path: 'access-profile', loadChildren: () => import('./components/access-profile/access-profile.module').then(m => m.AccessProfileModule) },
                     { path: 'user', loadChildren: () => import('./components/user/user.module').then(m => m.UserModule) },
+                    { path: 'supplier', loadChildren: () => import('./components/supplier/supplier.module').then(m => m.SupplierModule) },
                 ],
             },
             { path: 'auth', loadChildren: () => import('./components/auth/auth.module').then(m => m.AuthModule) },
