@@ -3,7 +3,7 @@ import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
 import {CompanyService} from "../../service/company.service";
 import {Company} from "../../model/company";
 import {Constants} from "../utilities/shared/constants";
-import {AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
+import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {CommercialItemService} from "../../service/commercial-item.service";
 import {CommercialItem} from "../../model/commercial-item";
 import {findIndexById} from "../utilities/shared/function";
@@ -11,8 +11,6 @@ import {UbigeeService} from "../../service/ubigee.service";
 import {Ubigee} from "../../model/ubigee";
 import {ModuleAccess} from "../../model/module-access";
 import {ModuleAccessService} from "../../service/module-access.service";
-import {log} from "util";
-import { Observable, of } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
@@ -69,33 +67,21 @@ export class CompanyComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            // 1: [{value: true, disabled: true}],
-            // 2: [{value: true, disabled: true}],
-            // 3: [{value: true, disabled: true}],
-            // 4: [{value: true, disabled: true}],
-            commercialItem: ['', [Validators.required ] ],
-            ruc: ['', [ Validators.required, this.validatorWhiteSpaces,
-                        Validators.pattern(/^[1-9]\d*$/), this.ValidatorRuc
-                    ]
-            ],
-            active:         [{value: false, disabled: false}],
-            trialMode:          [{value: false, disabled: false}],
-            businessName:   ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
-            companyName:    ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
-            email:          ['', [ Validators.required, Validators.email, Validators.maxLength(150) ] ],
-            ubigee:         ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
-            licenceItem:    [{value: null, disabled: true}, [ ] ],
-            address:        ['', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
-            cellphone:      ['', [ Validators.required, this.validatorWhiteSpaces,
-                                   Validators.pattern(/^[1-9]\d*$/), this.ValidatorPhone]
-            ],
-            serviceStartDate: [new Date(), [ Validators.required ] ],
-            serviceEndDate: [new Date(), [ Validators.required ] ],
-            accessModules: this.fb.array([
-
-            ], [ Validators.required]),
+            commercialItem: [ '', [ Validators.required ] ],
+            ruc:            [ '', [ Validators.required, this.validatorWhiteSpaces, Validators.pattern(/^[1-9]\d*$/), this.ValidatorRuc ] ],
+            active:         [ {value: false, disabled: false}, [] ],
+            trialMode:      [ {value: false, disabled: false}, [] ],
+            businessName:   [ '', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
+            companyName:    [ '', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
+            email:          [ '', [ Validators.required, Validators.email, Validators.maxLength(150) ] ],
+            ubigee:         [ '', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
+            licenceItem:    [ {value: null, disabled: true}, [] ],
+            address:        [ '', [ Validators.required, this.validatorWhiteSpaces, Validators.maxLength(150) ] ],
+            cellphone:      [ '', [ Validators.required, this.validatorWhiteSpaces, Validators.pattern(/^[1-9]\d*$/), this.ValidatorPhone ] ],
+            serviceStartDate:   [ new Date(), [ Validators.required ] ],
+            serviceEndDate:     [ new Date(), [ Validators.required ] ],
+            accessModules: this.fb.array( [], [ Validators.required ] ),
         });
-        // this.initializeForm();
     }
 
     builderUserForm() {
@@ -110,35 +96,9 @@ export class CompanyComponent implements OnInit {
         })
     }
 
-    initializeForm() {
-        // this.modulesAccess.forEach(m => {
-        //     m.permissions.forEach(per => {
-        //         this.modelForm.addControl(`${per.id}`, this.fb.control(false));
-        //         if (per.id <= 4) {
-        //             this.modelForm.get(`${per.id}`).setValue(true);
-        //         } else {
-        //             this.modelForm.get(`${per.id}`).setValue(false);
-        //         }
-        //     });
-        // });
-
-        // this.modulesAccess.forEach(per => {
-        //     const module = {};
-        //     module[`${per.id}`] = true;
-        //     // this.modelForm.patchValue(module);
-        //     let control: FormControl;
-        //     if (per.id <= 4) {
-        //         control = new FormControl({value: per, disabled: true}, [Validators.required]);;
-        //     } else {
-        //         control = new FormControl({value: null, disabled: false}, []);;
-        //     }
-        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
-        // });
+    initializeFormMudules() {
         const modulesRequired: string[] = ['Usuarios', 'Perfiles', 'Sucursal'];
         this.modulesAccess.forEach(per => {
-            const module = {};
-            module[`${per.id}`] = true;
-            // this.modelForm.patchValue(module);
             let control: FormControl;
             if (modulesRequired.includes(per.name)) {
                 control = new FormControl({value: null, disabled: false}, [Validators.required]);;
@@ -150,10 +110,7 @@ export class CompanyComponent implements OnInit {
                 control = new FormControl({value: null, disabled: false}, []);;
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             }
-
         });
-
-
     }
 
     formToModel(): void {
@@ -165,15 +122,11 @@ export class CompanyComponent implements OnInit {
         this.company.ubigee = this.modelForm.value.ubigee;
         this.company.address = this.modelForm.value.address;
         this.company.cellphone = this.modelForm.value.cellphone;
-
         this.company.accessModules = this.modelForm.value.accessModules.filter((modules:ModuleAccess) => modules != null);
-
         this.company.serviceStartDate = this.modelForm.value.serviceStartDate;
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
         this.company.active = this.modelForm.get('active').value; //for disable field use get('')
         this.company.trialMode = this.modelForm.value.trialMode; //for enable field use can use value
-
-        // this.company.active = this.modelForm.value.active;
     }
 
     modelToForm(model: Company): void {
@@ -214,17 +167,6 @@ export class CompanyComponent implements OnInit {
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             }
         })
-
-        // if (model.accessModules.includes(moduleAccess)) {
-        //     control = new FormControl({value: moduleAccess, disabled: false}, [Validators.required]);
-        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
-        // } else if (moduleAccess.name == 'Empresa') {
-        //     control = new FormControl({value: null, disabled: true}, []);
-        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
-        // } else {
-        //     control = new FormControl({value: null, disabled: false}, []);
-        //     (<FormArray>this.modelForm.get('accessModules')).push(control);
-        // }
 
         this.getCity(model.ubigee);
     }
@@ -287,7 +229,7 @@ export class CompanyComponent implements OnInit {
         this.company = {};
         this.dialog = true;
         this.builderForm();
-        this.initializeForm();
+        this.initializeFormMudules();
     }
 
     edit(company: Company) {

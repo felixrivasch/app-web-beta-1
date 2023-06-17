@@ -77,9 +77,6 @@
                     <div class="col-3">
                         <label for="name">Ruc</label>
                         <input type="text" pInputText id="ruc" formControlName="ruc" />
-                        <!-- <p-inputNumber id="ruc" formControlName="ruc" autofocus mode="decimal" [useGrouping]="false">
-                        </p-inputNumber> -->
-                        <!-- <span class="from_company__invalid" *ngIf="modelForm.get('ruc').invalid && !modelForm.get('ruc').pristine">Por favor, ingrese un Ruc válido</span> -->
                         <span class="from_company__invalid" *ngIf="isValidField('ruc')">
                             {{ getFieldMessageError('ruc') }}
                         </span>
@@ -191,9 +188,6 @@
                                 <p-inputSwitch formControlName="trialMode"></p-inputSwitch>
                             </div>
                         </div>
-                        <!-- <span class="from_company__invalid" *ngIf="isValidField('trial')">
-                            {{getFieldMessageError('trial')}}
-                        </span> -->
                     </div>
                     <div class="col-2">
                         <label class="mb-3">Estado</label>
@@ -202,29 +196,7 @@
                                 <p-inputSwitch formControlName="active"></p-inputSwitch>
                             </div>
                         </div>
-                        <!-- <span class="from_company__invalid" *ngIf="isValidField('serviceEndDate')">
-                            {{getFieldMessageError('serviceEndDate')}}
-                        </span> -->
                     </div>
-
-                    <!-- <div class="col-12">
-                        <label for="modules">Módulos</label>
-                        <div id="modules" class="form_company__modules">
-                            <div class="grid">
-                                <div *ngFor="let module of modulesAccess" class="col-3 sm:col-4 md:col-3 lg:col-2 xl:col-2" >
-                                    <label class="label-form" for="module">{{module.name == 'Perfil de Acceso' ? 'Perfil' : module.name}}</label>
-                                    <div>
-                                        <p-inputSwitch *ngIf="[1,2,3,4].includes(module.id)" name="{{module.id}}"
-                                                        (onChange)="changeSelectorModule(module, $event)" formControlName="{{module.id}}" >
-                                        </p-inputSwitch>
-                                        <p-inputSwitch *ngIf="![1,2,3,4].includes(module.id)" name="{{module.id}}"
-                                                        (onChange)="changeSelectorModule(module, $event)" formControlName="{{module.id}}" >
-                                        </p-inputSwitch>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
 
                     <div class="col-12">
                         <label for="modules">Módulos</label>
@@ -245,17 +217,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- <div class="col-6">
-                        <div class="field">
-                            <label class="mb-3">Estado</label>
-                            <div class="formgrid grid">
-                                <div class="field-radiobutton col-6">
-                                    <p-inputSwitch formControlName="active"></p-inputSwitch>
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
 
                 </div>
             </form>
@@ -320,10 +281,6 @@
                             </div>
                         </div>
                     </div>
-                    
-
-                    
-
                 </div>
             </form>
 
