@@ -38,6 +38,8 @@ export class MessageValidators {
                     return `*El campo no admite espacios en blanco`;
                 case 'rucNotEnabled':
                     return `*El ruc ya ha sido tomado`;
+                case 'dniLength':
+                    return `*El DNI debe tener 8 dígitos`;
                 default :
                     return null;
             }

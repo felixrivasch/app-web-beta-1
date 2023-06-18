@@ -9,6 +9,7 @@ import { AccessProfileService } from 'src/app/service/access-profile.service';
 import { DocumentTypeService } from 'src/app/service/document-type.service';
 import { SucursalService } from 'src/app/service/sucursal.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 
 @Component({
   selector: 'app-user-register',
@@ -41,13 +42,13 @@ export class UserRegisterComponent implements OnInit {
   builderForm() {
     this.modelForm = this.fb.group({
         accessProfile: [null, [Validators.required]],
-        name: ['', [Validators.required]],
-        fatherLastName: ['', [Validators.required]],
-        motherLastName: ['', [Validators.required]],
-        email: ['', [Validators.email]],
-        cellphone: [null, [Validators.required]],
+        name: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+        fatherLastName: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+        motherLastName: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+        email: ['', [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
+        cellphone: [null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
         documentType: [null, [Validators.required]],
-        documentNumber: ['', [Validators.required]],
+        documentNumber: ['', [Validators.required, CustomValidators.number, CustomValidators.dni]],
         active: [false, [Validators.required]],
         sucursals: [[], [Validators.required]],
     });

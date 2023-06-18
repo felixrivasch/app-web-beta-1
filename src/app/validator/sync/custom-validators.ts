@@ -68,4 +68,14 @@ export class CustomValidators {
         }
         return null;
     }
+
+    static dni(control: AbstractControl): ValidationErrors | null {
+        const valueString = String(control.value);
+        if (valueString.length != 8) {
+            return {
+                dniLength: 'Should have 8 digits'
+            }
+        }
+        return null;
+    }
 }
