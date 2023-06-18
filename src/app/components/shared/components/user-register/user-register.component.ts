@@ -1,0 +1,139 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MessageService } from 'primeng/api';
+import { AccessProfile } from 'src/app/model/access-profile';
+import { DocumentType } from 'src/app/model/document-type';
+import { Sucursal } from 'src/app/model/sucursal';
+import { User } from 'src/app/model/user';
+import { AccessProfileService } from 'src/app/service/access-profile.service';
+import { DocumentTypeService } from 'src/app/service/document-type.service';
+import { SucursalService } from 'src/app/service/sucursal.service';
+import { MessageValidators } from 'src/app/validator/message-validators';
+
+@Component({
+  selector: 'app-user-register',
+  templateUrl: './user-register.component.html',
+  styleUrls: ['./user-register.component.scss']
+})
+export class UserRegisterComponent implements OnInit {
+
+  modelForm: FormGroup;
+  listProfile: AccessProfile[] = [];
+  listSucursal: Sucursal[] = [];
+  documentsType: DocumentType[] = [];
+  user: User;
+  @Input() dialog: boolean = false;
+  @Output() outputUser: EventEmitter<{user: User, show: boolean}> = new EventEmitter();
+
+  constructor(private readonly fb: FormBuilder, private readonly messageService: MessageService,
+              private readonly profileService: AccessProfileService,
+              private readonly sucursalService: SucursalService,
+              private readonly documentTypeService: DocumentTypeService) {
+    this.builderForm();
+  }
+
+  ngOnInit(): void {
+    this.loadProfiles();
+    this.loadSucursales();
+    this.loadDocumentType();
+  }
+
+  builderForm() {
+    this.modelForm = this.fb.group({
+        accessProfile: [null, [Validators.required]],
+        name: ['', [Validators.required]],
+        fatherLastName: ['', [Validators.required]],
+        motherLastName: ['', [Validators.required]],
+        email: ['', [Validators.email]],
+        cellphone: [null, [Validators.required]],
+        documentType: [null, [Validators.required]],
+        documentNumber: ['', [Validators.required]],
+        active: [false, [Validators.required]],
+        sucursals: [[], [Validators.required]],
+    });
+  }
+
+  formToModel(): void {
+    this.user.person.name = this.modelForm.value.name;
+    this.user.person.fatherLastName = this.modelForm.value.fatherLastName;
+    this.user.person.motherLastName = this.modelForm.value.motherLastName;
+    this.user.person.email = this.modelForm.value.email;
+    this.user.person.documentType = this.modelForm.value.documentType;
+    this.user.person.cellphone = this.modelForm.value.cellphone;
+    this.user.accessProfile = this.modelForm.value.accessProfile;
+    this.user.person.documentNumber = this.modelForm.value.documentNumber;
+    this.user.sucursals= this.modelForm.value.sucursals;
+  }
+
+  loadProfiles() {
+    this.profileService.findAll().subscribe({
+        next: (profiles) => {
+          this.listProfile = profiles;
+        },
+        error: (error) => {
+          this.listProfile = [];
+          this.showMsg('warn', 'Ocurrió un problema al cargar las sucursales');
+        }
+    });
+  }
+
+  loadSucursales() {
+    this.sucursalService.findAll().subscribe({
+        next: (sucursales) => {
+          this.listSucursal = sucursales;
+        },
+        error: (error) => {
+          this.showMsg('warn', 'Ocurrió un problema al cargar las sucursales');
+        }
+    });
+  }
+
+  loadDocumentType() {
+    this.documentTypeService.findAll().subscribe({
+        next: (documentTypes) => {
+          this.documentsType = documentTypes;
+        },
+        error: (error) => {
+          this.showMsg('warn', 'Ocurrió un problema al cargar los tipos de documento');
+        }
+    });
+  }
+
+  hideDialog() {
+    this.outputUser.emit({user: null, show: false});
+  }
+
+  showMsg(type: 'info'|'warn'|'error'|'success', msg: string) {
+    this.messageService.add({ key: 'tst', severity: type, summary: 'Empresa', detail: msg });
+  }
+
+  get isInvalidForm(): boolean {
+    if (this.modelForm.invalid) {
+        this.modelForm.markAllAsTouched();
+        this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.');
+    }
+    return this.modelForm.invalid;
+  }
+
+  get isPristineForm(): boolean {
+      if (this.modelForm.pristine) {
+          this.showMsg('info', 'Por favor, edite al menos un campo.');
+      }
+      return this.modelForm.pristine;
+  }
+
+  userOutput() {
+    if(this.isInvalidForm) return;
+    if(this.isPristineForm) return;
+    this.formToModel();
+    this.outputUser.emit({user: this.user, show: false});
+  }
+
+  isValidField(field: string | number) {
+    return  MessageValidators.show(this.modelForm, field);
+  }
+
+  getFieldMessageError(field: string | number): string | null {
+      return MessageValidators.message(this.modelForm, field);
+  }
+}

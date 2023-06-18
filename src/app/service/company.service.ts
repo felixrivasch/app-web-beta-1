@@ -3,6 +3,7 @@ import {environment} from 'src/environments/environment';
 import {HttpClient} from '@angular/common/http';
 import {Company} from "../model/company";
 import {Observable} from "rxjs";
+import { User } from '../model/user';
 
 
 @Injectable()
@@ -36,5 +37,7 @@ export class CompanyService {
         return this.http.delete(this.baseUrl + '/' + id);
     }
 
-
+    saveUser(user: User) {
+        return this.http.post<User>(this.baseUrl + '/save-user', user);
+    }
 }

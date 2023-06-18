@@ -17,4 +17,4 @@ const DIRECTIVES = [
     ...DIRECTIVES
   ]
 })
-export class DirectiveModule { }
+export class DirectivesModule { }

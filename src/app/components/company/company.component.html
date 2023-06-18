@@ -48,7 +48,7 @@
                         </td>
                         <td>
                             <div class="flex">
-                                <button pButton pRipple icon="pi pi-user-plus" class="p-button-rounded p-button-info mr-2" (click)="delete(company)"></button>
+                                <button pButton pRipple icon="pi pi-user-plus" class="p-button-rounded p-button-info mr-2" (click)="showUserRegister(company)"></button>
                                 <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(company)"></button>
                                 <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(company)"></button>
                             </div>
@@ -232,65 +232,7 @@
         <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteCompany">
         </p-confirmDialog>
 
-        <p-dialog [(visible)]="isVisible" [style]="{width: '650px', height: '630px'}" header="Usuario" [modal]="true" class="p-fluid"
-            [draggable]="false">
-
-            <form *ngIf="modelForm"  [formGroup]="userForm" novalidate>
-                <div class="grid">
-                    
-                    <div class="col-6">
-                        <label for="firstname">Nombres</label>
-                        <input type="text" pInputText id="firstname" formControlName="firstname" required autofocus />
-                    </div>
-                    <div class="col-6">
-                        <label for="lastname">Apellidos</label>
-                        <input type="text" pInputText id="lastname" formControlName="lastname" required autofocus />
-                    </div>
-                    <div class="col-3">
-                        <label for="dni">DNI/CE</label>
-                        <input type="text" pInputText id="dni" formControlName="dni" required autofocus />
-                    </div>
-                    <div class="col-6">
-                        <label for="email">Email</label>
-                        <span class="p-input-icon-left">
-                        <i class="pi pi-inbox"></i>
-                            <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required autofocus />
-                        </span>
-                    </div>
-                    <div class="col-3">
-                        <label for="phone">Teléfono</label>
-                        <input type="text" pInputText id="phone" formControlName="phone" required autofocus />
-                    </div>
-                    
-                    <div class="col-6">
-                        <div class="grid">
-                            <div class="col-6">
-                                <label for="cellphone">Fecha Nacimiento</label>
-                                <span class="p-input-icon-left">
-                                <i class="pi pi-phone"></i>
-                                    <p-calendar inputId="birthdate" [showTime]="false"
-                                                dateFormat="yy-mm-dd"
-                                                formControlName="birthdate">
-                                    </p-calendar>
-                                </span>
-                            </div>
-                            <div class="col-6">
-                                <label for="sex">Sexo</label>
-                                <p-dropdown id="sex" [options]="sexItems" optionLabel="name" formControlName="sex"  placeholder="Seleccione sexo">
-                                </p-dropdown>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </form>
-
-            <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
-                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" 
-                        [disabled]="modelForm.invalid" (click)="save()">
-                </button>
-            </ng-template>
-        </p-dialog>
+        <app-user-register *ngIf="userDialog" [dialog]="userDialog" (outputUser)="saveUser($event)"></app-user-register>
     </div>
 
 </div>

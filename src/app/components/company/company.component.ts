@@ -15,6 +15,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { AsyncValidators } from 'src/app/validator/async/async-validators';
+import { User } from 'src/app/model/user';
 
 @Component({
   selector: 'app-company',
@@ -43,6 +44,7 @@ export class CompanyComponent implements OnInit {
     userForm: FormGroup;
     sexItems: any[] = [];
     licenceOptions: any[] = [];
+    userDialog: boolean = false;
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
@@ -460,4 +462,23 @@ export class CompanyComponent implements OnInit {
                 formArray.controls[index].touched
     }
 
+    showUserRegister(company: Company) {
+        this.userDialog = true;
+    }
+
+    saveUser(outputUser: {user: User, show: boolean}) {
+        if(!outputUser.user) {
+            this.userDialog = outputUser.show;
+            return;
+        }
+        this.companyService.saveUser(outputUser.user).subscribe({
+            next: (user) => {
+                this.showMsg('info', 'Usuario registrado correctamente.');
+            },
+            error: (error) => {
+                this.showMsg('error', 'Ocurrió un problema registrar al usuario.');
+            }
+        })
+        this.userDialog = outputUser.show;
+    }
 }

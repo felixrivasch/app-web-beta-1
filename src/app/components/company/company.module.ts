@@ -8,7 +8,7 @@ import {PanelModule} from "primeng/panel";
 import {FieldsetModule} from 'primeng/fieldset';
 import {CalendarModule} from 'primeng/calendar';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { DirectiveModule } from 'src/app/directive/directive.module';
+import { ComponentsModule } from '../shared/components/components.module';
 
 @NgModule({
   declarations: [CompanyComponent],
@@ -20,7 +20,7 @@ import { DirectiveModule } from 'src/app/directive/directive.module';
         FieldsetModule,
         CalendarModule,
         InputNumberModule,
-        DirectiveModule
+        ComponentsModule
     ]
 })
 export class CompanyModule { }

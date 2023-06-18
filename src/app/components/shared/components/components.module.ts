@@ -1,0 +1,22 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { UserRegisterComponent } from './user-register/user-register.component';
+import { SharedModule } from '../../utilities/shared/shared.module';
+
+const COMPONENTS = [
+  UserRegisterComponent
+]
+
+@NgModule({
+  declarations: [
+    ...COMPONENTS
+  ],
+  imports: [
+    CommonModule,
+    SharedModule
+  ],
+  exports: [
+    ...COMPONENTS
+  ]
+})
+export class ComponentsModule { }

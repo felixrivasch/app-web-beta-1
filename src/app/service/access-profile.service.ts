@@ -12,7 +12,7 @@ export class AccessProfileService {
     baseUrl: string = environment.END_POINT + 'api/v1/access-profile';
 
     findAll() {
-        return this.http.get(this.baseUrl + '/company');
+        return this.http.get<AccessProfile[]>(this.baseUrl + '/company');
     }
 
     findAllPage(params: any): Observable<Page<AccessProfile>> {
