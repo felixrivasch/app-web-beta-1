@@ -7,6 +7,8 @@ import {Constants} from "../utilities/shared/constants";
 import {SucursalService} from "../../service/sucursal.service";
 import {UbigeeService} from "../../service/ubigee.service";
 import {Ubigee} from "../../model/ubigee";
+import { MessageValidators } from 'src/app/validator/message-validators';
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 
 @Component({
   selector: 'app-sucursal',
@@ -25,12 +27,18 @@ export class SucursalComponent implements OnInit {
     sucursal: Sucursal;
     modelForm: FormGroup;
     cities: Ubigee[] = [];
+    typeViaOptions: any[] = [];
+
     constructor(private readonly sucursalService: SucursalService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder,
                 private readonly ubiggeService: UbigeeService) { }
 
     ngOnInit(): void {
+        this.buildCols();
+        this.initializeTypesVia();
+    }
 
+    buildCols() {
         this.cols = [
             { field: 'name', header: 'Nombre', width: '200px' },
             { field: 'address', header: 'Direccion', width: '150px' },
@@ -42,11 +50,24 @@ export class SucursalComponent implements OnInit {
 
     filterCitiesByName(event: any) {
         const query = event.query;
-        this.ubiggeService.findCity(query).subscribe(data => {
-            this.cities = data;
-        });
+        this.ubiggeService.findCity(query).subscribe(
+            (cities) => {
+                this.cities = cities;
+            },
+            (error) => {
+                this.showMsg('error', 'Ocurrió un problema cargar las ciudades.');
+            }
+        );
     }
 
+    initializeTypesVia() {
+        this.typeViaOptions = [
+            {name: 'Avenida', code:'avenida'},
+            {name: 'Calle', code:'calle'},
+            {name: 'Jirón', code:'jiron'},
+            {name: 'Alameda', code:'alameda'}
+        ]
+    }
     get ubigee() {
         return this.modelForm.get('ubigee');
     }
@@ -58,34 +79,65 @@ export class SucursalComponent implements OnInit {
     }
 
     builderForm() {
+        // this.modelForm = this.fb.group({
+        //     name: ['', [Validators.required]],
+        //     address: [ '', [Validators.required]],
+        //     ubigee: [null, [Validators.required]],
+        //     phone: [ '' ],
+        //     cellphone: [ '' ],
+        //     active: [true, [Validators.required]]
+        // });
+
         this.modelForm = this.fb.group({
-            name: ['', [Validators.required]],
-            address: [ '', [Validators.required]],
-            ubigee: [null, [Validators.required]],
-            phone: [ '' ],
-            cellphone: [ '' ],
-            active: [true, [Validators.required]]
+            name:       [ '', [ Validators.required ] ],
+            company:    [ '', [ Validators.required ] ],
+            phone:      [ '', [ Validators.required, CustomValidators.number ] ],
+            createdAt:  [ new Date(), [ Validators.required ] ],
+            active:     [ {value: false, disabled: false}, [Validators.required] ],
+            cellphone:  [ '', [ Validators.required, CustomValidators.number, CustomValidators.phone ] ],
+            address:    [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            ubigee:     [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            typeVia:    [ '', [ Validators.required ] ],
+            nameVia:    [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            number:     [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
         });
     }
 
     formToModel(): void {
-        this.sucursal.name = this.modelForm.value.name;
-        this.sucursal.address = this.modelForm.value.address;
+        // this.sucursal.name = this.modelForm.value.name;
+        // this.sucursal.address = this.modelForm.value.address;
+        // this.sucursal.phone = this.modelForm.value.phone;
+        // this.sucursal.cellphone = this.modelForm.value.cellphone;
+        // this.sucursal.active = this.modelForm.value.active;
+        // this.sucursal.ubigee= this.modelForm.value.ubigee;
+
+        this.sucursal.name = this.modelForm.value.commercialItem;
+        this.sucursal.company = this.modelForm.value.businessName;
         this.sucursal.phone = this.modelForm.value.phone;
-        this.sucursal.cellphone = this.modelForm.value.cellphone;
+        this.sucursal.createdAt = this.modelForm.value.createdAt;
         this.sucursal.active = this.modelForm.value.active;
-        this.sucursal.ubigee= this.modelForm.value.ubigee;
+        this.sucursal.cellphone = this.modelForm.value.cellphone;
+        this.sucursal.address = this.modelForm.value.address;
+        this.sucursal.ubigee = this.modelForm.value.ubigee;
+        this.sucursal.typeVia = this.modelForm.value.typeVia;
+        this.sucursal.nameVia = this.modelForm.value.nameVia;
+        this.sucursal.number = this.modelForm.value.number;
 
     }
 
     modelToForm(model: Sucursal): void {
         this.modelForm.patchValue({
             name: model.name,
-            address: model.address,
+            company: model.company,
             phone: model.phone,
-            cellphone: model.cellphone,
+            createdAt: model.createdAt,
             active: model.active,
-            ubigee: model.ubigee
+            cellphone: model.cellphone,
+            address: model.address,
+            ubigee: model.ubigee,
+            typeVia: model.typeVia,
+            nameVia: model.nameVia,
+            number: model.number
         });
         this.getCity(model.ubigee);
 
@@ -160,31 +212,47 @@ export class SucursalComponent implements OnInit {
         this.submitted = false;
     }
 
+    get isInvalidForm(): boolean {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
+        }
+        return this.modelForm.invalid;
+    }
+
+    get isPristineForm(): boolean {
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.')
+        }
+        return this.modelForm.pristine;
+    }
     save() {
-        if (this.modelForm.valid) {
-            this.formToModel();
-            const officeId = this.sucursal.id;
-            this.sucursalService.save(this.sucursal).subscribe((data: Sucursal) => {
+        if(this.isInvalidForm) return;
+        if(this.isPristineForm) return;
+        this.formToModel();
+        const officeId = this.sucursal.id;
+        this.sucursalService.save(this.sucursal).subscribe({
+            next: (sucursal) => {
                 if (officeId) {
-                    this.sucursales[findIndexById(data.id, this.sucursales)] = data;
+                    this.sucursales[findIndexById(sucursal.id, this.sucursales)] = sucursal;
                     this.showMsg('success', 'Registro actualizado');
                 } else {
-                    this.sucursales.push(data);
+                    this.sucursales.push(sucursal);
                     this.showMsg('success', 'Registro creado');
                 }
-            }, (error: any) => {
+            },
+            error: (error: any) => {
                 const errorMessage =
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
                 this.showMsg('error', errorMessage);
-            });
+            }
+        });
 
-            this.sucursales = [...this.sucursales];
-            this.dialog = false;
-            this.sucursal = {};
-        }
-
+        this.sucursales = [...this.sucursales];
+        this.dialog = false;
+        this.sucursal = {};
     }
 
     delete(sucursal: Sucursal) {
@@ -210,8 +278,15 @@ export class SucursalComponent implements OnInit {
         });
     }
 
-    showMsg(type: string, msg: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: 'Oficina', detail: msg });
+    showMsg(type: 'info'|'warn'|'error'|'success', msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Sucursal', detail: msg });
     }
 
+    isValidField(field: string | number) {
+        return  MessageValidators.show(this.modelForm, field);
+    }
+    
+    getFieldMessageError(field: string | number): string | null {
+        return MessageValidators.message(this.modelForm, field);
+    }
 }

@@ -7,7 +7,11 @@ export class Sucursal {
     phone?: string;
     address?: string;
     name?: string;
+    typeVia?: string;
+    nameVia?: string;
+    number?: string;
     company?: Company;
+    createdAt?: Date;
     active?: boolean;
     ubigee?: Ubigee;
 }

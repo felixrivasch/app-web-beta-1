@@ -79,7 +79,7 @@
             </p-table>
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '450px', height: '550px'}" header="Sucursal" [modal]="true" class="p-fluid">
+        <!-- <p-dialog [(visible)]="dialog" [style]="{width: '450px', height: '550px'}" header="Sucursal" [modal]="true" class="p-fluid">
 
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="field">
@@ -124,6 +124,125 @@
             <ng-template pTemplate="footer">
                 <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
                 <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+            </ng-template>
+        </p-dialog> -->
+
+        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '550px'}" header="Sucursal" [modal]="true" class="p-fluid"
+                [draggable]="false">
+
+            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
+                <div class="grid">
+                    
+                    <div class="col-6">
+                        <label for="name">Nombre</label>
+                        <input type="text" pInputText id="name" formControlName="name" />
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('name')">
+                            {{ getFieldMessageError('name') }}
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <label for="company">Empresa</label>
+                        <input type="text" pInputText id="company" formControlName="company" />
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('company')">
+                            {{ getFieldMessageError('company') }}
+                        </span>
+                    </div>
+                   
+                    <div class="col-4">
+                        <label for="createdAt">Fecha de apertura</label>
+                        <p-calendar inputId="createdAt" 
+                                    [showTime]="false" [showIcon]="true"
+                                    [readonlyInput]="true"
+                                    dateFormat="yy-mm-dd"
+                                    formControlName="createdAt">
+                        </p-calendar>
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('createdAt')">
+                            {{ getFieldMessageError('createdAt') }}
+                        </span>
+                    </div>
+                    <div class="col-4">
+                        <label for="phone">Teléfono</label>
+                        <span class="p-input-icon-left">
+                        <i class="pi pi-phone"></i>
+                            <input type="text" pInputText id="phone" formControlName="phone" />
+                        </span>
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('phone')">
+                            {{ getFieldMessageError('phone') }}
+                        </span>
+                    </div>
+                    <div class="col-4">
+                        <label for="cellphone">Celular</label>
+                        <span class="p-input-icon-left">
+                        <i class="pi pi-phone"></i>
+                            <input type="text" pInputText id="cellphone" formControlName="cellphone" />
+                        </span>
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('cellphone')">
+                            {{ getFieldMessageError('cellphone') }}
+                        </span>
+                    </div>
+
+                    <div class="col-6">
+                        <label for="address">Dirección</label>
+                        <input type="text" pInputText id="address" formControlName="address" />
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('address')">
+                            {{ getFieldMessageError('address') }}
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <label for="ubigee">Ciudad</label>
+                        <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="cities"
+                                        placeholder="Ingrese ubigeo" [minLength]="1"
+                                        (completeMethod)="filterCitiesByName($event)">
+                            <ng-template let-d pTemplate="item">
+                                {{d.description}}
+                            </ng-template>
+                        </p-autoComplete>
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('ubigee')">
+                            {{ getFieldMessageError('ubigee') }}
+                        </span>
+                    </div>
+
+                    <div class="col-3">
+                        <label for="typeVia">Tipo de vía</label>
+                        <p-dropdown id="typeVia" [options]="typeViaOptions" optionLabel="name" placeholder="Seleccione"
+                                    formControlName="typeVia">
+                        </p-dropdown>
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('typeVia')">
+                            {{ getFieldMessageError('typeVia') }}
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <label for="nameVia">Nombre vía</label>
+                        <input type="text" pInputText id="nameVia" formControlName="nameVia" />
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('nameVia')">
+                            {{ getFieldMessageError('nameVia') }}
+                        </span>
+                    </div>
+                    <div class="col-3">
+                        <label for="number">Número</label>
+                        <input type="text" pInputText id="number" formControlName="number" />
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('number')">
+                            {{ getFieldMessageError('number') }}
+                        </span>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label class="mb-3">Estado</label>
+                        <div class="formgrid grid">
+                            <div class="field-radiobutton col-6">
+                                <p-inputSwitch formControlName="active"></p-inputSwitch>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </form>
+
+            <ng-template pTemplate="footer">
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" 
+                        (click)="save()">
+                </button>
             </ng-template>
         </p-dialog>
 

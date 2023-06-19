@@ -54,7 +54,6 @@ export class CompanyComponent implements OnInit {
         this.loadCommercialItem();
         this.loadModules();
         this.buildColsTable();
-        this.builderUserForm();
     }
 
     buildColsTable() {
@@ -87,18 +86,6 @@ export class CompanyComponent implements OnInit {
             serviceEndDate:     [ new Date(), [ Validators.required ] ],
             accessModules: this.fb.array( [], [ Validators.required ] ),
         });
-    }
-
-    builderUserForm() {
-        this.userForm = this.fb.group({
-            firstname: [''],
-            lastname: [''],
-            dni: [''],
-            email: [''],
-            phone: [''],
-            birthdate: [''],
-            sex: ['']
-        })
     }
 
     initializeFormMudules() {

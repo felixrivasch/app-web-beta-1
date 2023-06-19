@@ -17,6 +17,7 @@ import {MultiSelectModule} from "primeng/multiselect";
 import {AutoCompleteModule} from 'primeng/autocomplete';
 import {FieldsetModule} from "primeng/fieldset";
 import {InputMaskModule} from "primeng/inputmask";
+import { CalendarModule } from 'primeng/calendar';
 
 @NgModule({
     imports: [
@@ -38,7 +39,8 @@ import {InputMaskModule} from "primeng/inputmask";
         DropdownModule,
         AutoCompleteModule,
         FieldsetModule,
-        InputMaskModule
+        InputMaskModule,
+        CalendarModule
     ], exports: [
         CommonModule,
         ButtonModule,
@@ -58,7 +60,8 @@ import {InputMaskModule} from "primeng/inputmask";
         DropdownModule,
         AutoCompleteModule,
         FieldsetModule,
-        InputMaskModule
+        InputMaskModule,
+        CalendarModule
     ]
 })
 export class SharedModule { }
