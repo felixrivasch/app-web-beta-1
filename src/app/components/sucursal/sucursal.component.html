@@ -79,54 +79,6 @@
             </p-table>
         </div>
 
-        <!-- <p-dialog [(visible)]="dialog" [style]="{width: '450px', height: '550px'}" header="Sucursal" [modal]="true" class="p-fluid">
-
-            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
-                <div class="field">
-                    <label for="name">Nombre</label>
-                    <input type="text" pInputText id="name" formControlName="name" required autofocus />
-                </div>
-                <div class="p-field p-col">
-                    <label for="name">Ciudad(*)</label>
-                    <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="cities" (completeMethod)="filterCitiesByName($event)" placeholder="Ingrese ubigeo" [minLength]="1">
-                        <ng-template let-d pTemplate="item">
-                            {{d.description}}
-                        </ng-template>
-                    </p-autoComplete>
-                    <small class="p-error" *ngIf="ubigee.errors?.['required']">Ingrese ciudad.</small>
-                </div>
-
-                <div class="field">
-                    <label for="address">Dirección</label>
-                    <input type="text" pInputText id="address" formControlName="address" required autofocus />
-                </div>
-                <div class="field">
-                    <label for="cellphone">Celular</label>
-                    <input type="text" pInputText id="cellphone" formControlName="cellphone"  />
-                </div>
-                <div class="field">
-                    <label for="phone">Telefono</label>
-                    <input type="text" pInputText id="phone" formControlName="phone"  />
-                </div>
-
-                <div class="field">
-                    <label class="mb-3">Estado</label>
-                    <div class="formgrid grid">
-                        <div class="field-radiobutton col-6">
-                            <p-inputSwitch formControlName="active"></p-inputSwitch>
-                        </div>
-                    </div>
-                </div>
-
-
-            </form>
-
-            <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
-                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
-            </ng-template>
-        </p-dialog> -->
-
         <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '550px'}" header="Sucursal" [modal]="true" class="p-fluid"
                 [draggable]="false">
 
@@ -140,14 +92,16 @@
                             {{ getFieldMessageError('name') }}
                         </span>
                     </div>
-                    <div class="col-6">
+                   <div class="col-6">
                         <label for="company">Empresa</label>
-                        <input type="text" pInputText id="company" formControlName="company" />
+                        <p-dropdown field="company" optionLabel="businessName" formControlName="company" name="company" [options]="companies"
+                                        placeholder="Seleccione empresa">
+                        </p-dropdown>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('company')">
                             {{ getFieldMessageError('company') }}
                         </span>
                     </div>
-                   
+
                     <div class="col-4">
                         <label for="createdAt">Fecha de apertura</label>
                         <p-calendar inputId="createdAt" 
@@ -204,7 +158,7 @@
 
                     <div class="col-3">
                         <label for="typeVia">Tipo de vía</label>
-                        <p-dropdown id="typeVia" [options]="typeViaOptions" optionLabel="name" placeholder="Seleccione"
+                        <p-dropdown id="typeVia" [options]="typeViaOptions" optionValue="code" optionLabel="name" placeholder="Seleccione"
                                     formControlName="typeVia">
                         </p-dropdown>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('typeVia')">

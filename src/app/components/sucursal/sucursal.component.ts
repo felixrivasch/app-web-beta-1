@@ -9,6 +9,8 @@ import {UbigeeService} from "../../service/ubigee.service";
 import {Ubigee} from "../../model/ubigee";
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
+import { Company } from 'src/app/model/company';
+import { CompanyService } from 'src/app/service/company.service';
 
 @Component({
   selector: 'app-sucursal',
@@ -27,15 +29,17 @@ export class SucursalComponent implements OnInit {
     sucursal: Sucursal;
     modelForm: FormGroup;
     cities: Ubigee[] = [];
+    companies: Company[] = [];
     typeViaOptions: any[] = [];
 
     constructor(private readonly sucursalService: SucursalService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder,
-                private readonly ubiggeService: UbigeeService) { }
+                private readonly ubiggeService: UbigeeService, private readonly companyService: CompanyService) { }
 
     ngOnInit(): void {
         this.buildCols();
         this.initializeTypesVia();
+        this.getCompanies();
     }
 
     buildCols() {
@@ -59,6 +63,16 @@ export class SucursalComponent implements OnInit {
             }
         );
     }
+    getCompanies() {
+        this.companyService.findAll().subscribe({
+            next: (companies) => {
+                this.companies = companies;
+            },
+            error: (error) => {
+                this.showMsg('error', 'Ocurrió un problema cargar las empresas.');
+            }
+        })
+    }
 
     initializeTypesVia() {
         this.typeViaOptions = [
@@ -79,19 +93,10 @@ export class SucursalComponent implements OnInit {
     }
 
     builderForm() {
-        // this.modelForm = this.fb.group({
-        //     name: ['', [Validators.required]],
-        //     address: [ '', [Validators.required]],
-        //     ubigee: [null, [Validators.required]],
-        //     phone: [ '' ],
-        //     cellphone: [ '' ],
-        //     active: [true, [Validators.required]]
-        // });
-
         this.modelForm = this.fb.group({
-            name:       [ '', [ Validators.required ] ],
+            name:       [ '', [ Validators.required, Validators.maxLength(150) ] ],
             company:    [ '', [ Validators.required ] ],
-            phone:      [ '', [ Validators.required, CustomValidators.number ] ],
+            phone:      [ '', [ Validators.required, CustomValidators.number, Validators.maxLength(15) ] ],
             createdAt:  [ new Date(), [ Validators.required ] ],
             active:     [ {value: false, disabled: false}, [Validators.required] ],
             cellphone:  [ '', [ Validators.required, CustomValidators.number, CustomValidators.phone ] ],
@@ -104,15 +109,8 @@ export class SucursalComponent implements OnInit {
     }
 
     formToModel(): void {
-        // this.sucursal.name = this.modelForm.value.name;
-        // this.sucursal.address = this.modelForm.value.address;
-        // this.sucursal.phone = this.modelForm.value.phone;
-        // this.sucursal.cellphone = this.modelForm.value.cellphone;
-        // this.sucursal.active = this.modelForm.value.active;
-        // this.sucursal.ubigee= this.modelForm.value.ubigee;
-
-        this.sucursal.name = this.modelForm.value.commercialItem;
-        this.sucursal.company = this.modelForm.value.businessName;
+        this.sucursal.name = this.modelForm.value.name;
+        this.sucursal.company = this.modelForm.value.company;
         this.sucursal.phone = this.modelForm.value.phone;
         this.sucursal.createdAt = this.modelForm.value.createdAt;
         this.sucursal.active = this.modelForm.value.active;
@@ -122,7 +120,6 @@ export class SucursalComponent implements OnInit {
         this.sucursal.typeVia = this.modelForm.value.typeVia;
         this.sucursal.nameVia = this.modelForm.value.nameVia;
         this.sucursal.number = this.modelForm.value.number;
-
     }
 
     modelToForm(model: Sucursal): void {
