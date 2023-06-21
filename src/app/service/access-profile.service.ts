@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {AccessProfile} from "../model/access-profile";
 import {Observable} from "rxjs";
 import {Page} from "../model/page";
@@ -31,6 +31,9 @@ export class AccessProfileService {
         return this.http.delete(this.baseUrl + '/' + id);
     }
 
-
+    findByIdCompany(idCompany: number) {
+        const param = new HttpParams().set('id_company', idCompany);
+        return this.http.get<AccessProfile[]>(this.baseUrl + '/company', {params: param});
+    }
 
 }

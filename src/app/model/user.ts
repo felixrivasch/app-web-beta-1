@@ -12,5 +12,20 @@ export class User {
     lastName?: string;
     email?: string;
     person?: Person ={};
-    sucursals?: Sucursal[]
+    sucursals?: Sucursal[];
+
+    static initialize() {
+        let user: User = {
+            id: null,
+            username: null,
+            active: null,
+            accessProfile: {},
+            name: null,
+            lastName: null,
+            email: null,
+            person: {},
+            sucursals: []
+        }
+        return user;
+    }
 }

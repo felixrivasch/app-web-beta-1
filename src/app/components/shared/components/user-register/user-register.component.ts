@@ -2,9 +2,11 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { AccessProfile } from 'src/app/model/access-profile';
+import { Company } from 'src/app/model/company';
 import { DocumentType } from 'src/app/model/document-type';
 import { Sucursal } from 'src/app/model/sucursal';
 import { User } from 'src/app/model/user';
+import { UserRegister } from 'src/app/model/user-register';
 import { AccessProfileService } from 'src/app/service/access-profile.service';
 import { DocumentTypeService } from 'src/app/service/document-type.service';
 import { SucursalService } from 'src/app/service/sucursal.service';
@@ -22,9 +24,10 @@ export class UserRegisterComponent implements OnInit {
   listProfile: AccessProfile[] = [];
   listSucursal: Sucursal[] = [];
   documentsType: DocumentType[] = [];
-  user: User;
+  user: User | UserRegister;
   @Input() dialog: boolean = false;
-  @Output() outputUser: EventEmitter<{user: User, show: boolean}> = new EventEmitter();
+  @Input() company: Company;
+  @Output() outputUser: EventEmitter<{user: User | UserRegister, show: boolean}> = new EventEmitter();
 
   constructor(private readonly fb: FormBuilder, private readonly messageService: MessageService,
               private readonly profileService: AccessProfileService,
@@ -34,9 +37,9 @@ export class UserRegisterComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadProfiles();
     this.loadSucursales();
     this.loadDocumentType();
+    this.setInputUserCompany();
   }
 
   builderForm() {
@@ -52,6 +55,17 @@ export class UserRegisterComponent implements OnInit {
         active: [false, [Validators.required]],
         sucursals: [[], [Validators.required]],
     });
+  }
+
+  setInputUserCompany() {
+    if (this.company) {
+      this.user = {...UserRegister.initialize(), company: {}}
+      this.user.company = this.company
+      this.findProfilesByIdCompany();
+    } else {
+      this.user = User.initialize();
+      this.loadProfiles();
+    }
   }
 
   formToModel(): void {
@@ -73,9 +87,21 @@ export class UserRegisterComponent implements OnInit {
         },
         error: (error) => {
           this.listProfile = [];
-          this.showMsg('warn', 'Ocurrió un problema al cargar las sucursales');
+          this.showMsg('error', 'Ocurrió un problema al cargar las perfiles');
         }
     });
+  }
+
+  findProfilesByIdCompany() {
+    this.profileService.findByIdCompany(this.company.id).subscribe({
+      next: (profiles) => {
+        this.listProfile = profiles;
+      },
+      error: (error) => {
+        this.listProfile = [];
+        this.showMsg('error', 'Ocurrió un problema al cargar los perfiles');
+      }
+    })
   }
 
   loadSucursales() {

@@ -45,6 +45,7 @@ export class CompanyComponent implements OnInit {
     sexItems: any[] = [];
     licenceOptions: any[] = [];
     userDialog: boolean = false;
+    userCompany: Company;
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
@@ -450,7 +451,10 @@ export class CompanyComponent implements OnInit {
     }
 
     showUserRegister(company: Company) {
+        console.log('company', company);
+        
         this.userDialog = true;
+        this.userCompany = company
     }
 
     saveUser(outputUser: {user: User, show: boolean}) {
@@ -460,7 +464,7 @@ export class CompanyComponent implements OnInit {
         }
         this.companyService.saveUser(outputUser.user).subscribe({
             next: (user) => {
-                this.showMsg('info', 'Usuario registrado correctamente.');
+                this.showMsg('success', 'Usuario registrado correctamente.');
             },
             error: (error) => {
                 this.showMsg('error', 'Ocurrió un problema registrar al usuario.');

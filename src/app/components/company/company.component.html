@@ -232,7 +232,11 @@
         <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteCompany">
         </p-confirmDialog>
 
-        <app-user-register *ngIf="userDialog" [dialog]="userDialog" (outputUser)="saveUser($event)"></app-user-register>
+        <app-user-register *ngIf="userDialog" 
+                            [dialog]="userDialog"
+                            [company]="userCompany"
+                            (outputUser)="saveUser($event)">
+        </app-user-register>
     </div>
 
 </div>
