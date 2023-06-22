@@ -161,6 +161,7 @@
 
         <app-user-register *ngIf="userDialog" 
                             [dialog]="userDialog"
+                            [user]="user"
                             (outputUser)="saveUser($event)">
         </app-user-register>
 

@@ -16,13 +16,13 @@ export class User {
 
     static initialize() {
         let user: User = {
-            id: null,
-            username: null,
-            active: null,
+            id: undefined,
+            username: undefined,
+            active: undefined,
             accessProfile: {},
-            name: null,
-            lastName: null,
-            email: null,
+            name: undefined,
+            lastName: undefined,
+            email: undefined,
             person: {},
             sucursals: []
         }

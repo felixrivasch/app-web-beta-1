@@ -282,8 +282,33 @@ export class UserComponent implements OnInit {
         }
     }
 
-    saveUser(outputUser: {user: User,}) {
-
+    saveUser(outputUser: {user: User, show: boolean}) {
+        console.log('outputUser.user: ', outputUser.user);
+        
+        if(!outputUser.user) {
+            this.userDialog = outputUser.show;
+            return;
+        }
+        const userId = this.user.id;
+        this.userService.save(outputUser.user).subscribe({
+            next: (user) => {
+                if (userId) {
+                    this.users[findIndexById(user.id, this.users)] = user;
+                    this.showMsg('success', 'Registro actualizado', 'Usuario');
+                } else {
+                    this.users.push(user);
+                    this.showMsg('success', 'Registro creado', 'Usuario');
+                }
+            },
+            error: (error) => {
+                if (userId) {
+                    this.showMsg('error', 'Registro actualizado', 'Usuario');
+                } else {
+                    this.showMsg('error', 'Registro creado', 'Usuario');
+                }
+            }
+        })
+        this.userDialog = outputUser.show;
     }
 
     // saveClientUser() {

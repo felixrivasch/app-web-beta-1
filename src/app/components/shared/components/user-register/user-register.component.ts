@@ -25,7 +25,7 @@ export class UserRegisterComponent implements OnInit {
   listProfile: AccessProfile[] = [];
   listSucursal: Sucursal[] = [];
   documentsType: DocumentType[] = [];
-  user: User | UserRegister;
+  @Input() user: User | UserRegister;
   @Input() dialog: boolean = false;
   @Input() company: Company;
   @Output() outputUser: EventEmitter<{user: User | UserRegister, show: boolean}> = new EventEmitter();
@@ -65,7 +65,11 @@ export class UserRegisterComponent implements OnInit {
       this.loadProfilesByIdCompany();
       this.loadSucursalesByIdCompany();
     } else {
-      this.user = User.initialize();
+      if (this.user) {
+        this.modelToForm(this.user);
+      } else {
+        this.user = User.initialize();
+      }
       this.loadProfiles();
       this.loadSucursales();
     }
@@ -81,6 +85,21 @@ export class UserRegisterComponent implements OnInit {
     this.user.accessProfile = this.modelForm.value.accessProfile;
     this.user.person.documentNumber = this.modelForm.value.documentNumber;
     this.user.sucursals= this.modelForm.value.sucursals;
+  }
+
+  
+  modelToForm(model: User): void {
+    this.modelForm.patchValue({
+        name: model.person.name,
+        fatherLastName: model.person.fatherLastName,
+        motherLastName: model.person.motherLastName,
+        accessProfile: model.accessProfile,
+        email: model.person.email,
+        documentType: model.person.documentType,
+        cellphone: model.person.cellphone,
+        documentNumber: model.person.documentNumber,
+        sucursals: model.sucursals
+    });
   }
 
   loadProfiles() {
