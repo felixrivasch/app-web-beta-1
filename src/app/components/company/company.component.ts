@@ -16,6 +16,7 @@ import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { AsyncValidators } from 'src/app/validator/async/async-validators';
 import { User } from 'src/app/model/user';
+import { UserRegister } from 'src/app/model/user-register';
 
 @Component({
   selector: 'app-company',
@@ -451,13 +452,11 @@ export class CompanyComponent implements OnInit {
     }
 
     showUserRegister(company: Company) {
-        console.log('company', company);
-        
         this.userDialog = true;
         this.userCompany = company
     }
 
-    saveUser(outputUser: {user: User, show: boolean}) {
+    saveUser(outputUser: {user: User | UserRegister, show: boolean}) {
         if(!outputUser.user) {
             this.userDialog = outputUser.show;
             return;

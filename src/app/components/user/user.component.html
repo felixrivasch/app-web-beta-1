@@ -159,6 +159,11 @@
             </ng-template>
         </p-dialog>
 
+        <app-user-register *ngIf="userDialog" 
+                            [dialog]="userDialog"
+                            (outputUser)="saveUser($event)">
+        </app-user-register>
+
         <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
         </p-confirmDialog>
 

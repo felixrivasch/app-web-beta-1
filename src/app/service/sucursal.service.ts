@@ -1,7 +1,7 @@
 import {Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Sucursal} from "../model/sucursal";
 import {Page} from "../model/page";
 
@@ -17,6 +17,11 @@ export class SucursalService {
 
     findAllPage(params: any): Observable<Page<Sucursal>>  {
         return this.http.get<Page<Sucursal>>(`${this.baseUrl}?${params}`);
+    }
+
+    findByIdCompany(idCompany: number): Observable<Sucursal[]> {
+        const param = new HttpParams().set('id_company', idCompany);
+        return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all`, {params: param});
     }
 
     findAll(): Observable<Sucursal[]> {

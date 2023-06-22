@@ -31,6 +31,7 @@ export class UserComponent implements OnInit {
     listProfile: AccessProfile[] = [];
     user: User;
     dialog: boolean;
+    userDialog: boolean;
     submitted: boolean;
     username: string;
     filterGlobal: string;
@@ -224,7 +225,8 @@ export class UserComponent implements OnInit {
         this.user = { ...user };
         this.builderForm();
         this.modelToForm(user);
-        this.dialog = true;
+        // this.dialog = true;
+        this.userDialog = true;
     }
 
     hideDialog() {
@@ -237,7 +239,9 @@ export class UserComponent implements OnInit {
         this.user = {};
         this.user.person = {};
         this.builderForm();
-        this.dialog = true;
+        // this.dialog = true;
+        this.userDialog = true;
+
     }
 
     openClient() {
@@ -278,6 +282,9 @@ export class UserComponent implements OnInit {
         }
     }
 
+    saveUser(outputUser: {user: User,}) {
+
+    }
 
     // saveClientUser() {
     //     if (this.modelForm.valid) {

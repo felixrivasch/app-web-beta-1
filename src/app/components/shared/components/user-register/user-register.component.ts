@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { error } from 'console';
 import { MessageService } from 'primeng/api';
 import { AccessProfile } from 'src/app/model/access-profile';
 import { Company } from 'src/app/model/company';
@@ -37,7 +38,7 @@ export class UserRegisterComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadSucursales();
+    // this.loadSucursales();
     this.loadDocumentType();
     this.setInputUserCompany();
   }
@@ -61,10 +62,12 @@ export class UserRegisterComponent implements OnInit {
     if (this.company) {
       this.user = {...UserRegister.initialize(), company: {}}
       this.user.company = this.company
-      this.findProfilesByIdCompany();
+      this.loadProfilesByIdCompany();
+      this.loadSucursalesByIdCompany();
     } else {
       this.user = User.initialize();
       this.loadProfiles();
+      this.loadSucursales();
     }
   }
 
@@ -92,7 +95,7 @@ export class UserRegisterComponent implements OnInit {
     });
   }
 
-  findProfilesByIdCompany() {
+  loadProfilesByIdCompany() {
     this.profileService.findByIdCompany(this.company.id).subscribe({
       next: (profiles) => {
         this.listProfile = profiles;
@@ -110,9 +113,20 @@ export class UserRegisterComponent implements OnInit {
           this.listSucursal = sucursales;
         },
         error: (error) => {
-          this.showMsg('warn', 'Ocurrió un problema al cargar las sucursales');
+          this.showMsg('error', 'Ocurrió un problema al cargar las sucursales');
         }
     });
+  }
+
+  loadSucursalesByIdCompany() {
+    this.sucursalService.findByIdCompany(this.company.id).subscribe({
+      next: (sucursales) => {
+        this.listSucursal = sucursales;
+      },
+      error: (error) => {
+        this.showMsg('error', 'Ocurrió un problema al cargar las sucursales');
+      }
+    })
   }
 
   loadDocumentType() {
