@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
 import {Supplier} from "../../model/supplier";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
@@ -8,6 +8,7 @@ import {DocumentTypeService} from "../../service/document-type.service";
 import {UbigeeService} from "../../service/ubigee.service";
 import {findIndexById} from "../utilities/shared/function";
 import {Constants} from "../utilities/shared/constants";
+import {Table} from "primeng/table";
 
 @Component({
   selector: 'app-supplier',
@@ -29,6 +30,7 @@ export class SupplierComponent implements OnInit {
     document: string;
     filteredCities: Ubigee[] = [];
     ubigees: Ubigee[] = [];
+    @ViewChild('dt1') pTable: Table;
     constructor(private readonly supplierService: SupplierService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) { }
@@ -227,10 +229,7 @@ export class SupplierComponent implements OnInit {
     }
 
     search() {
-        if (this.lazyLoadEvent) {
-            this.lazyLoadEvent.first = 0;
-            this.loadLazy(this.lazyLoadEvent);
-        }
+        this.pTable.reset();
     }
 
     clearFilter() {
