@@ -67,6 +67,8 @@ export class UserRegisterComponent implements OnInit {
     } else {
       if (this.user) {
         this.modelToForm(this.user);
+      } else {
+        this.user = User.initialize();
       }
       this.loadProfiles();
       this.loadSucursales();
@@ -74,7 +76,6 @@ export class UserRegisterComponent implements OnInit {
   }
 
   formToModel(): void {
-    this.user = User.initialize();
     this.user.person.name = this.modelForm.value.name;
     this.user.person.fatherLastName = this.modelForm.value.fatherLastName;
     this.user.person.motherLastName = this.modelForm.value.motherLastName;

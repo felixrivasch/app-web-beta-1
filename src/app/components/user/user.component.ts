@@ -102,12 +102,13 @@ export class UserComponent implements OnInit {
     }
 
     saveUser(outputUser: {user: User, show: boolean}) {
+        let userId: number = undefined;
         if(!outputUser.user) {
             this.userDialog = outputUser.show;
             this.user = null;
             return;
         }
-        const userId = this.user.id;
+        userId = outputUser.user.id
         this.userService.save(outputUser.user).subscribe({
             next: (user) => {
                 if (userId) {
