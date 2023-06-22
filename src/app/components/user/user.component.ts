@@ -1,20 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
 import {User} from "../../model/user";
-import {AccessProfile} from "../../model/access-profile";
-import {EmailValidator, FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {Sucursal} from "../../model/sucursal";
-import {Company} from "../../model/company";
+import {FormBuilder} from "@angular/forms";
 import {UserService} from "../../service/user.service";
-import {Router} from "@angular/router";
-import {AccessProfileService} from "../../service/access-profile.service";
-import {CompanyService} from "../../service/company.service";
-import {SucursalService} from "../../service/sucursal.service";
 import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
-import {LocalStorageService} from "../../service/local-storage.service";
-import {DocumentTypeService} from "../../service/document-type.service";
-import {DocumentType} from "../../model/document-type";
 
 @Component({
   selector: 'app-user',
@@ -30,37 +20,28 @@ export class UserComponent implements OnInit {
     users: User[] = [];
     user: User;
     userDialog: boolean;
-    submitted: boolean;
     username: string;
     filterGlobal: string;
-    token: any;
-    authorities: string[] = [];
-    modelForm: FormGroup;
-    // officesSourceClone: Office[] =[];
-    // officesTarget: Office[] = [];
-    companies: Company[] = [];
     dialogClient: boolean;
     isSuperUser = false;
-    constructor(private readonly userService: UserService, private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
-                private readonly profileService: AccessProfileService, private readonly router: Router, public fb: FormBuilder,
-                private readonly sucursalService: SucursalService, private readonly companyService: CompanyService,
-                private readonly documentTypeService: DocumentTypeService) { }
+    constructor(private readonly userService: UserService, private readonly messageService: MessageService,
+                private readonly confirmationService: ConfirmationService, public fb: FormBuilder) { }
 
     ngOnInit(): void {
-        //this.loadCompanies();
-        // if (this.userLogueo.profile === 'SUPER ADMINISTRADOR') {
-        //     this.isSuperUser = true;
-        // }
-        this.cols = [
-            { field: 'name', header: 'Nombres', width: '150px' },
-            { field: 'lastName', header: 'Apellidos', width: '150px' },
-            { field: 'cellphone', header: 'Celular', width: '100px' },
-            { field: 'username', header: 'Usuario', width: '150px' },
-            { field: 'profile', header: 'Perfil', width: '150px' },
-            { field: 'active', header: 'Estado', width: '100px' },
-            { field: 'accion', header: '', width: '100px' }
-        ];
+        this.buildCols();
+    }
 
+    buildCols() {
+        this.cols = [
+            { field: 'createdOn', header: 'Fecha registro', width: '80px', minWidth: '50px'},
+            { field: 'username', header: 'Usuario', width: '110px', minWidth: '50px'},
+            { field: 'name', header: 'Nombres', width: '100px', minWidth: '50px'},
+            { field: 'fullname', header: 'Apellidos', width: '130px', minWidth: '50px'},
+            { field: 'cellphone', header: 'Celular', width: '75px', minWidth: '50px'},
+            { field: 'profile', header: 'Perfil de acceso', width: '120px', minWidth: '50px'},
+            { field: 'active', header: 'Estado', width: '85px', minWidth: '50px'},
+            { field: 'actions', header: '', width: '70px', minWidth: '50px'},
+        ];
     }
 
     loadLazy(event: LazyLoadEvent) {
@@ -101,30 +82,6 @@ export class UserComponent implements OnInit {
             });
     }
 
-    get usuario() {
-        return this.modelForm.get('username');
-    }
-
-    get profile() {
-        return this.modelForm.get('profile');
-    }
-
-    get name() {
-        return this.modelForm.get('name');
-    }
-
-    get lastName() {
-        return this.modelForm.get('lastName');
-    }
-
-    get cellphone() {
-        return this.modelForm.get('cellphone');
-    }
-
-    get offices(): FormArray {
-        return this.modelForm.get('sucursales') as FormArray;
-    }
-
     edit(user: User) {
         this.user = { ...user };
         this.userDialog = true;
@@ -147,6 +104,7 @@ export class UserComponent implements OnInit {
     saveUser(outputUser: {user: User, show: boolean}) {
         if(!outputUser.user) {
             this.userDialog = outputUser.show;
+            this.user = null;
             return;
         }
         const userId = this.user.id;
@@ -160,6 +118,7 @@ export class UserComponent implements OnInit {
                     this.showMsg('success', 'Registro creado', 'Usuario');
                 }
                 this.users = [...this.users];
+                this.userDialog = outputUser.show;
             },
             error: (error) => {
                 if (userId) {
@@ -174,7 +133,6 @@ export class UserComponent implements OnInit {
                 this.showMsg('error', errorMessage, 'Usuario');
             }
         })
-        this.userDialog = outputUser.show;
     }
 
     // saveClientUser() {
@@ -244,30 +202,4 @@ export class UserComponent implements OnInit {
         this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
     }
 
-
-
-    deleteOffice() {
-
-        const itemsFa = this.modelForm.get('offices') as FormArray;
-        itemsFa.clear();
-        // this.officesTarget.forEach(office => {
-        //     itemsFa.push(this.createItemFormOffices(office));
-        // })
-    }
-
-    addOffice() {
-        const itemsFa = this.modelForm.get('offices') as FormArray;
-        itemsFa.clear();
-        // this.officesTarget.forEach(office => {
-        //     itemsFa.push(this.createItemFormOffices(office));
-        // })
-
-    }
-
-    createItemFormOffices(ofice?: any): FormGroup {
-        return this.fb.group({
-            office: [ofice, [Validators.required]]
-        });
-    }
 }
-

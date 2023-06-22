@@ -16,50 +16,38 @@
                     <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
                 </ng-template>
             </p-toolbar>
-            <p-table #dt1 [value]="users" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+            <p-table #dt1 [columns]="cols" [value]="users" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                      [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                      [totalRecords]="totalRecords" >
-
-                <ng-template pTemplate="header">
+                <ng-template pTemplate="colgroup" let-columns>
+                    <colgroup>
+                        <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                    </colgroup>
+                </ng-template>
+                <ng-template pTemplate="header" let-columns>
                     <tr>
-                        <th pSortableColumn="createdOn"> <p-sortIcon field="createdOn"></p-sortIcon>Fecha registro</th>
-                        <th pSortableColumn="name"> <p-sortIcon field="name"></p-sortIcon>Usuario</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Nombres</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Apellidos</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Celular</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Perfil de acceso</th>
-                        <th pSortableColumn="active"> <p-sortIcon field="active"></p-sortIcon>Estado</th>
-                        <th style="width: 8rem">
-                            <div class="flex justify-content-between align-items-center">
+                        <th *ngFor="let col of columns"
+                            [pSortableColumn]="col.field"
+                            [pSortableColumnDisabled]="col.field === 'actions'">
+                            {{col.header}}
+                            <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                            <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
                             </div>
                         </th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-user>
                     <tr>
-                        <td style="min-width: 12rem;">
-                            {{user.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
-                        </td>
-                        <td style="min-width: 12rem;">
-                            <span class="image-text ml-2">{{user.username}}</span>
-                        </td>
-                        <td style="min-width: 10rem;">
-                            <span class="image-text ml-2">{{user.person?.name}}</span>
-                        </td>
-                        <td style="min-width: 10rem;">
-                            <span class="image-text ml-2">{{user.person?.fatherLastName}} {{user.person?.motherLastName}}</span>
-                        </td>
-                        <td style="min-width: 10rem;">
-                            <span class="image-text ml-2">{{user.person?.cellphone}}</span>
-                        </td>
-                        <td style="min-width: 10rem;">
-                            <span class="image-text ml-2">{{user.accessProfile.name}}</span>
-                        </td>
-
-                        <td style="min-width: 12rem;">
+                        <td>{{user.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                        <td>{{user.username}}</td>
+                        <td>{{user.person?.name}}</td>
+                        <td>{{user.person?.fatherLastName}} {{user.person?.motherLastName}}</td>
+                        <td>{{user.person?.cellphone}}</td>
+                        <td>{{user.accessProfile.name}}</td>
+                        <td>
                             <span [class]="'user-badge status-' + user.active">{{user.active?'ACTIVO':'INACTIVO'}}</span>
                         </td>
-                        <td class="text-center" style="min-width: 8rem;">
+                        <td>
                             <div class="flex">
                                 <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(user)"
                                 ></button>
@@ -67,7 +55,6 @@
                                 ></button>
                             </div>
                         </td>
-
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="emptymessage">
