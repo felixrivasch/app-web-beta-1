@@ -28,9 +28,7 @@ export class UserComponent implements OnInit {
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     users: User[] = [];
-    listProfile: AccessProfile[] = [];
     user: User;
-    dialog: boolean;
     userDialog: boolean;
     submitted: boolean;
     username: string;
@@ -38,22 +36,17 @@ export class UserComponent implements OnInit {
     token: any;
     authorities: string[] = [];
     modelForm: FormGroup;
-    listSucursal: Sucursal[] = [];
     // officesSourceClone: Office[] =[];
     // officesTarget: Office[] = [];
     companies: Company[] = [];
     dialogClient: boolean;
     isSuperUser = false;
-    documentsType: DocumentType[] = []
     constructor(private readonly userService: UserService, private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
                 private readonly profileService: AccessProfileService, private readonly router: Router, public fb: FormBuilder,
                 private readonly sucursalService: SucursalService, private readonly companyService: CompanyService,
                 private readonly documentTypeService: DocumentTypeService) { }
 
     ngOnInit(): void {
-        this.loadProfiles();
-        this.loadSucursales();
-        this.loadDocumentType()
         //this.loadCompanies();
         // if (this.userLogueo.profile === 'SUPER ADMINISTRADOR') {
         //     this.isSuperUser = true;
@@ -68,35 +61,6 @@ export class UserComponent implements OnInit {
             { field: 'accion', header: '', width: '100px' }
         ];
 
-    }
-
-    loadCompanies() {
-        this.companies = [];
-        this.companyService.findAll().subscribe((data: Company[]) => {
-            this.companies = data;
-        }, error => {
-            this.companies = [];
-            const errorMessage =
-                error.message !== undefined
-                    ? error.message
-                    : Constants.ERROR_MESSAGE;
-            console.log(errorMessage);
-        });
-    }
-
-    loadSucursales() {
-        this.sucursalService.findAll().subscribe( data => {
-            this.listSucursal = data;
-            // this.officesSourceClone = data;
-            // this.officesTarget = [];
-        });
-    }
-
-
-    loadDocumentType() {
-        this.documentTypeService.findAll().subscribe( data => {
-            this.documentsType = data;
-        });
     }
 
     loadLazy(event: LazyLoadEvent) {
@@ -137,36 +101,6 @@ export class UserComponent implements OnInit {
             });
     }
 
-    loadProfiles() {
-        this.profileService.findAll().subscribe((data: any) => {
-                this.listProfile = data;
-            },
-            error => {
-                this.listProfile = [];
-                const errorMessage =
-                    error.message !== undefined
-                        ? error.message
-                        : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
-            });
-    }
-
-    builderForm() {
-        this.modelForm = this.fb.group({
-            accessProfile: [null, [Validators.required]],
-            name: ['', [Validators.required]],
-            fatherLastName: ['', [Validators.required]],
-            motherLastName: ['', [Validators.required]],
-            email: ['', [Validators.email]],
-            cellphone: [null, [Validators.required]],
-            documentType: [null, [Validators.required]],
-            documentNumber: ['', [Validators.required]],
-            active: [false, [Validators.required]],
-            sucursals: [[], [Validators.required]],
-        });
-    }
-
-
     get usuario() {
         return this.modelForm.get('username');
     }
@@ -191,63 +125,17 @@ export class UserComponent implements OnInit {
         return this.modelForm.get('sucursales') as FormArray;
     }
 
-    formToModel(): void {
-        this.user.person.name = this.modelForm.value.name;
-        this.user.person.fatherLastName = this.modelForm.value.fatherLastName;
-        this.user.person.motherLastName = this.modelForm.value.motherLastName;
-        this.user.person.email = this.modelForm.value.email;
-        this.user.person.documentType = this.modelForm.value.documentType;
-        this.user.person.cellphone = this.modelForm.value.cellphone;
-        this.user.accessProfile = this.modelForm.value.accessProfile;
-        this.user.person.documentNumber = this.modelForm.value.documentNumber;
-        this.user.sucursals= this.modelForm.value.sucursals;
-
-    }
-
-    modelToForm(model: User): void {
-        this.modelForm.patchValue({
-            name: model.person.name,
-            fatherLastName: model.person.fatherLastName,
-            motherLastName: model.person.motherLastName,
-            accessProfile: model.accessProfile,
-            email: model.person.email,
-            documentType: model.person.documentType,
-            cellphone: model.person.cellphone,
-            documentNumber: model.person.documentNumber,
-            sucursals: model.sucursals
-        });
-
-    }
-
-
-
     edit(user: User) {
         this.user = { ...user };
-        this.builderForm();
-        this.modelToForm(user);
-        // this.dialog = true;
         this.userDialog = true;
     }
-
-    hideDialog() {
-        this.dialog = false;
-        this.dialogClient = false;
-    }
-
 
     open() {
-        this.user = {};
-        this.user.person = {};
-        this.builderForm();
-        // this.dialog = true;
         this.userDialog = true;
-
     }
 
     openClient() {
         this.user = {};
-        this.builderForm();
-        this.loadSucursales();
         this.dialogClient = true;
     }
 
@@ -256,35 +144,7 @@ export class UserComponent implements OnInit {
         this.filterGlobal = undefined;
     }
 
-    save() {
-        if (this.modelForm.valid) {
-            this.formToModel();
-            const userId = this.user.id;
-            this.userService.save(this.user).subscribe((data: any) => {
-                if (userId) {
-                    this.users[findIndexById(data.id, this.users)] = data;
-                    this.showMsg('success', 'Registro actualizado', 'Usuario');
-                } else {
-                    this.users.push(data);
-                    this.showMsg('success', 'Registro creado', 'Usuario');
-                }
-
-            }, error => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage, 'Usuario');
-            });
-            this.users = [...this.users];
-            this.dialog = false;
-            this.user = {};
-        }
-    }
-
     saveUser(outputUser: {user: User, show: boolean}) {
-        console.log('outputUser.user: ', outputUser.user);
-        
         if(!outputUser.user) {
             this.userDialog = outputUser.show;
             return;
@@ -299,13 +159,19 @@ export class UserComponent implements OnInit {
                     this.users.push(user);
                     this.showMsg('success', 'Registro creado', 'Usuario');
                 }
+                this.users = [...this.users];
             },
             error: (error) => {
                 if (userId) {
-                    this.showMsg('error', 'Registro actualizado', 'Usuario');
+                    this.showMsg('error', 'Registro no actualizado', 'Usuario');
                 } else {
-                    this.showMsg('error', 'Registro creado', 'Usuario');
+                    this.showMsg('error', 'Registro no creado', 'Usuario');
                 }
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage, 'Usuario');
             }
         })
         this.userDialog = outputUser.show;
