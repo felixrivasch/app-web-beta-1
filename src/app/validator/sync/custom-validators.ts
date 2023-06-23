@@ -19,9 +19,14 @@ export class CustomValidators {
 
     static whiteSpaces(control: AbstractControl): ValidationErrors | null {
         const valueString = String(control.value);
-        if (valueString.trim() == '' || valueString != valueString.trimStart()) {
+        if (valueString != valueString.trimStart()) {
             return {
                 startWhiteSpace: 'Not enable start blank'
+            }
+        } 
+        else if (valueString != valueString.trimEnd()) {
+            return {
+                endWhiteSpace: 'Not enable start blank'
             }
         }
         return null;

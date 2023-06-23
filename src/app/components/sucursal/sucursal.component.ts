@@ -102,9 +102,9 @@ export class SucursalComponent implements OnInit {
             cellphone:  [ '', [ Validators.required, CustomValidators.number, CustomValidators.phone ] ],
             address:    [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
             ubigee:     [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
-            typeVia:    [ '', [ Validators.required ] ],
-            nameVia:    [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
-            number:     [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            typeVia:    [ '', [ ] ],
+            nameVia:    [ '', [ CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            number:     [ '', [ CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
         });
     }
 

@@ -127,14 +127,7 @@
                     </div>
 
                     <div class="col-6">
-                        <label for="email">Dirección</label>
-                        <input type="text" pInputText id="address" formControlName="address" />
-                        <span class="from_company__invalid" *ngIf="isValidField('address')">
-                            {{ getFieldMessageError('address') }}
-                        </span>
-                    </div>
-                    <div class="col-6">
-                        <label for="email">Ciudad</label>
+                        <label for="email">Ciudad / Distrito</label>
                         <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
                                         placeholder="Ingrese ubigeo" [minLength]="1"
                                         (completeMethod)="filterCitiesByNombre($event)">
@@ -144,6 +137,13 @@
                         </p-autoComplete>
                         <span class="from_company__invalid" *ngIf="isValidField('ubigee')">
                             {{ getFieldMessageError('ubigee') }}
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <label for="email">Dirección</label>
+                        <input type="text" pInputText id="address" formControlName="address" />
+                        <span class="from_company__invalid" *ngIf="isValidField('address')">
+                            {{ getFieldMessageError('address') }}
                         </span>
                     </div>
 

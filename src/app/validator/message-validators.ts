@@ -15,7 +15,9 @@ export class MessageValidators {
                 case 'required':
                     return '*Este campo es requerido';
                 case 'startWhiteSpace':
-                    return `*El campo no puede iniciar con espacios`
+                    return `*El campo no puede iniciar con espacios`;
+                case 'endWhiteSpace':
+                    return `*El campo no puede terminar con espacios`;
                 case 'ruc':
                     return `*El Ruc debe inicar con 10 o 20`;
                 case 'rucLength':
