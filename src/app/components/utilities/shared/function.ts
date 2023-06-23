@@ -11,5 +11,11 @@ export function findIndexById(id: number, list: any[]): number {
     return index;
 }
 
-
-
+export function isJson(json: string) {
+    try {
+        JSON.parse(json);
+        return true;
+    } catch (error) {
+        return false;
+    }
+}

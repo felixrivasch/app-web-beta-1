@@ -27,9 +27,9 @@ export class CompanyService {
     save(model: Company | undefined) {
         // @ts-ignore
         if (model.id === undefined) {
-            return this.http.post(this.baseUrl, model);
+            return this.http.post<Company>(this.baseUrl, model);
         } else {
-            return this.http.put(this.baseUrl, model);
+            return this.http.put<Company>(this.baseUrl, model);
         }
     }
 

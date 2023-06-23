@@ -6,7 +6,7 @@ import {Constants} from "../utilities/shared/constants";
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {CommercialItemService} from "../../service/commercial-item.service";
 import {CommercialItem} from "../../model/commercial-item";
-import {findIndexById} from "../utilities/shared/function";
+import {findIndexById, isJson} from "../utilities/shared/function";
 import {UbigeeService} from "../../service/ubigee.service";
 import {Ubigee} from "../../model/ubigee";
 import {ModuleAccess} from "../../model/module-access";
@@ -312,27 +312,37 @@ export class CompanyComponent implements OnInit {
         if(this.isPristineForm) return;
         this.formToModel();
         const companyId = this.company.id;
-        this.companyService.save(this.company).subscribe((data: Company) => {
-            if (companyId){
-                this.companies[findIndexById(data.id, this.companies)] = data;
-            } else {
-                this.companies.push(data);
+        this.companyService.save(this.company).subscribe({
+            next: (company) => {
+                if (companyId){
+                    this.showMsg('success', 'Se actualizó correctamente');
+                    this.companies[findIndexById(company.id, this.companies)] = company;
+                } else {
+                    this.companies.push(company);
+                    this.showMsg('success', 'Se registró correctamente');
+                }
+                this.dialog = false;
+            }, 
+            error: (error: HttpErrorResponse) => {
+                let errorMessage = error.error.message;
+                if (errorMessage != undefined) {
+                    if (isJson(errorMessage)) {
+                        errorMessage = JSON.parse(errorMessage);
+                        errorMessage.forEach((message: any) => {
+                            let key = Object.keys(message)[0];
+                            this.showMsg('error', `${key} ${message[key]}`);
+                        });
+                        return;
+                    }
+                    this.showMsg('error', `${errorMessage}`);
+                } else {
+                    errorMessage = Constants.ERROR_MESSAGE;
+                    this.showMsg('error', `${errorMessage}`);
+                }
             }
-            this.showMsg('success', 'Se guardo correctamente');
-        }, (error: HttpErrorResponse) => {
-            const errorMessage: {code: string, messages: {}[]} =
-                error.error.message !== undefined
-                    ? JSON.parse(error.error.message)
-                    : Constants.ERROR_MESSAGE;
-            if(errorMessage instanceof String) return;
-            errorMessage.messages.forEach((message: any) => {
-                let key = Object.keys(message)[0];
-                this.showMsg('error', `${key} ${message[key]}`);
-            });
         });
 
         this.companies = [...this.companies];
-        this.dialog = false;
         this.dialogModule = false;
         this.company = {};
     }
