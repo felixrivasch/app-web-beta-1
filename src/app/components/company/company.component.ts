@@ -474,11 +474,25 @@ export class CompanyComponent implements OnInit {
         this.companyService.saveUser(outputUser.user).subscribe({
             next: (user) => {
                 this.showMsg('success', 'Usuario registrado correctamente.');
+                this.userDialog = outputUser.show;
             },
-            error: (error) => {
-                this.showMsg('error', 'Ocurrió un problema registrar al usuario.');
+            error: (error: HttpErrorResponse) => {
+                let errorMessage = error.error.message;
+                if (errorMessage != undefined) {
+                    if (isJson(errorMessage)) {
+                        errorMessage = JSON.parse(errorMessage);
+                        errorMessage.forEach((message: any) => {
+                            let key = Object.keys(message)[0];
+                            this.showMsg('error', `${key} ${message[key]}`);
+                        });
+                        return;
+                    }
+                    this.showMsg('error', `${errorMessage}`);
+                } else {
+                    errorMessage = Constants.ERROR_MESSAGE;
+                    this.showMsg('error', `${errorMessage}`);
+                }
             }
         })
-        this.userDialog = outputUser.show;
     }
 }
