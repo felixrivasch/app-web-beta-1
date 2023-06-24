@@ -93,37 +93,84 @@
                         <div class="field">
                             <label for="name">Nombres(*)</label>
                             <input type="text" pInputText id="name" formControlName="name" required autofocus  />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('name')">
+                                {{ getFieldMessageError('name') }}
+                            </span>
                         </div>
                     </div>
                     <div class="col-4">
                         <div class="field">
                             <label for="fatherLastName">Apellido paterno(*)</label>
                             <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"  required autofocus />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('fatherLastName')">
+                                {{ getFieldMessageError('fatherLastName') }}
+                            </span>
                         </div>
                     </div>
                     <div class="col-4">
                         <div class="field">
                             <label for="motherLastName">Apellido materno(*)</label>
                             <input type="text" pInputText id="motherLastName"  formControlName="motherLastName" required autofocus />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('motherLastName')">
+                                {{ getFieldMessageError('motherLastName') }}
+                            </span>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="field">
                             <label for="profile">Tipo documento</label>
-                            <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"  placeholder="Seleccione tipo documento">
+                            <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"
+                                        placeholder="Seleccione tipo documento">
                             </p-dropdown>
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('documentType')">
+                                {{ getFieldMessageError('documentType') }}
+                            </span>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="field">
                             <label for="documentNumber">Documento</label>
                             <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('documentNumber')">
+                                {{ getFieldMessageError('documentNumber') }}
+                            </span>
                         </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="email">Ciudad / distrito</label>
+                            <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
+                                            placeholder="Ingrese ubigeo" [minLength]="1"
+                                            (completeMethod)="filterCitiesByNombre($event)">
+                                <ng-template let-d pTemplate="item">
+                                    {{d.description}}
+                                </ng-template>
+                            </p-autoComplete>
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('ubigee')">
+                                {{ getFieldMessageError('ubigee') }}
+                            </span>
+                        </div>
+                        
                     </div>
                     <div class="col-6">
                         <div class="field">
                             <label for="address">Dirección</label>
                             <input type="text" pInputText id="address" formControlName="address"  />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('address')">
+                                {{ getFieldMessageError('address') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="cellphone">Celular</label>
+                            <span class="p-input-icon-left">
+                            <i class="pi pi-phone"></i>
+                                <input type="text" pInputText id="cellphone" formControlName="cellphone" />
+                            </span>
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('cellphone')">
+                                {{ getFieldMessageError('cellphone') }}
+                            </span>
                         </div>
                     </div>
                     <div class="col-6">
@@ -131,26 +178,9 @@
                             <label for="address">Email</label>
                             <input type="text" pInputText id="email" formControlName="email"  placeholder="example@mail.com" />
                         </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="field">
-                            <label for="cellphone">Celular</label>
-                            <div class="p-inputgroup">
-                                <span class="p-inputgroup-addon"><i class="pi pi-phone"></i></span>
-                                <p-inputNumber formControlName="cellphone" mode="decimal" inputId="withoutgrouping" [useGrouping]="false">
-                                </p-inputNumber>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <label for="email">Ciudad</label>
-                        <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
-                                        placeholder="Ingrese ubigeo" [minLength]="1"
-                                        (completeMethod)="filterCitiesByNombre($event)">
-                            <ng-template let-d pTemplate="item">
-                                {{d.description}}
-                            </ng-template>
-                        </p-autoComplete>
+                        <span class="form_supplier__invalid" *ngIf="isInvalidField('email')">
+                            {{ getFieldMessageError('email') }}
+                        </span>
                     </div>
                 </div>
             </form>

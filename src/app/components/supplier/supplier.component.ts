@@ -9,6 +9,8 @@ import {UbigeeService} from "../../service/ubigee.service";
 import {findIndexById} from "../utilities/shared/function";
 import {Constants} from "../utilities/shared/constants";
 import {Table} from "primeng/table";
+import { MessageValidators } from 'src/app/validator/message-validators';
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 
 @Component({
   selector: 'app-supplier',
@@ -45,18 +47,17 @@ export class SupplierComponent implements OnInit {
         });
     }
 
-
     builderForm() {
         this.modelForm = this.fb.group({
-            name: ['', [Validators.required]],
-            fatherLastName: [ '', [Validators.required]],
-            motherLastName: [ '', [Validators.required]],
-            documentNumber: [ '', [Validators.required]],
+            name: ['', [Validators.required,CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            fatherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            motherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            documentNumber: [ '', [Validators.required, CustomValidators.number]],
             documentType: [ null, [Validators.required]],
-            email: ['', [Validators.required, Validators.email]],
-            cellphone: [ null],
-            address: [ ''],
-            ubigee: [null, [Validators.required]]
+            email: ['', [Validators.required, Validators.email, CustomValidators.email, Validators.maxLength(150)]],
+            cellphone: [ null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
+            address: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            ubigee: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]]
         });
     }
 
@@ -70,7 +71,6 @@ export class SupplierComponent implements OnInit {
         this.supplier.cellphone = this.modelForm.value.cellphone;
         this.supplier.address = this.modelForm.value.address;
         this.supplier.ubigee = this.modelForm.value.ubigee;
-
     }
 
     modelToForm(model: Supplier): void {
@@ -170,7 +170,24 @@ export class SupplierComponent implements OnInit {
         this.dialog = false;
     }
 
+    get isInvalidForm(): boolean {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.', 'Proveedor');
+        }
+        return this.modelForm.invalid;
+    }
+    
+    get isPristineForm(): boolean {
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.', 'Proveedor');
+        }
+        return this.modelForm.pristine;
+    }
+
     save() {
+        if(this.isInvalidForm) return;
+        if(this.isPristineForm) return;
         console.log(this.modelForm)
         if (this.modelForm.valid) {
             this.formToModel();
@@ -241,4 +258,11 @@ export class SupplierComponent implements OnInit {
         this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
     }
 
+    isInvalidField(field: string | number) {
+        return  MessageValidators.show(this.modelForm, field);
+    }
+    
+    getFieldMessageError(field: string | number): string | null {
+        return MessageValidators.message(this.modelForm, field);
+    }
 }
