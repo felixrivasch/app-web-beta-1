@@ -1,4 +1,4 @@
-import { AbstractControl, ValidationErrors } from "@angular/forms";
+import { AbstractControl, FormGroup, ValidationErrors, ValidatorFn } from "@angular/forms";
 
 export class CustomValidators {
 
@@ -82,5 +82,75 @@ export class CustomValidators {
             }
         }
         return null;
+    }
+
+    // static documentNumber(documentType: string, documentNumber: string): ValidatorFn {
+    //     return (formGroup: AbstractControl): ValidationErrors | null => {
+    //         console.log('formGroup: ', formGroup);
+        
+    //         let documentType = formGroup.get('documentType').value;
+    //         // const documentTypeLength = documentType.length;
+    //         let documentTypeLength: number = 8;
+    //         if (documentType.id === 1) {
+    //             documentTypeLength = 8
+    //         } 
+    //         else if(documentType.id === 2) {
+    //             documentTypeLength = 12
+    //         }
+    //         else if(documentType.id === 3) {
+    //             documentTypeLength = 11
+    //         }
+    
+    //         let documentNumber = formGroup.get('documentNumber').value;
+    //         let documentNumberLength = documentNumber.length;
+    //         if (documentNumberLength != documentTypeLength) {
+    //             formGroup.get('documentNumber').value.setErrors({
+    //                 documentNumberLength: {
+    //                     actualLength: documentNumberLength,
+    //                     requiredLength: documentTypeLength,
+    //                     documentType: documentType.name
+    //                 }
+    //             })
+    //             return {
+    //                 documentNumberLength: {
+    //                     actualLength: documentNumberLength,
+    //                     requiredLength: documentTypeLength,
+    //                     documentType: documentType.name
+    //                 }
+    //             }
+    //         }
+    //         return null;
+    //     }
+    // }
+
+    static documentNumber(formGroup: FormGroup): ValidationErrors | null {
+        let documentType = formGroup.get('documentType');
+        let documentNumber = formGroup.get('documentNumber');
+
+        let errors = (documentType: AbstractControl, documentNumber: AbstractControl) => {
+            return {
+                documentNumberLength: {
+                    actualLength: documentNumber.value.length,
+                    requiredLength: documentType.value.requiredLength,
+                    documentType: documentType.value.name
+                }
+            }
+        }
+
+        if (!documentType.value) {
+            documentNumber.setErrors(null);
+            return null;
+        }
+        if (!documentNumber.value) {
+            documentNumber.setErrors(null);
+            return null;
+        }
+        if (documentNumber.value.length != documentType.value.requiredLength) {
+            documentNumber.setErrors(errors(documentType, documentNumber));
+            return errors(documentType, documentNumber);
+        } else {
+            documentNumber.setErrors(null);
+            return null;
+        }
     }
 }

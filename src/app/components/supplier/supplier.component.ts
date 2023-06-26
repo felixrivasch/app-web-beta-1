@@ -58,6 +58,10 @@ export class SupplierComponent implements OnInit {
             cellphone: [ null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
             address: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
             ubigee: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]]
+        }, {
+            validators: [
+                CustomValidators.documentNumber,
+            ]
         });
     }
 
@@ -188,7 +192,6 @@ export class SupplierComponent implements OnInit {
     save() {
         if(this.isInvalidForm) return;
         if(this.isPristineForm) return;
-        console.log(this.modelForm)
         if (this.modelForm.valid) {
             this.formToModel();
             const supplierId = this.supplier.id;

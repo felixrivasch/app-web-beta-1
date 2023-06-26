@@ -42,6 +42,8 @@ export class MessageValidators {
                     return `*El ruc ya ha sido tomado`;
                 case 'dniLength':
                     return `*El DNI debe tener 8 dígitos`;
+                case 'documentNumberLength':
+                    return `El ${errors['documentNumberLength'].documentType} debería tener ${errors['documentNumberLength'].requiredLength} dígitos`;
                 default :
                     return null;
             }
