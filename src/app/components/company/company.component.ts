@@ -60,13 +60,13 @@ export class CompanyComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
-            { field: 'createdOn', header: 'Fecha registro', width: '10rem', minWidth: '8rem' },
+            { field: 'createdAt', header: 'Fecha registro', width: '10rem', minWidth: '8rem' },
             { field: 'name', header: 'Razon social', width: '10rem', minWidth: '8rem' },
             { field: 'ruc', header: 'RUC', width: '8rem', minWidth: '8rem' },
-            { field: 'city', header: 'Ciudad', width: '9rem', minWidth: '7rem' },
+            { field: 'ubigee', header: 'Ciudad', width: '9rem', minWidth: '7rem' },
             { field: 'address', header: 'Dirección', width: '13rem', minWidth: '10rem' },
-            { field: 'periodOfValidity', header: 'Periodo de vigencia', width: '14rem', minWidth: '8rem' },
-            { field: 'status', header: 'Estado', width: '6rem', minWidth: '5rem' },
+            { field: 'serviceEndDate', header: 'Periodo de vigencia', width: '14rem', minWidth: '8rem' },
+            { field: 'active', header: 'Estado', width: '6rem', minWidth: '5rem' },
             { field: 'actions', header: '', width: '8rem', minWidth: '6rem' }
         ];
     }
