@@ -33,12 +33,12 @@ export class UserComponent implements OnInit {
 
     buildCols() {
         this.cols = [
-            { field: 'createdOn', header: 'Fecha registro', width: '80px', minWidth: '50px'},
+            { field: 'createdAt', header: 'Fecha registro', width: '85px', minWidth: '50px'},
             { field: 'username', header: 'Usuario', width: '110px', minWidth: '50px'},
-            { field: 'name', header: 'Nombres', width: '100px', minWidth: '50px'},
-            { field: 'fullname', header: 'Apellidos', width: '130px', minWidth: '50px'},
-            { field: 'cellphone', header: 'Celular', width: '75px', minWidth: '50px'},
-            { field: 'profile', header: 'Perfil de acceso', width: '120px', minWidth: '50px'},
+            { field: 'person.name', header: 'Nombres', width: '100px', minWidth: '50px'},
+            { field: 'person.fatherLastName', header: 'Apellidos', width: '130px', minWidth: '50px'},
+            { field: 'person.cellphone', header: 'Celular', width: '75px', minWidth: '50px'},
+            { field: 'accessProfile.name', header: 'Perfil de acceso', width: '120px', minWidth: '50px'},
             { field: 'active', header: 'Estado', width: '85px', minWidth: '50px'},
             { field: 'actions', header: '', width: '70px', minWidth: '50px'},
         ];
