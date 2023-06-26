@@ -16,47 +16,38 @@
                     <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
                 </ng-template>
             </p-toolbar>
-            <p-table #dt1 [value]="sucursales" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+            <p-table #dt1 [columns]="cols" [value]="sucursales" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                      [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                      [totalRecords]="totalRecords" >
-
-                <ng-template pTemplate="header">
+                <ng-template pTemplate="colgroup" let-columns>
+                    <colgroup>
+                        <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                    </colgroup>
+                </ng-template>
+                <ng-template pTemplate="header" let-columns>
                     <tr>
-                        <th pSortableColumn="createdOn"> <p-sortIcon field="createdOn"></p-sortIcon>Fecha registro</th>
-                        <th pSortableColumn="name"> <p-sortIcon field="name"></p-sortIcon>Nombre</th>
-                        <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Direccion</th>
-                        <th pSortableColumn="cellphone"> <p-sortIcon field="cellphone"></p-sortIcon>Celular</th>
-                        <th pSortableColumn="phone"> <p-sortIcon field="phone"></p-sortIcon>Telefono</th>
-                        <th pSortableColumn="active"> <p-sortIcon field="active"></p-sortIcon>Estado</th>
-                        <th style="width: 8rem">
-                            <div class="flex justify-content-between align-items-center">
+                        <th *ngFor="let col of columns"
+                            [pSortableColumn]="col.field"
+                            [pSortableColumnDisabled]="col.field === 'actions'">
+                            {{col.header}}
+                            <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                            <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
                             </div>
                         </th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-sucursal>
                     <tr>
-                        <td style="min-width: 12rem;">
-                            {{sucursal.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
-                        </td>
-                        <td style="min-width: 12rem;">
-                            <span class="image-text ml-2">{{sucursal.name}}</span>
-                        </td>
-                        <td style="min-width: 10rem;">
-                            <span class="image-text ml-2">{{sucursal.address}}</span>
-                        </td>
-                        <td style="min-width: 10rem;">
-                            <span class="image-text ml-2">{{sucursal.cellphone}}</span>
-                        </td>
-                        <td style="min-width: 10rem;">
-                            <span class="image-text ml-2">{{sucursal.phone}}</span>
-                        </td>
-
-                        <td style="min-width: 12rem;">
+                        <td>{{sucursal.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                        <td>{{sucursal.name}}</td>
+                        <td>{{sucursal.address}}</td>
+                        <td>{{sucursal.cellphone}}</td>
+                        <td>{{sucursal.phone}}</td>
+                        <td>
                             <span [class]="'sucursal-badge status-' + sucursal.active">{{sucursal.active?'ACTIVO':'INACTIVO'}}</span>
                         </td>
-                        <td class="text-center" style="min-width: 8rem;">
-                            <div class="flex">
+                        <td>
+                            <div class="flex justify-content-between align-items-center">
                                 <button *ngIf="sucursal.name != 'Principal'"  pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(sucursal)"
                                 ></button>
                                 <button  *ngIf="sucursal.name != 'Principal'" pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(sucursal)"

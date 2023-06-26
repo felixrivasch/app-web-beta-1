@@ -44,11 +44,13 @@ export class SucursalComponent implements OnInit {
 
     buildCols() {
         this.cols = [
-            { field: 'name', header: 'Nombre', width: '200px' },
-            { field: 'address', header: 'Direccion', width: '150px' },
-            { field: 'cellphone', header: 'Celular', width: '150px' },
-            { field: 'phone', header: 'Telefono', width: '100px' },
-            { field: 'accion', header: '', width: '100px' }
+            { field: 'createdAt', header: 'Fecha registro', width: '10rem', minWidth: '5rem' },
+            { field: 'name', header: 'Nombre', width: '12rem', minWidth: '5rem' },
+            { field: 'address', header: 'Dirección', width: '16rem', minWidth: '5rem' },
+            { field: 'cellphone', header: 'Celular', width: '9rem', minWidth: '5rem' },
+            { field: 'phone', header: 'Teléfono', width: '8rem', minWidth: '5rem' },
+            { field: 'active', header: 'Estado', width: '8rem', minWidth: '5rem' },
+            { field: 'actions', header: '', width: '8rem', minWidth: '5rem' },
         ];
     }
 
