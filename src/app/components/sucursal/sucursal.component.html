@@ -92,7 +92,7 @@
                             {{ getFieldMessageError('name') }}
                         </span>
                     </div>
-                   <div class="col-6">
+                    <div class="col-6">
                         <label for="company">Empresa</label>
                         <p-dropdown field="company" optionLabel="businessName" formControlName="company" name="company" [options]="companies"
                                         placeholder="Seleccione empresa">
@@ -102,7 +102,7 @@
                         </span>
                     </div>
 
-                    <div class="col-4">
+                    <!-- <div class="col-4">
                         <label for="createdAt">Fecha de apertura</label>
                         <p-calendar inputId="createdAt" 
                                     [showTime]="false" [showIcon]="true"
@@ -113,7 +113,7 @@
                         <span class="form_sucursal__invalid" *ngIf="isValidField('createdAt')">
                             {{ getFieldMessageError('createdAt') }}
                         </span>
-                    </div>
+                    </div> -->
                     <div class="col-4">
                         <label for="phone">Teléfono</label>
                         <span class="p-input-icon-left">
@@ -133,6 +133,14 @@
                         <span class="form_sucursal__invalid" *ngIf="isValidField('cellphone')">
                             {{ getFieldMessageError('cellphone') }}
                         </span>
+                    </div>
+                    <div class="col-4">
+                        <label class="mb-3">Estado</label>
+                        <div class="formgrid grid">
+                            <div class="field-radiobutton col-6">
+                                <p-inputSwitch formControlName="active"></p-inputSwitch>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="col-6">
@@ -180,14 +188,14 @@
                         </span>
                     </div>
                     
-                    <div class="col-12">
+                    <!-- <div class="col-12">
                         <label class="mb-3">Estado</label>
                         <div class="formgrid grid">
                             <div class="field-radiobutton col-6">
                                 <p-inputSwitch formControlName="active"></p-inputSwitch>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                     
                 </div>
             </form>

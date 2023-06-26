@@ -95,9 +95,9 @@ export class SucursalComponent implements OnInit {
     builderForm() {
         this.modelForm = this.fb.group({
             name:       [ '', [ Validators.required, Validators.maxLength(150) ] ],
-            company:    [ '', [ Validators.required ] ],
+            company:    [ {value: '', disabled: true}, [ Validators.required ] ],
             phone:      [ '', [ Validators.required, CustomValidators.number, Validators.maxLength(15) ] ],
-            createdAt:  [ new Date(), [ Validators.required ] ],
+            // createdAt:  [ new Date(), [ Validators.required ] ],
             active:     [ {value: false, disabled: false}, [Validators.required] ],
             cellphone:  [ '', [ Validators.required, CustomValidators.number, CustomValidators.phone ] ],
             address:    [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
@@ -112,7 +112,7 @@ export class SucursalComponent implements OnInit {
         this.sucursal.name = this.modelForm.value.name;
         this.sucursal.company = this.modelForm.value.company;
         this.sucursal.phone = this.modelForm.value.phone;
-        this.sucursal.createdAt = this.modelForm.value.createdAt;
+        // this.sucursal.createdAt = this.modelForm.value.createdAt;
         this.sucursal.active = this.modelForm.value.active;
         this.sucursal.cellphone = this.modelForm.value.cellphone;
         this.sucursal.address = this.modelForm.value.address;
@@ -127,7 +127,7 @@ export class SucursalComponent implements OnInit {
             name: model.name,
             company: model.company,
             phone: model.phone,
-            createdAt: model.createdAt,
+            // createdAt: model.createdAt,
             active: model.active,
             cellphone: model.cellphone,
             address: model.address,
