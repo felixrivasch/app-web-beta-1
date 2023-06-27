@@ -131,7 +131,7 @@ export class CustomValidators {
             return {
                 documentNumberLength: {
                     actualLength: documentNumber.value.length,
-                    requiredLength: documentType.value.requiredLength,
+                    requiredLength: documentType.value.amountDigit,
                     documentType: documentType.value.name
                 }
             }
@@ -145,7 +145,7 @@ export class CustomValidators {
             documentNumber.setErrors(null);
             return null;
         }
-        if (documentNumber.value.length != documentType.value.requiredLength) {
+        if (documentNumber.value.length != documentType.value.amountDigit) {
             documentNumber.setErrors(errors(documentType, documentNumber));
             return errors(documentType, documentNumber);
         } else {

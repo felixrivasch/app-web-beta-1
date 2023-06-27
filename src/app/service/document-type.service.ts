@@ -12,28 +12,6 @@ export class DocumentTypeService {
     baseUrl: string = environment.END_POINT + 'api/v1/document-type';
 
     findAll(): Observable<DocumentType[]> {
-        return this.http.get<DocumentType[]>(this.baseUrl)
-        .pipe(
-            map(documentTypes => {
-                documentTypes = documentTypes.map(docuementType => {
-                    let requiredLength = 1;
-                    switch (docuementType.id) {
-                        case 1:
-                            requiredLength = 8
-                            break;
-                        case 2:
-                            requiredLength = 12
-                            break;
-                        case 3:
-                            requiredLength = 11
-                            break;
-                        default:
-                            break;
-                    }
-                    return {...docuementType, requiredLength}
-                })
-                return documentTypes;
-            })
-        );
+        return this.http.get<DocumentType[]>(this.baseUrl);
     }
 }
