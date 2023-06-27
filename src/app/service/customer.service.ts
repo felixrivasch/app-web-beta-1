@@ -1,30 +1,39 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Customer } from '../api/customer';
+import {HttpClient} from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {environment} from "../../environments/environment";
+import {Observable} from "rxjs";
+import {Page} from "../model/page";
+import {Customer} from "../model/customer";
 
 @Injectable()
 export class CustomerService {
 
-    constructor(private http: HttpClient) { }
+    constructor(private http: HttpClient) {
+    }
+    baseUrl: string = environment.END_POINT + 'api/v1/customer';
 
-    getCustomersSmall() {
-        return this.http.get<any>('assets/demo/data/customers-small.json')
-            .toPromise()
-            .then(res => res.data as Customer[])
-            .then(data => data);
+    findById(id: number): Observable<Customer> {
+        return this.http.get<Customer>(`${this.baseUrl}/${id}`);
     }
 
-    getCustomersMedium() {
-        return this.http.get<any>('assets/demo/data/customers-medium.json')
-            .toPromise()
-            .then(res => res.data as Customer[])
-            .then(data => data);
+    findAllPage(params: any): Observable<Page<Customer>>  {
+        return this.http.get<Page<Customer>>(`${this.baseUrl}?${params}`);
     }
 
-    getCustomersLarge() {
-        return this.http.get<any>('assets/demo/data/customers-large.json')
-            .toPromise()
-            .then(res => res.data as Customer[])
-            .then(data => data);
+    findAll(): Observable<Customer[]> {
+        return this.http.get<Customer[]>(`${this.baseUrl}/find-all`);
     }
+
+    save(model: Customer): Observable<Customer> {
+        if (model.id === undefined) {
+            return this.http.post<Customer>(`${this.baseUrl}`, model);
+        } else {
+            return this.http.put<Customer>(`${this.baseUrl}`, model);
+        }
+    }
+
+    delete(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    }
+
 }

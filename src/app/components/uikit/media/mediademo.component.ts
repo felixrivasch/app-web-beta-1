@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Product } from 'src/app/api/product';
 import { PhotoService } from 'src/app/service/photo.service';
 import { ProductService } from 'src/app/service/product.service';
 
@@ -8,7 +7,6 @@ import { ProductService } from 'src/app/service/product.service';
 })
 export class MediaDemoComponent implements OnInit {
 
-    products!: Product[];
 
     images!: any[];
 
@@ -52,12 +50,6 @@ export class MediaDemoComponent implements OnInit {
     constructor(private productService: ProductService, private photoService: PhotoService) { }
 
     ngOnInit() {
-        this.productService.getProductsSmall().then(products => {
-            this.products = products;
-        });
 
-        this.photoService.getImages().then(images => {
-            this.images = images;
-        });
     }
 }

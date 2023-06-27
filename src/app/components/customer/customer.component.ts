@@ -1,0 +1,267 @@
+import {Component, OnInit, ViewChild} from '@angular/core';
+import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {Ubigee} from "../../model/ubigee";
+import {Table} from "primeng/table";
+import {DocumentTypeService} from "../../service/document-type.service";
+import {UbigeeService} from "../../service/ubigee.service";
+import {CustomValidators} from "../../validator/sync/custom-validators";
+import {Constants} from "../utilities/shared/constants";
+import {findIndexById} from "../utilities/shared/function";
+import {MessageValidators} from "../../validator/message-validators";
+import {CustomerService} from "../../service/customer.service";
+import {Customer} from "../../model/customer";
+
+@Component({
+  selector: 'app-customer',
+  templateUrl: './customer.component.html',
+  styleUrls: ['./customer.component.scss']
+})
+export class CustomerComponent implements OnInit {
+
+    totalRecords: number;
+    perPage = 20;
+    lazyLoadEvent: LazyLoadEvent;
+    cols: any[];
+    dialog: boolean;
+    customers: Customer[] = [];
+    customer: Customer;
+    documentsType: DocumentType[] = [];
+    modelForm: FormGroup;
+    document: string;
+    ubigees: Ubigee[] = [];
+    @ViewChild('dt1') pTable: Table;
+    constructor(private readonly customerService: CustomerService, private readonly messageService: MessageService,
+                private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
+                private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) { }
+
+    ngOnInit(): void {
+        this.loadDocumentType();
+    }
+
+    loadDocumentType() {
+        this.documentTypeService.findAll().subscribe((data: any[]) => {
+            this.documentsType = data;
+        });
+    }
+
+    builderForm() {
+        this.modelForm = this.fb.group({
+            name: ['', [Validators.required,CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            fatherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            motherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            documentNumber: [ '', [Validators.required, CustomValidators.number]],
+            documentType: [ null, [Validators.required]],
+            email: ['', [Validators.required, Validators.email, CustomValidators.email, Validators.maxLength(150)]],
+            cellphone: [ null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
+            address: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            ubigee: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]]
+        }, {
+            validators: [
+                CustomValidators.documentNumber,
+            ]
+        });
+    }
+
+    formToModel(): void {
+        this.customer.name = this.modelForm.value.name;
+        this.customer.fatherLastName = this.modelForm.value.fatherLastName;
+        this.customer.motherLastName = this.modelForm.value.motherLastName;
+        this.customer.documentNumber = this.modelForm.value.documentNumber;
+        this.customer.documentType = this.modelForm.value.documentType;
+        this.customer.email = this.modelForm.value.email;
+        this.customer.cellphone = this.modelForm.value.cellphone;
+        this.customer.address = this.modelForm.value.address;
+        this.customer.ubigee = this.modelForm.value.ubigee;
+    }
+
+    modelToForm(model: Customer): void {
+        this.modelForm.patchValue({
+            name: model.name,
+            fatherLastName: model.fatherLastName,
+            motherLastName: model.motherLastName,
+            documentNumber: model.documentNumber,
+            documentType: model.documentType,
+            email: model.email,
+            cellphone: model.cellphone,
+            address: model.address,
+            ubigee: model.ubigee
+        });
+
+        this.getCity(model.ubigee);
+    }
+
+
+    filterCitiesByNombre(event: any) {
+        const query = event.query;
+        this.ubiggeService.findCity(query).subscribe(data => {
+            this.ubigees = data;
+        });
+    }
+
+
+    getCity(ubigeo: Ubigee) {
+        const params = [
+            `departmentCode=${ubigeo.departmentCode}`,
+            `provinceCode=${ubigeo.provinceCode}`,
+            `districtCode=${ubigeo.districtCode}`
+        ];
+        this.ubiggeService.getCity(params.join('&')).subscribe(
+            data => {
+                if (data != null) {
+                    this.modelForm.patchValue({
+                        ubigee: data
+                    });
+                }
+
+            }
+        );
+
+    }
+
+    loadLazy(event: LazyLoadEvent) {
+        const params = [];
+        this.lazyLoadEvent = event;
+        const pageNumber = event.first / this.perPage;
+
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+
+        if (this.document !== undefined) {
+            params.push(`documentNumber=${this.document}`);
+        }
+
+
+        this.customerService.findAllPage(params.join('&')).subscribe(data => {
+                this.customers = data['content'];
+                this.totalRecords = data['totalElements'];
+            },
+            error => {
+                this.customers = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
+
+    open() {
+        this.customer = {};
+        this.builderForm();
+        this.dialog = true;
+    }
+
+    edit(customer: Customer) {
+        this.customer = { ...customer };
+        this.builderForm();
+        this.modelToForm(customer);
+        this.dialog = true;
+    }
+
+    hideDialog() {
+        this.dialog = false;
+    }
+
+    get isInvalidForm(): boolean {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.', 'Cliente');
+        }
+        return this.modelForm.invalid;
+    }
+
+    get isPristineForm(): boolean {
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.', 'Cliente');
+        }
+        return this.modelForm.pristine;
+    }
+
+    save() {
+        if(this.isInvalidForm) return;
+        if(this.isPristineForm) return;
+        if (this.modelForm.valid) {
+            this.formToModel();
+            const customerId = this.customer.id;
+            this.customerService.save(this.customer).subscribe( data => {
+                if (customerId) {
+                    this.customers[findIndexById(data.id, this.customers)] = data;
+                    this.showMsg('success', 'Registro actualizado', 'Cliente');
+                } else {
+                    this.customers.push(data);
+                    this.showMsg('success', 'Registro creado', 'Cliente');
+                }
+
+            }, error => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage, 'Cliente');
+                console.log(errorMessage);
+            });
+
+            this.customers = [...this.customers];
+            this.dialog = false;
+            this.customer = {};
+        }
+    }
+
+    delete(model: Customer) {
+        this.confirmationService.confirm({
+            message: 'Esta seguro de eliminar a '.concat(model.name + ' ' + model.fatherLastName).concat(' ?'),
+            header: 'Confirmar',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.customers = this.customers.filter(val => val.id !== model.id);
+                this.customer = {};
+                this.customerService.delete(model.id).subscribe(() => {
+                    this.showMsg('success', 'Se eliminó correctamente', 'Cliente');
+                }, error => {
+                    const errorMessage =
+                        error.message !== undefined
+                            ? error.message
+                            : Constants.ERROR_MESSAGE;
+                    this.showMsg('error', errorMessage, 'Cliente');
+
+                });
+
+            }
+        });
+    }
+
+    refreshTable() {
+        if (this.lazyLoadEvent) {
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
+    search() {
+        this.pTable.reset();
+    }
+
+    clearFilter() {
+        this.document = undefined;
+    }
+
+    showMsg(type: string, msg: string, title: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
+    }
+
+    isInvalidField(field: string | number) {
+        return  MessageValidators.show(this.modelForm, field);
+    }
+
+    getFieldMessageError(field: string | number): string | null {
+        return MessageValidators.message(this.modelForm, field);
+    }
+
+}

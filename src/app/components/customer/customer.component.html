@@ -1,0 +1,199 @@
+<div class="grid">
+    <div class="col-12">
+        <p-toast key="tst" [baseZIndex]="99999"></p-toast>
+        <div class="card">
+            <h5>Clientes</h5>
+
+            <p-toolbar styleClass="mb-4" >
+                <ng-template pTemplate="left">
+                    <div class="my-2">
+
+                    </div>
+                </ng-template>
+
+                <ng-template pTemplate="right">
+                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2"  (click)="open()"></button>
+                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
+                </ng-template>
+            </p-toolbar>
+            <p-table #dt1 [value]="customers" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+                     [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
+                     [totalRecords]="totalRecords">
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="createdAt"> <p-sortIcon field="createdOn"></p-sortIcon>Fecha registro</th>
+                        <th pSortableColumn="name"> <p-sortIcon field="name"></p-sortIcon>Nombre</th>
+                        <th pSortableColumn="fatherLastName"> <p-sortIcon field="gateType"></p-sortIcon>Apellido Paterno</th>
+                        <th pSortableColumn="motherLastName"> <p-sortIcon field="gateType"></p-sortIcon>Apellido Materno</th>
+                        <th pSortableColumn="documentType"> <p-sortIcon field="gateType"></p-sortIcon>Tipo documento</th>
+                        <th pSortableColumn="documentNumber"> <p-sortIcon field="gateType"></p-sortIcon>Documento</th>
+                        <th pSortableColumn="address"> <p-sortIcon field="gateType"></p-sortIcon>Dirección</th>
+                        <th pSortableColumn="cellphone"> <p-sortIcon field="gateType"></p-sortIcon>Celular</th>
+                        <th pSortableColumn="email"> <p-sortIcon field="gateType"></p-sortIcon>Email</th>
+                        <th style="width: 8rem">
+                            <div class="flex justify-content-between align-items-center">
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-supplier>
+                    <tr>
+                        <td>
+                            {{supplier.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
+                        </td>
+                        <td>
+                            {{supplier.name}}
+                        </td>
+                        <td>
+                            {{supplier.fatherLastName}}
+                        </td>
+                        <td>
+                            {{supplier.motherLastName}}
+                        </td>
+                        <td>
+                            {{supplier.documentType.name}}
+                        </td>
+                        <td>
+                            {{supplier.documentNumber}}
+                        </td>
+                        <td>
+                            {{supplier.address}}
+                        </td>
+                        <td>
+                            {{supplier.cellphone}}
+                        </td>
+                        <td>
+                            {{supplier.email}}
+                        </td>
+                        <td style="text-align:center">
+                            <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2" (click)="edit(supplier)" pTooltip="editar"></button>
+                            <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(supplier)" pTooltip="eliminar"></button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="10">No se encontraron proveedores.</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="loadingbody">
+                    <tr>
+                        <td colspan="10">Cargando proveedores. Por favor esperar.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+        <p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '600px'}" header="Proveedor" [modal]="true" class="p-fluid">
+
+            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
+                <div class="grid">
+                    <div class="col-4">
+                        <div class="field">
+                            <label for="name">Nombres(*)</label>
+                            <input type="text" pInputText id="name" formControlName="name" required autofocus  />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('name')">
+                                {{ getFieldMessageError('name') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="field">
+                            <label for="fatherLastName">Apellido paterno(*)</label>
+                            <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"  required autofocus />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('fatherLastName')">
+                                {{ getFieldMessageError('fatherLastName') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="field">
+                            <label for="motherLastName">Apellido materno(*)</label>
+                            <input type="text" pInputText id="motherLastName"  formControlName="motherLastName" required autofocus />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('motherLastName')">
+                                {{ getFieldMessageError('motherLastName') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="profile">Tipo documento</label>
+                            <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"
+                                        placeholder="Seleccione tipo documento">
+                            </p-dropdown>
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('documentType')">
+                                {{ getFieldMessageError('documentType') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="documentNumber">Documento</label>
+                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('documentNumber')">
+                                {{ getFieldMessageError('documentNumber') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="email">Ciudad / distrito</label>
+                            <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
+                                            placeholder="Ingrese ubigeo" [minLength]="1"
+                                            (completeMethod)="filterCitiesByNombre($event)">
+                                <ng-template let-d pTemplate="item">
+                                    {{d.description}}
+                                </ng-template>
+                            </p-autoComplete>
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('ubigee')">
+                                {{ getFieldMessageError('ubigee') }}
+                            </span>
+                        </div>
+
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="address">Dirección</label>
+                            <input type="text" pInputText id="address" formControlName="address"  />
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('address')">
+                                {{ getFieldMessageError('address') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="cellphone">Celular</label>
+                            <span class="p-input-icon-left">
+                            <i class="pi pi-phone"></i>
+                                <input type="text" pInputText id="cellphone" formControlName="cellphone" />
+                            </span>
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('cellphone')">
+                                {{ getFieldMessageError('cellphone') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field">
+                            <label for="address">Email</label>
+                            <input type="text" pInputText id="email" formControlName="email"  placeholder="example@mail.com" />
+                        </div>
+                        <span class="form_supplier__invalid" *ngIf="isInvalidField('email')">
+                            {{ getFieldMessageError('email') }}
+                        </span>
+                    </div>
+                </div>
+            </form>
+
+            <ng-template pTemplate="footer">
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+            </ng-template>
+        </p-dialog>
+
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
+        </p-confirmDialog>
+
+    </div>
+
+</div>

@@ -33,7 +33,7 @@ export class AppMenuComponent implements OnInit {
                 label: 'Proceso',
                 items: [
                     { label: 'Proveedores', icon: 'pi pi-fw pi-building', routerLink: ['/main/supplier'], badge: 'NEW' },
-                    { label: 'Clientes', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], badge: 'NEW' }
+                    { label: 'Clientes', icon: 'pi pi-fw pi-home', routerLink: ['/main/customer'], badge: 'NEW' }
                 ]
             },
             {
