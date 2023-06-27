@@ -2,9 +2,11 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserRegisterComponent } from './user-register/user-register.component';
 import { SharedModule } from '../../utilities/shared/shared.module';
+import {ProductPriceComponent} from "./product-price/product-price.component";
 
 const COMPONENTS = [
-  UserRegisterComponent
+  UserRegisterComponent,
+    ProductPriceComponent
 ]
 
 @NgModule({

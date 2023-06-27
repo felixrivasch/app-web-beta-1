@@ -18,6 +18,8 @@ import {AutoCompleteModule} from 'primeng/autocomplete';
 import {FieldsetModule} from "primeng/fieldset";
 import {InputMaskModule} from "primeng/inputmask";
 import { CalendarModule } from 'primeng/calendar';
+import {DividerModule} from "primeng/divider";
+import {PanelModule} from "primeng/panel";
 
 @NgModule({
     imports: [
@@ -61,7 +63,9 @@ import { CalendarModule } from 'primeng/calendar';
         AutoCompleteModule,
         FieldsetModule,
         InputMaskModule,
-        CalendarModule
+        CalendarModule,
+        DividerModule,
+        PanelModule
     ]
 })
 export class SharedModule { }
