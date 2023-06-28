@@ -21,7 +21,7 @@
 
                 <ng-template pTemplate="header">
                     <tr>
-                        <th pSortableColumn="createdOn"> <p-sortIcon field="createdOn"></p-sortIcon>Fecha registro</th>
+                        <th pSortableColumn="createdAt"> <p-sortIcon field="createdAt"></p-sortIcon>Fecha registro</th>
                         <th pSortableColumn="name"> <p-sortIcon field="name"></p-sortIcon>Nombre</th>
                         <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Permisos</th>
                         <th style="width: 8rem">
@@ -75,12 +75,18 @@
                         <div class="field">
                             <label for="name">Nombre</label>
                             <input type="text" pInputText id="name" formControlName="name" required autofocus />
+                            <span class="form_profile__invalid" *ngIf="isValidField('name')">
+                                {{ getFieldMessageError('name') }}
+                            </span>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="field">
                             <label for="name">Modulo de inicio</label>
                             <p-dropdown [options]="modulesAccessOptions" formControlName="route" placeholder="Seleccione modulo" optionLabel="name" ></p-dropdown>
+                            <span class="form_profile__invalid" *ngIf="isValidField('route')">
+                                {{ getFieldMessageError('route') }}
+                            </span>
                         </div>
                     </div>
                     <div *ngFor="let module of modulesAccess" class="col-3 md:col-3">

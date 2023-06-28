@@ -11,6 +11,8 @@ import {AccessProfileService} from "../../service/access-profile.service";
 import {Constants} from "../utilities/shared/constants";
 import {ModuleAccess} from "../../model/module-access";
 import {ModuleAccessService} from "../../service/module-access.service";
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
+import { MessageValidators } from 'src/app/validator/message-validators';
 
 @Component({
   selector: 'app-access-profile',
@@ -62,6 +64,7 @@ export class AccessProfileComponent implements OnInit {
         this.loadModules();
 
         this.cols = [
+            { field: 'createdAt', header: 'Fecha de registro', width: '100px' },
             { field: 'name', header: 'Nombre', width: '100px' },
             { field: 'permissions', header: 'Permisos', width: '450px' },
             { field: 'company.name', header: 'Empresa', width: '100px' },
@@ -106,7 +109,7 @@ export class AccessProfileComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            name: ['', [Validators.required]],
+            name: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
             route: [null, [Validators.required]],
             permissions: this.fb.array([], [Validators.required]),
         });
@@ -300,14 +303,14 @@ export class AccessProfileComponent implements OnInit {
             accept: () => {
                 this.profile = {};
                 this.accessProfileService.delete(profile.id).subscribe(() => {
-                    this.showMsg('success', 'Se eliminó correctamente', 'Perfil');
+                    this.showMsg('success', 'Se eliminó correctamente');
                     this.refreshTable();
                 }, error => {
                     const errorMessage =
                         error.error.mensaje !== undefined
                             ? error.error.mensaje
                             : Constants.ERROR_MESSAGE;
-                    this.showMsg('error', errorMessage, 'Perfil');
+                    this.showMsg('error', errorMessage);
 
                 });
             }
@@ -328,23 +331,46 @@ export class AccessProfileComponent implements OnInit {
         return this.isValidateForm;
     }
 
+    isValidField(field: string | number) {
+        return  MessageValidators.show(this.modelForm, field);
+    }
+
+    getFieldMessageError(field: string | number): string | null {
+        return MessageValidators.message(this.modelForm, field);
+    }
+
+    get isInvalidForm(): boolean {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
+        }
+        return this.modelForm.invalid;
+    }
+
+    get isPristineForm(): boolean {
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.')
+        }
+        return this.modelForm.pristine;
+    }
     save() {
         this.submitted = true;
-        if (this.modelForm.valid) {
-            this.formToModel();
-            this.accessProfileService.save(this.profile).subscribe(() => {
-                this.showMsg('success', 'Se guardo correctamente', 'Perfil');
-                this.refreshTable();
-                this.dialog = false;
-            }, error => {
-                const errorMessage =
-                    error.message !== undefined
-                        ? error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage, 'Perfil');
-            });
-            this.profile = {};
-        }
+        if(this.isInvalidForm) return;
+        if(this.isPristineForm) return;
+        this.formToModel();
+        this.accessProfileService.save(this.profile).subscribe(() => {
+            this.showMsg('success', 'Se guardo correctamente');
+            this.refreshTable();
+            this.dialog = false;
+        }, error => {
+            const errorMessage =
+                error.message !== undefined
+                    ? error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+        });
+        this.profile = {};
+        
     }
 
     refreshTable() {
@@ -360,8 +386,8 @@ export class AccessProfileComponent implements OnInit {
         }
     }
 
-    showMsg(type: string, msg: string, title: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
+    showMsg(type: 'info'|'warn'|'error'|'success', msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Perfil', detail: msg });
     }
 
     initialValidateArrayModules(permissions: Permission[]) {
