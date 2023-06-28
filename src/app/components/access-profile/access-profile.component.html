@@ -80,33 +80,30 @@
                     <div class="col-6">
                         <div class="field">
                             <label for="name">Modulo de inicio</label>
-                            <p-dropdown [options]="modulesAccess" formControlName="route" placeholder="Seleccione modulo" optionLabel="name" ></p-dropdown>
+                            <p-dropdown [options]="modulesAccessOptions" formControlName="route" placeholder="Seleccione modulo" optionLabel="name" ></p-dropdown>
                         </div>
                     </div>
-                    <div *ngFor="let module of modulesAccess" class="col-6 md:col-6">
+                    <div *ngFor="let module of modulesAccess" class="col-3 md:col-3">
                         <p-panel >
                             <p-header>
-                                <div >
-                                    <span class="p-panel-title" style="display:inline-block;margin-top:2px">{{module.name}}</span>
-                                    <div pTooltip="Marcar/Desmarcar" style="float: right;">
-                                        <p-inputSwitch (onChange)="changeSelectorModule(module, $event)" name="{{module.id}}"></p-inputSwitch>
+                                <div class="profile-header">
+                                    <div><strong>{{module.name}}</strong></div>
+                                    <div pTooltip="Marcar/Desmarcar">
+                                      <p-inputSwitch (onChange)="changeSelectorModule(module, $event)" name="{{module.id}}"></p-inputSwitch>
                                     </div>
                                 </div>
                             </p-header>
                             <div class="grid">
-                                <div *ngFor="let per of module.permissions" class="p-col-12 md:col-3">
-                                    <label class="label-form" for="nombre">{{per.name}}</label>
+                                <div *ngFor="let per of module.permissions" class="p-col-6 md:col-6">
+                                    <label for="nombre">{{per.name}}</label>
                                     <div>
                                         <p-inputSwitch name="{{per.id}}" formControlName="{{per.id}}" (onChange)="changePermisionSelector(per, $event)" ></p-inputSwitch>
                                     </div>
                                 </div>
                             </div>
-
-
                         </p-panel>
                     </div>
                 </div>
-
             </form>
 
             <ng-template pTemplate="footer">

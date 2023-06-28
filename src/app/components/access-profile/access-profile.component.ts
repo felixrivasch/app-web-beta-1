@@ -11,7 +11,6 @@ import {AccessProfileService} from "../../service/access-profile.service";
 import {Constants} from "../utilities/shared/constants";
 import {ModuleAccess} from "../../model/module-access";
 import {ModuleAccessService} from "../../service/module-access.service";
-import {log} from "util";
 
 @Component({
   selector: 'app-access-profile',
@@ -35,6 +34,7 @@ export class AccessProfileComponent implements OnInit {
     //rolesAccess: Role[] = [];
     permissions: Permission[] = [];
     modulesAccess: ModuleAccess[] =[];
+    modulesAccessOptions: ModuleAccess[] = [];
     modelForm: FormGroup;
     companies: Company[] = [];
     isSuperUser = false;
@@ -136,6 +136,7 @@ export class AccessProfileComponent implements OnInit {
 
     modelToForm(model: AccessProfile): void {
         this.builderForm();
+        this.initialValidateArrayModules(model.permissions);
         const module = this.modulesAccess.filter(p=> p.route === model.route)[0];
         this.modelForm.patchValue({
             name: model.name,
@@ -179,24 +180,22 @@ export class AccessProfileComponent implements OnInit {
                     const control = new FormControl(per, [Validators.required]);
                     (<FormArray>this.modelForm.get('permissions')).push(control);
                 }
-
             });
-
+            this.addModuleOption(m);
         } else {
             m.permissions.forEach( per =>{
                 const control = this.permission.controls.findIndex(it => it.value.id == per.id);
                 this.permission.removeAt(control);
-
             })
+            this.removeModuleOption(m);
         }
-
-
     }
 
     changePermisionSelector(m: Permission, e: any){
         if (e.checked) {
             const control = new FormControl(m, [Validators.required]);
             (<FormArray>this.modelForm.get('permissions')).push(control);
+            this.addModuleOptionByPermission(m);
         } else {
             (<FormArray>this.modelForm.get('permissions')).controls
                 .forEach((control, index)=> {
@@ -205,6 +204,30 @@ export class AccessProfileComponent implements OnInit {
                         control.removeAt(index);
                     }
                 })
+            this.removeModuleOptionByPermission(m);
+        }
+    }
+
+    addModuleOption(module: ModuleAccess) {
+        if (!this.modulesAccessOptions.includes(module)) {
+            this.modulesAccessOptions.push(module);
+        }
+    }
+    removeModuleOption(module: ModuleAccess) {
+        this.modulesAccessOptions = this.modulesAccessOptions
+                                        .filter(modul => modul.route != module.route);
+    }
+
+    addModuleOptionByPermission(permision: Permission) {
+        const moduleOption = this.modulesAccess.find(module => module.route == permision.route);
+        if (permision.route && !this.modulesAccessOptions.includes(moduleOption)) {
+            this.modulesAccessOptions.push(moduleOption);
+        }
+    }
+    removeModuleOptionByPermission(permision: Permission) {
+        if (permision.route) {
+            this.modulesAccessOptions = this.modulesAccessOptions
+                                            .filter(module => module.route != permision.route);
         }
     }
 
@@ -306,7 +329,6 @@ export class AccessProfileComponent implements OnInit {
     }
 
     save() {
-
         this.submitted = true;
         if (this.modelForm.valid) {
             this.formToModel();
@@ -341,5 +363,18 @@ export class AccessProfileComponent implements OnInit {
     showMsg(type: string, msg: string, title: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
     }
+
+    initialValidateArrayModules(permissions: Permission[]) {
+        this.modulesAccessOptions = [];
+        let routesOptions = this.modulesAccessOptions.map(moduleAccess => moduleAccess.route);
+
+        permissions.forEach(permission => {
+            if (!routesOptions.includes(permission.route) && permission.route) {
+                const moduleOption = this.modulesAccess.filter(moduleAccess => moduleAccess.route == permission.route);
+              this.modulesAccessOptions = this.modulesAccessOptions.concat(moduleOption);
+            }
+        });
+    }
+
 
 }
