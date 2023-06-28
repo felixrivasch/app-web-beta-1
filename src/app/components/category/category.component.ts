@@ -1,0 +1,183 @@
+import { Component, OnInit } from '@angular/core';
+import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {Category} from "../../model/category";
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {CategoryService} from "../../service/category.service";
+import {Constants} from "../utilities/shared/constants";
+import {findIndexById} from "../utilities/shared/function";
+
+@Component({
+  selector: 'app-category',
+  templateUrl: './category.component.html',
+  styleUrls: ['./category.component.scss']
+})
+export class CategoryComponent implements OnInit {
+
+    totalRecords: number;
+    perPage = 20;
+    lazyLoadEvent: LazyLoadEvent;
+    cols: any[];
+    dialog: boolean;
+    submitted: boolean;
+    categories: Category[] = [];
+    category: Category;
+    modelForm: FormGroup;
+
+    constructor(private readonly categoryService: CategoryService, private readonly messageService: MessageService,
+                private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
+
+    ngOnInit(): void {
+        this.cols = [
+            { field: 'createdAt', header: 'Fecha registro', width: '200px' },
+            { field: 'name', header: 'Nombre', width: '200px' },
+            { field: 'code', header: 'Codigo', width: '150px' },
+            { field: 'actions', header: '', width: '100px' }
+        ];
+    }
+
+    builderForm() {
+        this.modelForm = this.fb.group({
+            name: [ '', [Validators.required]],
+            code: [ ''],
+        });
+    }
+
+    formToModel(): void {
+        this.category.name = this.modelForm.value.name;
+        this.category.code = this.modelForm.value.code;
+
+    }
+
+    modelToForm(model: Category): void {
+        this.modelForm.patchValue({
+            name: model.name,
+            code: model.code,
+        });
+
+    }
+
+    get categoryDepartment() {
+        return this.modelForm.get('categoryDepartment');
+    }
+
+    get name() {
+        return this.modelForm.get('name');
+    }
+
+    get code() {
+        return this.modelForm.get('code');
+    }
+
+
+    loadLazy(event: LazyLoadEvent) {
+        const params = [];
+        this.lazyLoadEvent = event;
+        const pageNumber = event.first / this.perPage;
+
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+
+        this.categoryService.findAllPage(params.join('&')).subscribe(data => {
+                this.categories = data['content'];
+                this.totalRecords = data['totalElements'];
+            },
+            error => {
+                this.categories = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
+
+    hideDialog() {
+        this.dialog = false;
+        this.submitted = false;
+    }
+
+
+    open() {
+        this.category = {};
+        this.builderForm();
+        this.dialog = true;
+    }
+
+    edit(category: Category) {
+        this.category = {...category};
+        this.builderForm();
+        this.modelToForm(category);
+        this.dialog = true;
+    }
+
+    save() {
+        if (this.modelForm.valid) {
+            this.formToModel();
+            const categoryId = this.category.id;
+            this.categoryService.save(this.category).subscribe(data => {
+                if (categoryId) {
+                    this.categories[findIndexById(data.id, this.categories)] = data;
+                    this.showMsg('success', 'Registro actualizado');
+                } else {
+                    this.categories.push(data);
+                    this.showMsg('success', 'Registro creado');
+                }
+            }, error => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
+            });
+
+            this.categories = [...this.categories];
+            this.dialog = false;
+            this.category = {};
+        }
+
+    }
+
+    delete(category: Category) {
+        this.confirmationService.confirm({
+            message: 'Esta seguro de eliminar la categoria '.concat(category.name).concat(' ?'),
+            header: 'Confirmar',
+            icon: 'pi pi-exclamation-triangle',
+            key: 'deleteCategory',
+            accept: () => {
+                this.category = {};
+                this.categoryService.delete(category.id).subscribe(data => {
+                    this.categories = this.categories.filter(val => val.id !== category.id);
+                    this.showMsg('success', 'Se eliminó correctamente');
+                }, error => {
+                    const errorMessage =
+                        error.error.message !== undefined
+                            ? error.error.message
+                            : Constants.ERROR_MESSAGE;
+                    this.showMsg('error', errorMessage);
+
+                });
+            }
+        });
+    }
+
+
+    refreshTable() {
+        if (this.lazyLoadEvent) {
+            this.lazyLoadEvent.first = 0;
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
+    showMsg(type: string, msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Categoria', detail: msg });
+    }
+
+
+}

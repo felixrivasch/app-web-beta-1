@@ -32,8 +32,10 @@ export class AppMenuComponent implements OnInit {
             {
                 label: 'Proceso',
                 items: [
-                    { label: 'Proveedores', icon: 'pi pi-fw pi-building', routerLink: ['/main/supplier'], badge: 'NEW' },
-                    { label: 'Clientes', icon: 'pi pi-fw pi-home', routerLink: ['/main/customer'], badge: 'NEW' }
+                    { label: 'Proveedores', icon: 'pi pi-fw pi-briefcase', routerLink: ['/main/supplier'], badge: 'NEW' },
+                    { label: 'Clientes', icon: 'pi pi-fw pi-id-card', routerLink: ['/main/customer'], badge: 'NEW' },
+                    { label: 'Categoria', icon: 'pi pi-fw pi-box', routerLink: ['/main/category'], badge: 'NEW' },
+                    { label: 'Productos', icon: 'pi pi-fw pi-apple', routerLink: ['/main/product'], badge: 'NEW' }
                 ]
             },
             {

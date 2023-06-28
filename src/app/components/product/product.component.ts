@@ -1,0 +1,492 @@
+import { Component, OnInit } from '@angular/core';
+import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {ConfirmationService, LazyLoadEvent, MessageService, SelectItem} from "primeng/api";
+import {Product} from "../../model/product";
+import {Category} from "../../model/category";
+import {UnitCode} from "../../model/unit-code";
+import {ProductPrice} from "../../model/product-price";
+import {CategoryService} from "../../service/category.service";
+import {UnitCodeService} from "../../service/unit-code.service";
+import {Constants} from "../utilities/shared/constants";
+import {findIndexById} from "../utilities/shared/function";
+import {ProductService} from "../../service/product.service";
+
+export const ValidateProducPrice = (control: AbstractControl) => {
+
+    if (!control.value) {
+        return null;
+    }
+    if (!control.value.salePrice) {
+        return {salePrice: true};
+    }
+    // if (!control.value.wholesaleUnit) {
+    //   return {wholesaleUnit: true};
+    // }
+    return null;
+};
+
+@Component({
+  selector: 'app-product',
+  templateUrl: './product.component.html',
+  styleUrls: ['./product.component.scss']
+})
+export class ProductComponent implements OnInit {
+
+    totalRecords: number;
+    perPage = 20;
+    lazyLoadEvent: LazyLoadEvent;
+    cols: any[];
+    dialog: boolean;
+    submitted: boolean;
+    products: Product[] = [];
+    product: Product;
+    productTypes: SelectItem[];
+    categories: Category[] = [];
+    unitCodes: UnitCode[] = [];
+    productTypeSelected: SelectItem;
+    modelForm: FormGroup;
+    productPrice: ProductPrice = {};
+    constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
+                private readonly confirmationService: ConfirmationService, private readonly  categoryService: CategoryService,
+                private readonly unitCodeService: UnitCodeService, private fb: FormBuilder) { }
+
+    ngOnInit(): void {
+        this.cols = [
+            { field: 'barcode', header: 'Código', width: '200px' },
+            { field: 'name', header: 'Nombre', width: '200px' },
+            { field: 'description', header: 'Descripcion', width: '300px' },
+            { field: 'productType', header: 'Tipo', width: '100px' },
+            { field: 'category', header: 'Categoria', width: '150px' },
+            { field: 'unitPurchase', header: 'Unidad compra', width: '150px' },
+            { field: 'unitSale', header: 'Unidad venta', width: '150px' },
+            { field: 'purchasePrice', header: 'Precio compra', width: '130px' },
+            { field: 'factor', header: 'Factor', width: '100px' },
+            { field: 'isService', header: 'Servicio', width: '100px' },
+            { field: 'accions', header: '', width: '100px' }
+        ];
+
+        this.productTypes = [
+            {label: 'ARTICULO', value: 'ARTICULO'},
+            {label: 'PAQUETE', value: 'PAQUETE'},
+            {label: 'PLATILLO', value: 'PLATILLO'},
+            {label: 'INSUMO', value: 'INSUMO'},
+            {label: 'COMBO', value: 'COMBO'},
+        ];
+
+        this.loadCategories();
+        this.loadUnicodes();
+    }
+
+    loadCategories() {
+        this.categoryService.findAll().subscribe((data: Category[]) => {
+            this.categories = data;
+        }, error => {
+            this.categories = [];
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            console.log(errorMessage);
+        });
+    }
+
+    builderForm() {
+        this.modelForm = this.fb.group({
+            barcode: [null, [Validators.required]],
+            name: [ null, [Validators.required]],
+            description: [ ''],
+            unitPurchase: [ this.unitCodes[0], [Validators.required]],
+            unitSale: [ this.unitCodes[0], [Validators.required]],
+            isService: [false],
+            factor: [1, [Validators.required]],
+            igv: [true],
+            productType: [null, [Validators.required]],
+            category: [null, [Validators.required]],
+            categoryDepartment: [null, [Validators.required]],
+            salesPrice: this.fb.array([], [Validators.required]),
+            purchasePrice: [null, [Validators.required]],
+            averagePurchacePrice: [0, [Validators.required]],
+            net: [true, [Validators.required]],
+            unitPurchasePriceNotIgv: [null, [Validators.required]],
+            unitSalePriceNotIgv: [null, [Validators.required]],
+            averageUnitPurchacePriceNotIgv: [0, [Validators.required]],
+            averageUnitSalePriceNotIgv: [0, [Validators.required]]
+        });
+    }
+
+    formToModel(): void {
+        this.product.barcode = this.modelForm.value.barcode;
+        this.product.name = this.modelForm.value.name;
+        this.product.description = this.modelForm.value.description;
+        this.product.unitPurchase = this.modelForm.value.unitPurchase;
+        this.product.unitSale = this.modelForm.value.unitSale;
+        this.product.isService = this.modelForm.value.isService;
+        this.product.factor = this.modelForm.value.factor;
+        this.product.productType = this.modelForm.value.productType.value;
+        this.product.category = this.modelForm.value.category;
+        this.product.igv = this.modelForm.value.igv;
+        this.product.purchasePrice = this.modelForm.value.purchasePrice;
+        this.product.salesPrice = [];
+        this.modelFormItemsProductPrices.getRawValue().forEach(pv => this.product.salesPrice.push(pv.productPrice));
+
+    }
+
+    modelToForm(model: Product): void {
+        this.modelForm.patchValue({
+            barcode: model.barcode,
+            name: model.name,
+            description: model.description,
+            unitPurchase: model.unitPurchase,
+            unitSale: model.unitSale,
+            isService: model.isService,
+            igv: model.igv,
+            factor: model.factor,
+            productType: {label: model.productType, value: model.productType},
+            category: model.category,
+            purchasePrice: model.purchasePrice
+        });
+
+    }
+
+
+    get barcode() {
+        return this.modelForm.get('barcode');
+    }
+    get name() {
+        return this.modelForm.get('name');
+    }
+    get unitPurchase() {
+        return this.modelForm.get('unitPurchase');
+    }
+    get unitSale() {
+        return this.modelForm.get('unitSale');
+    }
+    get productType() {
+        return this.modelForm.get('productType');
+    }
+    get category() {
+        return this.modelForm.get('category');
+    }
+
+    get igv() {
+        return this.modelForm.get('igv');
+    }
+
+    get purchasePrice() {
+        return this.modelForm.get('purchasePrice');
+    }
+
+    get averagePurchacePrice() {
+        return this.modelForm.get('averagePurchacePrice');
+    }
+
+    get net() {
+        return this.modelForm.get('net');
+    }
+    get unitPurchasePriceNotIgv() {
+        return this.modelForm.get('unitPurchasePriceNotIgv');
+    }
+
+    get unitSalePriceNotIgv() {
+        return this.modelForm.get('unitSalePriceNotIgv');
+    }
+
+    get averageUnitPurchacePriceNotIgv() {
+        return this.modelForm.get('averageUnitPurchacePriceNotIgv');
+    }
+    get averageUnitSalePriceNotIgv() {
+        return this.modelForm.get('averageUnitSalePriceNotIgv');
+    }
+
+    get modelFormItemsProductPrices(): FormArray {
+        return this.modelForm.get('salesPrice') as FormArray;
+    }
+
+    get equalUnits() {
+        if (this.modelForm.getRawValue().unitPurchase && this.modelForm.getRawValue().unitSale) {
+            return this.modelForm.getRawValue().unitPurchase.code === this.modelForm.getRawValue().unitSale.code;
+        } else {
+            return this.modelForm.getRawValue().unitPurchase === this.modelForm.getRawValue().unitSale;
+        }
+
+    }
+
+    get precioCompraPorPieza() {
+        const {factor, purchasePrice} = this.modelForm.getRawValue();
+        if (factor && purchasePrice) {
+            return Number(purchasePrice) / Number(factor);
+        } else {
+            return 0;
+        }
+    }
+
+
+    get precioCompraPorPiezaNeto() {
+        const {factor, unitPurchasePriceNotIgv} = this.modelForm.getRawValue();
+        if (factor && unitPurchasePriceNotIgv) {
+            return Number(unitPurchasePriceNotIgv) / Number(factor);
+        } else {
+            return 0;
+        }
+    }
+
+    changeUnitCode() {
+        if (this.equalUnits) {
+            this.modelForm.patchValue({
+                factor: 1
+            });
+        }
+    }
+
+    getUnitLabelPurchase() {
+        const unitPurshase = this.modelForm.getRawValue().unitPurchase;
+
+        if (unitPurshase) {
+            const unit = this.unitCodes.find(u => u.code === this.modelForm.getRawValue().unitPurchase.code);
+            if (this.modelForm.getRawValue().unitPurchase && unit) {
+                return unit.code;
+            }
+        }
+        return null;
+
+    }
+
+
+
+    getUnitLabelSale() {
+        const unitSale = this.modelForm.getRawValue().unitSale;
+        if (unitSale) {
+            const unit = this.unitCodes.find(u => u.code === this.modelForm.getRawValue().unitSale.code);
+            if (this.modelForm.getRawValue().unitSale && unit) {
+                return unit.code;
+            }
+        }
+        return null;
+
+    }
+
+    calculatePriceNotIgv() {
+        const {igv, factor} = this.modelForm.getRawValue();
+        const price =  this.modelForm.getRawValue().purchasePrice;
+        const unitPurchasePriceNotIgv = price / 1.18;
+        if (igv) {
+            const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
+            const averagePurchacePrice = price / factor;
+            this.modelForm.patchValue({
+                unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
+                unitSalePriceNotIgv: unitSalePriceNotIgv,
+                averagePurchacePrice: averagePurchacePrice
+            });
+        } else {
+            this.modelForm.patchValue({
+                unitPurchasePriceNotIgv: price,
+                unitSalePriceNotIgv: price / factor,
+                averagePurchacePrice: price / factor
+            });
+        }
+
+
+    }
+
+
+    addProductPrice(productPrice?:any) {
+        this.productPrice = {};
+        const itemsFa = this.modelForm.get('salesPrice') as FormArray;
+        if (productPrice) {
+            itemsFa.push(this.createItemFormProductPrice(productPrice));
+        } else {
+            itemsFa.push(this.createItemFormProductPrice(this.productPrice));
+        }
+    }
+
+    createItemFormProductPrice(productPrice?:any): FormGroup {
+        return this.fb.group({
+            productPrice: [productPrice, [Validators.required, ValidateProducPrice]]
+        });
+    }
+
+
+    deleteProductPrice(i:number) {
+        const itemsFa = this.modelForm.get('salesPrice') as FormArray;
+        this.confirmationService.confirm({
+            key: 'pv',
+            icon: 'pi pi-info-circle',
+            message: `Está seguro de eliminar el precio ${(i + 1)}?`,
+            accept: () => {
+                itemsFa.removeAt(i);
+            },
+            acceptLabel: 'Si',
+            rejectLabel: 'No'
+        });
+    }
+
+
+    loadUnicodes() {
+        this.unitCodeService.findAll().subscribe((data: UnitCode[]) => {
+            this.unitCodes = data;
+        }, error => {
+            this.unitCodes = [];
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            console.log(errorMessage);
+        });
+    }
+
+    loadLazy(event: LazyLoadEvent) {
+        const params = [];
+        this.lazyLoadEvent = event;
+        const pageNumber = event.first / this.perPage;
+
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+
+        this.productService.findAllPage(params.join('&')).subscribe(data => {
+            this.products = data['content'];
+            this.totalRecords = data['totalElements'];
+        }, error => {
+            this.products = [];
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            console.log(errorMessage);
+        });
+    }
+
+    delete(product: Product) {
+        this.confirmationService.confirm({
+            message: 'Esta seguro de eliminar el producto '.concat(product.name).concat(' ?'),
+            header: 'Confirmar',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.product = {};
+                this.productService.delete(product.id).subscribe(data => {
+                    this.products = this.products.filter(val => val.id !== product.id);
+                    this.showMsg('success', 'Se eliminó correctamente');
+                }, error => {
+                    const errorMessage =
+                        error.error.message !== undefined
+                            ? error.error.message
+                            : Constants.ERROR_MESSAGE;
+                    this.showMsg('error', errorMessage);
+
+                });
+            }
+        });
+    }
+
+    hideDialog() {
+        this.clearProductPrice();
+        this.dialog = false;
+        this.submitted = false;
+    }
+
+
+    clearProductPrice() {
+        const itemsFa = this.modelForm.get('salesPrice') as FormArray;
+        itemsFa.clear();
+    }
+
+    generateCode() {
+        this.productService.generateCode().subscribe(data => {
+            this.modelForm.patchValue({
+                barcode: data
+            });
+
+        }, error => {
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+
+        });
+    }
+
+    getDepartment() {
+        this.modelForm.patchValue({
+            categoryDepartment: this.category.value.categoryDepartment.name
+        });
+    }
+
+
+    open() {
+        this.product = {};
+        this.builderForm();
+        this.dialog = true;
+        this.productTypeSelected = undefined;
+    }
+
+    edit(product: Product) {
+        this.product = {...product};
+        this.builderForm();
+        this.modelToForm(product);
+        this.calculatePriceNotIgv();
+        this.product.salesPrice.forEach(pv => {
+            this.addProductPrice(pv);
+        });
+        this.dialog = true;
+    }
+
+
+
+    save() {
+        console.log(this.modelForm);
+        if (this.modelForm.valid) {
+            this.formToModel();
+            const productId = this.product.id;
+            console.log(this.product);
+            this.productService.save(this.product).subscribe((data: Product) => {
+                if (productId) {
+                    this.products[findIndexById(data.id, this.products)] = data;
+                    this.showMsg('success', 'Registro actualizado');
+                } else {
+                    this.products.push(data);
+                    this.showMsg('success', 'Registro creado');
+                }
+
+            }, error => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
+            });
+
+            this.products = [...this.products];
+            this.dialog = false;
+            this.product = {};
+        } else {
+            this.messageService.add({ key: 'validform', severity: 'warn', summary: 'Producto', detail: 'Complete todos los campos obligatorios' });
+        }
+
+    }
+
+
+    refreshTable() {
+        if (this.lazyLoadEvent) {
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
+    search() {
+        if (this.lazyLoadEvent) {
+            this.lazyLoadEvent.first = 0;
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
+    showMsg(type: string, msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Producto', detail: msg });
+    }
+
+}

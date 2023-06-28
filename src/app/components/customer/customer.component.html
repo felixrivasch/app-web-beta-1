@@ -37,49 +37,49 @@
                         </th>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="body" let-supplier>
+                <ng-template pTemplate="body" let-customer>
                     <tr>
                         <td>
-                            {{supplier.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
+                            {{customer.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
                         </td>
                         <td>
-                            {{supplier.name}}
+                            {{customer.name}}
                         </td>
                         <td>
-                            {{supplier.fatherLastName}}
+                            {{customer.fatherLastName}}
                         </td>
                         <td>
-                            {{supplier.motherLastName}}
+                            {{customer.motherLastName}}
                         </td>
                         <td>
-                            {{supplier.documentType.name}}
+                            {{customer.documentType.name}}
                         </td>
                         <td>
-                            {{supplier.documentNumber}}
+                            {{customer.documentNumber}}
                         </td>
                         <td>
-                            {{supplier.address}}
+                            {{customer.address}}
                         </td>
                         <td>
-                            {{supplier.cellphone}}
+                            {{customer.cellphone}}
                         </td>
                         <td>
-                            {{supplier.email}}
+                            {{customer.email}}
                         </td>
                         <td style="text-align:center">
-                            <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2" (click)="edit(supplier)" pTooltip="editar"></button>
-                            <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(supplier)" pTooltip="eliminar"></button>
+                            <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2" (click)="edit(customer)" pTooltip="editar"></button>
+                            <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(customer)" pTooltip="eliminar"></button>
                         </td>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="emptymessage">
                     <tr>
-                        <td colspan="10">No se encontraron proveedores.</td>
+                        <td colspan="10">No se encontraron clientes.</td>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="loadingbody">
                     <tr>
-                        <td colspan="10">Cargando proveedores. Por favor esperar.</td>
+                        <td colspan="10">Cargando clientes. Por favor esperar.</td>
                     </tr>
                 </ng-template>
             </p-table>
@@ -191,7 +191,7 @@
             </ng-template>
         </p-dialog>
 
-        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteCustomer">
         </p-confirmDialog>
 
     </div>

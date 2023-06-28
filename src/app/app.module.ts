@@ -29,6 +29,8 @@ import {AccessProfileService} from "./service/access-profile.service";
 import {ModuleAccessService} from "./service/module-access.service";
 import {DocumentTypeService} from "./service/document-type.service";
 import {SupplierService} from "./service/supplier.service";
+import {CategoryService} from "./service/category.service";
+import {UnitCodeService} from "./service/unit-code.service";
 
 @NgModule({
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -50,7 +52,8 @@ import {SupplierService} from "./service/supplier.service";
         CountryService, CustomerService, EventService, IconService, NodeService,
         PhotoService, ProductService,UserService, AuthService, LocalStorageService,
         LoaderRequestService, MessageService, ProfileService, ConfirmationService, CompanyService,CommercialItemService,
-        SucursalService, UbigeeService, AccessProfileService, ModuleAccessService, DocumentTypeService, SupplierService
+        SucursalService, UbigeeService, AccessProfileService, ModuleAccessService, DocumentTypeService, SupplierService,
+        CategoryService, UnitCodeService
     ],
     bootstrap: [AppComponent]
 })

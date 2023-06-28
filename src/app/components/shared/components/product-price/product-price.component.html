@@ -1,0 +1,25 @@
+<div class="pricing-block" >
+    <div class="pricing-div">
+        <p class="left">Precio {{index +1}}</p>
+    </div>
+    <div class="pricing-div">
+        <input (blur)="onTouched($event)"  (input)="calculePrice('U')" [(ngModel)]="productPrice.utility" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+    </div>
+    <div class="pricing-div">
+        <p class="right" >{{productPrice.netSalePrice | number:'1.2-5'}}</p>
+    </div>
+    <div class="pricing-div">
+        <input (blur)="onTouched($event)" (input)="calculePrice('P')"  [(ngModel)]="productPrice.salePrice" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+    </div>
+    <div class="pricing-div">
+        <input (blur)="onTouched($event)"   [(ngModel)]="productPrice.wholesaleUnit" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+    </div>
+
+    <div class="pricing-div">
+        <div class="action">
+            <button (click)="delete()" [disabled]="false" pButton class="p-button-danger" icon="pi pi-trash"></button>
+        </div>
+    </div>
+</div>
+
+

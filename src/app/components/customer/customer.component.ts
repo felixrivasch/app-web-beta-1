@@ -220,6 +220,7 @@ export class CustomerComponent implements OnInit {
             message: 'Esta seguro de eliminar a '.concat(model.name + ' ' + model.fatherLastName).concat(' ?'),
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
+            key: 'deleteCustomer',
             accept: () => {
                 this.customers = this.customers.filter(val => val.id !== model.id);
                 this.customer = {};

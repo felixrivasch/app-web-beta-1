@@ -32,6 +32,8 @@ import {LoginComponent} from "./components/auth/login/login.component";
                     { path: 'user', loadChildren: () => import('./components/user/user.module').then(m => m.UserModule) },
                     { path: 'supplier', loadChildren: () => import('./components/supplier/supplier.module').then(m => m.SupplierModule) },
                     { path: 'customer', loadChildren: () => import('./components/customer/customer.module').then(m => m.CustomerModule) },
+                    { path: 'category', loadChildren: () => import('./components/category/category.module').then(m => m.CategoryModule) },
+                    { path: 'product', loadChildren: () => import('./components/product/product.module').then(m => m.ProductModule) },
                 ],
             },
             { path: 'auth', loadChildren: () => import('./components/auth/auth.module').then(m => m.AuthModule) },
