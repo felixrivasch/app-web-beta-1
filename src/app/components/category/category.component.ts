@@ -5,6 +5,8 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {CategoryService} from "../../service/category.service";
 import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
+import { MessageValidators } from 'src/app/validator/message-validators';
 
 @Component({
   selector: 'app-category',
@@ -14,7 +16,7 @@ import {findIndexById} from "../utilities/shared/function";
 export class CategoryComponent implements OnInit {
 
     totalRecords: number;
-    perPage = 20;
+    perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     dialog: boolean;
@@ -37,8 +39,8 @@ export class CategoryComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            name: [ '', [Validators.required]],
-            code: [ ''],
+            name: [ '', [Validators.required, CustomValidators.whiteSpaces]],
+            code: [ '', [CustomValidators.whiteSpaces]],
         });
     }
 
@@ -103,6 +105,13 @@ export class CategoryComponent implements OnInit {
         this.submitted = false;
     }
 
+    isValidField(field: string | number) {
+        return  MessageValidators.show(this.modelForm, field);
+    }
+
+    getFieldMessageError(field: string | number): string | null {
+        return MessageValidators.message(this.modelForm, field);
+    }
 
     open() {
         this.category = {};
@@ -117,36 +126,50 @@ export class CategoryComponent implements OnInit {
         this.dialog = true;
     }
 
-    save() {
-        if (this.modelForm.valid) {
-            this.formToModel();
-            const categoryId = this.category.id;
-            this.categoryService.save(this.category).subscribe(data => {
-                if (categoryId) {
-                    this.categories[findIndexById(data.id, this.categories)] = data;
-                    this.showMsg('success', 'Registro actualizado');
-                } else {
-                    this.categories.push(data);
-                    this.showMsg('success', 'Registro creado');
-                }
-            }, error => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            });
-
-            this.categories = [...this.categories];
-            this.dialog = false;
-            this.category = {};
+    get isInvalidForm(): boolean {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
         }
+        return this.modelForm.invalid;
+    }
 
+    get isPristineForm(): boolean {
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.')
+        }
+        return this.modelForm.pristine;
+    }
+
+    save() {
+        if (this.isInvalidForm) return;
+        if (this.isPristineForm) return;
+        this.formToModel();
+        const categoryId = this.category.id;
+        this.categoryService.save(this.category).subscribe(data => {
+            if (categoryId) {
+                this.categories[findIndexById(data.id, this.categories)] = data;
+                this.showMsg('success', 'Registro actualizado');
+            } else {
+                this.categories.push(data);
+                this.showMsg('success', 'Registro creado');
+            }
+            this.dialog = false;
+        }, error => {
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+        });
+
+        this.categories = [...this.categories];
+        this.category = {};
     }
 
     delete(category: Category) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar la categoria '.concat(category.name).concat(' ?'),
+            message: 'Esta seguro de eliminar la categoría '.concat(category.name).concat(' ?'),
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'deleteCategory',

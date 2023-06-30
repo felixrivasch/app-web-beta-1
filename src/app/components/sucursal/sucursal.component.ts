@@ -20,7 +20,7 @@ import { CompanyService } from 'src/app/service/company.service';
 export class SucursalComponent implements OnInit {
 
     totalRecords: number;
-    perPage = 20;
+    perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     dialog: boolean;

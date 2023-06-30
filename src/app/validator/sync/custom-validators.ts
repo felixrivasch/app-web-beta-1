@@ -138,11 +138,11 @@ export class CustomValidators {
         }
 
         if (!documentType.value) {
-            documentNumber.setErrors(null);
+            // documentNumber.setErrors(null);
             return null;
         }
         if (!documentNumber.value) {
-            documentNumber.setErrors(null);
+            // documentNumber.setErrors(null);
             return null;
         }
         if (documentNumber.value.length != documentType.value.amountDigit) {

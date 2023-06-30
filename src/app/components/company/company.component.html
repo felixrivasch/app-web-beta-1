@@ -17,7 +17,8 @@
             </p-toolbar>
             <p-table #dt1 [columns]="cols" [value]="companies" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                      [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
-                     [totalRecords]="totalRecords" >
+                     [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
+                     [showCurrentPageReport]="true">
                 <ng-template pTemplate="colgroup" let-columns>
                     <colgroup>
                         <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">

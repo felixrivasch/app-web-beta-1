@@ -17,7 +17,8 @@
             </p-toolbar>
             <p-table #dt1 [value]="listProfile" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                      [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
-                     [totalRecords]="totalRecords" >
+                     [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
+                     [showCurrentPageReport]="true">
 
                 <ng-template pTemplate="header">
                     <tr>
@@ -83,7 +84,8 @@
                     <div class="col-6">
                         <div class="field">
                             <label for="name">Modulo de inicio</label>
-                            <p-dropdown [options]="modulesAccessOptions" formControlName="route" placeholder="Seleccione modulo" optionLabel="name" ></p-dropdown>
+                            <p-dropdown [options]="modulesAccessOptions" formControlName="route" placeholder="Seleccione modulo" optionLabel="name"
+                                        emptyMessage="Seleccione al menos un permiso de tipo ver"></p-dropdown>
                             <span class="form_profile__invalid" *ngIf="isValidField('route')">
                                 {{ getFieldMessageError('route') }}
                             </span>

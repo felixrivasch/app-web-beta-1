@@ -20,7 +20,7 @@ import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 export class SupplierComponent implements OnInit {
 
     totalRecords: number;
-    perPage = 20;
+    perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     dialog: boolean;
@@ -35,7 +35,9 @@ export class SupplierComponent implements OnInit {
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly supplierService: SupplierService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
-                private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) { }
+                private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) {
+                    this.buildColsTable();
+                }
 
   ngOnInit(): void {
         this.loadDocumentType();
@@ -47,13 +49,31 @@ export class SupplierComponent implements OnInit {
         });
     }
 
+    buildColsTable() {
+        this.cols = [
+            { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
+            { field: 'documentType', header: 'Tipo de Documento', width: '7rem', minWidth: '10rem' },
+            { field: 'documentNumber', header: 'Documento', width: '11rem', minWidth: '10rem' },
+            { field: 'businessName', header: 'Razón Social', width: '17rem', minWidth: '15rem' },
+            { field: 'ubigee', header: 'Ciudad / Distrito', width: '28rem', minWidth: '13rem' },
+            { field: 'address', header: 'Dirección', width: '6rem', minWidth: '14rem' },
+            { field: 'cellphone', header: 'Celular', width: '6rem', minWidth: '8rem' },
+            { field: 'email', header: 'Email', width: '6rem', minWidth: '15rem' },
+            { field: 'name', header: 'Nombres', width: '10rem', minWidth: '12rem' },
+            { field: 'fatherLastName', header: 'Apellido Paterno', width: '12rem', minWidth: '12rem' },
+            { field: 'motherLastName', header: 'Apellido Materno', width: '12rem', minWidth: '12rem' },
+            { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
+        ];
+    }
+
     builderForm() {
         this.modelForm = this.fb.group({
-            name: ['', [Validators.required,CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            fatherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            motherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            name: ['', [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            fatherLastName: [ '', [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            motherLastName: [ '', [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
             documentNumber: [ '', [Validators.required, CustomValidators.number]],
             documentType: [ null, [Validators.required]],
+            businessName: ['', [CustomValidators.whiteSpaces]],
             email: ['', [Validators.required, Validators.email, CustomValidators.email, Validators.maxLength(150)]],
             cellphone: [ null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
             address: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
@@ -67,6 +87,7 @@ export class SupplierComponent implements OnInit {
 
     formToModel(): void {
         this.supplier.name = this.modelForm.value.name;
+        this.supplier.businessName = this.modelForm.value.businessName;
         this.supplier.fatherLastName = this.modelForm.value.fatherLastName;
         this.supplier.motherLastName = this.modelForm.value.motherLastName;
         this.supplier.documentNumber = this.modelForm.value.documentNumber;
@@ -80,6 +101,7 @@ export class SupplierComponent implements OnInit {
     modelToForm(model: Supplier): void {
         this.modelForm.patchValue({
             name: model.name,
+            businessName: model.businessName,
             fatherLastName: model.fatherLastName,
             motherLastName: model.motherLastName,
             documentNumber: model.documentNumber,
@@ -203,7 +225,7 @@ export class SupplierComponent implements OnInit {
                     this.suppliers.push(data);
                     this.showMsg('success', 'Registro creado', 'Proveedor');
                 }
-
+                this.dialog = false;
             }, error => {
                 const errorMessage =
                     error.error.message !== undefined
@@ -212,9 +234,7 @@ export class SupplierComponent implements OnInit {
                 this.showMsg('error', errorMessage, 'Proveedor');
                 console.log(errorMessage);
             });
-
             this.suppliers = [...this.suppliers];
-            this.dialog = false;
             this.supplier = {};
         }
     }

@@ -26,7 +26,7 @@ import { UserRegister } from 'src/app/model/user-register';
 export class CompanyComponent implements OnInit {
 
     totalRecords: number | undefined;
-    perPage = 20;
+    perPage = 10;
     lazyLoadEvent: LazyLoadEvent | undefined;
     cols: any[] = [];
     dialog: boolean = false;

@@ -52,9 +52,13 @@ export class UserRegisterComponent implements OnInit {
         email: ['', [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
         cellphone: [null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
         documentType: [null, [Validators.required]],
-        documentNumber: ['', [Validators.required, CustomValidators.number, CustomValidators.dni]],
+        documentNumber: [null, [Validators.required, CustomValidators.number, CustomValidators.dni]],
         active: [false, [Validators.required]],
         sucursals: [[], [Validators.required]],
+    }, {
+        validators: [
+            CustomValidators.documentNumber,
+        ]
     });
   }
 

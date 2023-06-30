@@ -56,7 +56,7 @@ export class ProductComponent implements OnInit {
             { field: 'name', header: 'Nombre', width: '200px' },
             { field: 'description', header: 'Descripcion', width: '300px' },
             { field: 'productType', header: 'Tipo', width: '100px' },
-            { field: 'category', header: 'Categoria', width: '150px' },
+            { field: 'category', header: 'Categoría', width: '150px' },
             { field: 'unitPurchase', header: 'Unidad compra', width: '150px' },
             { field: 'unitSale', header: 'Unidad venta', width: '150px' },
             { field: 'purchasePrice', header: 'Precio compra', width: '130px' },

@@ -22,7 +22,7 @@ import { MessageValidators } from 'src/app/validator/message-validators';
 export class AccessProfileComponent implements OnInit {
 
     totalRecords: number;
-    perPage = 20;
+    perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     listProfile: AccessProfile[] = [];
@@ -356,7 +356,7 @@ export class AccessProfileComponent implements OnInit {
     save() {
         this.submitted = true;
         if(this.isInvalidForm) return;
-        if(this.isPristineForm) return;
+        // if(this.isPristineForm) return;
         this.formToModel();
         this.accessProfileService.save(this.profile).subscribe(() => {
             this.showMsg('success', 'Se guardo correctamente');

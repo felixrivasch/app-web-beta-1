@@ -20,7 +20,7 @@ import {Customer} from "../../model/customer";
 export class CustomerComponent implements OnInit {
 
     totalRecords: number;
-    perPage = 20;
+    perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     dialog: boolean;
@@ -199,7 +199,7 @@ export class CustomerComponent implements OnInit {
                     this.customers.push(data);
                     this.showMsg('success', 'Registro creado', 'Cliente');
                 }
-
+                this.dialog = false;
             }, error => {
                 const errorMessage =
                     error.error.message !== undefined
@@ -210,7 +210,6 @@ export class CustomerComponent implements OnInit {
             });
 
             this.customers = [...this.customers];
-            this.dialog = false;
             this.customer = {};
         }
     }
