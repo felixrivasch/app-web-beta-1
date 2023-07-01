@@ -1,5 +1,12 @@
 .sales-price {
-    display: flex;
-    justify-content: space-around;
-
+    display: grid;
+    grid-template-rows: 1fr;
+    // justify-content: space-around;
+}
+.code-generate {
+    color: #0000FF;
+    cursor: pointer;
+}
+.form_product__invalid {
+    color: rgb(255, 3, 3);
 }

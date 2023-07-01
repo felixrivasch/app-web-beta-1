@@ -16,7 +16,7 @@ import {ProductPrice} from "../../../../model/product-price";
   ]
 })
 export class ProductPriceComponent implements OnInit, ControlValueAccessor {
-  productPrice: ProductPrice = {};
+  productPrice: ProductPrice = {wholesaleUnit: 1};
   _precioCompraPorPieza: number;
   _igv: boolean;
 

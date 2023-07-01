@@ -84,6 +84,17 @@ export class CustomValidators {
         return null;
     }
 
+    static alphaNumeric(control: AbstractControl): ValidationErrors | null {
+        const code = control.value;
+        const regExp: RegExp = /^[0-9a-zA-Z]+$/;
+        if (code && !regExp.test(code)) {
+            return {
+                invalidAlphaNumeric: true
+            }
+        }
+        return null;
+    }
+
     // static documentNumber(documentType: string, documentNumber: string): ValidatorFn {
     //     return (formGroup: AbstractControl): ValidationErrors | null => {
     //         console.log('formGroup: ', formGroup);

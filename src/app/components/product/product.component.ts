@@ -11,6 +11,7 @@ import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
 import {ProductService} from "../../service/product.service";
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
+import { MessageValidators } from 'src/app/validator/message-validators';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -93,9 +94,10 @@ export class ProductComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            barcode: [null, [Validators.required, CustomValidators.whiteSpaces]],
-            name: [ null, [Validators.required, Validators.maxLength(255)]],
-            description: ['', [CustomValidators.whiteSpaces]],
+            code: [null, [Validators.required, CustomValidators.whiteSpaces, CustomValidators.alphaNumeric]],
+            barcode: [null, [CustomValidators.whiteSpaces]],
+            name: [ null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(255)]],
+            description: ['', [Validators.required, CustomValidators.whiteSpaces]],
             productType: [null, [Validators.required]],
             category: [null, [Validators.required]],
             unitPurchase: [ this.unitCodes[0], [Validators.required]],
@@ -115,6 +117,7 @@ export class ProductComponent implements OnInit {
     }
 
     formToModel(): void {
+        this.product.code = this.modelForm.value.code;
         this.product.barcode = this.modelForm.value.barcode;
         this.product.name = this.modelForm.value.name;
         this.product.description = this.modelForm.value.description;
@@ -133,6 +136,7 @@ export class ProductComponent implements OnInit {
 
     modelToForm(model: Product): void {
         this.modelForm.patchValue({
+            code: model.code,
             barcode: model.barcode,
             name: model.name,
             description: model.description,
@@ -320,6 +324,15 @@ export class ProductComponent implements OnInit {
         });
     }
 
+    isValidFieldInArray(formArray: FormArray, index: number) {
+        console.log('formArray.controls[index]: ', formArray.controls[index]);
+        
+        if (index >= 1) {
+            return null;
+        }
+        return formArray.controls[index].errors &&
+                formArray.controls[index].touched
+    }
 
     loadUnicodes() {
         this.unitCodeService.findAll().subscribe((data: UnitCode[]) => {
@@ -399,7 +412,7 @@ export class ProductComponent implements OnInit {
     generateCode() {
         this.productService.generateCode().subscribe(data => {
             this.modelForm.patchValue({
-                barcode: data
+                code: data
             });
 
         }, error => {
@@ -418,11 +431,20 @@ export class ProductComponent implements OnInit {
         });
     }
 
+    isValidField(field: string | number) {
+        return  MessageValidators.show(this.modelForm, field);
+    }
+
+    getFieldMessageError(field: string | number): string | null {
+        return MessageValidators.message(this.modelForm, field);
+    }
 
     open() {
         this.product = {};
         this.builderForm();
+        this.addProductPrice();
         this.dialog = true;
+        this.productPrice.wholesaleUnit = 1
         this.productTypeSelected = undefined;
     }
 
@@ -437,39 +459,48 @@ export class ProductComponent implements OnInit {
         this.dialog = true;
     }
 
+    get isInvalidForm(): boolean {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
+        }
+        return this.modelForm.invalid;
+    }
 
+    get isPristineForm(): boolean {
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.')
+        }
+        return this.modelForm.pristine;
+    }
 
     save() {
         console.log(this.modelForm);
-        if (this.modelForm.valid) {
-            this.formToModel();
-            const productId = this.product.id;
-            console.log(this.product);
-            this.productService.save(this.product).subscribe((data: Product) => {
-                if (productId) {
-                    this.products[findIndexById(data.id, this.products)] = data;
-                    this.showMsg('success', 'Registro actualizado');
-                } else {
-                    this.products.push(data);
-                    this.showMsg('success', 'Registro creado');
-                }
-
-            }, error => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            });
-
-            this.products = [...this.products];
+        if(this.isInvalidForm) return;
+        if(this.isPristineForm) return;
+        this.formToModel();
+        const productId = this.product.id;
+        console.log(this.product);
+        this.productService.save(this.product).subscribe((data: Product) => {
+            if (productId) {
+                this.products[findIndexById(data.id, this.products)] = data;
+                this.showMsg('success', 'Registro actualizado');
+            } else {
+                this.products.push(data);
+                this.showMsg('success', 'Registro creado');
+            }
             this.dialog = false;
-            this.product = {};
-        } else {
-            this.messageService.add({ key: 'validform', severity: 'warn', summary: 'Producto', detail: 'Complete todos los campos obligatorios' });
-        }
+        }, error => {
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+        });
 
-    }
+        this.products = [...this.products];
+        this.product = {};
+}
 
 
     refreshTable() {

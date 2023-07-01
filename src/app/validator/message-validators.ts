@@ -44,6 +44,8 @@ export class MessageValidators {
                     return `*El DNI debe tener 8 dígitos`;
                 case 'documentNumberLength':
                     return `El ${errors['documentNumberLength'].documentType} debería tener ${errors['documentNumberLength'].requiredLength} dígitos`;
+                case 'invalidAlphaNumeric':
+                    return `El campo solo admite caracteres alfanuméricos`;
                 default :
                     return null;
             }
