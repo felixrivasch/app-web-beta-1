@@ -10,6 +10,7 @@ import {UnitCodeService} from "../../service/unit-code.service";
 import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
 import {ProductService} from "../../service/product.service";
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -92,17 +93,16 @@ export class ProductComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            barcode: [null, [Validators.required]],
-            name: [ null, [Validators.required]],
-            description: [ ''],
-            unitPurchase: [ this.unitCodes[0], [Validators.required]],
-            unitSale: [ this.unitCodes[0], [Validators.required]],
-            isService: [false],
-            factor: [1, [Validators.required]],
-            igv: [true],
+            barcode: [null, [Validators.required, CustomValidators.whiteSpaces]],
+            name: [ null, [Validators.required, Validators.maxLength(255)]],
+            description: ['', [CustomValidators.whiteSpaces]],
             productType: [null, [Validators.required]],
             category: [null, [Validators.required]],
-            categoryDepartment: [null, [Validators.required]],
+            unitPurchase: [ this.unitCodes[0], [Validators.required]],
+            unitSale: [ this.unitCodes[0], [Validators.required]],
+            factor: [1, [Validators.required, CustomValidators.number]],
+            isService: [false],
+            igv: [true],
             salesPrice: this.fb.array([], [Validators.required]),
             purchasePrice: [null, [Validators.required]],
             averagePurchacePrice: [0, [Validators.required]],
