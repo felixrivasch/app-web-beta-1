@@ -27,6 +27,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], badge: 'NEW' },
                     { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], badge: 'NEW' },
                     { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], target: '_blank' },
+                    { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], target: '_blank' },
                 ]
             },
             {
@@ -35,7 +36,9 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Proveedores', icon: 'pi pi-fw pi-briefcase', routerLink: ['/main/supplier'], badge: 'NEW' },
                     { label: 'Clientes', icon: 'pi pi-fw pi-id-card', routerLink: ['/main/customer'], badge: 'NEW' },
                     { label: 'Categoría', icon: 'pi pi-fw pi-box', routerLink: ['/main/category'], badge: 'NEW' },
-                    { label: 'Productos', icon: 'pi pi-fw pi-apple', routerLink: ['/main/product'], badge: 'NEW' }
+                    { label: 'Productos', icon: 'pi pi-fw pi-apple', routerLink: ['/main/product'], badge: 'NEW' },
+                    { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], badge: 'NEW' },
+                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], badge: 'NEW' }
                 ]
             },
             {

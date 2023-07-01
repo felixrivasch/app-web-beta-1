@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MessageService, PrimeNGConfig} from "primeng/api";
 import {CompanyService} from "../../service/company.service";
 import {Company} from "../../model/company";
 import {Constants} from "../utilities/shared/constants";
@@ -17,6 +17,7 @@ import { MessageValidators } from 'src/app/validator/message-validators';
 import { AsyncValidators } from 'src/app/validator/async/async-validators';
 import { User } from 'src/app/model/user';
 import { UserRegister } from 'src/app/model/user-register';
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-company',
@@ -50,12 +51,14 @@ export class CompanyComponent implements OnInit {
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
-              private readonly ubiggeService: UbigeeService, private moduleAccessService: ModuleAccessService) { }
+              private readonly ubiggeService: UbigeeService, private moduleAccessService: ModuleAccessService,
+                private readonly translateService: TranslateService, private readonly config: PrimeNGConfig) { }
 
     ngOnInit(): void {
         this.loadCommercialItem();
         this.loadModules();
         this.buildColsTable();
+        this.translate('es');
     }
 
     buildColsTable() {
@@ -322,7 +325,7 @@ export class CompanyComponent implements OnInit {
                     this.showMsg('success', 'Se registró correctamente');
                 }
                 this.dialog = false;
-            }, 
+            },
             error: (error: HttpErrorResponse) => {
                 let errorMessage = error.error.message;
                 if (errorMessage != undefined) {
@@ -494,5 +497,11 @@ export class CompanyComponent implements OnInit {
                 }
             }
         })
+    }
+
+    translate(lang: string) {
+        this.translateService.use(lang);
+        this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
+
     }
 }

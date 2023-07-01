@@ -11,7 +11,7 @@ import {EventService} from './service/event.service';
 import {IconService} from './service/icon.service';
 import {NodeService} from './service/node.service';
 import {PhotoService} from './service/photo.service';
-import {HTTP_INTERCEPTORS} from "@angular/common/http";
+import {HTTP_INTERCEPTORS, HttpClient} from "@angular/common/http";
 import {LoaderInterceptor} from "./config/loader-interceptor";
 import {UserService} from "./service/user.service";
 import {AuthService} from "./service/auth.service";
@@ -31,6 +31,10 @@ import {DocumentTypeService} from "./service/document-type.service";
 import {SupplierService} from "./service/supplier.service";
 import {CategoryService} from "./service/category.service";
 import {UnitCodeService} from "./service/unit-code.service";
+import {VoucherConfigurationService} from "./service/voucher-configuration.service";
+import {TranslateHttpLoader} from "@ngx-translate/http-loader";
+import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
+import {VoucherTypeService} from "./service/voucher-type.service";
 
 @NgModule({
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -40,7 +44,14 @@ import {UnitCodeService} from "./service/unit-code.service";
     imports: [
         AppRoutingModule,
         AppLayoutModule,
-        NgxSpinnerModule
+        NgxSpinnerModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: httpTranslateLoader,
+                deps: [HttpClient]
+            }
+        }),
     ],
     providers: [
         {provide: LocationStrategy, useClass: HashLocationStrategy},
@@ -53,8 +64,11 @@ import {UnitCodeService} from "./service/unit-code.service";
         PhotoService, ProductService,UserService, AuthService, LocalStorageService,
         LoaderRequestService, MessageService, ProfileService, ConfirmationService, CompanyService,CommercialItemService,
         SucursalService, UbigeeService, AccessProfileService, ModuleAccessService, DocumentTypeService, SupplierService,
-        CategoryService, UnitCodeService
+        CategoryService, UnitCodeService, VoucherConfigurationService, VoucherTypeService
     ],
     bootstrap: [AppComponent]
 })
 export class AppModule { }
+export function httpTranslateLoader(http: HttpClient): any {
+    return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
