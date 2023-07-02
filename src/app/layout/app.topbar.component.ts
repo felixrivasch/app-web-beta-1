@@ -1,14 +1,48 @@
-import { Component } from '@angular/core';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { LayoutService } from "./service/app.layout.service";
+import {Sucursal} from "../model/sucursal";
+import {SucursalService} from "../service/sucursal.service";
+import {Constants} from "../components/utilities/shared/constants";
+import {LocalStorageService} from "../service/local-storage.service";
 
 @Component({
     selector: 'app-topbar',
     templateUrl: './app.topbar.component.html'
 })
-export class AppTopBarComponent {
+export class AppTopBarComponent implements OnInit {
 
     items!: MenuItem[];
 
-    constructor(public layoutService: LayoutService) { }
+    sucursals: Sucursal[] = [];
+    sucursal: Sucursal;
+    nameCompany: string;
+    constructor(public layoutService: LayoutService, private readonly sucursalService: SucursalService,
+                private readonly localStorageService: LocalStorageService) {
+
+    }
+
+    ngOnInit(): void {
+        this.nameCompany = JSON.parse(localStorage.getItem('user')).user.nameCompany.toUpperCase();
+        this.loadSucursals();
+    }
+
+
+    loadSucursals(){
+        this.sucursalService.findAllByUser().subscribe(data => {
+            this.sucursals = data;
+        }, (error: any) => {
+            this.sucursals = [];
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            console.log(errorMessage);
+        });
+    }
+
+    changeSucursal(){
+        this.localStorageService.set('sucursal', this.sucursal);
+        this.sucursalService.setSucursal(this.sucursal);
+    }
 }

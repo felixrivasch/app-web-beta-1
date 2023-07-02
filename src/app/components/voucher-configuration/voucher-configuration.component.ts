@@ -10,6 +10,8 @@ import {VoucherConfiguration} from "../../model/voucher-configuration";
 import {VoucherType} from "../../model/voucher-type";
 import {VoucherConfigurationService} from "../../service/voucher-configuration.service";
 import {VoucherTypeService} from "../../service/voucher-type.service";
+import {Sucursal} from "../../model/sucursal";
+import {SucursalService} from "../../service/sucursal.service";
 
 @Component({
   selector: 'app-voucher-configuration',
@@ -28,16 +30,25 @@ export class VoucherConfigurationComponent implements OnInit {
     vouchersType: VoucherType[] = [];
     modelForm: FormGroup;
     filterGlobal: string;
-    document: string;
+    sucursal: Sucursal;
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
-                private readonly voucherConfigurationService: VoucherConfigurationService) {
+                private readonly voucherConfigurationService: VoucherConfigurationService, private readonly sucursalService: SucursalService) {
         this.buildColsTable();
     }
 
     ngOnInit(): void {
+        this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.loadVoucherType();
+        this.changeSucursal();
+    }
+
+    changeSucursal(){
+        this.sucursalService.change.subscribe(data => {
+            this.sucursal = data;
+            this.search();
+        });
     }
 
     loadVoucherType() {
@@ -61,8 +72,7 @@ export class VoucherConfigurationComponent implements OnInit {
         this.modelForm = this.fb.group({
             serialNumber: ['', [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
             voucherCorrelative: [ null, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            voucherType: [ null, [ Validators.required]],
-            sucursal: [ null, [Validators.required]],
+            voucherType: [ null, [ Validators.required]]
         });
     }
 
@@ -70,15 +80,14 @@ export class VoucherConfigurationComponent implements OnInit {
         this.voucher.serialNumber = this.modelForm.value.serialNumber;
         this.voucher.voucherCorrelative = this.modelForm.value.voucherCorrelative;
         this.voucher.voucherType = this.modelForm.value.voucherType;
-        this.voucher.sucursal = this.modelForm.value.sucursal;
+        this.voucher.sucursal = this.sucursal;
     }
 
     modelToForm(model: VoucherConfiguration): void {
         this.modelForm.patchValue({
             serialNumber: model.serialNumber,
             voucherCorrelative: model.voucherCorrelative,
-            voucherType: model.voucherType,
-            sucursal: model.sucursal
+            voucherType: model.voucherType
         });
     }
 
@@ -97,11 +106,9 @@ export class VoucherConfigurationComponent implements OnInit {
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
         }
-        if (this.filterGlobal !== undefined) {
-            params.push(`filterGlobal=${this.filterGlobal}`);
-        }
-        if (this.document !== undefined) {
-            params.push(`documentNumber=${this.document}`);
+
+        if (this.sucursal !== undefined) {
+            params.push(`sucursal_id=${this.sucursal.id}`);
         }
 
 
@@ -181,20 +188,21 @@ export class VoucherConfigurationComponent implements OnInit {
 
     delete(model: VoucherConfiguration) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar a '.concat(model.serialNumber + ' ' + model.voucherCorrelative).concat(' ?'),
+            message: 'Esta seguro de eliminar a '.concat(model.voucherType.name.concat(' ?')),
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
+            key: 'delete',
             accept: () => {
                 this.vouchers = this.vouchers.filter(val => val.id !== model.id);
                 this.voucher = {};
                 this.voucherConfigurationService.delete(model.id).subscribe(data => {
-                    this.showMsg('success', 'Se eliminó correctamente', 'Proveedor');
+                    this.showMsg('success', 'Se eliminó correctamente', 'Comprobante');
                 }, error => {
                     const errorMessage =
                         error.message !== undefined
                             ? error.message
                             : Constants.ERROR_MESSAGE;
-                    this.showMsg('error', errorMessage, 'Proveedor');
+                    this.showMsg('error', errorMessage, 'Comprobante');
 
                 });
 
@@ -213,7 +221,6 @@ export class VoucherConfigurationComponent implements OnInit {
     }
 
     clearFilter() {
-        this.document = undefined;
         this.filterGlobal = undefined;
     }
 

@@ -1,4 +1,5 @@
 import {Autority} from "./authority";
+import {Sucursal} from "./sucursal";
 
 
 export class UserSummary {
@@ -7,4 +8,5 @@ export class UserSummary {
     profile?: string;
     authorities?: Autority[];
     route?: string;
+    sucursals?: Sucursal[]
 }

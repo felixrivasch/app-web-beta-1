@@ -71,122 +71,26 @@
             </p-table>
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '200px'}" header="Comprobante" [modal]="true"
+        <p-dialog [(visible)]="dialog" [style]="{width: '400px', height: '280px'}" header="Comprobante" [modal]="true"
                   class="p-fluid">
 
             <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>
                 <div class="grid">
-                    <div class="col-4">
-                        <div class="field">
-                            <label for="sucursal">Sucursal</label>
-                            <p-dropdown id="sucursal" [options]="vouchersType" optionLabel="name"
-                                        formControlName="sucursal" placeholder="Seleccione tipo documento">
-                            </p-dropdown>
-                        </div>
-                    </div>
-                    <div class="col-4">
+                    <div class="col-6">
                         <div class="field">
                             <label for="voucherType">Tipo comprobante</label>
-                            <p-dropdown id="voucherType" [options]="vouchersType" optionLabel="name"
-                                        formControlName="voucherType" placeholder="Seleccione tipo documento">
+                            <p-dropdown id="voucherType" [options]="vouchersType" optionLabel="name" [autoZIndex]="true" [scrollHeight] = "'100px'"
+                                        formControlName="voucherType" placeholder="Seleccione tipo comprobante">
                             </p-dropdown>
                         </div>
                     </div>
-                    <div class="col-4">
+                    <div class="col-6">
                         <div class="field">
-                            <label for="serialNumber">Número serie</label>
+                            <label for="serialNumber">Número de serie</label>
                             <input type="text" pInputText id="serialNumber" formControlName="serialNumber" required
                                    autofocus />
                         </div>
                     </div>
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="businessName">Razon Social / Nombres</label>-->
-<!--                            <input type="text" pInputText id="businessName" formControlName="businessName" required-->
-<!--                                   autofocus />-->
-<!--                            <span class="form_supplier__invalid" *ngIf="isInvalidField('businessName')">-->
-<!--                                {{ getFieldMessageError('businessName') }}-->
-<!--                            </span>-->
-<!--                        </div>-->
-<!--                    </div>-->
-
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="email">Ciudad / distrito</label>-->
-<!--                            <p-autoComplete field="description" formControlName="ubigee" name="ubigee"-->
-<!--                                            [suggestions]="ubigees" placeholder="Ingrese ubigeo" [minLength]="1"-->
-<!--                                            (completeMethod)="filterCitiesByNombre($event)">-->
-<!--                                <ng-template let-d pTemplate="item">-->
-<!--                                    {{d.description}}-->
-<!--                                </ng-template>-->
-<!--                            </p-autoComplete>-->
-<!--                            <span class="form_supplier__invalid" *ngIf="isInvalidField('ubigee')">-->
-<!--                                {{ getFieldMessageError('ubigee') }}-->
-<!--                            </span>-->
-<!--                        </div>-->
-
-<!--                    </div>-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="address">Dirección</label>-->
-<!--                            <input type="text" pInputText id="address" formControlName="address" />-->
-<!--                            <span class="form_supplier__invalid" *ngIf="isInvalidField('address')">-->
-<!--                                {{ getFieldMessageError('address') }}-->
-<!--                            </span>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="cellphone">Celular</label>-->
-<!--                            <span class="p-input-icon-left">-->
-<!--                                <i class="pi pi-phone"></i>-->
-<!--                                <input type="text" pInputText id="cellphone" formControlName="cellphone" />-->
-<!--                            </span>-->
-<!--                            <span class="form_supplier__invalid" *ngIf="isInvalidField('cellphone')">-->
-<!--                                {{ getFieldMessageError('cellphone') }}-->
-<!--                            </span>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-6">-->
-<!--                        <div class="field">-->
-<!--                            <label for="address">Email</label>-->
-<!--                            <input type="text" pInputText id="email" formControlName="email"-->
-<!--                                   placeholder="example@mail.com" />-->
-<!--                        </div>-->
-<!--                        <span class="form_supplier__invalid" *ngIf="isInvalidField('email')">-->
-<!--                            {{ getFieldMessageError('email') }}-->
-<!--                        </span>-->
-<!--                    </div>-->
-
-<!--                    <div class="col-4">-->
-<!--                        <div class="field">-->
-<!--                            <label for="name">Nombres</label>-->
-<!--                            <input type="text" pInputText id="name" formControlName="name" autofocus />-->
-<!--                            <span class="form_supplier__invalid" *ngIf="isInvalidField('name')">-->
-<!--                                {{ getFieldMessageError('name') }}-->
-<!--                            </span>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-4">-->
-<!--                        <div class="field">-->
-<!--                            <label for="fatherLastName">Apellido paterno</label>-->
-<!--                            <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"-->
-<!--                                   autofocus />-->
-<!--                            <span class="form_supplier__invalid" *ngIf="isInvalidField('fatherLastName')">-->
-<!--                                {{ getFieldMessageError('fatherLastName') }}-->
-<!--                            </span>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="col-4">-->
-<!--                        <div class="field">-->
-<!--                            <label for="motherLastName">Apellido materno</label>-->
-<!--                            <input type="text" pInputText id="motherLastName" formControlName="motherLastName"-->
-<!--                                   autofocus />-->
-<!--                            <span class="form_supplier__invalid" *ngIf="isInvalidField('motherLastName')">-->
-<!--                                {{ getFieldMessageError('motherLastName') }}-->
-<!--                            </span>-->
-<!--                        </div>-->
-<!--                    </div>-->
                 </div>
             </form>
 
@@ -198,7 +102,7 @@
             </ng-template>
         </p-dialog>
 
-        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="delete">
         </p-confirmDialog>
 
     </div>

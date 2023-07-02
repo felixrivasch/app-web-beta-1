@@ -326,7 +326,7 @@ export class ProductComponent implements OnInit {
 
     isValidFieldInArray(formArray: FormArray, index: number) {
         console.log('formArray.controls[index]: ', formArray.controls[index]);
-        
+
         if (index >= 1) {
             return null;
         }
@@ -416,9 +416,10 @@ export class ProductComponent implements OnInit {
             });
 
         }, error => {
+            const json = JSON.parse(error.error);
             const errorMessage =
-                error.error.message !== undefined
-                    ? error.error.message
+                json !== undefined
+                    ? json.message
                     : Constants.ERROR_MESSAGE;
             this.showMsg('error', errorMessage);
 

@@ -49,6 +49,7 @@ export class LoginComponent {
                         this.loginResponse = new LoginResponse();
                         this.loginResponse = data;
                         this.localStorageService.set('user', data);
+                        this.localStorageService.set('sucursal', data.user.sucursals[0])
                         // @ts-ignore
                         this.router.navigateByUrl("/main")
                     }

@@ -1,5 +1,5 @@
 import {Observable} from 'rxjs';
-import {Injectable} from '@angular/core';
+import {EventEmitter, Injectable, Output} from '@angular/core';
 import {environment} from 'src/environments/environment';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {Sucursal} from "../model/sucursal";
@@ -7,6 +7,8 @@ import {Page} from "../model/page";
 
 @Injectable()
 export class SucursalService {
+    private sucursal: Sucursal;
+    @Output() change: EventEmitter<Sucursal> = new EventEmitter();
     constructor(private http: HttpClient) {
     }
     baseUrl: string = environment.END_POINT + 'api/v1/sucursal';
@@ -38,6 +40,20 @@ export class SucursalService {
 
     delete(id: number): Observable<void> {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    }
+
+    findAllByUser(): Observable<Sucursal[]> {
+        return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all-user`);
+    }
+
+
+    setSucursal(sucursal: Sucursal) {
+        this.sucursal = sucursal;
+        this.change.emit(sucursal);
+    }
+
+    getSucursal() {
+        return this.sucursal;
     }
 
 
