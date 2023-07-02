@@ -161,36 +161,45 @@
                             {{ getFieldMessageError('email') }}
                         </span>
                     </div>
-
-                    <div class="col-4">
-                        <div class="field">
-                            <label for="name">Nombres</label>
-                            <input type="text" pInputText id="name" formControlName="name" autofocus />
-                            <span class="form_supplier__invalid" *ngIf="isInvalidField('name')">
-                                {{ getFieldMessageError('name') }}
-                            </span>
-                        </div>
+                    <div class="col-12">
+                        <p-panel >
+                            <ng-template pTemplate="header">
+                                <strong>Representante Legal</strong>
+                            </ng-template>
+                            <div class="legal-representative">
+                                
+                                    <div class="field">
+                                        <label for="name">Nombres</label>
+                                        <input type="text" pInputText id="name" formControlName="name" autofocus />
+                                        <span class="form_supplier__invalid" *ngIf="isInvalidField('name')">
+                                            {{ getFieldMessageError('name') }}
+                                        </span>
+                                    </div>
+                               
+                                
+                                    <div class="field">
+                                        <label for="fatherLastName">Apellido paterno</label>
+                                        <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"
+                                            autofocus />
+                                        <span class="form_supplier__invalid" *ngIf="isInvalidField('fatherLastName')">
+                                            {{ getFieldMessageError('fatherLastName') }}
+                                        </span>
+                                    </div>
+                                
+                                
+                                    <div class="field">
+                                        <label for="motherLastName">Apellido materno</label>
+                                        <input type="text" pInputText id="motherLastName" formControlName="motherLastName"
+                                            autofocus />
+                                        <span class="form_supplier__invalid" *ngIf="isInvalidField('motherLastName')">
+                                            {{ getFieldMessageError('motherLastName') }}
+                                        </span>
+                                    </div>
+                                
+                            </div>
+                        </p-panel>
                     </div>
-                    <div class="col-4">
-                        <div class="field">
-                            <label for="fatherLastName">Apellido paterno</label>
-                            <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"
-                                autofocus />
-                            <span class="form_supplier__invalid" *ngIf="isInvalidField('fatherLastName')">
-                                {{ getFieldMessageError('fatherLastName') }}
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-4">
-                        <div class="field">
-                            <label for="motherLastName">Apellido materno</label>
-                            <input type="text" pInputText id="motherLastName" formControlName="motherLastName"
-                                autofocus />
-                            <span class="form_supplier__invalid" *ngIf="isInvalidField('motherLastName')">
-                                {{ getFieldMessageError('motherLastName') }}
-                            </span>
-                        </div>
-                    </div>
+                    
                 </div>
             </form>
 
@@ -202,7 +211,7 @@
             </ng-template>
         </p-dialog>
 
-        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="delete">
         </p-confirmDialog>
 
     </div>

@@ -54,17 +54,18 @@ export class ProductComponent implements OnInit {
 
     ngOnInit(): void {
         this.cols = [
-            { field: 'barcode', header: 'Código', width: '200px' },
-            { field: 'name', header: 'Nombre', width: '200px' },
-            { field: 'description', header: 'Descripcion', width: '300px' },
-            { field: 'productType', header: 'Tipo', width: '100px' },
-            { field: 'category', header: 'Categoría', width: '150px' },
-            { field: 'unitPurchase', header: 'Unidad compra', width: '150px' },
-            { field: 'unitSale', header: 'Unidad venta', width: '150px' },
-            { field: 'purchasePrice', header: 'Precio compra', width: '130px' },
-            { field: 'factor', header: 'Factor', width: '100px' },
-            { field: 'isService', header: 'Servicio', width: '100px' },
-            { field: 'accions', header: '', width: '100px' }
+            { field: 'createdAt', header: 'Fecha creación', width: '200px', minWidth: '10rem' },
+            { field: 'barcode', header: 'Código', width: '200px', minWidth: '8rem' },
+            { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
+            { field: 'description', header: 'Descripcion', width: '300px', minWidth: '18rem' },
+            { field: 'productType', header: 'Tipo', width: '100px', minWidth: '7rem' },
+            { field: 'category', header: 'Categoría', width: '150px', minWidth: '10rem' },
+            { field: 'unitPurchase', header: 'Unidad compra', width: '150px', minWidth: '7rem' },
+            { field: 'unitSale', header: 'Unidad venta', width: '150px', minWidth: '7rem' },
+            { field: 'purchasePrice', header: 'Precio compra', width: '130px', minWidth: '7rem' },
+            { field: 'factor', header: 'Factor', width: '100px', minWidth: '7rem' },
+            { field: 'isService', header: 'Servicio', width: '100px', minWidth: '7rem' },
+            { field: 'actions', header: '', width: '100px', minWidth: '8rem' }
         ];
 
         this.productTypes = [
