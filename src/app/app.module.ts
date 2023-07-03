@@ -35,6 +35,7 @@ import {VoucherConfigurationService} from "./service/voucher-configuration.servi
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {VoucherTypeService} from "./service/voucher-type.service";
+import {PurchaseService} from "./service/purchase.service";
 
 @NgModule({
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -64,7 +65,7 @@ import {VoucherTypeService} from "./service/voucher-type.service";
         PhotoService, ProductService,UserService, AuthService, LocalStorageService,
         LoaderRequestService, MessageService, ProfileService, ConfirmationService, CompanyService,CommercialItemService,
         SucursalService, UbigeeService, AccessProfileService, ModuleAccessService, DocumentTypeService, SupplierService,
-        CategoryService, UnitCodeService, VoucherConfigurationService, VoucherTypeService
+        CategoryService, UnitCodeService, VoucherConfigurationService, VoucherTypeService, PurchaseService
     ],
     bootstrap: [AppComponent]
 })

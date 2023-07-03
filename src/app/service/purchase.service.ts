@@ -1,0 +1,39 @@
+import {Observable} from 'rxjs';
+import {Injectable} from '@angular/core';
+import {environment} from 'src/environments/environment';
+import {HttpClient} from '@angular/common/http';
+import {Purchase} from "../model/purchase";
+import {Page} from "../model/page";
+
+@Injectable()
+export class PurchaseService {
+    constructor(private http: HttpClient) {
+    }
+    baseUrl: string = environment.END_POINT + 'api/v1/purchase';
+
+    findById(id: number): Observable<Purchase> {
+        return this.http.get<Purchase>(`${this.baseUrl}/${id}`);
+    }
+
+    findAllPage(params: any): Observable<Page<Purchase>>  {
+        return this.http.get<Page<Purchase>>(`${this.baseUrl}?${params}`);
+    }
+
+    findAll(params: any): Observable<Purchase[]> {
+        return this.http.get<Purchase[]>(`${this.baseUrl}/find-all?${params}`);
+    }
+
+    save(model: Purchase): Observable<Purchase> {
+        if (model.id === undefined) {
+            return this.http.post<Purchase>(`${this.baseUrl}`, model);
+        } else {
+            return this.http.put<Purchase>(`${this.baseUrl}`, model);
+        }
+    }
+
+    delete(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    }
+
+
+}

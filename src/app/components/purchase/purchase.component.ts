@@ -1,4 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
+import {ConfirmationService, LazyLoadEvent, MessageService, PrimeNGConfig} from "primeng/api";
+import {Supplier} from "../../model/supplier";
+import {FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {Purchase} from "../../model/purchase";
+import {PurchaseDetail} from "../../model/purchase-detail";
+import {Sucursal} from "../../model/sucursal";
+import {VoucherType} from "../../model/voucher-type";
+import {TranslateService} from "@ngx-translate/core";
+import {VoucherTypeService} from "../../service/voucher-type.service";
+import {PurchaseService} from "../../service/purchase.service";
+import {Constants} from "../utilities/shared/constants";
+import {findIndexById} from "../utilities/shared/function";
+import {SupplierService} from "../../service/supplier.service";
 
 @Component({
   selector: 'app-purchase',
@@ -7,9 +20,257 @@ import { Component, OnInit } from '@angular/core';
 })
 export class PurchaseComponent implements OnInit {
 
-  constructor() { }
+    totalRecords: number;
+    perPage = 10;
+    lazyLoadEvent: LazyLoadEvent;
+    cols: any[];
+    dialog: boolean;
+    supliers: Supplier[] = [];
+    supplier: Supplier;
+    modelForm: FormGroup;
+    purchase: Purchase;
+    purchases: Purchase[] = [];
+    vouchersType: VoucherType[] = [];
+    totalPrice: number;
+    purchaseDetails: PurchaseDetail [] = [];
+    sucursal: Sucursal;
+    constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
+                 private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
+                 private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
+                 private readonly supplierService: SupplierService) { }
 
-  ngOnInit(): void {
-  }
+
+    ngOnInit(): void {
+        this.translate('es');
+        this.loadVoucherTypes();
+        this.loadSupplier();
+        this.cols = [
+            { field: 'actions', header: '', width: '10px' },
+            { field: 'purchaseDate', header: 'Fecha de compra', width: '200px' },
+            { field: 'supplier', header: 'Proveedor', width: '150px' },
+            { field: 'voucherType', header: 'Tipo comprobante', width: '150px' },
+            { field: 'voucherNumber', header: 'Comprobante', width: '150px' },
+            { field: '', header: 'Total', width: '150px' },
+            { field: 'actions', header: '', width: '100px' }
+        ];
+    }
+
+    loadVoucherTypes() {
+        this.voucherTypeService.findAll().subscribe(data => {
+            this.vouchersType = data;
+        });
+    }
+
+    loadSupplier(){
+        this.supplierService.findAll().subscribe(data => {
+            this.supliers = data;
+        })
+    }
+
+    builderForm() {
+        this.modelForm = this.fb.group({
+            purchaseDate: [null, [Validators.required]],
+            supplier: [ null, [Validators.required]],
+            voucherType: [ null, [Validators.required]],
+            voucherNumber: [ null, [Validators.required]],
+            purchaseDetails: this.fb.array([], [Validators.required]),
+        });
+
+        // this.office = getOffice(localStorage.getItem('office'));
+
+    }
+
+    formToModel(): void {
+        this.purchase.purchaseDate = this.modelForm.value.purchaseDate;
+        this.purchase.supplier = this.modelForm.value.supplier;
+        this.purchase.voucherType = this.modelForm.value.voucherType;
+        this.purchase.voucherNumber = this.modelForm.value.voucherNumber;
+        this.purchase.sucursal = this.sucursal;
+        this.purchase.purchaseDetails = [];
+        this.modelFormDetails.getRawValue().forEach(detail => this.purchase.purchaseDetails.push(detail.purchaseDetail));
+        console.log(this.purchase);
+
+    }
+
+    modelToForm(model: Purchase): void {
+        this.modelForm.patchValue({
+            purchaseDate: new Date(model.purchaseDate),
+            supplier: model.supplier,
+            voucherType: model.voucherType,
+            voucherNumber: model.voucherNumber
+        });
+
+    }
+
+
+
+    get purchaseDate() {
+        return this.modelForm.get('purchaseDate');
+    }
+
+    get supplierModel() {
+        return this.modelForm.get('supplier');
+    }
+
+    get voucherType() {
+        return this.modelForm.get('voucherType');
+    }
+
+    get voucherNumber() {
+        return this.modelForm.get('voucherNumber');
+    }
+
+    get modelFormDetails(): FormArray {
+        return this.modelForm.get('purchaseDetails') as FormArray;
+    }
+
+    loadLazy(event: LazyLoadEvent) {
+        const params = [];
+        this.lazyLoadEvent = event;
+        const pageNumber = event.first / this.perPage;
+
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+
+        if (this.sucursal !== undefined) {
+            params.push(`sucursal_id=${this.sucursal.id}`);
+        }
+
+        this.purchaseService.findAllPage(params.join('&')).subscribe(data => {
+                this.purchases = data['content'];
+                this.totalRecords = data['totalElements'];
+            },
+            error => {
+                this.purchases = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
+
+
+
+
+    formDetailToFormPurchase(supplier: Supplier): void {
+        this.modelForm.patchValue({
+            supplier: supplier,
+        });
+
+        this.purchaseDetails.forEach(detail => {
+            this.addDetail(detail);
+        });
+
+    }
+
+    addDetail(detail?: any) {
+        const itemsFa = this.modelForm.get('purchaseDetails') as FormArray;
+        itemsFa.push(this.createItemFormDetail(detail));
+    }
+
+    createItemFormDetail(detail?: any): FormGroup {
+        return this.fb.group({
+            purchaseDetail: [detail, [Validators.required]]
+        });
+    }
+
+
+    open() {
+        this.purchase = {};
+        this.supplier = null;
+        this.purchaseDetails = [];
+        this.builderForm();
+        this.dialog = true;
+    }
+
+    edit(purchase: Purchase) {
+        console.log(purchase);
+        this.purchase = {...purchase};
+        this.supplier = purchase.supplier;
+        this.builderForm();
+        this.modelToForm(purchase);
+        this.purchaseDetails = purchase.purchaseDetails;
+        this.dialog = true;
+    }
+
+    hideDialog() {
+        this.dialog = false;
+    }
+
+
+    save() {
+        this.formDetailToFormPurchase(this.supplier);
+        console.log(this.modelForm);
+        if (this.modelForm.valid) {
+            this.formToModel();
+            const purchaseId = this.purchase.id;
+            this.purchaseService.save(this.purchase).subscribe(data => {
+                if (purchaseId) {
+                    this.purchases[findIndexById(data.id, this.purchases)] = data;
+                    this.showMsg('success', 'Registro actualizado');
+                } else {
+                    this.purchases.push(data);
+                    this.showMsg('success', 'Registro creado');
+                }
+            }, error => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
+            });
+
+            this.purchases = [...this.purchases];
+            this.dialog = false;
+            this.purchase = {};
+        } else {
+            this.showMsg('info', 'Complete los datos obligatorios');
+        }
+
+    }
+
+    refreshTable() {
+        if (this.lazyLoadEvent) {
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
+    search() {
+        if (this.lazyLoadEvent) {
+            this.lazyLoadEvent.first = 0;
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
+    delete(purchase: Purchase){
+
+    }
+
+    calculateTotalPrice(purchase: Purchase) {
+        let total = 0;
+        for (const detail of purchase.purchaseDetails) {
+            total += detail.price;
+        }
+        this.totalPrice = total;
+        return total;
+    }
+
+    translate(lang: string) {
+        this.translateService.use(lang);
+        this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
+
+    }
+
+    showMsg(type: string, msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Compra', detail: msg });
+    }
 
 }

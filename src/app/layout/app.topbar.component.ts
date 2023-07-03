@@ -5,6 +5,7 @@ import {Sucursal} from "../model/sucursal";
 import {SucursalService} from "../service/sucursal.service";
 import {Constants} from "../components/utilities/shared/constants";
 import {LocalStorageService} from "../service/local-storage.service";
+import {Router} from "@angular/router";
 
 @Component({
     selector: 'app-topbar',
@@ -18,7 +19,7 @@ export class AppTopBarComponent implements OnInit {
     sucursal: Sucursal;
     nameCompany: string;
     constructor(public layoutService: LayoutService, private readonly sucursalService: SucursalService,
-                private readonly localStorageService: LocalStorageService) {
+                private readonly localStorageService: LocalStorageService, private router: Router) {
 
     }
 
@@ -44,5 +45,10 @@ export class AppTopBarComponent implements OnInit {
     changeSucursal(){
         this.localStorageService.set('sucursal', this.sucursal);
         this.sucursalService.setSucursal(this.sucursal);
+    }
+
+    exit(){
+        this.localStorageService.clearStorage();
+        this.router.navigate(['/auth']);
     }
 }
