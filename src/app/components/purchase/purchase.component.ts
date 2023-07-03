@@ -12,6 +12,8 @@ import {PurchaseService} from "../../service/purchase.service";
 import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
 import {SupplierService} from "../../service/supplier.service";
+import { Product } from 'src/app/model/product';
+import { ProductService } from 'src/app/service/product.service';
 
 @Component({
   selector: 'app-purchase',
@@ -34,16 +36,21 @@ export class PurchaseComponent implements OnInit {
     totalPrice: number;
     purchaseDetails: PurchaseDetail [] = [];
     sucursal: Sucursal;
+    selectedProductsAdvanced: Product;
+    filteredProducts: Product[];
+    products: Product[];
+
     constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                  private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
-                 private readonly supplierService: SupplierService) { }
+                 private readonly supplierService: SupplierService, private readonly productService: ProductService) { }
 
 
     ngOnInit(): void {
         this.translate('es');
         this.loadVoucherTypes();
         this.loadSupplier();
+        this.loadProducts();
         this.cols = [
             { field: 'actions', header: '', width: '10px' },
             { field: 'purchaseDate', header: 'Fecha de compra', width: '200px' },
@@ -53,6 +60,14 @@ export class PurchaseComponent implements OnInit {
             { field: '', header: 'Total', width: '150px' },
             { field: 'actions', header: '', width: '100px' }
         ];
+    }
+
+    loadProducts() {
+        this.productService.findAll('').subscribe({
+            next: (products) => {
+                this. products = products;
+            }
+        })
     }
 
     loadVoucherTypes() {
@@ -69,6 +84,7 @@ export class PurchaseComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
+            product: [null, [Validators.required]],
             purchaseDate: [null, [Validators.required]],
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
@@ -103,6 +119,9 @@ export class PurchaseComponent implements OnInit {
     }
 
 
+    get product() {
+        return this.modelForm.get('product');
+    }
 
     get purchaseDate() {
         return this.modelForm.get('purchaseDate');

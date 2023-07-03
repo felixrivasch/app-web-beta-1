@@ -66,7 +66,7 @@ export class AccessProfileComponent implements OnInit {
         this.cols = [
             { field: 'createdAt', header: 'Fecha de registro', width: '100px' },
             { field: 'name', header: 'Nombre', width: '100px' },
-            { field: 'permissions', header: 'Permisos', width: '450px' },
+            { field: 'permissions', header: 'Permisos', width: '650px' },
             { field: 'company.name', header: 'Empresa', width: '100px' },
             { field: 'accion', header: '', width: '100px' }
         ];
