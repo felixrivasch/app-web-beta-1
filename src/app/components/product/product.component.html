@@ -39,7 +39,7 @@
                 <ng-template pTemplate="body" let-product>
                     <tr>
                         <td>{{product.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                        <td>{{product.barcode}}</td>
+                        <td>{{product.code}}</td>
                         <td>
                             {{product.name}}
                         </td>
@@ -87,7 +87,8 @@
         </div>
 
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '700px'}" header="Producto" [modal]="true" class="p-fluid">
+        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '700px'}" header="Producto" [modal]="true"
+                  class="p-fluid" (onHide)="clearProductPrice()">
 
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="grid">
@@ -183,7 +184,7 @@
                         </div>
 
                     </div>
- 
+
                     <div class="col-12" style="display: flex; justify-content: center;">
                         <p-panel >
                             <ng-template pTemplate="header">
@@ -231,7 +232,7 @@
                             </div>
                         </p-panel>
                     </div>
-                    
+
                     <div class="col-12 sales-price">
                         <p-panel>
                             <ng-template pTemplate="header">
