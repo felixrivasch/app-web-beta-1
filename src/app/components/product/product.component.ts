@@ -18,12 +18,15 @@ export const ValidateProducPrice = (control: AbstractControl) => {
     if (!control.value) {
         return null;
     }
+    if (!control.value.utility) {
+        return {utility: true};
+    }
     if (!control.value.salePrice) {
         return {salePrice: true};
     }
-    // if (!control.value.wholesaleUnit) {
-    //   return {wholesaleUnit: true};
-    // }
+    if (!control.value.wholesaleUnit) {
+      return {wholesaleUnit: true};
+    }
     return null;
 };
 
@@ -326,13 +329,8 @@ export class ProductComponent implements OnInit {
     }
 
     isValidFieldInArray(formArray: FormArray, index: number) {
-        console.log('formArray.controls[index]: ', formArray.controls[index]);
-
-        if (index >= 1) {
-            return null;
-        }
-        return formArray.controls[index].errors &&
-                formArray.controls[index].touched
+        return (formArray.controls[index] as any).controls.productPrice.errors &&
+                (formArray.controls[index] as any).controls.productPrice.touched
     }
 
     loadUnicodes() {

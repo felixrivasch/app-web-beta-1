@@ -191,7 +191,7 @@
                             </ng-template>
                             <div class="grid">
                                 <div class="col-4">
-                                    <p-panel header="Inpuestos">
+                                    <p-panel header="Impuestos">
                                         <div class="field" style="display: flex; justify-content: space-around; align-content: center; padding-top: 0.6rem ;">
                                             <label for="category">IGV</label>
                                             <p-checkbox formControlName="igv" (onChange)="calculatePriceNotIgv()" [binary]="true" inputId="binary"></p-checkbox>
@@ -241,11 +241,11 @@
                                 <div formArrayName="salesPrice" class="col-4" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
                                     <div [formGroupName]="i" class="sales-price-item">
                                         <app-form-price formControlName="productPrice" [index]="i" [precioCompraPorPieza]="precioCompraPorPieza"
-                                                        [igv]="false" [valorIgv]="0.18"
+                                                        [igv]="this.igv.value" [valorIgv]="0.18"
                                                         (deletePrice)="deleteProductPrice($event)" >
                                         </app-form-price>
-                                        <span class="from_company__invalid" *ngIf="isValidFieldInArray(modelFormItemsProductPrices, i)">
-                                            *Este precio es obligatorio
+                                        <span class="form_product__invalid" *ngIf="isValidFieldInArray(modelFormItemsProductPrices, i)">
+                                            *Estos campos son obligatorios
                                         </span>
                                     </div>
                                 </div>

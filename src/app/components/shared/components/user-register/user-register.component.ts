@@ -187,8 +187,6 @@ export class UserRegisterComponent implements OnInit {
   }
 
   userOutput() {
-    console.log('this.modelForm: ', this.modelForm);
-    
     if(this.isInvalidForm) return;
     if(this.isPristineForm) return;
     this.formToModel();

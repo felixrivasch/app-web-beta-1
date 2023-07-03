@@ -17,12 +17,12 @@
     </div>
     <div class="pricing-div">
         <span>Unid mayoreo</span>
-        <input (blur)="onTouched($event)"  [(ngModel)]="productPrice.wholesaleUnit" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+        <input (blur)="onTouched($event)" (input)="propagateChange()" [(ngModel)]="productPrice.wholesaleUnit" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
     </div>
 
     <div class="pricing-div">
         <div class="action">
-            <button (click)="delete()" [disabled]="false" pButton class="p-button-danger" icon="pi pi-trash"></button>
+            <button (click)="delete()" [disabled]="index == 0" pButton class="p-button-danger" icon="pi pi-trash"></button>
         </div>
     </div>
 </div>
