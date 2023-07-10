@@ -16,12 +16,21 @@ import { VoucherTypeService } from 'src/app/service/voucher-type.service';
 export class RegisterItemComponent implements OnInit {
 
     modelForm: FormGroup;
+    modelDetailForm: FormGroup;
     vouchersType: VoucherType[] = [];
     supliers: Supplier[] = [];
     supplier: Supplier;
     filteredProducts: Product[];
     products: Product[];
     dialog: boolean = false;
+    productSelected: Product;
+
+    productTypes: any[] = [];
+    categories: any[] = [];
+    unitCodes: any[] = [];
+    equalUnits: any[] = [];
+    precioCompraPorPieza: number;
+    precioCompraPorPiezaNeto: number;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -36,17 +45,32 @@ export class RegisterItemComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            product: [null, [Validators.required]],
+            product: [{value: null}],
             purchaseDate: [null, [Validators.required]],
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
             voucherNumber: [ null, [Validators.required]],
             purchaseDetails: this.fb.array([], [Validators.required]),
+            
+
         });
 
         // this.office = getOffice(localStorage.getItem('office'));
     }
 
+    buildDetailForm() {
+        this.modelDetailForm = this.fb.group({
+            product: [null, [Validators.required]],
+            igv: [null, [Validators.required]],
+            amount: [null, [Validators.required]],
+            price: [null, []],
+            factor: [{value: null, disabled: true}, []],
+            discount: [null, []],
+            discountPercent: [null, []],
+            purchasePrice: [null, []],
+
+        })
+    }
     loadProducts() {
         this.productService.findAll('').subscribe({
             next: (products) => {
@@ -71,8 +95,17 @@ export class RegisterItemComponent implements OnInit {
         return this.modelForm.get('product');
     }
 
+    get productDetail() {
+        return this.modelDetailForm.get('product');
+    }
+
     open() {
-        this.dialog = true
+        if (!this.product.value) {
+            return
+        }
+        this.buildDetailForm();
+        this.modelDetailForm.get('product').setValue(this.product.value);
+        this.dialog = true;
     }
 
     hideDialog() {
@@ -110,4 +143,47 @@ export class RegisterItemComponent implements OnInit {
 
     }
 
+    calculatePriceNotIgv() {
+        const {igv, factor} = this.modelForm.getRawValue();
+        const price =  this.modelForm.getRawValue().purchasePrice;
+        const unitPurchasePriceNotIgv = price / 1.18;
+        if (igv) {
+            const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
+            const averagePurchacePrice = price / factor;
+            this.modelForm.patchValue({
+                unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
+                unitSalePriceNotIgv: unitSalePriceNotIgv,
+                averagePurchacePrice: averagePurchacePrice
+            });
+        } else {
+            this.modelForm.patchValue({
+                unitPurchasePriceNotIgv: price,
+                unitSalePriceNotIgv: price / factor,
+                averagePurchacePrice: price / factor
+            });
+        }
+    }
+
+    getUnitLabelPurchase() {
+        const unitPurshase = this.modelForm.getRawValue().unitPurchase;
+
+        if (unitPurshase) {
+            const unit = this.unitCodes.find(u => u.code === this.modelForm.getRawValue().unitPurchase.code);
+            if (this.modelForm.getRawValue().unitPurchase && unit) {
+                return unit.code;
+            }
+        }
+        return null;
+    }
+
+    getUnitLabelSale() {
+        const unitSale = this.modelForm.getRawValue().unitSale;
+        if (unitSale) {
+            const unit = this.unitCodes.find(u => u.code === this.modelForm.getRawValue().unitSale.code);
+            if (this.modelForm.getRawValue().unitSale && unit) {
+                return unit.code;
+            }
+        }
+        return null;
+    }
 }

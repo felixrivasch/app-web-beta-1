@@ -2,35 +2,41 @@
 <div class="grid">
     <div class="col-12">
         <div class="card">
-            <button pButton pRipple label="Regresar" icon="pi pi-plus" class="p-button-success mr-2" routerLink="/main/purchase/register-purchase"></button>
+            <button pButton pRipple label="Regresar" icon="pi pi-angle-left" class="p-button-success mr-2" routerLink="/main/purchase/register-purchase"></button>
             <form [formGroup]="modelForm" novalidate>
+                <div class="grid-container-purchase">
+                    <div class="grid-item-purchase">
+                        <label for="purchaseDate">Fecha</label>
+                        <p-calendar id="purchaseDate" formControlName="purchaseDate" inputId="date" [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}"
+                                    dateFormat="dd-mm-yy" [readonlyInput]="true" [showIcon]="true"></p-calendar>
+                    </div>
+                    <div class="voucher-type">
+                        <label class="item-input" class="item-label" for="supliers">Proveedor</label>
+                        <p-dropdown id="supliers" [options]="supliers" [style]="{'width':'100%'}"
+                                    formControlName="supplier" placeholder="Seleccione proveedor" optionLabel="businessName"
+                                    [showClear]="true"></p-dropdown>
+                    </div>
+                    <div class="voucher-type">
+                        <label class="item-label" for="voucherType">Tipo comprobante</label>
+                        <p-dropdown class="item-input" id="voucherType" [options]="vouchersType" [style]="{'width':'100%'}"
+                                    formControlName="voucherType" placeholder="Seleccione tipo" optionLabel="name"
+                                    [showClear]="true"></p-dropdown>
+                    </div>
+                    <div class="grid-item-purchase">
+                        <label for="voucherNumber">Número de comprobante</label>
+                        <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText >
+                    </div>
+                    <div class="grid-item-purchase" *ngIf="supplier">
+                        <label for="supliers">Documento</label>
+                        <span>{{supplier.documentNumber}}</span>
+                    </div>
+                </div>
                 <div style="display: grid; gap: 1rem;">
                     <div style="display: flex; justify-content: space-between; gap: 1rem;">
-                        <div style="display: grid;">
-                            <label for="purchaseDate">Fecha</label>
-                            <p-calendar id="purchaseDate" formControlName="purchaseDate" inputId="date" [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}"
-                                        dateFormat="dd-mm-yy" [readonlyInput]="true" [showIcon]="true"></p-calendar>
-                        </div>
-                        <div style="display: grid;">
-                            <label for="voucherType">Tipo comprobante</label>
-                            <p-dropdown id="voucherType" [options]="vouchersType" formControlName="voucherType" placeholder="Seleccione tipo comprobante" optionLabel="name"
-                                        [showClear]="true"></p-dropdown>
-                        </div>
-                        <div style="display: grid;">
-                            <label for="voucherNumber">Número de comprobante</label>
-                            <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText >
-                        </div>
+                        
                     </div>
                     <div style="display: flex; justify-content: start;">
-                        <div style="display: grid;">
-                            <label for="supliers">Proveedor</label>
-                            <p-dropdown id="supliers" [options]="supliers" formControlName="supplier" placeholder="Seleccione proveedor" optionLabel="businessName"
-                                        [showClear]="true"></p-dropdown>
-                        </div>
-                        <div style="display: grid;" *ngIf="supplier">
-                            <label for="supliers">Documento</label>
-                            <span>{{supplier.documentNumber}}</span>
-                        </div>
+                        
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <p-panel header="Detalle de la compra" class="purchase-detail">
@@ -50,7 +56,9 @@
                                     </p-dropdown>
                                 </div>
                                 <div class="col-4">
-                                    <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-success mr-2" (click)="open()"></button>
+                                    <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-success mr-2"
+                                            (click)="open()" >
+                                    </button>
                                 </div>
                             </div>
                         </p-panel>
@@ -64,8 +72,170 @@
 <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '600px'}" header="Compra" [modal]="true" class="p-fluid"
                   [draggable]="false">
 
-    <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
-        
+    <form *ngIf="modelDetailForm"  [formGroup]="modelDetailForm" novalidate>
+        <div style="display: grid; gap: 1rem;">
+            <p-panel header="Información del producto" class="purchase-detail">
+                <div class="grid">
+                    <div class="col-3">
+                        <div class="field" class="product__field">
+                            <strong>Código:</strong>
+                            <span>{{productDetail.value.code}}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-3">
+                        <div class="field" class="product__field">
+                            <strong>Nombre:</strong>
+                            <span>{{productDetail.value.name}}</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field" class="product__field">
+                            <strong>Descripcion:</strong>
+                            <span>{{productDetail.value.description}}</span>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="field" class="product__field">
+                            <strong>Unidad compra:</strong>
+                            <span>{{productDetail.value.unitPurchase.code}}</span>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="field" class="product__field">
+                            <strong>Unidad venta</strong>
+                            <span>{{productDetail.value.unitSale.code}}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-3">
+                        <div class="field" class="product__field">
+                            <strong>Factor</strong>
+                            <span>{{productDetail.value.factor}}</span>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="field" class="product__field">
+                            <strong>Stock</strong>
+                            <span>{{productDetail.value.stock}}</span>
+                        </div>
+                    </div>
+                </div>
+            </p-panel>
+            <p-panel header="Precios" class="purchase-detail">
+                <div class="grid">
+                    <div class="col-6">
+                        <div class="field" class="product__field">
+                            <strong>Último precio de compra:</strong>
+                            <span>1</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field" class="product__field">
+                            <strong>Sin impuestos:</strong>
+                            <span>1</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field" class="product__field">
+                            <strong>Precio compra promedio:</strong>
+                            <span>1</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="field" class="product__field">
+                            <strong>Sin impuestos:</strong>
+                            <span>1</span>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="field" class="product__field">
+                            <strong>Márgenes de utilidad:</strong>
+                        </div>
+                    </div>
+                    <div class="col-3" *ngFor="let priceU of productDetail.value.salesPrice">
+                        <div class="field" class="product__field">
+                            <span>{{priceU.utility}}</span>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="field" class="product__field">
+                            <strong>Precios de venta</strong>
+                        </div>
+                    </div>
+                    <div class="col-3" *ngFor="let price of productDetail.value.salesPrice">
+                        <div class="field" class="product__field">
+                            <span>{{price.salePrice}}</span>
+                        </div>
+                    </div>
+                </div>
+            </p-panel>
+            <p-panel header="Detalle de la compra">
+                <div class="grid">
+                    <div class="col-4">
+                        <p-panel header="Impuestos">
+                            <div class="field" style="display: flex; justify-content: space-around; align-content: center; padding-top: 0.6rem ;">
+                                <label for="category"><strong>IGV:</strong></label>
+                                <p-checkbox formControlName="igv" (onChange)="calculatePriceNotIgv()" [binary]="true" inputId="binary"></p-checkbox>
+                            </div>
+                        </p-panel>
+                    </div>
+                    <div class="col-4">
+                        <div style="display: grid;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <strong>Cantidad:</strong>
+                                <input id="amount"  formControlName="amount" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                                <!-- <span class="form_product__invalid" *ngIf="isValidField('purchasePrice')">
+                                    {{ getFieldMessageError('purchasePrice') }}
+                                </span> -->
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <strong>Costo: x {{getUnitLabelSale()}}</strong>
+                                <input id="price"  formControlName="price" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <strong>Desc: x {{getUnitLabelSale()}}</strong>
+                                <input id="discount"  formControlName="discount" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div style="display: grid;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <strong>Factor:</strong>
+                                <input id="factor" formControlName="factor" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                                <!-- <span class="form_product__invalid" *ngIf="isValidField('factor')">
+                                    {{ getFieldMessageError('purchasePrice') }}
+                                </span> -->
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <strong>Precio compra x {{getUnitLabelSale()}}</strong>
+                                <input id="purchasePrice"  formControlName="purchasePrice" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <strong>%Desc:x {{getUnitLabelSale()}}</strong>
+                                <input id="discountPercent"  formControlName="discountPercent" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12" style="display: grid; justify-content: center ; gap: 1rem;">
+                        <div>
+                            <strong>Precios de compra sin impuestos</strong>
+                        </div>
+                        <div style="display: flex; justify-content: center; gap: 3rem;">
+                            <div>
+                                <strong>9.20</strong>
+                                <span>PZA</span>
+                            </div>
+                            <div>
+                                <strong>9.20</strong>
+                                <span>PZA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p-panel>
+        </div>
     </form>
 
     <ng-template pTemplate="footer">

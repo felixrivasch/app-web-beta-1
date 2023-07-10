@@ -1,6 +1,41 @@
 
+.grid-container-purchase {
+    display: grid;
+    // grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    // grid-row: 1;
+    justify-content: space-around;
+    gap: 1rem;
+
+    .grid-item-purchase {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
 .purchase-detail {
     width: 100%;
     // display: flex;
     // justify-content: space-around;
+}
+
+.voucher-type {
+    display: grid;
+    // justify-content: center;
+    .item-label {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        // justify-self: flex-start;
+    }
+    .item-input {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+
+        // justify-self: center;
+    }
+}
+
+.product__field {
+    display: flex;
+    gap: 0.5rem;
 }
