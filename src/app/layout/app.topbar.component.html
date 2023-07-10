@@ -14,9 +14,9 @@
 
 
     <div class="layout-topbar-menu" [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
-        <div style="display: flex; align-items: center; justify-content: end; gap: 0.3rem; width: 20rem;">
+        <div style="display: flex; align-items: center; justify-content: end; gap: 0.5rem; width: 20rem;">
             <span>Sede: </span>
-            <p-dropdown style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));" id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()">
+            <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()">
             </p-dropdown>
         </div>
 

@@ -26,10 +26,6 @@
                         <label for="voucherNumber">Número de comprobante</label>
                         <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText >
                     </div>
-                    <div class="grid-item-purchase" *ngIf="supplier">
-                        <label for="supliers">Documento</label>
-                        <span>{{supplier.documentNumber}}</span>
-                    </div>
                 </div>
                 <div style="display: grid; gap: 1rem;">
                     <div style="display: flex; justify-content: space-between; gap: 1rem;">
@@ -171,66 +167,65 @@
                 </div>
             </p-panel>
             <p-panel header="Detalle de la compra">
-                <div class="grid">
-                    <div class="col-4">
+                <div class="purchase_detail">
+                    <div style="grid-row: 1 / span 3;">
                         <p-panel header="Impuestos">
-                            <div class="field" style="display: flex; justify-content: space-around; align-content: center; padding-top: 0.6rem ;">
-                                <label for="category"><strong>IGV:</strong></label>
-                                <p-checkbox formControlName="igv" (onChange)="calculatePriceNotIgv()" [binary]="true" inputId="binary"></p-checkbox>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; align-content: center;
+                                    padding: 1rem 0.5rem;">
+                                <strong>IGV:</strong>
+                                <p-checkbox inputId="binary"
+                                            formControlName="igv" (onChange)="calculatePriceNotIgv()" 
+                                            [binary]="true">
+                                </p-checkbox>
                             </div>
                         </p-panel>
                     </div>
-                    <div class="col-4">
-                        <div style="display: grid;">
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <strong>Cantidad:</strong>
-                                <input id="amount"  formControlName="amount" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
-                                <!-- <span class="form_product__invalid" *ngIf="isValidField('purchasePrice')">
-                                    {{ getFieldMessageError('purchasePrice') }}
-                                </span> -->
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <strong>Costo: x {{getUnitLabelSale()}}</strong>
-                                <input id="price"  formControlName="price" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <strong>Desc: x {{getUnitLabelSale()}}</strong>
-                                <input id="discount"  formControlName="discount" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
-                            </div>
-                        </div>
+
+                    <div class="purchase_detail__field">
+                        <strong>Cantidad:</strong>
+                        <input id="amount"  formControlName="amount" pKeyFilter="money" type="text" pInputText/>
+                        <!-- <span class="form_product__invalid" *ngIf="isValidField('purchasePrice')">
+                            {{ getFieldMessageError('purchasePrice') }}
+                        </span> -->
                     </div>
-                    <div class="col-4">
-                        <div style="display: grid;">
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <strong>Factor:</strong>
-                                <input id="factor" formControlName="factor" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
-                                <!-- <span class="form_product__invalid" *ngIf="isValidField('factor')">
-                                    {{ getFieldMessageError('purchasePrice') }}
-                                </span> -->
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <strong>Precio compra x {{getUnitLabelSale()}}</strong>
-                                <input id="purchasePrice"  formControlName="purchasePrice" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <strong>%Desc:x {{getUnitLabelSale()}}</strong>
-                                <input id="discountPercent"  formControlName="discountPercent" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
-                            </div>
-                        </div>
+
+                    <div class="purchase_detail__field">
+                        <strong>Factor:</strong>
+                        <input id="factor" formControlName="factor" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                        <!-- <span class="form_product__invalid" *ngIf="isValidField('factor')">
+                            {{ getFieldMessageError('purchasePrice') }}
+                        </span> -->
                     </div>
-                    <div class="col-12" style="display: grid; justify-content: center ; gap: 1rem;">
-                        <div>
-                            <strong>Precios de compra sin impuestos</strong>
+                    <div class="purchase_detail__field">
+                        <strong>Costo x {{getUnitLabelSale()}}:</strong>
+                        <input id="price"  formControlName="price" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                    </div>
+                    <div class="purchase_detail__field">
+                        <strong>Precio compra x {{getUnitLabelSale()}}:</strong>
+                        <input id="purchasePrice"  formControlName="purchasePrice" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                    </div>
+                    <div class="purchase_detail__field">
+                        <strong>Desc x {{getUnitLabelSale()}}:</strong>
+                        <input id="discount"  formControlName="discount" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                    </div>
+                    <div class="purchase_detail__field">
+                        <strong>%Desc x {{getUnitLabelSale()}}:</strong>
+                        <input id="discountPercent"  formControlName="discountPercent" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                    </div>
+                </div>
+
+                <div style="display: grid; justify-items: center; gap: 0.5rem; padding-top: 1.5rem;">
+                    <strong>Precios de compra sin impuestos</strong>
+                    <div style="display: flex; justify-content: space-between;  column-gap: 4rem;">
+                        <div style="display: grid; justify-content: center; gap: 2rem;
+                                grid-template-columns: 1fr 1fr;">
+                            <strong>9.20</strong>
+                            <span>PZA</span>
                         </div>
-                        <div style="display: flex; justify-content: center; gap: 3rem;">
-                            <div>
-                                <strong>9.20</strong>
-                                <span>PZA</span>
-                            </div>
-                            <div>
-                                <strong>9.20</strong>
-                                <span>PZA</span>
-                            </div>
+                        <div style="display: grid; justify-content: center; gap: 2rem;
+                                grid-template-columns: 1fr 1fr;">
+                            <strong>9.20</strong>
+                            <span>PZA</span>
                         </div>
                     </div>
                 </div>

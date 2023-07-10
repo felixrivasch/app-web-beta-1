@@ -51,8 +51,6 @@ export class RegisterItemComponent implements OnInit {
             voucherType: [ null, [Validators.required]],
             voucherNumber: [ null, [Validators.required]],
             purchaseDetails: this.fb.array([], [Validators.required]),
-            
-
         });
 
         // this.office = getOffice(localStorage.getItem('office'));
@@ -68,8 +66,9 @@ export class RegisterItemComponent implements OnInit {
             discount: [null, []],
             discountPercent: [null, []],
             purchasePrice: [null, []],
-
         })
+
+        this.factor.setValue(this.product.value.factor);
     }
     loadProducts() {
         this.productService.findAll('').subscribe({
@@ -97,6 +96,10 @@ export class RegisterItemComponent implements OnInit {
 
     get productDetail() {
         return this.modelDetailForm.get('product');
+    }
+
+    get factor() {
+        return this.modelDetailForm.get('factor');
     }
 
     open() {

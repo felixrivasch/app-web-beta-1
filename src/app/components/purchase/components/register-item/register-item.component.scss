@@ -24,12 +24,12 @@
     // justify-content: center;
     .item-label {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        grid-template-columns: auto;
         // justify-self: flex-start;
     }
     .item-input {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        grid-template-columns: auto;
 
         // justify-self: center;
     }
@@ -38,4 +38,19 @@
 .product__field {
     display: flex;
     gap: 0.5rem;
+}
+
+.purchase_detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    // grid-template-columns: 3fr 5fr 5fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    column-gap: 3rem;
+    row-gap: 0.2rem;
+}
+
+.purchase_detail__field {
+    display: grid;
+    grid-template-columns: 4fr 6fr;
+    align-items: center;
 }
