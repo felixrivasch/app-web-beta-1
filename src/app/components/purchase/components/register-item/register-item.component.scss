@@ -54,3 +54,9 @@
     grid-template-columns: 4fr 6fr;
     align-items: center;
 }
+
+.sales_prices {
+    display: flex;
+    flex-basis: 30rem;
+    flex-wrap: wrap;
+}

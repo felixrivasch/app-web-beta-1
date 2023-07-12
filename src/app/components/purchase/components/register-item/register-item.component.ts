@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ValidateProducPrice } from 'src/app/components/product/product.component';
 import { Product } from 'src/app/model/product';
+import { ProductPrice } from 'src/app/model/product-price';
 import { Supplier } from 'src/app/model/supplier';
 import { VoucherType } from 'src/app/model/voucher-type';
 import { ProductService } from 'src/app/service/product.service';
@@ -31,6 +33,7 @@ export class RegisterItemComponent implements OnInit {
     equalUnits: any[] = [];
     precioCompraPorPieza: number;
     precioCompraPorPiezaNeto: number;
+    productPrice: ProductPrice;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -41,6 +44,7 @@ export class RegisterItemComponent implements OnInit {
         this.loadProducts();
         this.loadVoucherTypes();
         this.loadSupplier();
+
     }
 
     builderForm() {
@@ -59,17 +63,48 @@ export class RegisterItemComponent implements OnInit {
     buildDetailForm() {
         this.modelDetailForm = this.fb.group({
             product: [null, [Validators.required]],
-            igv: [null, [Validators.required]],
+            igv: [true],
             amount: [null, [Validators.required]],
             price: [null, []],
             factor: [{value: null, disabled: true}, []],
             discount: [null, []],
             discountPercent: [null, []],
             purchasePrice: [null, []],
+            salesPrice: this.fb.array([], [])
         })
 
-        this.factor.setValue(this.product.value.factor);
+        // this.factor.setValue(this.product.value.factor);
+        // console.log('this.product : build: ', this.product.value);
+
+        // this.modelDetailForm.get('product').setValue(this.product.value);
+        this.modelDetailForm.patchValue({
+            // ...this.modelDetailForm.value,
+            factor: this.product.value.factor,
+            product: this.product.value
+        })
+        
+        this.productDetail.value.salesPrice.forEach((pv: any) => {
+            this.addProductPrice(pv);
+        });
     }
+
+    addProductPrice(productPrice?:any) {
+        console.log('productPrice : addProductPrice: ', productPrice);
+
+        this.productPrice = {};
+        const itemsFa = this.modelDetailForm.get('salesPrice') as FormArray;
+        if (productPrice) {
+            itemsFa.push(this.createItemFormProductPrice(productPrice));
+        } else {
+            itemsFa.push(this.createItemFormProductPrice(this.productPrice));
+        }
+    }
+    createItemFormProductPrice(productPrice?:any): FormGroup {
+        return this.fb.group({
+            productPrice: [productPrice, [Validators.required, ValidateProducPrice]]
+        });
+    }
+
     loadProducts() {
         this.productService.findAll('').subscribe({
             next: (products) => {
@@ -102,12 +137,17 @@ export class RegisterItemComponent implements OnInit {
         return this.modelDetailForm.get('factor');
     }
 
+    get modelFormItemsProductPrices(): FormArray {
+        return this.modelDetailForm.get('salesPrice') as FormArray;
+    }
+    get igv() {
+        return this.modelDetailForm.get('igv');
+    }
     open() {
         if (!this.product.value) {
             return
         }
         this.buildDetailForm();
-        this.modelDetailForm.get('product').setValue(this.product.value);
         this.dialog = true;
     }
 
@@ -147,19 +187,20 @@ export class RegisterItemComponent implements OnInit {
     }
 
     calculatePriceNotIgv() {
-        const {igv, factor} = this.modelForm.getRawValue();
-        const price =  this.modelForm.getRawValue().purchasePrice;
+        const {igv, factor} = this.modelDetailForm.getRawValue();
+        
+        const price =  this.modelDetailForm.getRawValue().purchasePrice;
         const unitPurchasePriceNotIgv = price / 1.18;
         if (igv) {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
-            this.modelForm.patchValue({
+            this.modelDetailForm.patchValue({
                 unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
                 unitSalePriceNotIgv: unitSalePriceNotIgv,
                 averagePurchacePrice: averagePurchacePrice
             });
         } else {
-            this.modelForm.patchValue({
+            this.modelDetailForm.patchValue({
                 unitPurchasePriceNotIgv: price,
                 unitSalePriceNotIgv: price / factor,
                 averagePurchacePrice: price / factor

@@ -174,7 +174,7 @@
                                     padding: 1rem 0.5rem;">
                                 <strong>IGV:</strong>
                                 <p-checkbox inputId="binary"
-                                            formControlName="igv" (onChange)="calculatePriceNotIgv()" 
+                                            formControlName="igv" (onChange)="calculatePriceNotIgv()"
                                             [binary]="true">
                                 </p-checkbox>
                             </div>
@@ -226,6 +226,20 @@
                                 grid-template-columns: 1fr 1fr;">
                             <strong>9.20</strong>
                             <span>PZA</span>
+                        </div>
+                    </div>
+                </div>
+            </p-panel>
+            <p-panel header="Precios de venta">
+                <div class="sales_prices">
+                    <div formArrayName="salesPrice" class="col-4" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
+                        <div [formGroupName]="i" class="sales-price-item">
+                            <app-form-price formControlName="productPrice" [index]="i" [precioCompraPorPieza]="precioCompraPorPieza"
+                                            [igv]="this.igv.value" [valorIgv]="0.18" [typeForm]="'purchase'" >
+                            </app-form-price>
+                            <!-- <span class="form_product__invalid" *ngIf="isValidFieldInArray(modelFormItemsProductPrices, i)">
+                                *Estos campos son obligatorios
+                            </span> -->
                         </div>
                     </div>
                 </div>

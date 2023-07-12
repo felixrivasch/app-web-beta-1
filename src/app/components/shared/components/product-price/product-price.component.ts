@@ -29,6 +29,7 @@ export class ProductPriceComponent implements OnInit, ControlValueAccessor {
   @Input() get precioCompraPorPieza(): number {
     return this._precioCompraPorPieza;
   }
+  @Input() typeForm: 'product' | 'purchase' = 'product';
 
   set precioCompraPorPieza(val: number) {
     this._precioCompraPorPieza = val;

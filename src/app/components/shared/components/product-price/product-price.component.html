@@ -6,7 +6,7 @@
         <span>% Utilidad</span>
         <input (blur)="onTouched($event)"  (input)="calculePrice('U')" [(ngModel)]="productPrice.utility" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
     </div>
-    <div class="pricing-div">
+    <div class="pricing-div" [hidden]="typeForm == 'purchase'">
         <!-- <p class="right" *ngIf="productPrice?.netSalePrice">Precio venta neto: {{productPrice.netSalePrice | number:'1.2-5'}}</p> -->
         <span>Precio venta neto</span>
         <input pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" disabled pInputText [value]="productPrice.netSalePrice | number:'1.2-5'"/>
@@ -15,7 +15,7 @@
         <span>Precio venta</span>
         <input (blur)="onTouched($event)" (input)="calculePrice('P')"  [(ngModel)]="productPrice.salePrice" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
     </div>
-    <div class="pricing-div">
+    <div class="pricing-div" [hidden]="typeForm == 'purchase'">
         <span>Unid mayoreo</span>
         <input (blur)="onTouched($event)" (input)="propagateChange()" [(ngModel)]="productPrice.wholesaleUnit" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
     </div>
