@@ -379,6 +379,7 @@ export class ProductComponent implements OnInit {
             message: 'Esta seguro de eliminar el producto '.concat(product.name).concat(' ?'),
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
+            key: 'delete',
             accept: () => {
                 this.product = {};
                 this.productService.delete(product.id).subscribe(data => {

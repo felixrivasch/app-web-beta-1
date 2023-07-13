@@ -1,10 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { ValidateProducPrice } from 'src/app/components/product/product.component';
+import { Constants } from 'src/app/components/utilities/shared/constants';
+import { findIndexById } from 'src/app/components/utilities/shared/function';
 import { Product } from 'src/app/model/product';
 import { ProductPrice } from 'src/app/model/product-price';
+import { Purchase } from 'src/app/model/purchase';
+import { PurchaseDetail } from 'src/app/model/purchase-detail';
 import { Supplier } from 'src/app/model/supplier';
 import { VoucherType } from 'src/app/model/voucher-type';
+import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { ProductService } from 'src/app/service/product.service';
 import { PurchaseService } from 'src/app/service/purchase.service';
 import { SupplierService } from 'src/app/service/supplier.service';
@@ -34,27 +40,55 @@ export class RegisterItemComponent implements OnInit {
     precioCompraPorPieza: number;
     precioCompraPorPiezaNeto: number;
     productPrice: ProductPrice;
+    purchaseDetails: PurchaseDetail[] = [];
+    igvNew: boolean = true;
 
-    constructor(private readonly fb: FormBuilder, private readonly productService: ProductService,
+    cols: any = [];
+    perPage: number = 10;
+    totalRecords: number = 0;
+    private readonly VALUE_IGV = 0.18;
+
+    purchases: Purchase[] = [];
+
+    constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
-                private readonly supplierService: SupplierService) { }
+                private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService) { }
 
     ngOnInit(): void {
         this.builderForm();
         this.loadProducts();
         this.loadVoucherTypes();
         this.loadSupplier();
+        this.buildCols();
+        this.getPurchaseDetails();
+    }
 
+    buildCols() {
+        this.cols = [
+            { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
+            { field: 'description', header: 'Descripcion', width: '300px', minWidth: '18rem' },
+            { field: 'amount', header: 'Cantidad', width: '150px', minWidth: '7rem' },
+            { field: 'price', header: 'Precio', width: '150px', minWidth: '7rem' },
+            { field: 'igv', header: 'IGV', width: '150px', minWidth: '7rem' },
+            { field: 'discount', header: 'Descuento', width: '130px', minWidth: '7rem' },
+            { field: 'total', header: 'Total', width: '100px', minWidth: '7rem' },
+            { field: 'actions', header: '', width: '100px', minWidth: '8rem' }
+        ];
+    }
+    getPurchaseDetails() {
+        console.log('this.localStorageService.get(purchaseDetails)', this.localStorageService.get('purchaseDetails'));
+        
+        this.purchaseDetails = this.localStorageService.get('purchaseDetails');
     }
 
     builderForm() {
         this.modelForm = this.fb.group({
-            product: [{value: null}],
+            // product: [{value: null}],
             purchaseDate: [null, [Validators.required]],
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
             voucherNumber: [ null, [Validators.required]],
-            purchaseDetails: this.fb.array([], [Validators.required]),
+            purchaseDetails: this.fb.array([], []),
         });
 
         // this.office = getOffice(localStorage.getItem('office'));
@@ -72,20 +106,54 @@ export class RegisterItemComponent implements OnInit {
             purchasePrice: [null, []],
             salesPrice: this.fb.array([], [])
         })
-
-        // this.factor.setValue(this.product.value.factor);
+        this.onChangeProduct();
+        this.onChangeIgv();
         // console.log('this.product : build: ', this.product.value);
 
         // this.modelDetailForm.get('product').setValue(this.product.value);
-        this.modelDetailForm.patchValue({
-            // ...this.modelDetailForm.value,
-            factor: this.product.value.factor,
-            product: this.product.value
-        })
+        // this.modelDetailForm.patchValue({
+        //     // ...this.modelDetailForm.value,
+        //     factor: this.product.value.factor,
+        //     product: this.product.value
+        // })
+    }
+
+    formPurchaseDetailToModel(): PurchaseDetail {
+        let purchaseDetail: PurchaseDetail = {};
+        purchaseDetail.product = this.product.value;
+        purchaseDetail.amount = this.amount.value;
+        purchaseDetail.price = this.price.value;
+        purchaseDetail.discount = this.discount.value;
+        console.log('purchaseDetail', purchaseDetail);
         
-        this.productDetail.value.salesPrice.forEach((pv: any) => {
-            this.addProductPrice(pv);
-        });
+        return purchaseDetail;
+    }
+
+    onChangeProduct() {
+        this.modelDetailForm.get('product')!.valueChanges.subscribe({
+            next: (product: Product) => {
+                console.log('entro a onChangeProduct');
+                console.log('prudct', product);
+                console.log('this.modelDetailForm.value: ', this.modelDetailForm.value);
+                
+                this.factor.setValue(product.factor);
+                this.calculatePriceNotIgv();
+                product.salesPrice.forEach((pv: any) => {
+                    this.addProductPrice(pv);
+                });
+
+            }
+        })
+    }
+    onChangeIgv() {
+        this.modelDetailForm.get('igv')!.valueChanges.subscribe({
+            next: (igv: number) => {
+                console.log('entro a onChangeIgv');
+                console.log('igv', igv);
+                console.log('this.modelDetailForm.value: ', this.modelDetailForm.value);
+                this.calculatePriceNotIgv();
+            }
+        })
     }
 
     addProductPrice(productPrice?:any) {
@@ -126,10 +194,6 @@ export class RegisterItemComponent implements OnInit {
     }
 
     get product() {
-        return this.modelForm.get('product');
-    }
-
-    get productDetail() {
         return this.modelDetailForm.get('product');
     }
 
@@ -143,10 +207,16 @@ export class RegisterItemComponent implements OnInit {
     get igv() {
         return this.modelDetailForm.get('igv');
     }
+    get amount() {
+        return this.modelDetailForm.get('amount');
+    }
+    get price() {
+        return this.modelDetailForm.get('price');
+    }
+    get discount() {
+        return this.modelDetailForm.get('discount');
+    }
     open() {
-        if (!this.product.value) {
-            return
-        }
         this.buildDetailForm();
         this.dialog = true;
     }
@@ -155,38 +225,27 @@ export class RegisterItemComponent implements OnInit {
         this.dialog = false;
     }
 
-    save() {
-        // this.formDetailToFormPurchase(this.supplier);
-        // console.log(this.modelForm);
-        // if (this.modelForm.valid) {
-        //     this.formToModel();
-        //     const purchaseId = this.purchase.id;
-        //     this.purchaseService.save(this.purchase).subscribe(data => {
-        //         if (purchaseId) {
-        //             this.purchases[findIndexById(data.id, this.purchases)] = data;
-        //             this.showMsg('success', 'Registro actualizado');
-        //         } else {
-        //             this.purchases.push(data);
-        //             this.showMsg('success', 'Registro creado');
-        //         }
-        //     }, error => {
-        //         const errorMessage =
-        //             error.error.message !== undefined
-        //                 ? error.error.message
-        //                 : Constants.ERROR_MESSAGE;
-        //         this.showMsg('error', errorMessage);
-        //     });
+    addItem() {
+        this.purchaseDetails.push(this.formPurchaseDetailToModel());
+        this.localStorageService.set('purchaseDetails', this.purchaseDetails);
+    }
 
-        //     this.purchases = [...this.purchases];
-        //     this.dialog = false;
-        //     this.purchase = {};
-        // } else {
-        //     this.showMsg('info', 'Complete los datos obligatorios');
-        // }
+    removeItem (purchaseDetail: PurchaseDetail) {
+        this.purchaseDetails = this.purchaseDetails.filter(item => item.id !== purchaseDetail.id)
+        console.log('purchaseDetails:' , this.purchaseDetails);
+        
+        this.localStorageService.set('purchaseDetails', this.purchaseDetails);
+    }
 
+    removeItemByIndex (index: number) {
+         // Utiliza 'splice' para eliminar el objeto de la lista por su posición
+        this.purchaseDetails.splice(index, 1);
+        this.localStorageService.set('purchaseDetails', this.purchaseDetails);
     }
 
     calculatePriceNotIgv() {
+
+        
         const {igv, factor} = this.modelDetailForm.getRawValue();
         
         const price =  this.modelDetailForm.getRawValue().purchasePrice;
@@ -206,6 +265,11 @@ export class RegisterItemComponent implements OnInit {
                 averagePurchacePrice: price / factor
             });
         }
+    }
+
+    calculatePrice() {
+        const quantity = this.amount.value;
+        const price = this.price.value;
     }
 
     getUnitLabelPurchase() {
@@ -229,5 +293,68 @@ export class RegisterItemComponent implements OnInit {
             }
         }
         return null;
+    }
+
+    edit(purchaseDetail: PurchaseDetail) {
+
+    }
+    delete(purchaseDetail: PurchaseDetail) {
+
+    }
+    getPriceIgv(purchaseDetail: PurchaseDetail): number {
+        let priceIgv: number = 0;
+        if (purchaseDetail?.product?.igv) {
+            priceIgv = purchaseDetail.price * purchaseDetail.amount * this.VALUE_IGV;
+        }
+        return priceIgv;
+    }
+    getTotal(purchaseDetail: PurchaseDetail): number {
+        return (purchaseDetail.amount * purchaseDetail.price) - (purchaseDetail.discount || 0);
+    }
+    
+    formPurchaseToModel(): Purchase {
+        let purchase: Purchase = {};
+        purchase = {
+            ...(this.modelForm.value as Purchase),
+            purchaseDetails: this.purchaseDetails
+        }
+        return purchase
+    }
+
+    savePurchase() {
+        let purchase: Purchase;
+        console.log('this.modelForm: ', this.modelForm);
+        
+        if (this.modelForm.valid) {
+            purchase = this.formPurchaseToModel();
+            console.log(purchase);
+            const purchaseId = purchase.id;
+            this.purchaseService.save(purchase).subscribe(data => {
+                if (purchaseId) {
+                    this.purchases[findIndexById(data.id, this.purchases)] = data;
+                    this.showMsg('success', 'Registro actualizado');
+                } else {
+                    this.purchases.push(data);
+                    this.showMsg('success', 'Registro creado');
+                }
+            }, error => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
+            });
+
+            this.purchases = [...this.purchases];
+            this.dialog = false;
+            purchase = {};
+        } else {
+            this.showMsg('info', 'Complete los datos obligatorios');
+        }
+
+    }
+
+    showMsg(type: string, msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Producto', detail: msg });
     }
 }

@@ -147,7 +147,7 @@
                     <div class="col-4">
                         <div class="field">
                             <label for="category">Categoría</label>
-                            <p-dropdown [options]="categories"  id="category" formControlName="category"  placeholder="Seleccione categoria" optionLabel="name" (onChange)="getDepartment()" [showClear]="true"></p-dropdown>
+                            <p-dropdown [options]="categories"  id="category" formControlName="category"  placeholder="Seleccione categoria" optionLabel="name" [showClear]="true"></p-dropdown>
                             <span class="form_product__invalid" *ngIf="isValidField('category')">
                                 {{ getFieldMessageError('category') }}
                             </span>
@@ -269,7 +269,7 @@
             <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>
         </p-dialog>
 
-        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="delete">
         </p-confirmDialog>
 
     </div>

@@ -6,4 +6,5 @@ export class PurchaseDetail {
     amount?: number;
     price?: number;
     factor?: number;
+    discount?: number;
 }
