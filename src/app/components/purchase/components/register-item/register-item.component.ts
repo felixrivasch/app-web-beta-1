@@ -8,11 +8,13 @@ import { Product } from 'src/app/model/product';
 import { ProductPrice } from 'src/app/model/product-price';
 import { Purchase } from 'src/app/model/purchase';
 import { PurchaseDetail } from 'src/app/model/purchase-detail';
+import { Sucursal } from 'src/app/model/sucursal';
 import { Supplier } from 'src/app/model/supplier';
 import { VoucherType } from 'src/app/model/voucher-type';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { ProductService } from 'src/app/service/product.service';
 import { PurchaseService } from 'src/app/service/purchase.service';
+import { SucursalService } from 'src/app/service/sucursal.service';
 import { SupplierService } from 'src/app/service/supplier.service';
 import { VoucherTypeService } from 'src/app/service/voucher-type.service';
 
@@ -49,10 +51,12 @@ export class RegisterItemComponent implements OnInit {
     private readonly VALUE_IGV = 0.18;
 
     purchases: Purchase[] = [];
+    sucursal: Sucursal;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
-                private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService) { }
+                private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
+                private readonly sucursalService: SucursalService) { }
 
     ngOnInit(): void {
         this.builderForm();
@@ -61,6 +65,8 @@ export class RegisterItemComponent implements OnInit {
         this.loadSupplier();
         this.buildCols();
         this.getPurchaseDetails();
+        this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
+        this.changeSucursal();
     }
 
     buildCols() {
@@ -77,8 +83,10 @@ export class RegisterItemComponent implements OnInit {
     }
     getPurchaseDetails() {
         console.log('this.localStorageService.get(purchaseDetails)', this.localStorageService.get('purchaseDetails'));
-        
-        this.purchaseDetails = this.localStorageService.get('purchaseDetails');
+        let purchaseDetail = this.localStorageService.get('purchaseDetails');
+        if (purchaseDetail) {
+            this.purchaseDetails = purchaseDetail;
+        }
     }
 
     builderForm() {
@@ -145,6 +153,16 @@ export class RegisterItemComponent implements OnInit {
             }
         })
     }
+
+    changeSucursal(){
+        console.log('into changeSucursal: ');
+        
+        this.sucursalService.change.subscribe(data => {
+            this.sucursal = data;
+            // this.search();
+        });
+    }
+
     onChangeIgv() {
         this.modelDetailForm.get('igv')!.valueChanges.subscribe({
             next: (igv: number) => {
@@ -316,7 +334,8 @@ export class RegisterItemComponent implements OnInit {
         let purchase: Purchase = {};
         purchase = {
             ...(this.modelForm.value as Purchase),
-            purchaseDetails: this.purchaseDetails
+            purchaseDetails: this.purchaseDetails,
+            sucursal: this.sucursal
         }
         return purchase
     }
