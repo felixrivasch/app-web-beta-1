@@ -28,6 +28,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], badge: 'NEW' },
                     { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], target: '_blank' },
                     { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], target: '_blank' },
+                    { label: 'Estacion de venta', icon: 'pi pi-fw pi-desktop', routerLink: ['/main/sale-station'], target: '_blank' },
                 ]
             },
             {
