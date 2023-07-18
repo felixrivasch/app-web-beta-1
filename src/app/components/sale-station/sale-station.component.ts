@@ -1,6 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
-import {VoucherConfiguration} from "../../model/voucher-configuration";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Sucursal} from "../../model/sucursal";
 import {Table} from "primeng/table";
@@ -24,7 +23,7 @@ export class SaleStationComponent implements OnInit {
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     dialog: boolean;
-    saleStations: VoucherConfiguration[] = [];
+    saleStations: SaleStation[] = [];
     saleStation: SaleStation;
     modelForm: FormGroup;
     filterGlobal: string;

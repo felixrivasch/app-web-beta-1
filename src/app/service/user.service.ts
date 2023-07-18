@@ -20,8 +20,6 @@ export class UserService {
     }
 
     save(model: User) {
-        console.log('model: ', model);
-        
         if (model.id === undefined) {
             return this.http.post<User>(this.baseUrl, model);
         } else {

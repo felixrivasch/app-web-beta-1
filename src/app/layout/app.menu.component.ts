@@ -35,7 +35,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], rol: ['SUPER_USUARIO', 'PERFIL_ACCESO_VER']},
                     { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], rol: ['SUPER_USUARIO', 'COMPROBANTE_VER'] },
                     { label: 'Estacion de venta', icon: 'pi pi-fw pi-desktop', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
-                    { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
+                    { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/unit-code'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
                     { label: 'Metodos de pago', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
                     {
                         label: 'Productos', icon: 'pi pi-fw pi-list',
