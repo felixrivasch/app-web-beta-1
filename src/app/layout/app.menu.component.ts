@@ -15,31 +15,93 @@ export class AppMenuComponent implements OnInit {
     ngOnInit() {
         this.model = [
             {
-                label: 'Home',
+                label: 'Super Usuario', icon: 'fa fa-unlock-alt',
                 items: [
-                    { label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/'] }
+                    { label: 'Empresas', icon: 'pi pi-building', routerLink: ['/main/company'], rol: ['SUPER_USUARIO','EMPRESA_VER'] },
+                ],
+                rol: ['SUPER_USUARIO']
+            },
+            {
+                label: 'Dashboard',
+                items: [
+                    { label: 'Dashboard', icon: 'pi pi-fw pi-chart-pie', routerLink: ['/main/dashboard'],  rol: ['SUPER_USUARIO', 'DASHBOARD_VER']}
                 ]
             },
             {
                 label: 'Administración',
                 items: [
-                    { label: 'Empresas', icon: 'pi pi-fw pi-building', routerLink: ['/main/company'], badge: 'NEW' },
-                    { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], badge: 'NEW' },
-                    { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], badge: 'NEW' },
-                    { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], target: '_blank' },
-                    { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], target: '_blank' },
-                    { label: 'Estacion de venta', icon: 'pi pi-fw pi-desktop', routerLink: ['/main/sale-station'], target: '_blank' },
+                    { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], rol: ['SUPER_USUARIO', 'SUCURSAL_VER'] },
+                    { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], rol: ['SUPER_USUARIO', 'USUARIOS_VER'] },
+                    { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], rol: ['SUPER_USUARIO', 'PERFIL_ACCESO_VER']},
+                    { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], rol: ['SUPER_USUARIO', 'COMPROBANTE_VER'] },
+                    { label: 'Estacion de venta', icon: 'pi pi-fw pi-desktop', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
+                    { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
+                    { label: 'Metodos de pago', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
+                    {
+                        label: 'Productos', icon: 'pi pi-fw pi-list',
+                        items: [
+                            {
+                                label: 'Articulos',
+                                icon: 'pi pi-fw pi-apple',
+                                routerLink: ['/main/product'],
+                                rol: ['SUPER_USUARIO', 'PRODUCTOS_VER']
+                            },
+                            {
+                                label: 'Categorías',
+                                icon: 'pi pi-fw pi-box',
+                                routerLink: ['/main/category'],
+                                rol: ['SUPER_USUARIO', 'CATEGORIAS_VER']
+                            },
+                            {
+                                label: 'Marcas',
+                                icon: 'pi pi-fw pi-tags',
+                                routerLink: ['/main/category'],
+                                rol: ['SUPER_USUARIO', 'MARCAS_VER']
+                            }
+                        ],
+                        rol: ['SUPER_USUARIO', 'PRODUCTOS_VER', 'CATEGORIAS_VER', 'MARCAS_VER']
+                    },
+                    { label: 'Proveedores', icon: 'pi pi-fw pi-briefcase', routerLink: ['/main/supplier'], rol: ['SUPER_USUARIO', 'PROVEEDOR_VER'] },
+                    { label: 'Clientes', icon: 'pi pi-fw pi-id-card', routerLink: ['/main/customer'], rol: ['SUPER_USUARIO', 'CLIENTE_VER'] },
                 ]
             },
             {
-                label: 'Proceso',
+                label: 'Operaciones',
                 items: [
-                    { label: 'Proveedores', icon: 'pi pi-fw pi-briefcase', routerLink: ['/main/supplier'], badge: 'NEW' },
-                    { label: 'Clientes', icon: 'pi pi-fw pi-id-card', routerLink: ['/main/customer'], badge: 'NEW' },
-                    { label: 'Categoría', icon: 'pi pi-fw pi-box', routerLink: ['/main/category'], badge: 'NEW' },
-                    { label: 'Productos', icon: 'pi pi-fw pi-apple', routerLink: ['/main/product'], badge: 'NEW' },
                     { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], badge: 'NEW' },
-                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], badge: 'NEW' }
+                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], badge: 'NEW' },
+                    { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/sale'], badge: 'NEW' },
+                    {
+                        label: 'Inventario',
+                        icon: 'pi pi-fw pi-list',
+                        rol: ['SUPER_USUARIO', 'INVENTARIO_VER', 'INVENTARIO_AJUSTAR', 'INVENTARIO_TRASLADAR'],
+                        items: [
+                            {
+                                label: 'Inventario de productos',
+                                icon: 'pi pi-fw pi-book',
+                                routerLink: ['/inventario'],
+                                rol: ['SUPER_USUARIO', 'INVENTARIO_VER']
+                            },
+                            {
+                                label: 'Lotes y series',
+                                icon: 'pi pi-fw pi-box',
+                                routerLink: ['/inventario/lotes'],
+                                rol: ['SUPER_USUARIO', 'INVENTARIO_VER']
+                            },
+                            {
+                                label: 'Ajustes de inventario',
+                                icon: 'pi pi-fw pi-cog',
+                                routerLink: ['/inventario-ajustes'],
+                                rol: ['SUPER_USUARIO', 'INVENTARIO_AJUSTAR']
+                            },
+                            {
+                                label: 'Traslados de inventario',
+                                icon: 'pi pi-fw pi-arrows-h',
+                                routerLink: ['/inventario-traslados'],
+                                rol: ['SUPER_USUARIO', 'INVENTARIO_TRASLADAR']
+                            }
+                        ],
+                    },
                 ]
             },
             {
