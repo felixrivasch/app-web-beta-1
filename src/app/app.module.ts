@@ -37,11 +37,12 @@ import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {VoucherTypeService} from "./service/voucher-type.service";
 import {PurchaseService} from "./service/purchase.service";
 import {SaleStationService} from "./service/sale-station.service";
+import {BrandService} from "./service/brand.service";
 
 @NgModule({
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     declarations: [
-        AppComponent, NotfoundComponent, LoaderComponent
+        AppComponent, NotfoundComponent, LoaderComponent,
     ],
     imports: [
         AppRoutingModule,
@@ -67,7 +68,7 @@ import {SaleStationService} from "./service/sale-station.service";
         LoaderRequestService, MessageService, ProfileService, ConfirmationService, CompanyService,CommercialItemService,
         SucursalService, UbigeeService, AccessProfileService, ModuleAccessService, DocumentTypeService, SupplierService,
         CategoryService, UnitCodeService, VoucherConfigurationService, VoucherTypeService, PurchaseService,
-        SaleStationService
+        SaleStationService, BrandService
     ],
     bootstrap: [AppComponent]
 })
