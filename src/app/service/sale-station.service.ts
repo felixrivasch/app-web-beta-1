@@ -22,7 +22,7 @@ export class SaleStationService {
     }
 
     findByIdSucursal(idSucursal: number): Observable<SaleStation[]> {
-        const param = new HttpParams().set('id_sucursal', idSucursal);
+        const param = new HttpParams().set('sucursal_id', idSucursal);
         return this.http.get<SaleStation[]>(`${this.baseUrl}/find-all`, {params: param});
     }
 

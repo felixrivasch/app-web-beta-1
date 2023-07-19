@@ -14,12 +14,19 @@
 
 
     <div class="layout-topbar-menu" [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
-        <div style="display: flex; align-items: center; justify-content: end; gap: 0.5rem; width: 20rem;">
-            <span>Sede: </span>
-            <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()">
-            </p-dropdown>
+        <div class="menu__sucursal" style="display: flex; gap: 1rem">
+            <div class="item_sucursal" style="display: flex; align-items: center;">
+                <span>Sede: </span>
+                <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()">
+                </p-dropdown>
+            </div>
+            <div class="item_sucursal" style="display: flex; align-items: center;">
+                <span>E. Venta: </span>
+                <p-dropdown id="saleStation" [options]="saleStations" optionLabel="name" [(ngModel)]="saleStation" placeholder="Seleccione estación de venta"
+                            [style]="{'width':'100%'}" (onChange)="changeSaleStation()">
+                </p-dropdown>
+            </div>
         </div>
-
         <button class="p-link layout-topbar-button">
             <i class="pi pi-calendar"></i>
             <span>Calendar</span>

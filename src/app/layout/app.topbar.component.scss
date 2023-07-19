@@ -1,9 +1,9 @@
 .menu__sucursal {
-    display: flex;
+    display: flex !important;
 }
 
 .item_sucursal {
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: end;
     gap: 0.5rem;

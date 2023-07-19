@@ -6,6 +6,8 @@ import {SucursalService} from "../service/sucursal.service";
 import {Constants} from "../components/utilities/shared/constants";
 import {LocalStorageService} from "../service/local-storage.service";
 import {Router} from "@angular/router";
+import { SaleStation } from '../model/sale-station';
+import { SaleStationService } from '../service/sale-station.service';
 
 @Component({
     selector: 'app-topbar',
@@ -18,7 +20,12 @@ export class AppTopBarComponent implements OnInit {
     sucursals: Sucursal[] = [];
     sucursal: Sucursal;
     nameCompany: string;
+
+    saleStations: SaleStation[] = [];
+    saleStation: SaleStation;
+    
     constructor(public layoutService: LayoutService, private readonly sucursalService: SucursalService,
+                public readonly saleStationService: SaleStationService,
                 private readonly localStorageService: LocalStorageService, private router: Router) {
 
     }
@@ -26,6 +33,8 @@ export class AppTopBarComponent implements OnInit {
     ngOnInit(): void {
         this.nameCompany = JSON.parse(localStorage.getItem('user')).user.nameCompany.toUpperCase();
         this.loadSucursals();
+        this.sucursal = this.localStorageService.get('sucursal');
+        this.loadSaleStations();
     }
 
 
@@ -42,9 +51,31 @@ export class AppTopBarComponent implements OnInit {
         });
     }
 
+    loadSaleStations() {
+        this.saleStationService.findByIdSucursal(this.sucursal.id).subscribe({
+            next: saleStations => {               
+                this.saleStations = saleStations;
+            },
+            error: (error: any) => {
+                this.saleStations = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            }
+        })
+    }
+
     changeSucursal(){
         this.localStorageService.set('sucursal', this.sucursal);
         this.sucursalService.setSucursal(this.sucursal);
+        this.loadSaleStations();
+    }
+
+    changeSaleStation() {
+        this.localStorageService.set('saleStation', this.saleStation);
+        this.saleStationService.setSaleStation(this.saleStation);
     }
 
     exit(){

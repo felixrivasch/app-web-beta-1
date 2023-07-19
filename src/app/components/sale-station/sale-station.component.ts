@@ -10,6 +10,8 @@ import {findIndexById} from "../utilities/shared/function";
 import {MessageValidators} from "../../validator/message-validators";
 import {SaleStationService} from "../../service/sale-station.service";
 import {SaleStation} from "../../model/sale-station";
+import { LocalStorageService } from 'src/app/service/local-storage.service';
+import { LoaderRequestService } from 'src/app/service/loader-request.service';
 
 @Component({
   selector: 'app-sale-station',
@@ -29,7 +31,7 @@ export class SaleStationComponent implements OnInit {
     filterGlobal: string;
     sucursal: Sucursal;
     @ViewChild('dt1') pTable: Table;
-    constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
+    constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
                 public fb: FormBuilder, private readonly sucursalService: SucursalService,private readonly saleStationService: SaleStationService) {
 
     }
@@ -102,6 +104,7 @@ export class SaleStationComponent implements OnInit {
         this.saleStationService.findAllPage(params.join('&')).subscribe(data => {
                 this.saleStations = data['content'];
                 this.totalRecords = data['totalElements'];
+                // this.localStorageService.set('saleStations', this.saleStations);
             },
             error => {
                 this.saleStations = [];
