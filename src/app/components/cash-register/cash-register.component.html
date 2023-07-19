@@ -4,10 +4,10 @@
             <div class="col-5">
                 <label for="name">Fecha</label>
                 <p-calendar inputId="calendarStart" 
+                                    [(ngModel)]="startDate"
                                     [showTime]="false" [showIcon]="true"
                                     [readonlyInput]="true"
-                                    dateFormat="yy-mm-dd"
-                                    formControlName="serviceStartDate">
+                                    dateFormat="yy-mm-dd">
                 </p-calendar>
             </div>
             <div class="col-4">

@@ -14,6 +14,6 @@ export class CashRegisterService {
     regiter(body: any) {
         const path = `${this.baseUrl}/open`;
         
-        this.http.post(path, body);
+        return this.http.post(path, body);
     }
 }
