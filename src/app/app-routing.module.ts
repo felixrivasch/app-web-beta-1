@@ -37,6 +37,7 @@ import {LoginComponent} from "./components/auth/login/login.component";
                     { path: 'voucher', loadChildren: () => import('./components/voucher-configuration/voucher-configuration.module').then(m => m.VoucherConfigurationModule) },
                     { path: 'purchase', loadChildren: () => import('./components/purchase/purchase.module').then(m => m.PurchaseModule) },
                     { path: 'sale', loadChildren: () => import('./components/sale/sale.module').then(m => m.SaleModule) },
+                    { path: 'cash-register', loadChildren: () => import('./components/cash-register/cash-register.module').then(m => m.CashRegisterModule) },
                     { path: 'sale-station', loadChildren: () => import('./components/sale-station/sale-station.module').then(m => m.SaleStationModule) },
                     { path: 'unit-code', loadChildren: () => import('./components/unit-code/unit-code.module').then(m => m.UnitCodeModule) },
                     { path: 'payment-type', loadChildren: () => import('./components/payment-type/payment-type.module').then(m => m.PaymentTypeModule) },

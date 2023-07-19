@@ -70,7 +70,7 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], badge: 'NEW' },
                     { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], badge: 'NEW' },
-                    { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/sale'], badge: 'NEW' },
+                    { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/cash-register'], badge: 'NEW' },
                     {
                         label: 'Inventario',
                         icon: 'pi pi-fw pi-list',

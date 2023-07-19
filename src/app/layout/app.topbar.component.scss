@@ -1,0 +1,11 @@
+.menu__sucursal {
+    display: flex;
+}
+
+.item_sucursal {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 0.5rem;
+    width: 20rem;
+}
