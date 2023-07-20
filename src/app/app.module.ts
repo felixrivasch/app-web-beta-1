@@ -1,5 +1,5 @@
 import {CUSTOM_ELEMENTS_SCHEMA, NgModule} from '@angular/core';
-import {HashLocationStrategy, LocationStrategy} from '@angular/common';
+import {DatePipe, HashLocationStrategy, LocationStrategy} from '@angular/common';
 import {AppComponent} from './app.component';
 import {AppRoutingModule} from './app-routing.module';
 import {AppLayoutModule} from './layout/app.layout.module';
@@ -68,7 +68,7 @@ import {BrandService} from "./service/brand.service";
         LoaderRequestService, MessageService, ProfileService, ConfirmationService, CompanyService,CommercialItemService,
         SucursalService, UbigeeService, AccessProfileService, ModuleAccessService, DocumentTypeService, SupplierService,
         CategoryService, UnitCodeService, VoucherConfigurationService, VoucherTypeService, PurchaseService,
-        SaleStationService, BrandService
+        SaleStationService, BrandService, DatePipe
     ],
     bootstrap: [AppComponent]
 })

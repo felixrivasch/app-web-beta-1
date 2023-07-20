@@ -1,0 +1,12 @@
+.cash__container {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    // justify-content: space-around;
+}
+
+.cash__field {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}

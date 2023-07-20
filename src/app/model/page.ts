@@ -11,4 +11,5 @@ export interface Page<T> {
     first: true;
     numberOfElements: number;
     payload?: any;
+    sort?: any;
 }

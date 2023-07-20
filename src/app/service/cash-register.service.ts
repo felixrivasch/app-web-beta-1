@@ -16,4 +16,8 @@ export class CashRegisterService {
         
         return this.http.post(path, body);
     }
+
+    findAllPage(params: any) {
+        return this.http.get(this.baseUrl + '?' + params);
+    }
 }
