@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
+import { Page } from '../model/page';
+import { CashRegister } from '../model/cash-register';
 
 @Injectable({
     providedIn: 'root'
@@ -18,6 +20,6 @@ export class CashRegisterService {
     }
 
     findAllPage(params: any) {
-        return this.http.get(this.baseUrl + '?' + params);
+        return this.http.get<Page<CashRegister>>(this.baseUrl + '?' + params);
     }
 }

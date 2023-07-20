@@ -6,6 +6,7 @@ import { Sucursal } from 'src/app/model/sucursal';
 import { CashRegisterService } from 'src/app/service/cash-register.service';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { CashStatement } from '../enum/cash-register';
+import { CashRegister } from 'src/app/model/cash-register';
 
 @Component({
     selector: 'app-cash-register',
@@ -18,7 +19,7 @@ export class CashRegisterComponent implements OnInit {
     sucursal: Sucursal;
     startDate: Date = new Date();
     cols: any[];
-    cashRegisters: any[] = [];
+    cashRegisters: CashRegister[] = [];
     perPage: number = 10;
     lazyLoadEvent: LazyLoadEvent;
     totalRecords: number = 0;
@@ -43,8 +44,8 @@ export class CashRegisterComponent implements OnInit {
             { field: 'ubigee', header: 'Ingreso total', width: '9rem', minWidth: '12rem' },
             { field: 'address', header: 'Egresos total', width: '13rem', minWidth: '12rem' },
             { field: 'serviceEndDate', header: 'Saldo', width: '14rem', minWidth: '12rem' },
-            { field: 'active', header: 'Estado', width: '6rem', minWidth: '12em' },
-            { field: 'createdAt', header: 'Fecha de cierre', width: '10rem', minWidth: '12rem' },
+            { field: 'cashStatement', header: 'Estado', width: '6rem', minWidth: '12em' },
+            { field: 'endDate', header: 'Fecha de cierre', width: '10rem', minWidth: '12rem' },
             { field: 'actions', header: '', width: '12rem', minWidth: '12rem' }
         ];
     }
@@ -93,8 +94,7 @@ export class CashRegisterComponent implements OnInit {
         const fullParams = params.concat(this.filterParams);
 
         this.cashRegisterService.findAllPage(fullParams.join('&')).subscribe({
-            next: (data: any) => {
-                console.log('data: ', data);
+            next: (data) => {
                 this.cashRegisters = data.content;
                 this.totalRecords = data.totalElements;
             }
