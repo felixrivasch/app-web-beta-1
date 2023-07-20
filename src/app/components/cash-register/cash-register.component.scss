@@ -16,3 +16,22 @@
     justify-content: space-around;
     gap: 0.5rem;
 }
+
+.cash-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-aperturada {
+        background: #C8E6C9;
+        color: #256029;
+    }
+
+    &.status-cerrada {
+        background: #FFCDD2;
+        color: #C63737;
+    }
+}
