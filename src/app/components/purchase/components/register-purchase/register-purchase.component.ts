@@ -14,6 +14,8 @@ import { SupplierService } from 'src/app/service/supplier.service';
 import { ProductService } from 'src/app/service/product.service';
 import { Constants } from 'src/app/components/utilities/shared/constants';
 import { findIndexById } from 'src/app/components/utilities/shared/function';
+import { SaleStationService } from 'src/app/service/sale-station.service';
+import { SaleStation } from 'src/app/model/sale-station';
 
 @Component({
   selector: 'app-register-purchase',
@@ -39,11 +41,13 @@ export class RegisterPurchaseComponent implements OnInit {
     selectedProductsAdvanced: Product;
     filteredProducts: Product[];
     products: Product[];
+    saleStation: SaleStation;
 
     constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                  private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
-                 private readonly supplierService: SupplierService, private readonly productService: ProductService) { }
+                 private readonly supplierService: SupplierService, private readonly productService: ProductService,
+                 private readonly saleStationService: SaleStationService) { }
 
 
     ngOnInit(): void {
@@ -60,6 +64,8 @@ export class RegisterPurchaseComponent implements OnInit {
             { field: '', header: 'Total', width: '150px' },
             { field: 'actions', header: '', width: '100px' }
         ];
+        this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
+        this.changeSaleStation();
     }
 
     loadProducts() {
@@ -104,6 +110,7 @@ export class RegisterPurchaseComponent implements OnInit {
         this.purchase.sucursal = this.sucursal;
         this.purchase.purchaseDetails = [];
         this.modelFormDetails.getRawValue().forEach((detail:any) => this.purchase.purchaseDetails.push(detail.purchaseDetail));
+        this.purchase.saleStation = this.saleStation;
         console.log(this.purchase);
 
     }
@@ -224,6 +231,13 @@ export class RegisterPurchaseComponent implements OnInit {
         this.dialog = false;
     }
 
+    changeSaleStation(){
+        this.saleStationService.change.subscribe(data => {
+            this.saleStation = data;
+            console.log('this.saleStation', this.saleStation);
+            
+        });
+    }
 
     save() {
         this.formDetailToFormPurchase(this.supplier);

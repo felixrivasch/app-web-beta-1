@@ -1,24 +1,30 @@
 <div class="grid">
     <div class="col-12">
-        <div class="card cash__container">
-            <div class="cash__field">
-                <label for="name">Fecha</label>
-                <p-calendar inputId="calendarStart"
-                                    [(ngModel)]="startDate"
-                                    [showTime]="false" [showIcon]="true"
-                                    [readonlyInput]="true"
-                                    dateFormat="yy-mm-dd">
-                </p-calendar>
-            </div>
-            <div class="cash__field">
-                <label for="">Turno</label>
-                <input type="text" pInputText [value]="turno" disabled/>
-            </div>
-            <div class="cash__field">
-                <button pButton pRipple label="Aperturar caja" class="p-button-primary mr-2"  (click)="apertura()"></button>
-            </div>
-            <div class="cash__field">
-                <button pButton pRipple label="Buscar" class="p-button-primary mr-2"  (click)="search()"></button>
+        <div class="card">
+            <div class="cash__container">
+                <div class="cash__field">
+                    <label for="name">Fecha:</label>
+                    <p-calendar inputId="calendarStart" 
+                                        [(ngModel)]="startDate"
+                                        [showTime]="false" [showIcon]="true"
+                                        [readonlyInput]="true"
+                                        dateFormat="yy-mm-dd">
+                    </p-calendar>
+                </div>
+                <div class="cash__field">
+                    <label for="">Turno:</label>
+                    <input type="text" pInputText [value]="turno" disabled style="width: 7rem;"/>
+                </div>
+                <div class="cash__field">
+                    <label for="">Saldo inicial:</label>
+                    <input type="text" pInputText [value]="turno" style="width: 7rem;"/>
+                </div>
+                <div class="cash__field">
+                    <button pButton pRipple label="Aperturar caja" class="p-button-primary mr-2"  (click)="apertura()"></button>
+                </div>
+                <div class="cash__field">
+                    <button pButton pRipple label="Buscar" class="p-button-primary mr-2"  (click)="search()"></button>
+                </div>
             </div>
             <div class="col-12">
                 <p-table #dt1 [columns]="cols" [value]="cashRegisters" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
@@ -75,7 +81,52 @@
                     </tr>
                 </ng-template>
             </p-table>
+            <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '750px'}" header="Caja" [modal]="true" class="p-fluid"
+                [draggable]="false">
+                <div style="display: grid; gap: 1rem;">
+                    <p-panel header="Ingresos">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                            <span>Concepto</span>
+                            <span>Monto</span>
+                            <span (click)="showSales()">Ventas</span>
+                            <span>56000</span>
+                            <span>Otros ingresos</span>
+                            <span>5600</span>
+                            <span>Saldo</span>
+                            <span>560</span>
+                            
+                        </div>
+                        
+                        <p-table #dt1 [rows]="perPage" [rowHover]="true"
+                            styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm">
+                        </p-table>
+
+                        <p-table [value]="cashRegisterDetails" selectionMode="single" [(selection)]="selectedIncome" [tableStyle]="{'min-width': '50rem'}">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th>Concepto</th>
+                                    <th>Monto</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-income>
+                                <tr [pSelectableRow]="income">
+                                    <td>{{income.concept}}</td>
+                                    <td>{{income.amount}}</td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                        </p-panel>
+                    <p-panel header="Egresos">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                            <div></div>
+                        </div>
+                    </p-panel>
+                </div>
+                
+                
+            </p-dialog>
             </div>
+
         </div>
     </div>
     <!-- <div class="col-12">

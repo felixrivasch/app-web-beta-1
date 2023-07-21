@@ -3,6 +3,7 @@ import {VoucherType} from "./voucher-type";
 import {Company} from "./company";
 import {Supplier} from "./supplier";
 import {PurchaseDetail} from "./purchase-detail";
+import { SaleStation } from "./sale-station";
 
 export class Purchase {
     id?: number;
@@ -13,4 +14,5 @@ export class Purchase {
     purchaseDate?: Date;
     voucherType?: VoucherType;
     voucherNumber?: string;
+    saleStation?: SaleStation;
 }

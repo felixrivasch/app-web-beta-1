@@ -8,6 +8,7 @@ import { Product } from 'src/app/model/product';
 import { ProductPrice } from 'src/app/model/product-price';
 import { Purchase } from 'src/app/model/purchase';
 import { PurchaseDetail } from 'src/app/model/purchase-detail';
+import { SaleStation } from 'src/app/model/sale-station';
 import { Sucursal } from 'src/app/model/sucursal';
 import { Supplier } from 'src/app/model/supplier';
 import { VoucherType } from 'src/app/model/voucher-type';
@@ -52,6 +53,7 @@ export class RegisterItemComponent implements OnInit {
 
     purchases: Purchase[] = [];
     sucursal: Sucursal;
+    saleStation: SaleStation;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -65,8 +67,8 @@ export class RegisterItemComponent implements OnInit {
         this.loadSupplier();
         this.buildCols();
         this.getPurchaseDetails();
-        this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.changeSucursal();
+        this.changeSaleStation();
     }
 
     buildCols() {
@@ -155,11 +157,16 @@ export class RegisterItemComponent implements OnInit {
     }
 
     changeSucursal(){
-        console.log('into changeSucursal: ');
-        
+        this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.sucursalService.change.subscribe(data => {
             this.sucursal = data;
-            // this.search();
+        });
+    }
+
+    changeSaleStation(){
+        this.saleStation = JSON.parse(localStorage.getItem('saleStation'));
+        this.sucursalService.change.subscribe(data => {
+            this.saleStation = data;
         });
     }
 
@@ -335,7 +342,8 @@ export class RegisterItemComponent implements OnInit {
         purchase = {
             ...(this.modelForm.value as Purchase),
             purchaseDetails: this.purchaseDetails,
-            sucursal: this.sucursal
+            sucursal: this.sucursal,
+            saleStation: this.saleStation
         }
         return purchase
     }

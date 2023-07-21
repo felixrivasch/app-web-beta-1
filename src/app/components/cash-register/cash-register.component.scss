@@ -1,14 +1,18 @@
 .cash__container {
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
+    display: grid;
+    // grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    grid-template-columns: 2fr 2fr 2fr 2fr 1fr;
+    justify-content: space-around;
+    gap: 1rem;
+    // flex-wrap: wrap;
     // justify-content: space-around;
 }
 
 .cash__field {
+    justify-self: center;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem;
 }
 
 .table__actions {

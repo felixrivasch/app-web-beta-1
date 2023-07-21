@@ -7,6 +7,7 @@ import { CashRegisterService } from 'src/app/service/cash-register.service';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { CashStatement } from '../enum/cash-register';
 import { CashRegister } from 'src/app/model/cash-register';
+import { CashRegisterDetail } from 'src/app/model/cash-register-detail';
 
 @Component({
     selector: 'app-cash-register',
@@ -24,6 +25,10 @@ export class CashRegisterComponent implements OnInit {
     lazyLoadEvent: LazyLoadEvent;
     totalRecords: number = 0;
     dataUser: any;
+    dialog: boolean= true;
+
+    cashRegisterDetails: CashRegisterDetail[] = [];
+    selectedIncome: CashRegisterDetail;
 
     constructor(private readonly localStorageService: LocalStorageService,
         private readonly cashRegisterService: CashRegisterService,
@@ -34,6 +39,7 @@ export class CashRegisterComponent implements OnInit {
         this.sucursal = this.localStorageService.get('sucursal');
         this.dataUser = this.localStorageService.get('user');
         this.buildColsTable();
+        this.setSaleStation();
     }
 
     buildColsTable() {
@@ -48,6 +54,13 @@ export class CashRegisterComponent implements OnInit {
             { field: 'endDate', header: 'Fecha de cierre', width: '10rem', minWidth: '12rem' },
             { field: 'actions', header: '', width: '12rem', minWidth: '12rem' }
         ];
+    }
+
+    setSaleStation() {
+        const salesStation = this.localStorageService.get('saleStation');
+        if (salesStation) {
+            this.saleStation = salesStation
+        }
     }
 
     apertura() {
@@ -126,6 +139,11 @@ export class CashRegisterComponent implements OnInit {
     }
     delete(cashRegister: any) {
 
+    }
+
+    showSales() {
+        console.log('show sales');
+        
     }
 
 }

@@ -14,6 +14,8 @@ import {findIndexById} from "../utilities/shared/function";
 import {SupplierService} from "../../service/supplier.service";
 import { Product } from 'src/app/model/product';
 import { ProductService } from 'src/app/service/product.service';
+import { SaleStation } from 'src/app/model/sale-station';
+import { LocalStorageService } from 'src/app/service/local-storage.service';
 
 @Component({
   selector: 'app-purchase',
@@ -39,11 +41,13 @@ export class PurchaseComponent implements OnInit {
     selectedProductsAdvanced: Product;
     filteredProducts: Product[];
     products: Product[];
+    saleStation: SaleStation;
 
     constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                  private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
-                 private readonly supplierService: SupplierService, private readonly productService: ProductService) { }
+                 private readonly supplierService: SupplierService, private readonly productService: ProductService,
+                 private readonly localStorageService: LocalStorageService) { }
 
 
     ngOnInit(): void {
@@ -60,6 +64,7 @@ export class PurchaseComponent implements OnInit {
             { field: '', header: 'Total', width: '150px' },
             { field: 'actions', header: '', width: '100px' }
         ];
+        this.setSaleStation();
     }
 
     loadProducts() {
@@ -80,6 +85,16 @@ export class PurchaseComponent implements OnInit {
         this.supplierService.findAll().subscribe(data => {
             this.supliers = data;
         })
+    }
+
+    setSaleStation() {
+        
+        const salesStation: SaleStation = this.localStorageService.get('saleStation');
+        console.log('this.saleStation()', salesStation);
+        if (salesStation) {
+            this.saleStation = salesStation;
+            console.log('this.saleStation()', this.saleStation);
+        }
     }
 
     builderForm() {
@@ -104,8 +119,8 @@ export class PurchaseComponent implements OnInit {
         this.purchase.sucursal = this.sucursal;
         this.purchase.purchaseDetails = [];
         this.modelFormDetails.getRawValue().forEach(detail => this.purchase.purchaseDetails.push(detail.purchaseDetail));
-        console.log(this.purchase);
-
+        this.purchase.saleStation = this.saleStation;
+        console.log('this.purchase: ', this.purchase);
     }
 
     modelToForm(model: Purchase): void {
@@ -226,8 +241,9 @@ export class PurchaseComponent implements OnInit {
 
 
     save() {
+        this.setSaleStation();
         this.formDetailToFormPurchase(this.supplier);
-        console.log(this.modelForm);
+        console.log('this.modelForm: ', this.modelForm.valid);
         if (this.modelForm.valid) {
             this.formToModel();
             const purchaseId = this.purchase.id;
