@@ -16,7 +16,12 @@
                                     formControlName="supplier" placeholder="Seleccione proveedor" optionLabel="businessName"
                                     [showClear]="true"></p-dropdown>
                     </div>
-                    
+                    <div class="voucher-type">
+                        <label class="item-input" class="item-label" for="purchase-type">Tipo de Compra</label>
+                        <p-dropdown id="purchaseType" [options]="supliers" [style]="{'width':'100%'}"
+                                    formControlName="purchaseType" placeholder="Seleccione" optionLabel="name"
+                                    [showClear]="true"></p-dropdown>
+                    </div>
                     <div class="voucher-type">
                         <label class="item-label" for="voucherType">Tipo comprobante</label>
                         <p-dropdown class="item-input" id="voucherType" [options]="vouchersType" [style]="{'width':'100%'}"

@@ -29,6 +29,7 @@ export class RegisterItemComponent implements OnInit {
     modelForm: FormGroup;
     modelDetailForm: FormGroup;
     vouchersType: VoucherType[] = [];
+    purchasesType: any[] = [];
     supliers: Supplier[] = [];
     supplier: Supplier;
     filteredProducts: Product[];
@@ -98,6 +99,7 @@ export class RegisterItemComponent implements OnInit {
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
             voucherNumber: [ null, [Validators.required]],
+            purchaseType: [null, []],
             purchaseDetails: this.fb.array([], []),
         });
 
