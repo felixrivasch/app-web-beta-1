@@ -56,8 +56,8 @@ export class RegisterPurchaseComponent implements OnInit {
         this.loadSupplier();
         this.loadProducts();
         this.cols = [
-            { field: 'actions', header: '', width: '10px' },
             { field: 'purchaseDate', header: 'Fecha de compra', width: '200px' },
+            { field: 'saleStation', header: 'Estación venta', width: '200px' },
             { field: 'supplier', header: 'Proveedor', width: '150px' },
             { field: 'voucherType', header: 'Tipo comprobante', width: '150px' },
             { field: 'voucherNumber', header: 'Comprobante', width: '150px' },
@@ -150,6 +150,15 @@ export class RegisterPurchaseComponent implements OnInit {
         return this.modelForm.get('purchaseDetails') as FormArray;
     }
 
+    totalAmount(purchaseDetails: PurchaseDetail []): number {
+        var total= 0.0;
+        purchaseDetails.forEach(it => {
+            total = total + it.amount;
+        })
+
+        return total;
+    }
+
     loadLazy(event: LazyLoadEvent) {
         const params = [];
         this.lazyLoadEvent = event;
@@ -235,7 +244,7 @@ export class RegisterPurchaseComponent implements OnInit {
         this.saleStationService.change.subscribe(data => {
             this.saleStation = data;
             console.log('this.saleStation', this.saleStation);
-            
+
         });
     }
 

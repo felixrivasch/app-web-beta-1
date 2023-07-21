@@ -39,9 +39,12 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-purchase>
                     <tr>
-                        <td>{{purchase.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                        <td>{{purchase.name}}</td>
-                        <td>{{purchase.code}}</td>
+                        <td>{{purchase.purchaseDate | date: 'dd-MM-yyyy'}}</td>
+                        <td>{{purchase.saleStation.name}}</td>
+                        <td>{{purchase.supplier.name}}</td>
+                        <td>{{purchase.voucherType.name}}</td>
+                        <td>{{purchase.voucherType.prefix}} {{purchase.voucherNumber}}</td>
+                        <td>{{totalAmount(purchase.purchaseDetails)}}</td>
                         <td>
                             <div class="flex justify-content-between align-items-center">
                                 <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(purchase)"></button>
