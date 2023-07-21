@@ -6,10 +6,8 @@ import {Sucursal} from "../../model/sucursal";
 import {Table} from "primeng/table";
 import {LocalStorageService} from "../../service/local-storage.service";
 import {SucursalService} from "../../service/sucursal.service";
-import {SaleStationService} from "../../service/sale-station.service";
 import {CustomValidators} from "../../validator/sync/custom-validators";
 import {Constants} from "../utilities/shared/constants";
-import {findIndexById} from "../utilities/shared/function";
 import {MessageValidators} from "../../validator/message-validators";
 import {Inventory} from "../../model/inventory";
 import {InventoryService} from "../../service/inventory.service";
@@ -28,13 +26,14 @@ export class InventoryComponent implements OnInit {
     cols: any[];
     dialog: boolean;
     inventories: Inventory[] = [];
-    invemtory: Inventory;
+    inventory: Inventory;
     modelForm: FormGroup;
     filterGlobal: string;
     sucursal: Sucursal;
     inventoryRecords: InventoryRecord[];
     totalInventoryRecords: number;
     lazyLoadEventRecords: LazyLoadEvent;
+
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
                 public fb: FormBuilder, private readonly sucursalService: SucursalService,private readonly inventoryService: InventoryService) {
@@ -86,23 +85,29 @@ export class InventoryComponent implements OnInit {
         });
     }
 
-    loadInventoryRecord(inventory: Inventory, expanded: boolean) {
-        const params = [];
-        let perPage = 10;
-        const pageNumber = 0 / perPage;
-        params.push(`pageNumber=${pageNumber}`);
-        params.push(`perPage=${perPage}`);
-        // if (event.sortOrder) {
-        //     params.push(`sortOrder=${event.sortOrder}`);
-        // }
-        // if (event.sortField) {
-        //     params.push(`sortField=${event.sortField}`);
-        // }
-        if (this.sucursal !== undefined) {
-            params.push(`inventory_id=${inventory.id}`);
+    loadInventoryRecord(inventory: Inventory){
+        this.inventory = inventory;
+        if (this.lazyLoadEventRecords) {
+            this.loadLazyDetail(this.lazyLoadEventRecords)
         }
 
-        this.inventoryRecords = [];
+    }
+    loadLazyDetail(event: LazyLoadEvent) {
+        const params = [];
+        this.lazyLoadEvent = event;
+        const pageNumber = event.first / this.perPage;
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+        if (this.sucursal !== undefined) {
+            params.push(`inventory_id=${this.inventory.id}`);
+        }
+
         this.inventoryService.findInventoryRecordPage(params.join('&')).subscribe(data => {
                 this.inventoryRecords = data['content'];
                 this.totalInventoryRecords = data['totalElements'];
@@ -142,7 +147,6 @@ export class InventoryComponent implements OnInit {
         this.inventoryService.findAllPage(params.join('&')).subscribe(data => {
                 this.inventories = data['content'];
                 this.totalRecords = data['totalElements'];
-                // this.localStorageService.set('saleStations', this.saleStations);
             },
             error => {
                 this.inventories = [];
@@ -155,13 +159,13 @@ export class InventoryComponent implements OnInit {
     }
 
     open() {
-        this.invemtory = {};
+        this.inventory = {};
         this.builderForm();
         this.dialog = true;
     }
 
     edit(inventory: Inventory) {
-        this.invemtory = { ...inventory };
+        this.inventory = { ...inventory };
         this.builderForm();
         this.modelToForm(inventory);
         this.dialog = true;
@@ -196,7 +200,7 @@ export class InventoryComponent implements OnInit {
             key: 'delete',
             accept: () => {
                 this.inventories = this.inventories.filter(val => val.id !== model.id);
-                this.invemtory = {};
+                this.inventory = {};
                 this.inventoryService.delete(model.id).subscribe(() => {
                     this.showMsg('success', 'Se eliminó correctamente');
                 }, error => {
