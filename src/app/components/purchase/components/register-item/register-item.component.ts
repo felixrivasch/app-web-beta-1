@@ -19,6 +19,7 @@ import { PurchaseService } from 'src/app/service/purchase.service';
 import { SucursalService } from 'src/app/service/sucursal.service';
 import { SupplierService } from 'src/app/service/supplier.service';
 import { VoucherTypeService } from 'src/app/service/voucher-type.service';
+import {SaleStationService} from "../../../../service/sale-station.service";
 
 @Component({
   selector: 'app-register-item',
@@ -60,7 +61,7 @@ export class RegisterItemComponent implements OnInit {
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
                 private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
-                private readonly sucursalService: SucursalService) { }
+                private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService) { }
 
     ngOnInit(): void {
         this.builderForm();
@@ -87,7 +88,6 @@ export class RegisterItemComponent implements OnInit {
         ];
     }
     getPurchaseDetails() {
-        console.log('this.localStorageService.get(purchaseDetails)', this.localStorageService.get('purchaseDetails'));
         let purchaseDetail = this.localStorageService.get('purchaseDetails');
         if (purchaseDetail) {
             this.purchaseDetails = purchaseDetail;
@@ -147,7 +147,7 @@ export class RegisterItemComponent implements OnInit {
         purchaseDetail.price = this.price.value;
         purchaseDetail.discount = this.discount.value;
         console.log('purchaseDetail', purchaseDetail);
-        
+
         return purchaseDetail;
     }
 
@@ -157,7 +157,7 @@ export class RegisterItemComponent implements OnInit {
                 console.log('entro a onChangeProduct');
                 console.log('prudct', product);
                 console.log('this.modelDetailForm.value: ', this.modelDetailForm.value);
-                
+
                 this.factor.setValue(product.factor);
                 this.calculatePriceNotIgv();
                 product.salesPrice.forEach((pv: any) => {
@@ -177,7 +177,7 @@ export class RegisterItemComponent implements OnInit {
 
     changeSaleStation(){
         this.saleStation = JSON.parse(localStorage.getItem('saleStation'));
-        this.sucursalService.change.subscribe(data => {
+        this.saleStationService.change.subscribe(data => {
             this.saleStation = data;
         });
     }
@@ -274,7 +274,7 @@ export class RegisterItemComponent implements OnInit {
     removeItem (purchaseDetail: PurchaseDetail) {
         this.purchaseDetails = this.purchaseDetails.filter(item => item.id !== purchaseDetail.id)
         console.log('purchaseDetails:' , this.purchaseDetails);
-        
+
         this.localStorageService.set('purchaseDetails', this.purchaseDetails);
     }
 
@@ -286,9 +286,9 @@ export class RegisterItemComponent implements OnInit {
 
     calculatePriceNotIgv() {
 
-        
+
         const {igv, factor} = this.modelDetailForm.getRawValue();
-        
+
         const price =  this.modelDetailForm.getRawValue().purchasePrice;
         const unitPurchasePriceNotIgv = price / 1.18;
         if (igv) {
@@ -352,7 +352,7 @@ export class RegisterItemComponent implements OnInit {
     getTotal(purchaseDetail: PurchaseDetail): number {
         return (purchaseDetail.amount * purchaseDetail.price) - (purchaseDetail.discount || 0);
     }
-    
+
     formPurchaseToModel(): Purchase {
         let purchase: Purchase = {};
         purchase = {
@@ -368,7 +368,7 @@ export class RegisterItemComponent implements OnInit {
     savePurchase() {
         let purchase: Purchase;
         console.log('this.modelForm: ', this.modelForm);
-        
+
         if (this.modelForm.valid) {
             purchase = this.formPurchaseToModel();
             console.log(purchase);
