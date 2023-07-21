@@ -1,4 +1,4 @@
-
+<p-toast key="tst-register-item" [baseZIndex]="99999"></p-toast>
 <div class="grid">
     <div class="col-12">
         <div class="card">
@@ -18,8 +18,8 @@
                     </div>
                     <div class="voucher-type">
                         <label class="item-input" class="item-label" for="purchase-type">Tipo de Compra</label>
-                        <p-dropdown id="purchaseType" [options]="supliers" [style]="{'width':'100%'}"
-                                    formControlName="purchaseType" placeholder="Seleccione" optionLabel="name"
+                        <p-dropdown id="purchaseType" [options]="purchasesType" [style]="{'width':'100%'}"
+                                    formControlName="purchaseType" placeholder="Seleccione" optionLabel="label"
                                     [showClear]="true"></p-dropdown>
                     </div>
                     <div class="voucher-type">
@@ -33,97 +33,70 @@
                         <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText >
                     </div>
                 </div>
-                <div style="display: grid; gap: 1rem;">
-                    <div style="display: flex; justify-content: space-between; gap: 1rem;">
-                        
-                    </div>
-                    <div style="display: flex; justify-content: start;">
-                        
-                    </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <p-panel header="Detalle de la compra" class="purchase-detail">
-                            <div class="grid">
-                                <div class="col-4">
-                                    <!-- <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true" filterBy="name" [showClear]="true" placeholder="Seleccione un producto">
-                                        <ng-template pTemplate="selectedItem">
-                                            <div *ngIf="product.value">
-                                                <div>{{product.value.name}}</div>
-                                            </div>
-                                        </ng-template>
-                                        <ng-template let-product pTemplate="item">
-                                            <div class="product-item">
-                                                <div>{{product.name}}</div>
-                                            </div>
-                                        </ng-template>
-                                    </p-dropdown> -->
-                                </div>
-                                <div class="col-4">
+                <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+                    <p-panel header="Detalle de la compra" class="purchase-detail">
+                        <div class="grid-container-detail">
+                            <div class="grid-item-actions">
                                     <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-info mr-2"
-                                            (click)="open()" >
-                                    </button>
-                                </div>
-                                <div class="col-4">
+                                            (click)="open()" ></button>
                                     <button pButton pRipple label="Guardar" icon="pi pi-plus" class="p-button-success mr-2"
-                                            (click)="savePurchase()" >
-                                    </button>
-                                </div>
+                                            (click)="savePurchase()" ></button>
                             </div>
-                            <div class="grid">
-                                <div class="col-12">
-                                    <p-table #dt1 [columns]="cols" [value]="purchaseDetails" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
-                                                [paginator]="true"  responsiveLayout="scroll" dataKey="id"
-                                                [totalRecords]="totalRecords" >
-                                        <ng-template pTemplate="colgroup" let-columns>
-                                            <colgroup>
-                                                <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
-                                            </colgroup>
-                                        </ng-template>
-                                        <ng-template pTemplate="header" let-columns>
-                                            <tr>
-                                                <th *ngFor="let col of columns"
-                                                    [pSortableColumn]="col.field"
-                                                    [pSortableColumnDisabled]="col.field === 'actions'">
-                                                    {{col.header}}
-                                                    <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
-                                                    <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
-                                                    </div>
-                                                </th>
-                                            </tr>
-                                        </ng-template>
-                                        <ng-template pTemplate="body" let-purchaseDetail let-rowIndex="rowIndex">
-                                            <tr>
-                                                <td>
-                                                    {{purchaseDetail.product.name}}
-                                                </td>
-                                                <td>
-                                                    {{purchaseDetail.product.description}}
-                                                </td>
-                                                <td>
-                                                    {{purchaseDetail.amount}}
-                                                </td>
-                                                <td>
-                                                    {{purchaseDetail.price}}
-                                                </td>
-                                                <td>
-                                                    {{getPriceIgv(purchaseDetail)}}
-                                                </td>
-                                                <td>
-                                                    {{purchaseDetail.discount}}
-                                                </td>
-                                                <td>
-                                                    {{getTotal(purchaseDetail)}}
-                                                </td>
-                                                <td class="flex justify-content-around">
-                                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2" (click)="edit(purchaseDetail)"></button>
-                                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="removeItemByIndex(rowIndex)"></button>
-                                                </td>
-                                            </tr>
-                                        </ng-template>
-                                    </p-table>
-                                </div>
+                            <div class="grid-item-table">
+                                <p-table #dt1 [columns]="cols" [value]="purchaseDetails" dataKey="id" [rows]="perPage" [rowHover]="true"
+                                        responsiveLayout="scroll" styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+                                            [paginator]="true"  responsiveLayout="scroll" dataKey="id"
+                                            [totalRecords]="totalRecords" >
+                                    <ng-template pTemplate="colgroup" let-columns>
+                                        <colgroup>
+                                            <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                                        </colgroup>
+                                    </ng-template>
+                                    <ng-template pTemplate="header" let-columns>
+                                        <tr>
+                                            <th *ngFor="let col of columns"
+                                                [pSortableColumn]="col.field"
+                                                [pSortableColumnDisabled]="col.field === 'actions'">
+                                                {{col.header}}
+                                                <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                                                <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
+                                                </div>
+                                            </th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-purchaseDetail let-rowIndex="rowIndex">
+                                        <tr>
+                                            <td>
+                                                {{purchaseDetail.product.name}}
+                                            </td>
+                                            <td>
+                                                {{purchaseDetail.product.description}}
+                                            </td>
+                                            <td>
+                                                {{purchaseDetail.amount}}
+                                            </td>
+                                            <td>
+                                                {{purchaseDetail.price}}
+                                            </td>
+                                            <td>
+                                                {{getPriceIgv(purchaseDetail)}}
+                                            </td>
+                                            <td>
+                                                {{purchaseDetail.discount}}
+                                            </td>
+                                            <td>
+                                                {{getTotal(purchaseDetail)}}
+                                            </td>
+                                            <td class="flex justify-content-around">
+                                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2" (click)="edit(purchaseDetail)"></button>
+                                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="removeItemByIndex(rowIndex)"></button>
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                </p-table>
                             </div>
-                        </p-panel>
-                    </div>
+                        </div>
+                    </p-panel>
                 </div>
             </form>
         </div>

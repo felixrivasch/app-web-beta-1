@@ -1,30 +1,12 @@
+import { Company } from "./company"
+import { SaleStation } from "./sale-station"
+import { Sucursal } from "./sucursal"
+
 export interface CashRegister {
     id: number,
-    company: {
-        id: number,
-        name: string,
-        businessName: string,
-        ruc: string,
-        active: boolean
-    },
-    sucursal: {
-        id: number,
-        cellphone: number,
-        address: string,
-        name: string
-    },
+    company: Company,
+    sucursal: Sucursal,
     cashStatement: string,
-    saleStation: {
-        id: number,
-        name: string,
-        sucursal: {
-            id: number,
-            cellphone: number,
-            address: string,
-            name: string
-        },
-        createdAt: Date,
-        active: boolean
-    },
+    saleStation: SaleStation,
     starDate: Date
 }

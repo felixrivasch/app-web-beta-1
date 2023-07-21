@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
+import { PuchaseType } from 'src/app/components/enum/purchase.emun';
 import { ValidateProducPrice } from 'src/app/components/product/product.component';
 import { Constants } from 'src/app/components/utilities/shared/constants';
 import { findIndexById } from 'src/app/components/utilities/shared/function';
@@ -70,6 +71,7 @@ export class RegisterItemComponent implements OnInit {
         this.getPurchaseDetails();
         this.changeSucursal();
         this.changeSaleStation();
+        this.setPurchasesType();
     }
 
     buildCols() {
@@ -128,6 +130,14 @@ export class RegisterItemComponent implements OnInit {
         //     factor: this.product.value.factor,
         //     product: this.product.value
         // })
+    }
+
+    setPurchasesType() {
+        const purchasesType: {code: string, label: string}[] = [
+            { code: PuchaseType[PuchaseType.CASH_PURCHASE], label: PuchaseType.CASH_PURCHASE },
+            { code: PuchaseType[PuchaseType.PURCHASE_ON_CREDIT], label: PuchaseType.PURCHASE_ON_CREDIT }
+        ];
+        this.purchasesType = purchasesType;
     }
 
     formPurchaseDetailToModel(): PurchaseDetail {
@@ -218,6 +228,10 @@ export class RegisterItemComponent implements OnInit {
         this.supplierService.findAll().subscribe(data => {
             this.supliers = data;
         })
+    }
+
+    get typePurchaseSale() {
+        return this.modelForm.get('purchaseType');
     }
 
     get product() {
@@ -345,7 +359,8 @@ export class RegisterItemComponent implements OnInit {
             ...(this.modelForm.value as Purchase),
             purchaseDetails: this.purchaseDetails,
             sucursal: this.sucursal,
-            saleStation: this.saleStation
+            saleStation: this.saleStation,
+            typePurchaseSale: this.typePurchaseSale.value.label
         }
         return purchase
     }
@@ -383,7 +398,7 @@ export class RegisterItemComponent implements OnInit {
 
     }
 
-    showMsg(type: string, msg: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: 'Producto', detail: msg });
+    showMsg(type: 'success' | 'info' | 'warn' | 'error', msg: string) {
+        this.messageService.add({ key: 'tst-register-item', severity: type, summary: 'Compra', detail: msg });
     }
 }
