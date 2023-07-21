@@ -5,7 +5,7 @@ import { SaleStation } from 'src/app/model/sale-station';
 import { Sucursal } from 'src/app/model/sucursal';
 import { CashRegisterService } from 'src/app/service/cash-register.service';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
-import { CashStatement } from '../enum/cash-register';
+import { CashStatement } from '../../enum/cash-register';
 import { CashRegister } from 'src/app/model/cash-register';
 import { CashRegisterDetail } from 'src/app/model/cash-register-detail';
 
@@ -143,7 +143,7 @@ export class CashRegisterComponent implements OnInit {
 
     showSales() {
         console.log('show sales');
-        
+
     }
 
 }

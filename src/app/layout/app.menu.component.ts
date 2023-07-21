@@ -79,7 +79,7 @@ export class AppMenuComponent implements OnInit {
                             {
                                 label: 'Inventario de productos',
                                 icon: 'pi pi-fw pi-book',
-                                routerLink: ['/inventario'],
+                                routerLink: ['/main/inventory'],
                                 rol: ['SUPER_USUARIO', 'INVENTARIO_VER']
                             },
                             {
@@ -91,7 +91,7 @@ export class AppMenuComponent implements OnInit {
                             {
                                 label: 'Ajustes de inventario',
                                 icon: 'pi pi-fw pi-cog',
-                                routerLink: ['/inventario-ajustes'],
+                                routerLink: ['/main/inventory-adjusment'],
                                 rol: ['SUPER_USUARIO', 'INVENTARIO_AJUSTAR']
                             },
                             {

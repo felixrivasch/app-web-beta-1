@@ -1,0 +1,153 @@
+<div class="grid">
+    <div class="col-12">
+        <p-toast key="tst" [baseZIndex]="99999"></p-toast>
+        <div class="card">
+            <h5>Inventario de Productos</h5>
+
+            <p-toolbar styleClass="mb-4">
+                <ng-template pTemplate="left">
+                    <div class="my-2">
+
+                    </div>
+                </ng-template>
+
+                <ng-template pTemplate="right">
+                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2"
+                            (click)="open()"></button>
+                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded"
+                            (click)="refreshTable()"></button>
+                </ng-template>
+            </p-toolbar>
+            <p-table #dt1 [columns]="cols" [value]="inventories" dataKey="id" [rows]="perPage" [rowHover]="true"
+                     styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
+                     responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
+                     [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" rowExpandMode="single"
+                     currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
+
+                <ng-template pTemplate="colgroup" let-columns>
+                    <colgroup>
+                        <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                    </colgroup>
+                </ng-template>
+                <ng-template pTemplate="header" let-columns>
+                    <tr>
+                        <th *ngFor="let col of columns"
+                            [pSortableColumn]="col.field"
+                            [pSortableColumnDisabled]="col.field === 'actions'">
+                            {{col.header}}
+                            <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                            <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-inventory let-expanded="expanded">
+                    <tr>
+                        <td>
+                            <button type="button" pButton pRipple (click)="loadInventoryRecord(inventory, expanded)" [pRowToggler]="inventory" class="p-button-text p-button-rounded p-button-plain" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                        </td>
+                        <td>
+                            {{inventory.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
+                        </td>
+                        <td>{{inventory.product.name}}</td>
+                        <td>{{inventory.stock}}</td>
+                        <td>{{inventory.oldStock}}</td>
+                        <td>{{inventory.sucursal.name}}</td>
+                        <td style="display: flex; align-content: center; justify-content: space-around;">
+                            <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"
+                                    (click)="edit(inventory)" pTooltip="editar"></button>
+                            <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                                    (click)="delete(inventory)" pTooltip="eliminar"></button>
+                        </td>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="rowexpansion" let-inventory>
+                    <tr>
+                        <td colspan="7">
+                            <div class="p-3">
+                                <p-table [value]="inventoryRecords" dataKey="id" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+                                         currentPageReportTemplate="Total detalles {{totalInventoryRecords}}">
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            <th pSortableColumn="id">Fecha <p-sortIcon field="price"></p-sortIcon></th>
+                                            <th pSortableColumn="id">Tipo Mopvimiento <p-sortIcon field="price"></p-sortIcon></th>
+                                            <th pSortableColumn="customer">Concepto <p-sortIcon field="customer"></p-sortIcon></th>
+                                            <th pSortableColumn="date">Cantidad <p-sortIcon field="date"></p-sortIcon></th>
+                                            <th pSortableColumn="amount">Observación <p-sortIcon field="amount"></p-sortIcon></th>
+                                            <th style="width: 4rem"></th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-record>
+                                        <tr>
+                                            <td>{{record.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                            <td>{{record.inventoryMovementType}}</td>
+                                            <td>{{record.inventoryMovementConcept}}</td>
+                                            <td>{{record.amount}}</td>
+                                            <td>{{record.observation}}</td>
+                                            <td><p-button type="button" icon="pi pi-search"></p-button></td>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="emptymessage">
+                                        <tr>
+                                            <td colspan="5">No se encontro detalles</td>
+                                        </tr>
+                                    </ng-template>
+                                </p-table>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="6">No se encontro inventario.</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="loadingbody">
+                    <tr>
+                        <td colspan="6">Cargando inventario. Por favor esperar.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+<!--        <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '250px'}" header="Comprobante" [modal]="true"-->
+<!--                  class="p-fluid">-->
+
+<!--            <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>-->
+<!--                <div class="grid">-->
+<!--                    <div class="col-12">-->
+<!--                        <div class="field">-->
+<!--                            <label for="name">Nombre</label>-->
+<!--                            <input type="text" pInputText id="name" formControlName="name" required autofocus />-->
+<!--                            <span class="from_company__invalid" *ngIf="isValidField('name')">-->
+<!--                            {{ getFieldMessageError('name') }}-->
+<!--                        </span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="col-12">-->
+<!--                        <label class="mb-3">Estado</label>-->
+<!--                        <div class="formgrid grid">-->
+<!--                            <div class="field-radiobutton col-6">-->
+<!--                                <p-inputSwitch formControlName="active"></p-inputSwitch>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </form>-->
+
+<!--            <ng-template pTemplate="footer">-->
+<!--                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text"-->
+<!--                        (click)="hideDialog()"></button>-->
+<!--                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"-->
+<!--                        (click)="save()"></button>-->
+<!--            </ng-template>-->
+<!--        </p-dialog>-->
+
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="delete">
+        </p-confirmDialog>
+
+    </div>
+
+</div>

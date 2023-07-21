@@ -10,8 +10,7 @@ import {findIndexById} from "../utilities/shared/function";
 import {MessageValidators} from "../../validator/message-validators";
 import {SaleStationService} from "../../service/sale-station.service";
 import {SaleStation} from "../../model/sale-station";
-import { LocalStorageService } from 'src/app/service/local-storage.service';
-import { LoaderRequestService } from 'src/app/service/loader-request.service';
+import {LocalStorageService} from 'src/app/service/local-storage.service';
 
 @Component({
   selector: 'app-sale-station',

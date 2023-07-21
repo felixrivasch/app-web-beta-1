@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
-import { PuchaseType } from 'src/app/components/enum/purchase.emun';
+import { PuchaseType } from 'src/app/enum/purchase.emun';
 import { ValidateProducPrice } from 'src/app/components/product/product.component';
 import { Constants } from 'src/app/components/utilities/shared/constants';
 import { findIndexById } from 'src/app/components/utilities/shared/function';
