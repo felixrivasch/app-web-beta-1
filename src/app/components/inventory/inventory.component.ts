@@ -21,7 +21,7 @@ import {InventoryRecord} from "../../model/inventory-record";
 export class InventoryComponent implements OnInit {
 
     totalRecords: number;
-    perPage = 20;
+    perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     dialog: boolean;

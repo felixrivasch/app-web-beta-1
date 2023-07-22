@@ -67,6 +67,9 @@
                 <ng-template pTemplate="rowexpansion" let-inventory>
                     <tr>
                         <td colspan="7">
+                            <div>
+                                filtros
+                            </div>
                             <div class="p-3">
                                 <p-table [value]="inventoryRecords" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
                                          (onLazyLoad)="loadLazyDetail($event)" [totalRecords]="totalInventoryRecords"
@@ -78,7 +81,7 @@
                                             <th pSortableColumn="customer">Concepto <p-sortIcon field="customer"></p-sortIcon></th>
                                             <th pSortableColumn="date">Cantidad <p-sortIcon field="date"></p-sortIcon></th>
                                             <th pSortableColumn="amount">Observación <p-sortIcon field="amount"></p-sortIcon></th>
-                                            <th style="width: 4rem"></th>
+                                            <!-- <th style="width: 4rem"></th> -->
                                         </tr>
                                     </ng-template>
                                     <ng-template pTemplate="body" let-record>
@@ -88,7 +91,7 @@
                                             <td>{{record.inventoryMovementConcept}}</td>
                                             <td>{{record.amount}}</td>
                                             <td>{{record.observation}}</td>
-                                            <td><p-button type="button" icon="pi pi-search"></p-button></td>
+                                            <!-- <td><p-button type="button" icon="pi pi-search"></p-button></td> -->
                                         </tr>
                                     </ng-template>
                                     <ng-template pTemplate="emptymessage">

@@ -20,52 +20,38 @@ import {InputMaskModule} from "primeng/inputmask";
 import { CalendarModule } from 'primeng/calendar';
 import {DividerModule} from "primeng/divider";
 import {PanelModule} from "primeng/panel";
+import {TabMenuModule} from 'primeng/tabmenu';
 
+const MODULES = [
+    CommonModule,
+    ButtonModule,
+    CheckboxModule,
+    InputTextModule,
+    FormsModule,
+    PasswordModule,
+    ToastModule,
+    ConfirmDialogModule,
+    InputNumberModule,
+    TableModule,
+    ToolbarModule,
+    DialogModule,
+    ReactiveFormsModule,
+    InputSwitchModule,
+    MultiSelectModule,
+    DropdownModule,
+    AutoCompleteModule,
+    FieldsetModule,
+    InputMaskModule,
+    CalendarModule,
+    TabMenuModule,
+    PanelModule,
+    DividerModule
+]
 @NgModule({
     imports: [
-        CommonModule,
-        ButtonModule,
-        CheckboxModule,
-        InputTextModule,
-        FormsModule,
-        PasswordModule,
-        ToastModule,
-        ConfirmDialogModule,
-        InputNumberModule,
-        TableModule,
-        ToolbarModule,
-        DialogModule,
-        ReactiveFormsModule,
-        InputSwitchModule,
-        MultiSelectModule,
-        DropdownModule,
-        AutoCompleteModule,
-        FieldsetModule,
-        InputMaskModule,
-        CalendarModule
+        ...MODULES
     ], exports: [
-        CommonModule,
-        ButtonModule,
-        CheckboxModule,
-        InputTextModule,
-        FormsModule,
-        PasswordModule,
-        ToastModule,
-        ConfirmDialogModule,
-        InputNumberModule,
-        TableModule,
-        ToolbarModule,
-        DialogModule,
-        ReactiveFormsModule,
-        InputSwitchModule,
-        MultiSelectModule,
-        DropdownModule,
-        AutoCompleteModule,
-        FieldsetModule,
-        InputMaskModule,
-        CalendarModule,
-        DividerModule,
-        PanelModule
+        ...MODULES
     ]
 })
 export class SharedModule { }

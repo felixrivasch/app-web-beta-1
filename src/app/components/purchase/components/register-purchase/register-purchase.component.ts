@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ConfirmationService, LazyLoadEvent, MessageService, PrimeNGConfig } from 'primeng/api';
+import { ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig } from 'primeng/api';
 import { Product } from 'src/app/model/product';
 import { Purchase } from 'src/app/model/purchase';
 import { PurchaseDetail } from 'src/app/model/purchase-detail';
@@ -42,30 +42,38 @@ export class RegisterPurchaseComponent implements OnInit {
     filteredProducts: Product[];
     products: Product[];
     saleStation: SaleStation;
+    items: MenuItem[];
 
     constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                  private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
                  private readonly supplierService: SupplierService, private readonly productService: ProductService,
                  private readonly saleStationService: SaleStationService) { }
-
-
+                 
     ngOnInit(): void {
         this.translate('es');
         this.loadVoucherTypes();
         this.loadSupplier();
         this.loadProducts();
         this.cols = [
-            { field: 'purchaseDate', header: 'Fecha de compra', width: '200px' },
+            { field: 'purchaseDate', header: 'Fecha', width: '100px' },
             { field: 'saleStation', header: 'Estación venta', width: '200px' },
-            { field: 'supplier', header: 'Proveedor', width: '150px' },
-            { field: 'voucherType', header: 'Tipo comprobante', width: '150px' },
+            { field: 'supplier', header: 'Proveedor', width: '200px' },
+            { field: 'voucherType', header: 'Tipo comprobante', width: '180px' },
             { field: 'voucherNumber', header: 'Comprobante', width: '150px' },
-            { field: '', header: 'Total', width: '150px' },
+            { field: '', header: 'Total', width: '100px' },
             { field: 'actions', header: '', width: '100px' }
         ];
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.changeSaleStation();
+        this.getItemTitle();
+       
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Compras', icon: 'pi pi-fw pi-shopping-cart'},
+        ];
     }
 
     loadProducts() {
