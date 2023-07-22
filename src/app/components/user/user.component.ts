@@ -46,6 +46,7 @@ export class UserComponent implements OnInit {
 
     loadLazy(event: LazyLoadEvent) {
         const params = [];
+        this.perPage = event.rows;
         this.lazyLoadEvent = event;
         const pageNumber = event.first / this.perPage;
 

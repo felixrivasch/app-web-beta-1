@@ -20,6 +20,7 @@
                      [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                      [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
                      [showCurrentPageReport]="true">
+                    
                 <ng-template pTemplate="colgroup" let-columns>
                     <colgroup>
                         <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">

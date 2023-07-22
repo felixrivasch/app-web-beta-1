@@ -83,6 +83,7 @@ export class SaleStationComponent implements OnInit {
     loadLazy(event: LazyLoadEvent) {
         const params = [];
         this.lazyLoadEvent = event;
+        this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
 
         params.push(`pageNumber=${pageNumber}`);
