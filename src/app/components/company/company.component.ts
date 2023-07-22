@@ -64,13 +64,12 @@ export class CompanyComponent implements OnInit {
     buildColsTable() {
         this.cols = [
             { field: 'createdAt', header: 'Fecha registro', width: '10rem', minWidth: '8rem' },
-            { field: 'name', header: 'Turno', width: '10rem', minWidth: '8rem' },
-            { field: 'ruc', header: 'Saldo inicial', width: '8rem', minWidth: '8rem' },
-            { field: 'ubigee', header: 'Ingreso total', width: '9rem', minWidth: '7rem' },
-            { field: 'address', header: 'Egresos total', width: '13rem', minWidth: '10rem' },
-            { field: 'serviceEndDate', header: 'Saldo', width: '14rem', minWidth: '8rem' },
+            { field: 'name', header: 'Razon social', width: '10rem', minWidth: '8rem' },
+            { field: 'ruc', header: 'RUC', width: '8rem', minWidth: '8rem' },
+            { field: 'ubigee', header: 'Ciudad', width: '9rem', minWidth: '7rem' },
+            { field: 'address', header: 'Dirección', width: '13rem', minWidth: '10rem' },
+            { field: 'serviceEndDate', header: 'Periodo de vigencia', width: '14rem', minWidth: '8rem' },
             { field: 'active', header: 'Estado', width: '6rem', minWidth: '5rem' },
-            { field: 'createdAt', header: 'Fecha de cierre', width: '10rem', minWidth: '8rem' },
             { field: 'actions', header: '', width: '8rem', minWidth: '6rem' }
         ];
     }
