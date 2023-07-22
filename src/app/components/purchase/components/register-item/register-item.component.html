@@ -2,7 +2,11 @@
 <div class="grid">
     <div class="col-12">
         <div class="card">
-            <button pButton pRipple label="Regresar" icon="pi pi-angle-left" class="p-button-success mr-2" routerLink="/main/purchase/register-purchase"></button>
+            <button pButton pRipple label="Regresar" icon="pi pi-angle-left" class="p-button-text"
+                    routerLink="/main/purchase/register-purchase"></button>
+            <!-- <button pButton pRipple label="Agregar" icon="pi pi-check" class="p-button-text"
+                    (click)="addItem()">
+            </button> -->
             <form [formGroup]="modelForm" novalidate>
                 <div class="grid-container-purchase">
                     <div class="grid-item-purchase">
@@ -33,13 +37,13 @@
                         <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText >
                     </div>
                 </div>
-                <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+                <div style="display: grid; gap: 1rem; margin-top: 2rem;">
                     <p-panel header="Detalle de la compra" class="purchase-detail">
                         <div class="grid-container-detail">
                             <div class="grid-item-actions">
-                                    <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-info mr-2"
+                                    <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-primary mr-2"
                                             (click)="open()" ></button>
-                                    <button pButton pRipple label="Guardar" icon="pi pi-plus" class="p-button-success mr-2"
+                                    <button pButton pRipple label="Guardar" icon="pi pi-save" class="p-button-primary mr-2"
                                             (click)="savePurchase()" ></button>
                             </div>
                             <div class="grid-item-table">
@@ -66,27 +70,13 @@
                                     </ng-template>
                                     <ng-template pTemplate="body" let-purchaseDetail let-rowIndex="rowIndex">
                                         <tr>
-                                            <td>
-                                                {{purchaseDetail.product.name}}
-                                            </td>
-                                            <td>
-                                                {{purchaseDetail.product.description}}
-                                            </td>
-                                            <td>
-                                                {{purchaseDetail.amount}}
-                                            </td>
-                                            <td>
-                                                {{purchaseDetail.price}}
-                                            </td>
-                                            <td>
-                                                {{getPriceIgv(purchaseDetail)}}
-                                            </td>
-                                            <td>
-                                                {{purchaseDetail.discount}}
-                                            </td>
-                                            <td>
-                                                {{getTotal(purchaseDetail)}}
-                                            </td>
+                                            <td>{{purchaseDetail.product.name}}</td>
+                                            <td>{{purchaseDetail.product.description}}</td>
+                                            <td>{{purchaseDetail.amount}}</td>
+                                            <td>{{purchaseDetail.price}}</td>
+                                            <td>{{getPriceIgv(purchaseDetail)}}</td>
+                                            <td>{{purchaseDetail.discount}}</td>
+                                            <td>{{getTotal(purchaseDetail)}}</td>
                                             <td class="flex justify-content-around">
                                                 <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2" (click)="edit(purchaseDetail)"></button>
                                                 <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="removeItemByIndex(rowIndex)"></button>
@@ -103,8 +93,8 @@
     </div>
 </div>
 
-<p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '600px'}" header="Compra" [modal]="true" class="p-fluid"
-                  [draggable]="false">
+<p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '600px'}" header="Item de compra"
+        [modal]="true" class="p-fluid" [draggable]="false" >
 
     <form *ngIf="modelDetailForm"  [formGroup]="modelDetailForm" novalidate>
         <div style="display: grid; gap: 1rem;">
@@ -124,97 +114,73 @@
             </p-panel>
             
             <p-panel header="Información del producto" class="purchase-detail">
-                <div class="grid">
-                    <div class="col-3">
-                        <div class="field" class="product__field">
-                            <strong>Código:</strong>
-                            <span>{{product?.value?.code}}</span>
-                        </div>
+                <div class="info-product-container">
+                    <div class="field" class="product__field">
+                        <strong>Código:</strong>
+                        <span>{{product?.value?.code}}</span>
                     </div>
-                    
-                    <div class="col-3">
-                        <div class="field" class="product__field">
-                            <strong>Nombre:</strong>
-                            <span>{{product?.value?.name}}</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Nombre:</strong>
+                        <span>{{product?.value?.name}}</span>
                     </div>
-                    <div class="col-6">
-                        <div class="field" class="product__field">
-                            <strong>Descripcion:</strong>
-                            <span>{{product?.value?.description}}</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Descripcion:</strong>
+                        <span>{{product?.value?.description}}</span>
                     </div>
-                    <div class="col-3">
-                        <div class="field" class="product__field">
-                            <strong>Unidad compra:</strong>
-                            <span>{{product?.value?.unitPurchase?.code}}</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Unidad compra:</strong>
+                        <span>{{product?.value?.unitPurchase?.code}}</span>
                     </div>
-                    <div class="col-3">
-                        <div class="field" class="product__field">
-                            <strong>Unidad venta</strong>
-                            <span>{{product?.value?.unitSale?.code}}</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Unidad venta</strong>
+                        <span>{{product?.value?.unitSale?.code}}</span>
                     </div>
-                    
-                    <div class="col-3">
-                        <div class="field" class="product__field">
-                            <strong>Factor</strong>
-                            <span>{{product?.value?.factor}}</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Factor</strong>
+                        <span>{{product?.value?.factor}}</span>
                     </div>
-                    <div class="col-3">
-                        <div class="field" class="product__field">
-                            <strong>Stock</strong>
-                            <span>{{product?.value?.stock}}</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Stock</strong>
+                        <span>{{product?.value?.stock}}</span>
                     </div>
                 </div>
             </p-panel>
             <p-panel header="Precios" class="purchase-detail">
-                <div class="grid">
-                    <div class="col-6">
-                        <div class="field" class="product__field">
-                            <strong>Último precio de compra:</strong>
-                            <span>{{product?.value?.purchasePrice}}</span>
-                        </div>
+                <div class="purchase-prices-container">
+                    <div class="field" class="product__field">
+                        <strong>Último precio de compra:</strong>
+                        <span>{{product?.value?.purchasePrice}}</span>
                     </div>
-                    <div class="col-6">
-                        <div class="field" class="product__field">
-                            <strong>Sin impuestos:</strong>
-                            <span>{{product?.value?.netPurchasePrice}}</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Sin impuestos:</strong>
+                        <span>{{product?.value?.netPurchasePrice}}</span>
                     </div>
-                    <div class="col-6">
-                        <div class="field" class="product__field">
-                            <strong>Precio compra promedio:</strong>
-                            <span>1</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Precio compra promedio:</strong>
+                        <span>1</span>
                     </div>
-                    <div class="col-6">
-                        <div class="field" class="product__field">
-                            <strong>Sin impuestos:</strong>
-                            <span>1</span>
-                        </div>
+                    <div class="field" class="product__field">
+                        <strong>Sin impuestos:</strong>
+                        <span>1</span>
                     </div>
-                    <div class="col-3">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
                         <div class="field" class="product__field">
                             <strong>Márgenes de utilidad:</strong>
                         </div>
-                    </div>
-                    <div class="col-3" *ngFor="let priceU of product?.value?.salesPrice">
-                        <div class="field" class="product__field">
-                            <span>{{priceU.utility}}</span>
+                        <div *ngFor="let priceU of product?.value?.salesPrice">
+                            <div class="field" class="product__field">
+                                <span>{{priceU.utility}}</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-3">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
                         <div class="field" class="product__field">
                             <strong>Precios de venta</strong>
                         </div>
-                    </div>
-                    <div class="col-3" *ngFor="let price of product?.value?.salesPrice">
-                        <div class="field" class="product__field">
-                            <span>{{price.salePrice}}</span>
+                        <div *ngFor="let price of product?.value?.salesPrice">
+                            <div class="field" class="product__field">
+                                <span>{{price.salePrice}}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -276,23 +242,23 @@
 
                 <div style="display: grid; justify-items: center; gap: 0.5rem; padding-top: 1.5rem;">
                     <strong>Precios de compra sin impuestos</strong>
-                    <div style="display: flex; justify-content: space-between;  column-gap: 4rem;">
-                        <div style="display: grid; justify-content: center; gap: 2rem;
+                    <div style="display: flex; justify-content: space-between;  column-gap: 2rem;">
+                        <div style="display: grid; justify-content: center; gap: .3rem;
                                 grid-template-columns: 1fr 1fr;">
-                            <strong>9.20</strong>
+                            <strong>9.20 x</strong>
                             <span>{{product?.value?.unitPurchase?.code}}</span>
                         </div>
-                        <div style="display: grid; justify-content: center; gap: 2rem;
+                        <div style="display: grid; justify-content: center; gap: .3rem;
                                 grid-template-columns: 1fr 1fr;">
-                            <strong>9.20</strong>
+                            <strong>9.20 x</strong>
                             <span>{{product?.value?.unitSale?.code}}:</span>
                         </div>
                     </div>
                 </div>
             </p-panel>
             <p-panel header="Precios de venta">
-                <div class="sales_prices">
-                    <div formArrayName="salesPrice" class="col-4" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
+                <div class="sales-prices-container">
+                    <div class="sales-prices-item" formArrayName="salesPrice" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
                         <div [formGroupName]="i" class="sales-price-item">
                             <app-form-price formControlName="productPrice" [index]="i" [precioCompraPorPieza]="precioCompraPorPieza"
                                             [igv]="this.igv.value" [valorIgv]="0.18" [typeForm]="'purchase'" >
