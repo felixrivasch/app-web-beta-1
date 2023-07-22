@@ -16,7 +16,7 @@
                     responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                     [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
                     currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true"
-                    sortIconStyleClass="sort-icon">
+                    sortIconStyleClass="sort-icon" styleClass="centered-table">
                     <ng-template pTemplate="colgroup" let-columns>
                         <colgroup>
                             <col *ngFor="let col of columns"
@@ -37,7 +37,7 @@
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-purchase>
-                        <tr>
+                        <tr class="table-tr">
                             <td>{{purchase.purchaseDate | date: 'dd-MM-yyyy'}}</td>
                             <td>{{purchase.saleStation.name}}</td>
                             <td>{{purchase.supplier.name}}</td>
@@ -45,11 +45,11 @@
                             <td>{{purchase.voucherType.prefix}} {{purchase.voucherNumber}}</td>
                             <td>{{totalAmount(purchase.purchaseDetails)}}</td>
                             <td>
-                                <div class="flex justify-content-between align-items-center">
-                                    <button pButton pRipple icon="pi pi-pencil"
+                                <div style="display: flex; gap: .5rem; justify-content: space-between;">
+                                    <button pButton pRipple icon="pi pi-pencil" style="width: 2.7rem; height: 2.7rem;"
                                         class="p-button-rounded p-button-success mr-2"
                                         (click)="edit(purchase)"></button>
-                                    <button pButton pRipple icon="pi pi-trash"
+                                    <button pButton pRipple icon="pi pi-trash" style="width: 2.7rem; height: 2.7rem;"
                                         class="p-button-rounded p-button-danger"
                                         (click)="delete(purchase)"></button>
                                 </div>
