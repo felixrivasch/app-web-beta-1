@@ -2,73 +2,72 @@
     <div class="col-12">
         <p-toast key="tst" [baseZIndex]="99999"></p-toast>
         <div class="card">
-            <h5>Comprobantes</h5>
-
-            <p-toolbar styleClass="mb-4">
-                <ng-template pTemplate="left">
-                    <div class="my-2">
-
-                    </div>
-                </ng-template>
-
-                <ng-template pTemplate="right">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2"
-                            (click)="open()"></button>
+            <p-tabMenu [model]="items" [activeItem]="items[0]">
+            </p-tabMenu>
+            <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
+                <div style="display: flex; justify-content: right; gap: 1rem;">
+                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
+                                (click)="open()">
+                    </button>
                     <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded"
-                            (click)="refreshTable()"></button>
-                </ng-template>
-            </p-toolbar>
-            <p-table #dt1 [columns]="cols" [value]="vouchers" dataKey="id" [rows]="perPage" [rowHover]="true"
-                     styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
-                     responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
-                     [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
-                     currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
-
-                <ng-template pTemplate="colgroup" let-columns>
-                    <colgroup>
-                        <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
-                    </colgroup>
-                </ng-template>
-                <ng-template pTemplate="header" let-columns>
-                    <tr>
-                        <th *ngFor="let col of columns"
-                            [pSortableColumn]="col.field"
-                            [pSortableColumnDisabled]="col.field === 'actions'">
-                            {{col.header}}
-                            <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
-                            <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
-                            </div>
-                        </th>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-voucher>
-                    <tr>
-                        <td>
-                            {{voucher.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
-                        </td>
-                        <td>{{voucher.serialNumber}}</td>
-                        <td>{{voucher.voucherCorrelative}}</td>
-                        <td>{{voucher.voucherType.name}}</td>
-                        <td>{{voucher.sucursal.name}}</td>
-                        <td style="display: flex; align-content: center; justify-content: space-around;">
-                            <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"
-                                    (click)="edit(voucher)" pTooltip="editar"></button>
-                            <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
-                                    (click)="delete(voucher)" pTooltip="eliminar"></button>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <tr>
-                        <td colspan="12">No se encontraron comprobantes.</td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="loadingbody">
-                    <tr>
-                        <td colspan="12">Cargando comprobantes. Por favor esperar.</td>
-                    </tr>
-                </ng-template>
-            </p-table>
+                                (click)="refreshTable()">
+                    </button>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
+                    <p-table #dt1 [columns]="cols" [value]="vouchers" dataKey="id" [rows]="perPage" [rowHover]="true"
+                            styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
+                            responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
+                            [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
+                            currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
+        
+                        <ng-template pTemplate="colgroup" let-columns>
+                            <colgroup>
+                                <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                            </colgroup>
+                        </ng-template>
+                        <ng-template pTemplate="header" let-columns>
+                            <tr>
+                                <th *ngFor="let col of columns"
+                                    [pSortableColumn]="col.field"
+                                    [pSortableColumnDisabled]="col.field === 'actions'">
+                                    {{col.header}}
+                                    <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                                    <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
+                                    </div>
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-voucher>
+                            <tr>
+                                <td>
+                                    {{voucher.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
+                                </td>
+                                <td>{{voucher.serialNumber}}</td>
+                                <td>{{voucher.voucherCorrelative}}</td>
+                                <td>{{voucher.voucherType.name}}</td>
+                                <td>{{voucher.sucursal.name}}</td>
+                                <td style="display: flex; align-content: center; justify-content: space-around;">
+                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"
+                                            (click)="edit(voucher)" pTooltip="editar"></button>
+                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                                            (click)="delete(voucher)" pTooltip="eliminar"></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="12">No se encontraron comprobantes.</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="loadingbody">
+                            <tr>
+                                <td colspan="12">Cargando comprobantes. Por favor esperar.</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+            
         </div>
 
         <p-dialog [(visible)]="dialog" [style]="{width: '400px', height: '280px'}" header="Comprobante" [modal]="true"

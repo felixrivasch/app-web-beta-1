@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {Supplier} from "../../model/supplier";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Ubigee} from "../../model/ubigee";
@@ -33,16 +33,25 @@ export class SupplierComponent implements OnInit {
     filteredCities: Ubigee[] = [];
     ubigees: Ubigee[] = [];
     @ViewChild('dt1') pTable: Table;
+    items: MenuItem[];
+
     constructor(private readonly supplierService: SupplierService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) {
                     this.buildColsTable();
                 }
 
-  ngOnInit(): void {
+    ngOnInit(): void {
         this.loadDocumentType();
-  }
+        this.getItemTitle();
 
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Proveedores', icon: 'pi pi-fw pi-briefcase'},
+        ];
+    }
     loadDocumentType() {
         this.documentTypeService.findAll().subscribe((data: any[]) => {
             this.documentsType = data;

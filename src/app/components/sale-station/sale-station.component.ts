@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Sucursal} from "../../model/sucursal";
 import {Table} from "primeng/table";
@@ -29,7 +29,9 @@ export class SaleStationComponent implements OnInit {
     modelForm: FormGroup;
     filterGlobal: string;
     sucursal: Sucursal;
+    items: MenuItem[];
     @ViewChild('dt1') pTable: Table;
+
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
                 public fb: FormBuilder, private readonly sucursalService: SucursalService,private readonly saleStationService: SaleStationService) {
 
@@ -39,6 +41,13 @@ export class SaleStationComponent implements OnInit {
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.changeSucursal();
         this.buildColsTable();
+        this.getItemTitle();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Estaciones de Venta', icon: 'pi pi-fw pi-desktop'},
+        ];
     }
 
     changeSucursal(){

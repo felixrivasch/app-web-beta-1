@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {User} from "../../model/user";
 import {FormBuilder} from "@angular/forms";
 import {UserService} from "../../service/user.service";
@@ -24,11 +24,20 @@ export class UserComponent implements OnInit {
     filterGlobal: string;
     dialogClient: boolean;
     isSuperUser = false;
+    items: MenuItem[];
+
     constructor(private readonly userService: UserService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder) { }
 
     ngOnInit(): void {
         this.buildCols();
+        this.getItemTitle();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Usuarios', icon: 'pi pi-fw pi-users'},
+        ];
     }
 
     buildCols() {

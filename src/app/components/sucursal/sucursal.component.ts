@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {Sucursal} from "../../model/sucursal";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {findIndexById} from "../utilities/shared/function";
 import {Constants} from "../utilities/shared/constants";
 import {SucursalService} from "../../service/sucursal.service";
@@ -31,6 +31,7 @@ export class SucursalComponent implements OnInit {
     cities: Ubigee[] = [];
     companies: Company[] = [];
     typeViaOptions: any[] = [];
+    items: MenuItem[];
 
     constructor(private readonly sucursalService: SucursalService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder,
@@ -40,6 +41,13 @@ export class SucursalComponent implements OnInit {
         this.buildCols();
         this.initializeTypesVia();
         this.getCompanies();
+        this.getItemTitle();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Sucursales', icon: 'pi pi-fw pi-home'},
+        ];
     }
 
     buildCols() {

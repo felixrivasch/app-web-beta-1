@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Table} from "primeng/table";
 import {CustomValidators} from "../../validator/sync/custom-validators";
@@ -31,7 +31,9 @@ export class VoucherConfigurationComponent implements OnInit {
     modelForm: FormGroup;
     filterGlobal: string;
     sucursal: Sucursal;
+    items: MenuItem[];
     @ViewChild('dt1') pTable: Table;
+
     constructor(private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 private readonly voucherConfigurationService: VoucherConfigurationService, private readonly sucursalService: SucursalService) {
@@ -40,8 +42,15 @@ export class VoucherConfigurationComponent implements OnInit {
 
     ngOnInit(): void {
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
+        this.getItemTitle();
         this.loadVoucherType();
         this.changeSucursal();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Comprobantes', icon: 'pi pi-fw pi-ticket'},
+        ];
     }
 
     changeSucursal(){

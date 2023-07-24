@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {AccessProfile} from "../../model/access-profile";
 import {Permission} from "../../model/permission";
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
@@ -43,6 +43,8 @@ export class AccessProfileComponent implements OnInit {
     isValidateForm = false;
     user: any =  this.localStorageService.get('user')['user'];
     companySelected: Company;
+    items: MenuItem[];
+
     constructor(private readonly accessProfileService: AccessProfileService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly router: Router,
                // private readonly permissionService: PermissionService,
@@ -62,13 +64,19 @@ export class AccessProfileComponent implements OnInit {
         // }
 
         this.loadModules();
-
+        this.getItemTitle();
         this.cols = [
             { field: 'createdAt', header: 'Fecha de registro', width: '100px' },
             { field: 'name', header: 'Nombre', width: '100px' },
             { field: 'permissions', header: 'Permisos', width: '650px' },
             { field: 'company.name', header: 'Empresa', width: '100px' },
             { field: 'accion', header: '', width: '100px' }
+        ];
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Perfiles de Acceso', icon: 'pi pi-fw pi-unlock'},
         ];
     }
 

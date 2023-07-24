@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService, PrimeNGConfig} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig} from "primeng/api";
 import {CompanyService} from "../../service/company.service";
 import {Company} from "../../model/company";
 import {Constants} from "../utilities/shared/constants";
@@ -48,6 +48,7 @@ export class CompanyComponent implements OnInit {
     licenceOptions: any[] = [];
     userDialog: boolean = false;
     userCompany: Company;
+    items: MenuItem[];
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
@@ -59,6 +60,13 @@ export class CompanyComponent implements OnInit {
         this.loadModules();
         this.buildColsTable();
         this.translate('es');
+        this.getItemTitle();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Empresas', icon: 'pi pi-fw pi-building'},
+        ];
     }
 
     buildColsTable() {

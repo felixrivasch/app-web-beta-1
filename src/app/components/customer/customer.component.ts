@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Ubigee} from "../../model/ubigee";
 import {Table} from "primeng/table";
@@ -31,12 +31,21 @@ export class CustomerComponent implements OnInit {
     document: string;
     ubigees: Ubigee[] = [];
     @ViewChild('dt1') pTable: Table;
+    items: MenuItem[];
+
     constructor(private readonly customerService: CustomerService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) { }
 
     ngOnInit(): void {
         this.loadDocumentType();
+        this.getItemTitle();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Clientes', icon: 'pi pi-fw pi-card'},
+        ];
     }
 
     loadDocumentType() {
