@@ -44,7 +44,7 @@ export class CustomerComponent implements OnInit {
 
     getItemTitle(){
         this.items = [
-            {label: 'Clientes', icon: 'pi pi-fw pi-card'},
+            {label: 'Clientes', icon: 'pi pi-fw pi-id-card'},
         ];
     }
 

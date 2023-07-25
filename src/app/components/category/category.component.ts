@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {Category} from "../../model/category";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {CategoryService} from "../../service/category.service";
@@ -24,6 +24,7 @@ export class CategoryComponent implements OnInit {
     categories: Category[] = [];
     category: Category;
     modelForm: FormGroup;
+    items: MenuItem[];
 
     constructor(private readonly categoryService: CategoryService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
@@ -34,6 +35,13 @@ export class CategoryComponent implements OnInit {
             { field: 'name', header: 'Nombre', width: '200px' },
             { field: 'code', header: 'Codigo', width: '150px' },
             { field: 'actions', header: '', width: '100px' }
+        ];
+        this.getItemTitle();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Categorías', icon: 'pi pi-fw pi-box'},
         ];
     }
 

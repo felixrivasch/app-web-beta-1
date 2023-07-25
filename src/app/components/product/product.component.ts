@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {ConfirmationService, LazyLoadEvent, MessageService, SelectItem} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, SelectItem} from "primeng/api";
 import {Product} from "../../model/product";
 import {Category} from "../../model/category";
 import {UnitCode} from "../../model/unit-code";
@@ -51,6 +51,8 @@ export class ProductComponent implements OnInit {
     productTypeSelected: SelectItem;
     modelForm: FormGroup;
     productPrice: ProductPrice = {};
+    items: MenuItem[];
+
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly  categoryService: CategoryService,
                 private readonly unitCodeService: UnitCodeService, private fb: FormBuilder) { }
@@ -78,9 +80,15 @@ export class ProductComponent implements OnInit {
             {label: 'INSUMO', value: 'INSUMO'},
             {label: 'COMBO', value: 'COMBO'},
         ];
-
+        this.getItemTitle();
         this.loadCategories();
         this.loadUnicodes();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Productos', icon: 'pi pi-fw pi-apple'},
+        ];
     }
 
     loadCategories() {

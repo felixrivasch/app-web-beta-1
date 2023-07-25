@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {SaleStation} from "../../model/sale-station";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Sucursal} from "../../model/sucursal";
@@ -33,6 +33,7 @@ export class InventoryComponent implements OnInit {
     inventoryRecords: InventoryRecord[];
     totalInventoryRecords: number;
     lazyLoadEventRecords: LazyLoadEvent;
+    items: MenuItem[];
 
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
@@ -44,8 +45,13 @@ export class InventoryComponent implements OnInit {
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.changeSucursal();
         this.buildColsTable();
+        this.getItemTitle();
     }
-
+    getItemTitle(){
+        this.items = [
+            {label: 'Inventario de Productos', icon: 'pi pi-fw pi-book'},
+        ];
+    }
     changeSucursal(){
         this.sucursalService.change.subscribe(data => {
             this.sucursal = data;
@@ -58,8 +64,8 @@ export class InventoryComponent implements OnInit {
             { field: 'actions', header: '', width: '5rem', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'product', header: 'Producto', width: '7rem', minWidth: '15rem' },
-            { field: 'stock', header: 'Stock actual', width: '11rem', minWidth: '15rem' },
-            { field: 'stock', header: 'Stock anterior', width: '11rem', minWidth: '15rem' },
+            { field: 'stock', header: 'Stock actual', width: '11rem', minWidth: '10rem' },
+            { field: 'stock', header: 'Stock anterior', width: '11rem', minWidth: '10rem' },
             { field: 'sucursal', header: 'Sucursal', width: '28rem', minWidth: '13rem' },
             { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];

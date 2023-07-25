@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {Category} from "../../model/category";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {CategoryService} from "../../service/category.service";
@@ -26,6 +26,7 @@ export class BrandComponent implements OnInit {
     brands: Brand[] = [];
     brand: Brand;
     modelForm: FormGroup;
+    items: MenuItem[];
 
     constructor(private readonly brandService: BrandService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
@@ -35,6 +36,13 @@ export class BrandComponent implements OnInit {
             { field: 'createdAt', header: 'Fecha registro', width: '200px' },
             { field: 'name', header: 'Nombre', width: '200px' },
             { field: 'actions', header: '', width: '100px' }
+        ];
+        this.getItemTitle();
+    }
+
+    getItemTitle(){
+        this.items = [
+            {label: 'Marcas', icon: 'pi pi-fw pi-tags'},
         ];
     }
 

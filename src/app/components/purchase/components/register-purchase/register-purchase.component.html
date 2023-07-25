@@ -15,8 +15,7 @@
                     styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm table_" [paginator]="true"
                     responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                     [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
-                    currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true"
-                    sortIconStyleClass="sort-icon" styleClass="centered-table">
+                    currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
                     <ng-template pTemplate="colgroup" let-columns>
                         <colgroup>
                             <col *ngFor="let col of columns"
@@ -25,10 +24,10 @@
                     </ng-template>
                     <ng-template pTemplate="header" let-columns>
                         <tr>
-                            <th *ngFor="let col of columns" style="background-color: #9ea0f6;  color: #FFF;"
+                            <th *ngFor="let col of columns"
                                 [pSortableColumn]="col.field" [pSortableColumnDisabled]="col.field === 'actions'">
                                 {{col.header}}
-                                <p-sortIcon sortIconStyleClass="sort-icon" *ngIf="col.field !== 'actions'"
+                                <p-sortIcon *ngIf="col.field !== 'actions'"
                                     [field]="col.field"></p-sortIcon>
                                 <div *ngIf="col.field == 'actions'"
                                     class="flex justify-content-between align-items-center">
@@ -37,7 +36,7 @@
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-purchase>
-                        <tr class="table-tr">
+                        <tr>
                             <td>{{purchase.purchaseDate | date: 'dd-MM-yyyy'}}</td>
                             <td>{{purchase.saleStation.name}}</td>
                             <td>{{purchase.supplier.name}}</td>
@@ -46,10 +45,10 @@
                             <td>{{totalAmount(purchase.purchaseDetails)}}</td>
                             <td>
                                 <div style="display: flex; gap: .5rem; justify-content: space-between;">
-                                    <button pButton pRipple icon="pi pi-pencil" style="width: 2.7rem; height: 2.7rem;"
+                                    <button pButton pRipple icon="pi pi-pencil"
                                         class="p-button-rounded p-button-success mr-2"
                                         (click)="edit(purchase)"></button>
-                                    <button pButton pRipple icon="pi pi-trash" style="width: 2.7rem; height: 2.7rem;"
+                                    <button pButton pRipple icon="pi pi-trash"
                                         class="p-button-rounded p-button-danger"
                                         (click)="delete(purchase)"></button>
                                 </div>

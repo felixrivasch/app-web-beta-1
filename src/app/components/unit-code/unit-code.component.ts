@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {VoucherConfiguration} from "../../model/voucher-configuration";
 import {SaleStation} from "../../model/sale-station";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
@@ -29,6 +29,7 @@ export class UnitCodeComponent implements OnInit {
     unitCodes: UnitCode[] = [];
     unitCode: UnitCode;
     modelForm: FormGroup;
+    items: MenuItem[];
 
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
@@ -38,9 +39,14 @@ export class UnitCodeComponent implements OnInit {
 
     ngOnInit(): void {
         this.buildColsTable();
+        this.getItemTitle();
     }
 
-
+    getItemTitle(){
+        this.items = [
+            {label: 'Unidades de medida', icon: 'pi pi-fw pi-pound'},
+        ];
+    }
 
     buildColsTable() {
         this.cols = [
