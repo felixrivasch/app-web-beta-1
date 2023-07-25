@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, SelectItem} from "primeng/api";
 import {Product} from "../../model/product";
@@ -12,6 +12,10 @@ import {findIndexById} from "../utilities/shared/function";
 import {ProductService} from "../../service/product.service";
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { MessageValidators } from 'src/app/validator/message-validators';
+import { BrandService } from 'src/app/service/brand.service';
+import { Brand } from 'src/app/model/brand';
+import { DatePipe } from '@angular/common';
+import { Table } from 'primeng/table';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -38,7 +42,7 @@ export const ValidateProducPrice = (control: AbstractControl) => {
 export class ProductComponent implements OnInit {
 
     totalRecords: number;
-    perPage = 20;
+    perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
     cols: any[];
     dialog: boolean;
@@ -52,13 +56,18 @@ export class ProductComponent implements OnInit {
     modelForm: FormGroup;
     productPrice: ProductPrice = {};
     items: MenuItem[];
+    brands: Brand[];
+    formSearch: FormGroup;
+    @ViewChild('dt1') pTable: Table;
 
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly  categoryService: CategoryService,
+                private readonly brandService: BrandService, private readonly datepipe: DatePipe,
                 private readonly unitCodeService: UnitCodeService, private fb: FormBuilder) { }
 
     ngOnInit(): void {
         this.cols = [
+            { field: 'index', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha creación', width: '200px', minWidth: '10rem' },
             { field: 'barcode', header: 'Código', width: '200px', minWidth: '8rem' },
             { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
@@ -81,8 +90,10 @@ export class ProductComponent implements OnInit {
             {label: 'COMBO', value: 'COMBO'},
         ];
         this.getItemTitle();
+        this.buildFormSearch();
         this.loadCategories();
         this.loadUnicodes();
+        this.loadBrands();
     }
 
     getItemTitle(){
@@ -104,6 +115,22 @@ export class ProductComponent implements OnInit {
         });
     }
 
+    loadBrands() {
+        this.brandService.findAll().subscribe({
+            next: brands => {
+                this.brands = brands;
+            },
+            error: error => {
+                this.categories = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            }
+        })
+    }
+
     builderForm() {
         this.modelForm = this.fb.group({
             code: [null, [Validators.required, CustomValidators.whiteSpaces, CustomValidators.alphaNumeric]],
@@ -112,8 +139,9 @@ export class ProductComponent implements OnInit {
             description: ['', [Validators.required, CustomValidators.whiteSpaces]],
             productType: [null, [Validators.required]],
             category: [null, [Validators.required]],
-            unitPurchase: [ this.unitCodes[0], [Validators.required]],
-            unitSale: [ this.unitCodes[0], [Validators.required]],
+            brand: [null, [Validators.required]],
+            unitPurchase: [ null, [Validators.required]],
+            unitSale: [ null, [Validators.required]],
             factor: [1, [Validators.required, CustomValidators.number]],
             isService: [false],
             igv: [true],
@@ -139,12 +167,23 @@ export class ProductComponent implements OnInit {
         this.product.factor = this.modelForm.value.factor;
         this.product.productType = this.modelForm.value.productType.value;
         this.product.category = this.modelForm.value.category;
+        this.product.brand = this.modelForm.value.brand;
         this.product.igv = this.modelForm.value.igv;
         this.product.purchasePrice = this.modelForm.value.purchasePrice;
         this.product.salesPrice = [];
         this.modelFormItemsProductPrices.getRawValue().forEach(pv => this.product.salesPrice.push(pv.productPrice));
 
     }
+
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            code: [null, []],
+            name: [null, []],
+            category: [null, []],
+            dateFrom: [[new Date()], []]
+        })
+    }
+
 
     modelToForm(model: Product): void {
         this.modelForm.patchValue({
@@ -246,6 +285,18 @@ export class ProductComponent implements OnInit {
         }
     }
 
+    get codeSearch() {
+        return this.formSearch.get('code');
+    }
+
+    get nameSearch() {
+        return this.formSearch.get('name');
+    }
+
+    get dateSearch() {
+        return this.formSearch.get('dateFrom');
+    }
+    
     changeUnitCode() {
         if (this.equalUnits) {
             this.modelForm.patchValue({
@@ -355,7 +406,7 @@ export class ProductComponent implements OnInit {
     }
 
     loadLazy(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
@@ -369,7 +420,7 @@ export class ProductComponent implements OnInit {
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
         }
-
+        params = params.concat(this.filterParams);
         this.productService.findAllPage(params.join('&')).subscribe(data => {
             this.products = data['content'];
             this.totalRecords = data['totalElements'];
@@ -381,6 +432,27 @@ export class ProductComponent implements OnInit {
                     : Constants.ERROR_MESSAGE;
             console.log(errorMessage);
         });
+    }
+
+    get filterParams(): string[] {
+        const params = [];
+        if (this.dateSearch.value !== undefined && this.dateSearch.value.length > 0) {
+            let dateFrom = this.datepipe.transform(this.dateSearch.value[0], 'dd-MM-yyyy');
+            params.push(`date_from=${dateFrom}`);
+            let dateTo = this.dateSearch.value[1] != null
+                            ? this.datepipe.transform(this.dateSearch.value[1], 'dd-MM-yyyy')
+                            : null;
+            if (dateTo){
+                params.push(`date_to=${dateTo}`);
+            }
+        }
+        if (this.nameSearch.value){
+            params.push(`name=${this.nameSearch.value}`);
+        }
+        if (this.codeSearch.value){
+            params.push(`code=${this.codeSearch.value}`);
+        }
+        return params;
     }
 
     delete(product: Product) {
@@ -520,10 +592,7 @@ export class ProductComponent implements OnInit {
     }
 
     search() {
-        if (this.lazyLoadEvent) {
-            this.lazyLoadEvent.first = 0;
-            this.loadLazy(this.lazyLoadEvent);
-        }
+        this.pTable.reset();
     }
 
     showMsg(type: string, msg: string) {

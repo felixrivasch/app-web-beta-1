@@ -2,6 +2,7 @@ import {Company} from "./company";
 import {UnitCode} from "./unit-code";
 import {Category} from "./category";
 import {ProductPrice} from "./product-price";
+import { Brand } from "./brand";
 
 export class Product {
     id?: number;
@@ -16,6 +17,7 @@ export class Product {
     stock?: number;
     company?: Company;
     category?: Category;
+    brand?: Brand;
     salePrice?: number;
     productType?: string;
     unitPurchase?: UnitCode;

@@ -43,6 +43,7 @@ export class RegisterPurchaseComponent implements OnInit {
     products: Product[];
     saleStation: SaleStation;
     items: MenuItem[];
+    formSearch: FormGroup;
 
     constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
@@ -105,9 +106,7 @@ export class RegisterPurchaseComponent implements OnInit {
             voucherNumber: [ null, [Validators.required]],
             purchaseDetails: this.fb.array([], [Validators.required]),
         });
-
         // this.office = getOffice(localStorage.getItem('office'));
-
     }
 
     formToModel(): void {
