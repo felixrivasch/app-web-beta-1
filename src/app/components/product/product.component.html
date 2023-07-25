@@ -18,7 +18,7 @@
                             <label for="inputtext-left">Nombre</label>
                         </span>
                         <span class="p-float-label">
-                            <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="categories" 
+                            <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="categories"
                                         formControlName="category" optionLabel="name">
                             </p-dropdown>
                             <label for="dropdown">Categoría</label>
@@ -27,10 +27,10 @@
                             <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy" selectionMode="range"></p-calendar>
                             <label for="calendar">Fecha</label>
                         </span>
-                        <button pButton pRipple label="Buscar" icon="pi pi-plus" class="p-button-primary" (click)="refreshTable()"></button>
+                        <button pButton pRipple label="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
                     </div>
                 </form>
-                
+
                 <div style="display: flex; justify-content: right; gap: 1rem;">
                     <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary" (click)="open()"></button>
                     <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
@@ -108,9 +108,9 @@
                         </ng-template>
                     </p-table>
                 </div>
-                
+
             </div>
-            
+
         </div>
 
 
@@ -184,7 +184,7 @@
                     <div class="col-4">
                         <div class="field">
                             <label for="category">Marca</label>
-                            <p-dropdown [options]="brands"  id="brand" formControlName="brand" placeholder="Seleccione categoria" 
+                            <p-dropdown [options]="brands"  id="brand" formControlName="brand" placeholder="Seleccione categoria"
                                         emptyMessage="No existe marca"
                                         optionLabel="name" [showClear]="true">
                             </p-dropdown>
@@ -193,7 +193,7 @@
                             </span>
                         </div>
                     </div>
-                    
+
                     <div class="col-3">
                         <div class="field">
                             <label for="unitPurchase">Unidad compra</label>

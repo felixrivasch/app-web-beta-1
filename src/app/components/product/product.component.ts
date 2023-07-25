@@ -296,7 +296,7 @@ export class ProductComponent implements OnInit {
     get dateSearch() {
         return this.formSearch.get('dateFrom');
     }
-    
+
     changeUnitCode() {
         if (this.equalUnits) {
             this.modelForm.patchValue({

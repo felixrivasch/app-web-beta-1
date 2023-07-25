@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig} from "primeng/api";
+import {Component, OnInit, ViewChild} from '@angular/core';
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig, SelectItem} from "primeng/api";
 import {CompanyService} from "../../service/company.service";
 import {Company} from "../../model/company";
 import {Constants} from "../utilities/shared/constants";
@@ -18,6 +18,8 @@ import { AsyncValidators } from 'src/app/validator/async/async-validators';
 import { User } from 'src/app/model/user';
 import { UserRegister } from 'src/app/model/user-register';
 import {TranslateService} from "@ngx-translate/core";
+import {Table} from "primeng/table";
+import {DatePipe} from "@angular/common";
 
 @Component({
   selector: 'app-company',
@@ -39,8 +41,6 @@ export class CompanyComponent implements OnInit {
     ubigees: Ubigee[] = [];
     modulesAccess: ModuleAccess[] =[];
     modulesAccessSelected: ModuleAccess[] =[];
-    // draggedModule: ModuleAccess;
-    // selectedModules: ModuleAccess[] = [];
     nameCompany: string | undefined;
     isVisible: boolean = false;
     userForm: FormGroup;
@@ -49,11 +49,18 @@ export class CompanyComponent implements OnInit {
     userDialog: boolean = false;
     userCompany: Company;
     items: MenuItem[];
+    states:SelectItem[] = [
+        {label: 'ACTIVO', value: 'true'},
+        {label: 'INACTIVO', value: 'false'},
+    ]
+    formSearch: FormGroup;
+    @ViewChild('dt1') pTable: Table;
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
               private readonly ubiggeService: UbigeeService, private moduleAccessService: ModuleAccessService,
-                private readonly translateService: TranslateService, private readonly config: PrimeNGConfig) { }
+                private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
+                private readonly datepipe: DatePipe) { }
 
     ngOnInit(): void {
         this.loadCommercialItem();
@@ -61,6 +68,7 @@ export class CompanyComponent implements OnInit {
         this.buildColsTable();
         this.translate('es');
         this.getItemTitle();
+        this.buildFormSearch();
     }
 
     getItemTitle(){
@@ -71,6 +79,7 @@ export class CompanyComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
+            { field: 'index', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '10rem', minWidth: '8rem' },
             { field: 'name', header: 'Razon social', width: '10rem', minWidth: '8rem' },
             { field: 'ruc', header: 'RUC', width: '8rem', minWidth: '8rem' },
@@ -99,6 +108,36 @@ export class CompanyComponent implements OnInit {
             serviceEndDate:     [ new Date(), [ Validators.required ] ],
             accessModules: this.fb.array( [], [ Validators.required ] ),
         });
+    }
+
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            ruc: [null, []],
+            name: [null, []],
+            active: [null, []],
+            dateFrom: [[new Date()], []],
+            serviceEndDate: [null, []]
+        })
+    }
+
+    get rucSearch() {
+        return this.formSearch.get('ruc');
+    }
+
+    get nameSearch() {
+        return this.formSearch.get('name');
+    }
+
+    get dateSearch() {
+        return this.formSearch.get('dateFrom');
+    }
+
+    get activeSearch() {
+        return this.formSearch.get('active');
+    }
+
+    get serviceEndDateSearch() {
+        return this.formSearch.get('serviceEndDate');
     }
 
     initializeFormMudules() {
@@ -153,7 +192,7 @@ export class CompanyComponent implements OnInit {
         const accessModulesNamesRequired: string[] = ['Usuarios', 'Perfiles', 'Sucursal'];
         const accessModulesNames = model.accessModules.map(module => module.name);
 
-        this.modulesAccess.map(moduleAccess => {
+        this.modulesAccess.forEach(moduleAccess => {
             let control: FormControl;
             if (accessModulesNames.includes(moduleAccess.name) && accessModulesNamesRequired.includes(moduleAccess.name)) {
                 control = this.fb.control({value: moduleAccess, disabled: false}, [Validators.required]);
@@ -179,7 +218,6 @@ export class CompanyComponent implements OnInit {
     loadModules(){
         this.moduleAccessService.findAll().subscribe((data: ModuleAccess[]) => {
                 this.modulesAccess = data;
-                //this.modulesAccessClone = data;
             }, error => {
                 this.modulesAccess = [];
                 const errorMessage =
@@ -197,7 +235,7 @@ export class CompanyComponent implements OnInit {
     }
 
     loadLazy(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
@@ -212,6 +250,7 @@ export class CompanyComponent implements OnInit {
             params.push(`sortField=${event.sortField}`);
         }
 
+        params = params.concat(this.filterParams);
         this.companyService.findAllPage(params.join('&')).subscribe((data: Company[]) => {
                 this.companies = data['content'];
                 this.totalRecords = data['totalElements'];
@@ -224,6 +263,42 @@ export class CompanyComponent implements OnInit {
                         : Constants.ERROR_MESSAGE;
                 console.log(errorMessage);
             });
+    }
+
+    get filterParams(): string[] {
+        const params = [];
+        if (this.dateSearch.value !== undefined && this.dateSearch.value.length > 0) {
+            let dateFrom = this.datepipe.transform(this.dateSearch.value[0], 'dd-MM-yyyy');
+            params.push(`date_from=${dateFrom}`);
+            let dateTo = this.dateSearch.value[1] != null
+                ? this.datepipe.transform(this.dateSearch.value[1], 'dd-MM-yyyy')
+                : null;
+            if (dateTo){
+                params.push(`date_to=${dateTo}`);
+            }
+        }
+
+        if (this.serviceEndDateSearch.value) {
+            let serviceEndDateFrom = this.datepipe.transform(this.serviceEndDateSearch.value[0], 'dd-MM-yyyy');
+            params.push(`service_end_date_from=${serviceEndDateFrom}`);
+            let serviceEndDateTo = this.serviceEndDateSearch.value[1] != null
+                ? this.datepipe.transform(this.serviceEndDateSearch.value[1], 'dd-MM-yyyy')
+                : null;
+            if (serviceEndDateTo){
+                params.push(`service_end_date_to=${serviceEndDateTo}`);
+            }
+        }
+        if (this.nameSearch.value){
+            params.push(`name=${this.nameSearch.value}`);
+        }
+        if (this.rucSearch.value){
+            params.push(`ruc=${this.rucSearch.value}`);
+        }
+
+        if (this.activeSearch.value){
+            params.push(`active=${this.activeSearch.value.value}`);
+        }
+        return params;
     }
 
     hideDialog() {
@@ -245,49 +320,6 @@ export class CompanyComponent implements OnInit {
         this.modelToForm(company);
         this.dialog = true;
     }
-
-    // viewModules(company: Company) {
-    //     this.nameCompany = company.name;
-    //     this.company = {...company};
-    //     this.selectedModules = [];
-    //     this.modulesAccess = this.modulesAccessClone;
-    //     console.log(company);
-    //     if (this.company.accessModules.length > 0) {
-    //         this.selectedModules = this.company.accessModules;
-    //         const modules = [];
-    //         let codes = [];
-    //         codes =  this.selectedModules.map(m => {
-    //             return m.id;
-    //         });
-    //         this.modulesAccess.map(m => {
-    //             const existe = codes.includes(m.id);
-    //             if (!existe){
-    //                 modules.push(m);
-    //             }
-    //         });
-    //         this.modulesAccess = modules;
-    //     }
-    //     this.dialogModule = true;
-    //
-    // }
-
-    // dragStart(event, module: ModuleAccess) {
-    //     this.draggedModule = module;
-    // }
-    //
-    // dragEnd(event) {
-    //     this.draggedModule = null;
-    // }
-
-    // drop(event) {
-    //     if (this.draggedModule) {
-    //         const draggedModuleIndex = this.findIndexModule(this.draggedModule);
-    //         this.selectedModules = [...this.selectedModules, this.draggedModule];
-    //         this.modulesAccess = this.modulesAccess.filter((val,i) => i !== draggedModuleIndex);
-    //         this.draggedModule = null;
-    //     }
-    // }
-
 
     markLikeTouched(form: FormGroup) {
         Object.keys(form.controls).forEach(control => {
@@ -382,17 +414,6 @@ export class CompanyComponent implements OnInit {
         });
     }
 
-
-    // findIndexModule(module: ModuleAccess) {
-    //     let index = -1;
-    //     for (let i = 0; i < this.modulesAccess.length; i++) {
-    //         if (module.id === this.modulesAccess[i].id) {
-    //             index = i;
-    //             break;
-    //         }
-    //     }
-    //     return index;
-    // }
 
 
     refreshTable() {
