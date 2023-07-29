@@ -1,12 +1,8 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
-import {VoucherConfiguration} from "../../model/voucher-configuration";
 import {SaleStation} from "../../model/sale-station";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {Sucursal} from "../../model/sucursal";
 import {Table} from "primeng/table";
-import {SucursalService} from "../../service/sucursal.service";
-import {SaleStationService} from "../../service/sale-station.service";
 import {CustomValidators} from "../../validator/sync/custom-validators";
 import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
@@ -50,6 +46,7 @@ export class UnitCodeComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'code', header: 'Codigo', width: '7rem', minWidth: '15rem' },
             { field: 'description', header: 'Descripción', width: '11rem', minWidth: '15rem' },

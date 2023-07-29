@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {Category} from "../../model/category";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
@@ -7,6 +7,7 @@ import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { MessageValidators } from 'src/app/validator/message-validators';
+import {Table} from "primeng/table";
 
 @Component({
   selector: 'app-category',
@@ -25,18 +26,21 @@ export class CategoryComponent implements OnInit {
     category: Category;
     modelForm: FormGroup;
     items: MenuItem[];
-
+    formSearch: FormGroup;
+    @ViewChild('dt1') pTable: Table;
     constructor(private readonly categoryService: CategoryService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
 
     ngOnInit(): void {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '200px' },
             { field: 'name', header: 'Nombre', width: '200px' },
             { field: 'code', header: 'Codigo', width: '150px' },
             { field: 'actions', header: '', width: '100px' }
         ];
         this.getItemTitle();
+        this.buildFormSearch();
     }
 
     getItemTitle(){
@@ -50,6 +54,12 @@ export class CategoryComponent implements OnInit {
             name: [ '', [Validators.required, CustomValidators.whiteSpaces]],
             code: [ '', [CustomValidators.whiteSpaces]],
         });
+    }
+
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            name: [null, []]
+        })
     }
 
     formToModel(): void {
@@ -78,9 +88,13 @@ export class CategoryComponent implements OnInit {
         return this.modelForm.get('code');
     }
 
+    get nameSearch() {
+        return this.formSearch.get('name');
+    }
+
 
     loadLazy(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
@@ -95,6 +109,8 @@ export class CategoryComponent implements OnInit {
             params.push(`sortField=${event.sortField}`);
         }
 
+        params = params.concat(this.filterParams);
+
         this.categoryService.findAllPage(params.join('&')).subscribe(data => {
                 this.categories = data['content'];
                 this.totalRecords = data['totalElements'];
@@ -107,6 +123,15 @@ export class CategoryComponent implements OnInit {
                         : Constants.ERROR_MESSAGE;
                 console.log(errorMessage);
             });
+    }
+
+    get filterParams(): string[] {
+        const params = [];
+        if (this.nameSearch.value){
+            params.push(`name=${this.nameSearch.value}`);
+        }
+
+        return params;
     }
 
     hideDialog() {
@@ -199,12 +224,18 @@ export class CategoryComponent implements OnInit {
         });
     }
 
+    search() {
+        this.pTable.reset();
+    }
 
     refreshTable() {
         if (this.lazyLoadEvent) {
-            this.lazyLoadEvent.first = 0;
             this.loadLazy(this.lazyLoadEvent);
         }
+    }
+
+    clearFilter(){
+        this.buildFormSearch();
     }
 
     showMsg(type: string, msg: string) {

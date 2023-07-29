@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {User} from "../../model/user";
-import {FormBuilder} from "@angular/forms";
+import {FormBuilder, FormGroup} from "@angular/forms";
 import {UserService} from "../../service/user.service";
 import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
+import {Table} from "primeng/table";
 
 @Component({
   selector: 'app-user',
@@ -20,18 +21,17 @@ export class UserComponent implements OnInit {
     users: User[] = [];
     user: User;
     userDialog: boolean;
-    username: string;
-    filterGlobal: string;
-    dialogClient: boolean;
     isSuperUser = false;
     items: MenuItem[];
-
+    formSearch: FormGroup;
+    @ViewChild('dt1') pTable: Table;
     constructor(private readonly userService: UserService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder) { }
 
     ngOnInit(): void {
         this.buildCols();
         this.getItemTitle();
+        this.buildFormSearch();
     }
 
     getItemTitle(){
@@ -42,6 +42,7 @@ export class UserComponent implements OnInit {
 
     buildCols() {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '85px', minWidth: '50px'},
             { field: 'username', header: 'Usuario', width: '110px', minWidth: '50px'},
             { field: 'person.name', header: 'Nombres', width: '100px', minWidth: '50px'},
@@ -53,8 +54,15 @@ export class UserComponent implements OnInit {
         ];
     }
 
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            username: [null, []],
+            name: [null, []]
+        })
+    }
+
     loadLazy(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.perPage = event.rows;
         this.lazyLoadEvent = event;
         const pageNumber = event.first / this.perPage;
@@ -69,14 +77,7 @@ export class UserComponent implements OnInit {
             params.push(`sortField=${event.sortField}`);
         }
 
-        if (this.username !== undefined) {
-            params.push(`username=${this.username}`);
-        }
-
-        if (this.filterGlobal !== undefined) {
-            params.push(`filterGlobal=${this.filterGlobal}`);
-        }
-
+        params = params.concat(this.filterParams);
         this.users = [];
         this.userService.findAllPage(params.join('&')).subscribe(data => {
                 this.users = data['content'];
@@ -101,14 +102,10 @@ export class UserComponent implements OnInit {
         this.userDialog = true;
     }
 
-    openClient() {
-        this.user = {};
-        this.dialogClient = true;
-    }
 
     clearFilter() {
-        this.username = undefined;
-        this.filterGlobal = undefined;
+        this.buildFormSearch();
+
     }
 
     saveUser(outputUser: {user: User, show: boolean}) {
@@ -146,31 +143,25 @@ export class UserComponent implements OnInit {
         })
     }
 
-    // saveClientUser() {
-    //     if (this.modelForm.valid) {
-    //         this.formToModel();
-    //         const userId = this.user.id;
-    //         this.userService.saveUserClient(this.user).subscribe(data => {
-    //             if (userId) {
-    //                 this.listUser[findIndexById(data.id, this.listUser)] = data;
-    //                 this.showMsg('success', 'Registro actualizado', 'Usuario');
-    //             } else {
-    //                 this.listUser.push(data);
-    //                 this.showMsg('success', 'Registro creado', 'Usuario');
-    //             }
-    //
-    //         }, error => {
-    //             const errorMessage =
-    //                 error.error.message !== undefined
-    //                     ? error.error.message
-    //                     : Constants.ERROR_MESSAGE;
-    //             this.showMsg('error', errorMessage, 'Usuario');
-    //         });
-    //         this.listUser = [...this.listUser];
-    //         this.dialogClient = false;
-    //         this.user = {};
-    //     }
-    // }
+    get nameSearch() {
+        return this.formSearch.get('name');
+    }
+
+    get usernameSearch() {
+        return this.formSearch.get('username');
+    }
+
+    get filterParams(): string[] {
+        const params = [];
+        if (this.nameSearch.value){
+            params.push(`name=${this.nameSearch.value}`);
+        }
+        if (this.usernameSearch.value){
+            params.push(`username=${this.usernameSearch.value}`);
+        }
+
+        return params;
+    }
 
     delete(model: User) {
         this.confirmationService.confirm({
@@ -203,10 +194,7 @@ export class UserComponent implements OnInit {
     }
 
     search() {
-        if (this.lazyLoadEvent) {
-            this.lazyLoadEvent.first = 0;
-            this.loadLazy(this.lazyLoadEvent);
-        }
+       this.pTable.reset();
     }
 
     showMsg(type: string, msg: string, title: string) {

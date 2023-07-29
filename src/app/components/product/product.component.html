@@ -27,7 +27,8 @@
                             <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy" selectionMode="range"></p-calendar>
                             <label for="calendar">Fecha</label>
                         </span>
-                        <button pButton pRipple label="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                        <button pButton pRipple pTooltip="buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
                     </div>
                 </form>
 

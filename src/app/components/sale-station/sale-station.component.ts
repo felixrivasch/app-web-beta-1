@@ -60,6 +60,7 @@ export class SaleStationComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'name', header: 'Nombre', width: '7rem', minWidth: '15rem' },
             { field: 'active', header: 'Estado', width: '11rem', minWidth: '15rem' },

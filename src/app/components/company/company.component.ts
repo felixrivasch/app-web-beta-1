@@ -423,10 +423,11 @@ export class CompanyComponent implements OnInit {
     }
 
     search() {
-        if (this.lazyLoadEvent) {
-            this.lazyLoadEvent.first = 0;
-            this.loadLazy(this.lazyLoadEvent);
-        }
+        this.pTable.reset();
+    }
+
+    clearFilter() {
+        this.buildFormSearch();
     }
 
     showMsg(type: 'info'|'warn'|'error'|'success', msg: string) {

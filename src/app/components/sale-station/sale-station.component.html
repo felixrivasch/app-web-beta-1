@@ -18,7 +18,7 @@
                          responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                          [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
                          currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
-    
+
                     <ng-template pTemplate="colgroup" let-columns>
                         <colgroup>
                             <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
@@ -36,11 +36,10 @@
                             </th>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="body" let-saleStation>
+                    <ng-template pTemplate="body" let-saleStation let-rowIndex="rowIndex">
                         <tr>
-                            <td>
-                                {{saleStation.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
-                            </td>
+                            <td>{{rowIndex + 1}}</td>
+                            <td>{{saleStation.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                             <td>{{saleStation.name}}</td>
                             <td><span [class]="'sale-station-badge status-' + saleStation.active">{{saleStation.active?'ACTIVO':'INACTIVO'}}</span></td>
                             <td>{{saleStation.sucursal.name}}</td>
@@ -54,17 +53,17 @@
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <tr>
-                            <td colspan="5">No se encontraron estacion de ventas.</td>
+                            <td colspan="6">No se encontraron estacion de ventas.</td>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="loadingbody">
                         <tr>
-                            <td colspan="5">Cargando estaciones de ventas. Por favor esperar.</td>
+                            <td colspan="6">Cargando estaciones de ventas. Por favor esperar.</td>
                         </tr>
                     </ng-template>
                 </p-table>
             </div>
-            
+
         </div>
 
         <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '250px'}" header="Comprobante" [modal]="true"

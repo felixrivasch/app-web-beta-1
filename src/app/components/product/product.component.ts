@@ -595,6 +595,10 @@ export class ProductComponent implements OnInit {
         this.pTable.reset();
     }
 
+    clearFilter(){
+        this.buildFormSearch();
+    }
+
     showMsg(type: string, msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Producto', detail: msg });
     }

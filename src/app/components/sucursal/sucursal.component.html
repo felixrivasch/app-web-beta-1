@@ -30,8 +30,9 @@
                             </th>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="body" let-sucursal>
+                    <ng-template pTemplate="body" let-sucursal let-rowIndex="rowIndex">
                         <tr>
+                            <td>{{rowIndex + 1}}</td>
                             <td>{{sucursal.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                             <td>{{sucursal.name}}</td>
                             <td>{{sucursal.address}}</td>
@@ -48,17 +49,17 @@
                                     ></button>
                                 </div>
                             </td>
-    
+
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <tr>
-                            <td colspan="7">No se encontraron sucursales.</td>
+                            <td colspan="8">No se encontraron sucursales.</td>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="loadingbody">
                         <tr>
-                            <td colspan="7">Cargando sucursales. Por favor esperar.</td>
+                            <td colspan="8">Cargando sucursales. Por favor esperar.</td>
                         </tr>
                     </ng-template>
                 </p-table>
@@ -70,7 +71,7 @@
 
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="grid">
-                    
+
                     <div class="col-6">
                         <label for="name">Nombre</label>
                         <input type="text" pInputText id="name" formControlName="name" />
@@ -90,7 +91,7 @@
 
                     <!-- <div class="col-4">
                         <label for="createdAt">Fecha de apertura</label>
-                        <p-calendar inputId="createdAt" 
+                        <p-calendar inputId="createdAt"
                                     [showTime]="false" [showIcon]="true"
                                     [readonlyInput]="true"
                                     dateFormat="yy-mm-dd"
@@ -173,7 +174,7 @@
                             {{ getFieldMessageError('number') }}
                         </span>
                     </div>
-                    
+
                     <!-- <div class="col-12">
                         <label class="mb-3">Estado</label>
                         <div class="formgrid grid">
@@ -182,13 +183,13 @@
                             </div>
                         </div>
                     </div> -->
-                    
+
                 </div>
             </form>
 
             <ng-template pTemplate="footer">
                 <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
-                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" 
+                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"
                         (click)="save()">
                 </button>
             </ng-template>

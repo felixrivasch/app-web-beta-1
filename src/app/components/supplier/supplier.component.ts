@@ -28,12 +28,10 @@ export class SupplierComponent implements OnInit {
     supplier: Supplier;
     documentsType: DocumentType[] = [];
     modelForm: FormGroup;
-    filterGlobal: string;
-    document: string;
-    filteredCities: Ubigee[] = [];
     ubigees: Ubigee[] = [];
     @ViewChild('dt1') pTable: Table;
     items: MenuItem[];
+    formSearch: FormGroup;
 
     constructor(private readonly supplierService: SupplierService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
@@ -44,6 +42,7 @@ export class SupplierComponent implements OnInit {
     ngOnInit(): void {
         this.loadDocumentType();
         this.getItemTitle();
+        this.buildFormSearch();
 
     }
 
@@ -60,6 +59,7 @@ export class SupplierComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'documentType', header: 'Tipo de Documento', width: '7rem', minWidth: '10rem' },
             { field: 'documentNumber', header: 'Documento', width: '11rem', minWidth: '10rem' },
@@ -68,9 +68,7 @@ export class SupplierComponent implements OnInit {
             { field: 'address', header: 'Dirección', width: '6rem', minWidth: '14rem' },
             { field: 'cellphone', header: 'Celular', width: '6rem', minWidth: '8rem' },
             { field: 'email', header: 'Email', width: '6rem', minWidth: '15rem' },
-            { field: 'name', header: 'Nombres', width: '10rem', minWidth: '12rem' },
-            { field: 'fatherLastName', header: 'Apellido Paterno', width: '12rem', minWidth: '12rem' },
-            { field: 'motherLastName', header: 'Apellido Materno', width: '12rem', minWidth: '12rem' },
+            { field: 'name', header: 'Representante legal', width: '20rem', minWidth: '20rem' },
             { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];
     }
@@ -93,6 +91,16 @@ export class SupplierComponent implements OnInit {
             ]
         });
     }
+
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            documentNumber: [null, []],
+            name: [null, []],
+            businessName: [null, []],
+            documentType: [null, []]
+        })
+    }
+
 
     formToModel(): void {
         this.supplier.name = this.modelForm.value.name;
@@ -152,8 +160,25 @@ export class SupplierComponent implements OnInit {
 
     }
 
+
+    get nameSearch() {
+        return this.formSearch.get('name');
+    }
+
+    get documentNumberSearch() {
+        return this.formSearch.get('documentNumber');
+    }
+
+    get businessNameSearch() {
+        return this.formSearch.get('businessName');
+    }
+
+    get documentTypeSearch() {
+        return this.formSearch.get('documentType');
+    }
+
     loadLazy(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
@@ -167,14 +192,8 @@ export class SupplierComponent implements OnInit {
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
         }
-        if (this.filterGlobal !== undefined) {
-            params.push(`filterGlobal=${this.filterGlobal}`);
-        }
-        if (this.document !== undefined) {
-            params.push(`documentNumber=${this.document}`);
-        }
 
-
+        params = params.concat(this.filterParams);
         this.supplierService.findAllPage(params.join('&')).subscribe(data => {
                 this.suppliers = data['content'];
                 this.totalRecords = data['totalElements'];
@@ -187,6 +206,26 @@ export class SupplierComponent implements OnInit {
                         : Constants.ERROR_MESSAGE;
                 console.log(errorMessage);
             });
+    }
+
+    get filterParams(): string[] {
+        const params = [];
+
+        if (this.nameSearch.value){
+            params.push(`name=${this.nameSearch.value}`);
+        }
+        if (this.documentNumberSearch.value){
+            params.push(`document_number=${this.documentNumberSearch.value}`);
+        }
+
+        if (this.businessNameSearch.value){
+            params.push(`business_name=${this.businessNameSearch.value}`);
+        }
+
+        if (this.documentTypeSearch.value){
+            params.push(`document_type_id=${this.documentTypeSearch.value.id}`);
+        }
+        return params;
     }
 
     open() {
@@ -213,7 +252,7 @@ export class SupplierComponent implements OnInit {
         }
         return this.modelForm.invalid;
     }
-    
+
     get isPristineForm(): boolean {
         if (this.modelForm.pristine) {
             this.showMsg('info', 'Por favor, edite al menos un campo.', 'Proveedor');
@@ -284,8 +323,7 @@ export class SupplierComponent implements OnInit {
     }
 
     clearFilter() {
-        this.document = undefined;
-        this.filterGlobal = undefined;
+        this.buildFormSearch();
     }
 
     showMsg(type: string, msg: string, title: string) {
@@ -295,7 +333,7 @@ export class SupplierComponent implements OnInit {
     isInvalidField(field: string | number) {
         return  MessageValidators.show(this.modelForm, field);
     }
-    
+
     getFieldMessageError(field: string | number): string | null {
         return MessageValidators.message(this.modelForm, field);
     }

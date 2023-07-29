@@ -32,6 +32,7 @@ export class VoucherConfigurationComponent implements OnInit {
     filterGlobal: string;
     sucursal: Sucursal;
     items: MenuItem[];
+    formSearch: FormGroup;
     @ViewChild('dt1') pTable: Table;
 
     constructor(private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
@@ -45,6 +46,7 @@ export class VoucherConfigurationComponent implements OnInit {
         this.getItemTitle();
         this.loadVoucherType();
         this.changeSucursal();
+        this.buildFormSearch();
     }
 
     getItemTitle(){
@@ -68,6 +70,7 @@ export class VoucherConfigurationComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'serialNumber', header: 'Numero de serie', width: '7rem', minWidth: '15rem' },
             { field: 'voucherCorrelative', header: 'Correlativo', width: '11rem', minWidth: '15rem' },
@@ -83,6 +86,12 @@ export class VoucherConfigurationComponent implements OnInit {
             voucherCorrelative: [ null, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
             voucherType: [ null, [ Validators.required]]
         });
+    }
+
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            voucherType: [null, []]
+        })
     }
 
     formToModel(): void {
@@ -102,7 +111,7 @@ export class VoucherConfigurationComponent implements OnInit {
 
 
     loadLazy(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
@@ -121,7 +130,7 @@ export class VoucherConfigurationComponent implements OnInit {
             params.push(`sucursal_id=${this.sucursal.id}`);
         }
 
-
+        params = params.concat(this.filterParams);
         this.voucherConfigurationService.findAllPage(params.join('&')).subscribe(data => {
                 this.vouchers = data['content'];
                 this.totalRecords = data['totalElements'];
@@ -134,6 +143,15 @@ export class VoucherConfigurationComponent implements OnInit {
                         : Constants.ERROR_MESSAGE;
                 console.log(errorMessage);
             });
+    }
+
+    get filterParams(): string[] {
+        const params = [];
+        if (this.typeSearch.value){
+            params.push(`voucher_type_id=${this.typeSearch.value.id}`);
+        }
+
+        return params;
     }
 
     open() {
@@ -151,6 +169,10 @@ export class VoucherConfigurationComponent implements OnInit {
 
     hideDialog() {
         this.dialog = false;
+    }
+
+    get typeSearch() {
+        return this.formSearch.get('voucherType');
     }
 
     get isInvalidForm(): boolean {
@@ -231,7 +253,7 @@ export class VoucherConfigurationComponent implements OnInit {
     }
 
     clearFilter() {
-        this.filterGlobal = undefined;
+       this.buildFormSearch();
     }
 
     showMsg(type: string, msg: string, title: string) {

@@ -16,7 +16,7 @@
                          responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                          [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
                          currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
-    
+
                     <ng-template pTemplate="colgroup" let-columns>
                         <colgroup>
                             <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
@@ -34,8 +34,9 @@
                             </th>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="body" let-unitcode>
+                    <ng-template pTemplate="body" let-unitcode let-rowIndex="rowIndex">
                         <tr>
+                            <td>{{rowIndex + 1}}</td>
                             <td>{{unitcode.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                             <td>{{unitcode.code}}</td>
                             <td>{{unitcode.description}}</td>
@@ -49,17 +50,17 @@
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <tr>
-                            <td colspan="4">No se encontraron unidades de medida.</td>
+                            <td colspan="5">No se encontraron unidades de medida.</td>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="loadingbody">
                         <tr>
-                            <td colspan="4">Cargando unidades de medida. Por favor esperar.</td>
+                            <td colspan="5">Cargando unidades de medida. Por favor esperar.</td>
                         </tr>
                     </ng-template>
                 </p-table>
             </div>
-            
+
         </div>
 
         <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '300px'}" header="Unidad de medida" [modal]="true"

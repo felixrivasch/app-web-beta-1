@@ -32,6 +32,7 @@
                             <label for="dropdown">Estado</label>
                         </span>
                         <button pButton pRipple label="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
                     </div>
                 </form>
                 <div style="display: flex; justify-content: right; gap: 1rem;">
@@ -83,12 +84,12 @@
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <tr>
-                            <td colspan="7">No se encontraron empresas.</td>
+                            <td colspan="9">No se encontraron empresas.</td>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="loadingbody">
                         <tr>
-                            <td colspan="7">Cargando empresas. Por favor esperar.</td>
+                            <td colspan="9">Cargando empresas. Por favor esperar.</td>
                         </tr>
                     </ng-template>
                 </p-table>

@@ -5,6 +5,22 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
+                <form [formGroup]="formSearch">
+                    <div style="display: flex; justify-content: center; gap: 1rem; margin: 1rem;">
+                        <span class="p-float-label p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input type="text" pInputText id="code" formControlName="username" />
+                            <label for="inputtext-left">Usuario</label>
+                        </span>
+                        <span class="p-float-label p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input type="text" pInputText id="name" formControlName="name" />
+                            <label for="inputtext-left">Nombres</label>
+                        </span>
+                        <button pButton pRipple pTooltip="buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                    </div>
+                </form>
                 <div style="display: flex; justify-content: right; gap: 1rem;">
                     <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"  (click)="open()"></button>
                     <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
@@ -13,7 +29,7 @@
                          [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                          [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
                          [showCurrentPageReport]="true">
-                        
+
                     <ng-template pTemplate="colgroup" let-columns>
                         <colgroup>
                             <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
@@ -31,8 +47,9 @@
                             </th>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="body" let-user>
+                    <ng-template pTemplate="body" let-user let-rowIndex="rowIndex">
                         <tr>
+                            <td>{{rowIndex + 1}}</td>
                             <td>{{user.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                             <td>{{user.username}}</td>
                             <td>{{user.person?.name}}</td>
@@ -66,7 +83,7 @@
             </div>
         </div>
 
-        <app-user-register *ngIf="userDialog" 
+        <app-user-register *ngIf="userDialog"
                             [dialog]="userDialog"
                             [user]="user"
                             (outputUser)="saveUser($event)">

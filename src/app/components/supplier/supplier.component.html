@@ -5,6 +5,36 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
+                <form [formGroup]="formSearch">
+                    <div style="display: flex; justify-content: center; gap: 1rem; margin: 1rem;">
+                        <span class="p-float-label">
+                            <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="documentsType"
+                                        formControlName="documentType" optionLabel="name" [showClear]="true">
+                            </p-dropdown>
+                            <label for="dropdown">Tipo documento</label>
+                        </span>
+                        <span class="p-float-label p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input type="text" pInputText formControlName="documentNumber" />
+                            <label for="inputtext-left">Documento</label>
+                        </span>
+                        <span class="p-float-label p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input type="text" pInputText  formControlName="businessName" />
+                            <label for="inputtext-left">Razon social</label>
+                        </span>
+                        <span class="p-float-label p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input type="text" pInputText formControlName="name" />
+                            <label for="inputtext-left">representante</label>
+                        </span>
+
+
+
+                        <button pButton pRipple label="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                    </div>
+                </form>
                 <div style="display: flex; justify-content: right; gap: 1rem;">
                     <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
                             (click)="open()">
@@ -27,7 +57,7 @@
                         </ng-template>
                         <ng-template pTemplate="header" let-columns>
                             <tr>
-                                <th *ngFor="let col of columns" 
+                                <th *ngFor="let col of columns"
                                     [pSortableColumn]="col.field"
                                     [pSortableColumnDisabled]="col.field === 'actions'">
                                     {{col.header}}
@@ -37,11 +67,10 @@
                                 </th>
                             </tr>
                         </ng-template>
-                        <ng-template pTemplate="body" let-supplier>
+                        <ng-template pTemplate="body" let-supplier let-rowIndex="rowIndex">
                             <tr>
-                                <td>
-                                    {{supplier.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
-                                </td>
+                                <td>{{rowIndex + 1}}</td>
+                                <td>{{supplier.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                                 <td>{{supplier.documentType.name}}</td>
                                 <td>{{supplier.documentNumber}}</td>
                                 <td>{{supplier.businessName}}</td>
@@ -49,9 +78,7 @@
                                 <td>{{supplier.address}}</td>
                                 <td>{{supplier.cellphone}}</td>
                                 <td>{{supplier.email}}</td>
-                                <td>{{supplier.name}}</td>
-                                <td>{{supplier.fatherLastName}}</td>
-                                <td>{{supplier.motherLastName}}</td>
+                                <td>{{supplier.name}} {{supplier.fatherLastName}} {{supplier.motherLastName}}</td>
                                 <td style="display: flex; align-content: center; justify-content: space-around;">
                                     <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"
                                         (click)="edit(supplier)" pTooltip="editar"></button>
@@ -62,19 +89,19 @@
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="12">No se encontraron proveedores.</td>
+                                <td colspan="11">No se encontraron proveedores.</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">
                             <tr>
-                                <td colspan="12">Cargando proveedores. Por favor esperar.</td>
+                                <td colspan="11">Cargando proveedores. Por favor esperar.</td>
                             </tr>
                         </ng-template>
                     </p-table>
                 </div>
-                
+
             </div>
-           
+
         </div>
 
         <p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '600px'}" header="Proveedor" [modal]="true"
@@ -167,7 +194,7 @@
                                 <strong>Representante Legal</strong>
                             </ng-template>
                             <div class="legal-representative">
-                                
+
                                     <div class="field">
                                         <label for="name">Nombres</label>
                                         <input type="text" pInputText id="name" formControlName="name" autofocus />
@@ -175,8 +202,8 @@
                                             {{ getFieldMessageError('name') }}
                                         </span>
                                     </div>
-                               
-                                
+
+
                                     <div class="field">
                                         <label for="fatherLastName">Apellido paterno</label>
                                         <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"
@@ -185,8 +212,8 @@
                                             {{ getFieldMessageError('fatherLastName') }}
                                         </span>
                                     </div>
-                                
-                                
+
+
                                     <div class="field">
                                         <label for="motherLastName">Apellido materno</label>
                                         <input type="text" pInputText id="motherLastName" formControlName="motherLastName"
@@ -195,11 +222,11 @@
                                             {{ getFieldMessageError('motherLastName') }}
                                         </span>
                                     </div>
-                                
+
                             </div>
                         </p-panel>
                     </div>
-                    
+
                 </div>
             </form>
 

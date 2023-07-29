@@ -52,6 +52,7 @@ export class SucursalComponent implements OnInit {
 
     buildCols() {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '10rem', minWidth: '5rem' },
             { field: 'name', header: 'Nombre', width: '12rem', minWidth: '5rem' },
             { field: 'address', header: 'Dirección', width: '16rem', minWidth: '5rem' },
@@ -293,7 +294,7 @@ export class SucursalComponent implements OnInit {
     isValidField(field: string | number) {
         return  MessageValidators.show(this.modelForm, field);
     }
-    
+
     getFieldMessageError(field: string | number): string | null {
         return MessageValidators.message(this.modelForm, field);
     }

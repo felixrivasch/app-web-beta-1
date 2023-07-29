@@ -33,6 +33,7 @@ export class BrandComponent implements OnInit {
 
     ngOnInit(): void {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '200px' },
             { field: 'name', header: 'Nombre', width: '200px' },
             { field: 'actions', header: '', width: '100px' }
