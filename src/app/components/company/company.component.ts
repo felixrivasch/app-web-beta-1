@@ -20,6 +20,7 @@ import { UserRegister } from 'src/app/model/user-register';
 import {TranslateService} from "@ngx-translate/core";
 import {Table} from "primeng/table";
 import {DatePipe} from "@angular/common";
+import {subtractDaysFromDate} from "../utilities/shared/dateUtil";
 
 @Component({
   selector: 'app-company',
@@ -79,7 +80,7 @@ export class CompanyComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
-            { field: 'index', header: '#', width: '20px', minWidth: '5rem' },
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '10rem', minWidth: '8rem' },
             { field: 'name', header: 'Razon social', width: '10rem', minWidth: '8rem' },
             { field: 'ruc', header: 'RUC', width: '8rem', minWidth: '8rem' },
@@ -115,7 +116,7 @@ export class CompanyComponent implements OnInit {
             ruc: [null, []],
             name: [null, []],
             active: [null, []],
-            dateFrom: [[new Date()], []],
+            dateFrom: [[subtractDaysFromDate(new Date(), 30), new Date()], []],
             serviceEndDate: [null, []]
         })
     }

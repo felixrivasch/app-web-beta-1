@@ -16,6 +16,7 @@ import { BrandService } from 'src/app/service/brand.service';
 import { Brand } from 'src/app/model/brand';
 import { DatePipe } from '@angular/common';
 import { Table } from 'primeng/table';
+import {subtractDaysFromDate} from "../utilities/shared/dateUtil";
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -180,7 +181,7 @@ export class ProductComponent implements OnInit {
             code: [null, []],
             name: [null, []],
             category: [null, []],
-            dateFrom: [[new Date()], []]
+            dateFrom: [[subtractDaysFromDate(new Date(), 7), new Date()], []]
         })
     }
 

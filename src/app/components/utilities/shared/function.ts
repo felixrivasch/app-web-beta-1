@@ -19,3 +19,4 @@ export function isJson(json: string) {
         return false;
     }
 }
+

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig } from 'primeng/api';
 import { Product } from 'src/app/model/product';
@@ -16,6 +16,9 @@ import { Constants } from 'src/app/components/utilities/shared/constants';
 import { findIndexById } from 'src/app/components/utilities/shared/function';
 import { SaleStationService } from 'src/app/service/sale-station.service';
 import { SaleStation } from 'src/app/model/sale-station';
+import {Table} from "primeng/table";
+import {DatePipe} from "@angular/common";
+import {subtractDaysFromDate} from "../../../utilities/shared/dateUtil";
 
 @Component({
   selector: 'app-register-purchase',
@@ -44,19 +47,29 @@ export class RegisterPurchaseComponent implements OnInit {
     saleStation: SaleStation;
     items: MenuItem[];
     formSearch: FormGroup;
-
+    @ViewChild('dt1') pTable: Table;
     constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                  private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
                  private readonly supplierService: SupplierService, private readonly productService: ProductService,
-                 private readonly saleStationService: SaleStationService) { }
-                 
+                 private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe) { }
+
     ngOnInit(): void {
         this.translate('es');
         this.loadVoucherTypes();
         this.loadSupplier();
-        this.loadProducts();
+        //this.loadProducts();
+        this.buildColums();
+        this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
+        this.changeSaleStation();
+        this.getItemTitle();
+        this.buildFormSearch();
+
+    }
+
+    buildColums() {
         this.cols = [
+            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'purchaseDate', header: 'Fecha', width: '100px' },
             { field: 'saleStation', header: 'Estación venta', width: '200px' },
             { field: 'supplier', header: 'Proveedor', width: '200px' },
@@ -65,10 +78,6 @@ export class RegisterPurchaseComponent implements OnInit {
             { field: '', header: 'Total', width: '100px' },
             { field: 'actions', header: '', width: '100px' }
         ];
-        this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
-        this.changeSaleStation();
-        this.getItemTitle();
-       
     }
 
     getItemTitle(){
@@ -106,7 +115,15 @@ export class RegisterPurchaseComponent implements OnInit {
             voucherNumber: [ null, [Validators.required]],
             purchaseDetails: this.fb.array([], [Validators.required]),
         });
-        // this.office = getOffice(localStorage.getItem('office'));
+    }
+
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            dateFrom: [[subtractDaysFromDate(new Date(), 7),new Date()] , []],
+            supplier: [null, []],
+            voucherType: [null, []],
+            voucherNumber: [null, []]
+        })
     }
 
     formToModel(): void {
@@ -157,6 +174,50 @@ export class RegisterPurchaseComponent implements OnInit {
         return this.modelForm.get('purchaseDetails') as FormArray;
     }
 
+
+    get dateSearch() {
+        return this.formSearch.get('dateFrom');
+    }
+
+    get supplierSearch() {
+        return this.formSearch.get('supplier');
+    }
+
+    get voucherTypeSearch() {
+        return this.formSearch.get('voucherType');
+    }
+
+    get voucherNumberSearch() {
+        return this.formSearch.get('voucherNumber');
+    }
+
+
+    get filterParams(): string[] {
+        const params = [];
+        if (this.dateSearch.value !== undefined && this.dateSearch.value.length > 0) {
+            let dateFrom = this.datepipe.transform(this.dateSearch.value[0], 'dd-MM-yyyy');
+            params.push(`date_from=${dateFrom}`);
+            let dateTo = this.dateSearch.value[1] != null
+                ? this.datepipe.transform(this.dateSearch.value[1], 'dd-MM-yyyy')
+                : null;
+            if (dateTo){
+                params.push(`date_to=${dateTo}`);
+            }
+        }
+
+        if (this.supplierSearch.value){
+            params.push(`supplier_id=${this.supplierSearch.value.id}`);
+        }
+        if (this.voucherTypeSearch.value){
+            params.push(`voucher_type_id=${this.voucherTypeSearch.value.id}`);
+        }
+
+        if (this.voucherNumberSearch.value){
+            params.push(`voucher_number=${this.voucherNumberSearch.value}`);
+        }
+        return params;
+    }
+
     totalAmount(purchaseDetails: PurchaseDetail []): number {
         var total= 0.0;
         purchaseDetails.forEach(it => {
@@ -167,7 +228,7 @@ export class RegisterPurchaseComponent implements OnInit {
     }
 
     loadLazy(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
@@ -185,6 +246,8 @@ export class RegisterPurchaseComponent implements OnInit {
         if (this.sucursal !== undefined) {
             params.push(`sucursal_id=${this.sucursal.id}`);
         }
+
+        params = params.concat(this.filterParams);
 
         this.purchaseService.findAllPage(params.join('&')).subscribe(data => {
                 this.purchases = data['content'];
@@ -294,14 +357,15 @@ export class RegisterPurchaseComponent implements OnInit {
     }
 
     search() {
-        if (this.lazyLoadEvent) {
-            this.lazyLoadEvent.first = 0;
-            this.loadLazy(this.lazyLoadEvent);
-        }
+        this.pTable.reset();
     }
 
     delete(purchase: Purchase){
 
+    }
+
+    clearFilter(){
+        this.buildFormSearch();
     }
 
     calculateTotalPrice(purchase: Purchase) {

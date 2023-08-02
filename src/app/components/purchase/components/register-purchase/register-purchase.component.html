@@ -5,6 +5,34 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
+                <form [formGroup]="formSearch">
+                    <div style="display: flex; justify-content: center; gap: 1rem; margin: 1rem;">
+                        <span class="p-float-label">
+                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy" selectionMode="range"></p-calendar>
+                            <label for="calendar">Fecha</label>
+                        </span>
+                        <span class="p-float-label p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input type="text" pInputText id="code" formControlName="supplier" />
+                            <label for="inputtext-left">Proveedor</label>
+                        </span>
+                        <span class="p-float-label">
+                            <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="vouchersType"
+                                        formControlName="voucherType" optionLabel="name" [showClear]="true">
+                            </p-dropdown>
+                            <label for="dropdown">Tipo comprobante</label>
+                        </span>
+
+                        <span class="p-float-label p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input type="text" pInputText id="voucherNumber" formControlName="voucherNumber" />
+                            <label for="inputtext-left">Número comprobante</label>
+                        </span>
+
+                        <button pButton pRipple label="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                    </div>
+                </form>
                 <div style="display: flex; justify-content: right; gap: 1rem;">
                     <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
                         routerLink="/main/purchase/register-item"></button>
@@ -35,13 +63,14 @@
                             </th>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="body" let-purchase>
+                    <ng-template pTemplate="body" let-purchase let-rowIndex="rowIndex">
                         <tr>
+                            <td>{{rowIndex + 1}}</td>
                             <td>{{purchase.purchaseDate | date: 'dd-MM-yyyy'}}</td>
                             <td>{{purchase.saleStation.name}}</td>
                             <td>{{purchase.supplier.name}}</td>
                             <td>{{purchase.voucherType.name}}</td>
-                            <td>{{purchase.voucherType.prefix}} {{purchase.voucherNumber}}</td>
+                            <td>{{purchase.voucherType.code}} - {{purchase.voucherNumber}}</td>
                             <td>{{totalAmount(purchase.purchaseDetails)}}</td>
                             <td>
                                 <div style="display: flex; gap: .5rem; justify-content: space-between;">
@@ -58,12 +87,12 @@
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <tr>
-                            <td colspan="7">No se encontraron compras.</td>
+                            <td colspan="8">No se encontraron compras.</td>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="loadingbody">
                         <tr>
-                            <td colspan="7">Cargando compras. Por favor esperar.</td>
+                            <td colspan="8">Cargando compras. Por favor esperar.</td>
                         </tr>
                     </ng-template>
                 </p-table>
