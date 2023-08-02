@@ -28,10 +28,10 @@ export class CustomerComponent implements OnInit {
     customer: Customer;
     documentsType: DocumentType[] = [];
     modelForm: FormGroup;
-    document: string;
     ubigees: Ubigee[] = [];
     @ViewChild('dt1') pTable: Table;
     items: MenuItem[];
+    formSearch: FormGroup;
 
     constructor(private readonly customerService: CustomerService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
@@ -40,6 +40,7 @@ export class CustomerComponent implements OnInit {
     ngOnInit(): void {
         this.loadDocumentType();
         this.getItemTitle();
+        this.buildFormSearch();
     }
 
     getItemTitle(){
@@ -70,6 +71,14 @@ export class CustomerComponent implements OnInit {
                 CustomValidators.documentNumber,
             ]
         });
+    }
+
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            documentNumber: [null, []],
+            name: [null, []],
+            documentType: [null, []]
+        })
     }
 
     formToModel(): void {
@@ -129,7 +138,7 @@ export class CustomerComponent implements OnInit {
     }
 
     loadLazy(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
@@ -144,11 +153,7 @@ export class CustomerComponent implements OnInit {
             params.push(`sortField=${event.sortField}`);
         }
 
-        if (this.document !== undefined) {
-            params.push(`documentNumber=${this.document}`);
-        }
-
-
+        params = params.concat(this.filterParams);
         this.customerService.findAllPage(params.join('&')).subscribe(data => {
                 this.customers = data['content'];
                 this.totalRecords = data['totalElements'];
@@ -161,6 +166,23 @@ export class CustomerComponent implements OnInit {
                         : Constants.ERROR_MESSAGE;
                 console.log(errorMessage);
             });
+    }
+
+
+    get filterParams(): string[] {
+        const params = [];
+
+        if (this.nameSearch.value){
+            params.push(`name=${this.nameSearch.value}`);
+        }
+        if (this.documentNumberSearch.value){
+            params.push(`document_number=${this.documentNumberSearch.value}`);
+        }
+
+        if (this.documentTypeSearch.value){
+            params.push(`document_type_id=${this.documentTypeSearch.value.id}`);
+        }
+        return params;
     }
 
     open() {
@@ -193,6 +215,18 @@ export class CustomerComponent implements OnInit {
             this.showMsg('info', 'Por favor, edite al menos un campo.', 'Cliente');
         }
         return this.modelForm.pristine;
+    }
+
+    get nameSearch() {
+        return this.formSearch.get('name');
+    }
+
+    get documentNumberSearch() {
+        return this.formSearch.get('documentNumber');
+    }
+
+    get documentTypeSearch() {
+        return this.formSearch.get('documentType');
     }
 
     save() {
@@ -259,7 +293,7 @@ export class CustomerComponent implements OnInit {
     }
 
     clearFilter() {
-        this.document = undefined;
+        this.buildFormSearch();
     }
 
     showMsg(type: string, msg: string, title: string) {
