@@ -13,55 +13,58 @@
                             (click)="refreshTable()">
                     </button>
                 </div>
-                <p-table #dt1 [columns]="cols" [value]="saleStations" dataKey="id" [rows]="perPage" [rowHover]="true"
-                         styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
-                         responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
-                         [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
-                         currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
+                    <p-table #dt1 [columns]="cols" [value]="saleStations" dataKey="id" [rows]="perPage" [rowHover]="true"
+                                styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
+                                responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
+                                [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
+                                currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
 
-                    <ng-template pTemplate="colgroup" let-columns>
-                        <colgroup>
-                            <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
-                        </colgroup>
-                    </ng-template>
-                    <ng-template pTemplate="header" let-columns>
-                        <tr>
-                            <th *ngFor="let col of columns"
-                                [pSortableColumn]="col.field"
-                                [pSortableColumnDisabled]="col.field === 'actions'">
-                                {{col.header}}
-                                <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
-                                <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
-                                </div>
-                            </th>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="body" let-saleStation let-rowIndex="rowIndex">
-                        <tr>
-                            <td>{{rowIndex + 1}}</td>
-                            <td>{{saleStation.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                            <td>{{saleStation.name}}</td>
-                            <td><span [class]="'sale-station-badge status-' + saleStation.active">{{saleStation.active?'ACTIVO':'INACTIVO'}}</span></td>
-                            <td>{{saleStation.sucursal.name}}</td>
-                            <td style="display: flex; align-content: center; justify-content: space-around;">
-                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"
-                                        (click)="edit(saleStation)" pTooltip="editar"></button>
-                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
-                                        (click)="delete(saleStation)" pTooltip="eliminar"></button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <tr>
-                            <td colspan="6">No se encontraron estacion de ventas.</td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="loadingbody">
-                        <tr>
-                            <td colspan="6">Cargando estaciones de ventas. Por favor esperar.</td>
-                        </tr>
-                    </ng-template>
-                </p-table>
+                        <ng-template pTemplate="colgroup" let-columns>
+                            <colgroup>
+                                <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                            </colgroup>
+                        </ng-template>
+                        <ng-template pTemplate="header" let-columns>
+                            <tr>
+                                <th *ngFor="let col of columns"
+                                    [pSortableColumn]="col.field"
+                                    [pSortableColumnDisabled]="col.field === 'actions'">
+                                    {{col.header}}
+                                    <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                                    <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
+                                    </div>
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-saleStation let-rowIndex="rowIndex">
+                            <tr>
+                                <td>{{rowIndex + 1}}</td>
+                                <td>{{saleStation.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                <td>{{saleStation.name}}</td>
+                                <td><span [class]="'sale-station-badge status-' + saleStation.active">{{saleStation.active?'ACTIVO':'INACTIVO'}}</span></td>
+                                <td>{{saleStation.sucursal.name}}</td>
+                                <td style="display: flex; align-content: center; justify-content: space-around;">
+                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"
+                                            (click)="edit(saleStation)" pTooltip="editar"></button>
+                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                                            (click)="delete(saleStation)" pTooltip="eliminar"></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="6">No se encontraron estacion de ventas.</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="loadingbody">
+                            <tr>
+                                <td colspan="6">Cargando estaciones de ventas. Por favor esperar.</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+                
             </div>
 
         </div>

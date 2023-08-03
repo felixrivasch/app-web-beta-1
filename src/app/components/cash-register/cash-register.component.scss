@@ -17,14 +17,6 @@
     }
 }
 
-
-
-.table__actions {
-    display: flex;
-    justify-content: space-around;
-    gap: 0.5rem;
-}
-
 .cash-badge {
     border-radius: var(--border-radius);
     padding: .25em .5rem;
@@ -41,5 +33,17 @@
     &.status-cerrada {
         background: #FFCDD2;
         color: #C63737;
+    }
+}
+
+.cash__table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    margin-top: 2rem;
+
+    .actions {
+        display: flex;
+        justify-content: space-around;
+        gap: 0.5rem;
     }
 }
