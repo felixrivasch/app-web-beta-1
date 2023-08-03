@@ -16,3 +16,22 @@
         color: #C63737;
     }
 }
+
+.grid-container-form-filter {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    justify-content: space-around;
+    row-gap: 1.9rem;
+    column-gap: 2rem;
+
+    .grid-item-form-filter {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+}

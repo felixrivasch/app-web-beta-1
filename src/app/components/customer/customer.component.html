@@ -6,28 +6,28 @@
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
                 <form [formGroup]="formSearch">
-                    <div style="display: flex; justify-content: center; gap: 1rem; margin: 1rem;">
-                        <span class="p-float-label">
+                    <div class="grid-container-form-filter">
+                        <span class="grid-item-form-filter p-float-label">
                             <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="documentsType"
-                                        formControlName="documentType" optionLabel="name" [showClear]="true">
+                                        formControlName="documentType" optionLabel="name" [showClear]="true"
+                                        [style]="{'width':'100%'}">
                             </p-dropdown>
                             <label for="dropdown">Tipo documento</label>
                         </span>
-                        <span class="p-float-label p-input-icon-left">
-                            <i class="pi pi-search"></i>
+                        <span class="grid-item-form-filter p-float-label">
                             <input type="text" pInputText formControlName="documentNumber" />
                             <label for="inputtext-left">Documento</label>
                         </span>
-                        <span class="p-float-label p-input-icon-left">
-                            <i class="pi pi-search"></i>
+                        <span class="grid-item-form-filter p-float-label">
                             <input type="text" pInputText formControlName="name" />
                             <label for="inputtext-left">Nombre</label>
                         </span>
-
-
-
-                        <button pButton pRipple label="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
-                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                        <div class="grid-item-form-filter">
+                            <div class="buttons">
+                                <button pButton pRipple pTooltip="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                            </div>
+                        </div>
                     </div>
                 </form>
                 <div style="display: flex; justify-content: right; gap: 1rem;">

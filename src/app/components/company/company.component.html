@@ -6,35 +6,43 @@
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
                 <form [formGroup]="formSearch">
-                    <div style="display: flex; justify-content: center; gap: 1rem; margin: 1rem;">
-                        <span class="p-float-label p-input-icon-left">
-                            <i class="pi pi-search"></i>
+                    <div class="grid-container-form-filter">
+                        <span class="grid-item-form-filter p-float-label">
                             <input type="text" pInputText id="code" formControlName="ruc" />
                             <label for="inputtext-left">Ruc</label>
                         </span>
-                        <span class="p-float-label p-input-icon-left">
-                            <i class="pi pi-search"></i>
+                        <span class="grid-item-form-filter p-float-label">
                             <input type="text" pInputText id="name" formControlName="name" />
                             <label for="inputtext-left">Razon social</label>
                         </span>
-                        <span class="p-float-label">
-                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy" selectionMode="range"></p-calendar>
+                        <span class="grid-item-form-filter p-float-label">
+                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
+                                        selectionMode="range" [style]="{'width':'100%'}">
+                            </p-calendar>
                             <label for="calendar">Fecha</label>
                         </span>
-                        <span class="p-float-label">
-                            <p-calendar inputId="calendar" formControlName="serviceEndDate" dateFormat="dd-mm-yy" selectionMode="range"></p-calendar>
+                        <span class="grid-item-form-filter p-float-label">
+                            <p-calendar inputId="calendar" formControlName="serviceEndDate" dateFormat="dd-mm-yy"
+                                        selectionMode="range" [style]="{'width':'100%'}">
+                            </p-calendar>
                             <label for="calendar">Vigencia</label>
                         </span>
-                        <span class="p-float-label">
+                        <span class="grid-item-form-filter p-float-label">
                             <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="states"
-                                        formControlName="active" optionLabel="label" [showClear]="true">
+                                        formControlName="active" optionLabel="label" [showClear]="true"
+                                        [style]="{'width':'100%'}">
                             </p-dropdown>
                             <label for="dropdown">Estado</label>
                         </span>
-                        <button pButton pRipple label="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
-                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                        <div class="grid-item-form-filter">
+                            <div class="buttons">
+                                <button pButton pRipple pTooltip="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                            </div>
+                        </div>
                     </div>
                 </form>
+              
                 <div style="display: flex; justify-content: right; gap: 1rem;">
                     <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
                             (click)="open()">

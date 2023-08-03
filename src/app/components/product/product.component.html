@@ -6,29 +6,35 @@
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
                 <form [formGroup]="formSearch">
-                    <div style="display: flex; justify-content: center; gap: 1rem; margin: 1rem;">
-                        <span class="p-float-label p-input-icon-left">
+                    <div class="grid-container-form-filter">
+                        <span class="grid-item-form-filter p-float-label p-input-icon-left">
                             <i class="pi pi-search"></i>
                             <input type="text" pInputText id="code" formControlName="code" />
                             <label for="inputtext-left">Código</label>
                         </span>
-                        <span class="p-float-label p-input-icon-left">
+                        <span class="grid-item-form-filter p-float-label p-input-icon-left">
                             <i class="pi pi-search"></i>
                             <input type="text" pInputText id="name" formControlName="name" />
                             <label for="inputtext-left">Nombre</label>
                         </span>
-                        <span class="p-float-label">
+                        <span class="grid-item-form-filter p-float-label">
                             <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="categories"
-                                        formControlName="category" optionLabel="name">
+                                        formControlName="category" optionLabel="name" [style]="{'width':'100%'}">
                             </p-dropdown>
                             <label for="dropdown">Categoría</label>
                         </span>
-                        <span class="p-float-label">
-                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy" selectionMode="range"></p-calendar>
+                        <span class="grid-item-form-filter p-float-label">
+                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
+                                        selectionMode="range" [style]="{'width':'100%'}">
+                            </p-calendar>
                             <label for="calendar">Fecha</label>
                         </span>
-                        <button pButton pRipple pTooltip="buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
-                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                        <div class="grid-item-form-filter">
+                            <div class="buttons">
+                                <button pButton pRipple pTooltip="buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                            </div>
+                        </div>
                     </div>
                 </form>
 

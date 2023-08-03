@@ -35,3 +35,34 @@
 .from_company__invalid {
     color: rgb(255, 3, 3);
 }
+
+.form-filter {
+    display: grid;
+    justify-content: space-around; 
+    // flex-wrap: wrap;
+    // flex-basis: 18rem;
+    // flex-grow: 1;
+    // text-emphasis-color: repeat(autofill, minmax(18rem, 1fr));
+    grid-template-columns: repeat(autofill, minmax(18rem, 1fr));
+    gap: 1rem; 
+    margin-top: 1rem;
+}
+
+.grid-container-form-filter {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    justify-content: space-around;
+    row-gap: 1.9rem;
+    column-gap: 2rem;
+
+    .grid-item-form-filter {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        .buttons {
+            display: flex;
+            justify-content: space-around
+        }
+    }
+}

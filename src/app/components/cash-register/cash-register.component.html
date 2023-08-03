@@ -2,28 +2,31 @@
     <div class="col-12">
         <div class="card">
             <div class="cash__container">
-                <div class="cash__field">
-                    <label for="name">Fecha:</label>
+                <span class="cash__field p-float-label">
                     <p-calendar inputId="calendarStart" 
-                                        [(ngModel)]="startDate"
-                                        [showTime]="false" [showIcon]="true"
-                                        [readonlyInput]="true"
-                                        dateFormat="yy-mm-dd">
+                        [(ngModel)]="startDate"
+                        [showTime]="false" [showIcon]="true"
+                        [readonlyInput]="true"
+                        dateFormat="yy-mm-dd"
+                        [style]="{'width':'100%'}">
                     </p-calendar>
-                </div>
-                <div class="cash__field">
+                    <label for="name">Fecha:</label>
+                </span>
+                <span class="cash__field p-float-label">
+                    <input type="text" pInputText [value]="turno" disabled/>
                     <label for="">Turno:</label>
-                    <input type="text" pInputText [value]="turno" disabled style="width: 7rem;"/>
-                </div>
-                <div class="cash__field">
+                </span>
+                <span class="cash__field p-float-label">
+                    <input type="text" pInputText [value]="turno"/>
                     <label for="">Saldo inicial:</label>
-                    <input type="text" pInputText [value]="turno" style="width: 7rem;"/>
+                </span>
+                <div class="cash__field">
+                    <button pButton pRipple label="Aperturar caja" class="p-button-primary" [style]="{'width':'100%'}"
+                            (click)="apertura()"></button>
                 </div>
                 <div class="cash__field">
-                    <button pButton pRipple label="Aperturar caja" class="p-button-primary mr-2"  (click)="apertura()"></button>
-                </div>
-                <div class="cash__field">
-                    <button pButton pRipple label="Buscar" class="p-button-primary mr-2"  (click)="search()"></button>
+                    <button pButton pRipple label="Buscar" class="p-button-primary" [style]="{'width':'100%'}"
+                            (click)="search()"></button>
                 </div>
             </div>
             <div class="col-12">

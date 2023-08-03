@@ -1,49 +1,42 @@
-<div class="layout-topbar">
-    <a class="layout-topbar-logo" routerLink="">
-        <img src="assets/layout/images/{{layoutService.config.colorScheme === 'light' ? 'logo-dark' : 'logo-white'}}.svg" alt="logo">
-        <span>{{nameCompany}}</span>
-    </a>
+<div class="layout-topbar" style="display: flex; justify-content: space-between;">
+   <div  style="display: flex; justify-content: start; gap: 1rem">
+        <a class="layout-topbar-logo" routerLink="">
+            <img src="assets/layout/images/{{layoutService.config.colorScheme === 'light' ? 'logo-dark' : 'logo-white'}}.svg" alt="logo">
+            <span>{{nameCompany}}</span>
+        </a>
 
-    <button class="p-link layout-menu-button layout-topbar-button p-trigger" (click)="layoutService.onMenuToggle()">
-        <i class="pi pi-bars"></i>
-    </button>
+        <button class="p-link layout-menu-button layout-topbar-button p-trigger" (click)="layoutService.onMenuToggle()">
+            <i class="pi pi-bars"></i>
+        </button>
 
-    <button class="p-link layout-topbar-menu-button layout-topbar-button p-trigger" (click)="layoutService.showProfileSidebar()">
-        <i class="pi pi-ellipsis-v"></i>
-    </button>
+        <button class="p-link layout-topbar-menu-button layout-topbar-button p-trigger" (click)="layoutService.showProfileSidebar()">
+            <i class="pi pi-ellipsis-v"></i>
+        </button>
+   </div>
 
-
-    <div class="layout-topbar-menu" [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
-        <div class="menu__sucursal" style="display: flex; gap: 1rem">
-            <div class="item_sucursal" style="display: flex; align-items: center;">
-                <span>Sede: </span>
-                <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()">
-                </p-dropdown>
-            </div>
-            <div class="item_sucursal" style="display: flex; align-items: center;">
-                <span>E. Venta: </span>
-                <p-dropdown id="saleStation" [options]="saleStations" optionLabel="name" [(ngModel)]="saleStation" placeholder="Seleccione punto de venta"
-                            [style]="{'width':'100%'}" (onChange)="changeSaleStation()">
-                </p-dropdown>
-            </div>
+    <div  style="display: flex; justify-content: center; gap: 1rem">
+        <div class="item_sucursal" style="display: flex; align-items: center;">
+            <span>Sede: </span>
+            <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()">
+            </p-dropdown>
         </div>
-        <button class="p-link layout-topbar-button">
-            <i class="pi pi-calendar"></i>
-            <span>Calendar</span>
-        </button>
-
-        <button class="p-link layout-topbar-button">
-            <i class="pi pi-cog"></i>
-            <span>Settings</span>
-        </button>
-
-        <button class="p-link layout-topbar-button">
-            <i class="pi pi-user"></i>
-            <span>Profile</span>
-        </button>
-        <button class="p-link layout-topbar-button" (click)="exit()">
-            <em class="pi pi-sign-out"></em>
-            <span>Salir</span>
-        </button>
+        <div class="item_sucursal" style="display: flex; align-items: center;">
+            <span>E. Venta: </span>
+            <p-dropdown id="saleStation" [options]="saleStations" optionLabel="name" [(ngModel)]="saleStation" placeholder="Seleccione punto de venta"
+                        [style]="{'width':'100%'}" (onChange)="changeSaleStation()">
+            </p-dropdown>
+        </div>
+    </div>
+    <div style="display: flex; justify-content: end">
+        <div class="layout-topbar-menu" [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
+            <button class="p-link layout-topbar-button">
+                <i class="pi pi-user"></i>
+                <span>Profile</span>
+            </button>
+            <button class="p-link layout-topbar-button" (click)="exit()">
+                <em class="pi pi-sign-out"></em>
+                <span>Salir</span>
+            </button>
+        </div>
     </div>
 </div>
