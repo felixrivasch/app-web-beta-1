@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { PuchaseType } from 'src/app/enum/purchase.emun';
@@ -20,13 +20,14 @@ import { SucursalService } from 'src/app/service/sucursal.service';
 import { SupplierService } from 'src/app/service/supplier.service';
 import { VoucherTypeService } from 'src/app/service/voucher-type.service';
 import {SaleStationService} from "../../../../service/sale-station.service";
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-register-item',
   templateUrl: './register-item.component.html',
   styleUrls: ['./register-item.component.scss']
 })
-export class RegisterItemComponent implements OnInit {
+export class RegisterItemComponent implements OnInit, OnDestroy {
 
     modelForm: FormGroup;
     modelDetailForm: FormGroup;
@@ -43,7 +44,7 @@ export class RegisterItemComponent implements OnInit {
     categories: any[] = [];
     unitCodes: any[] = [];
     equalUnits: any[] = [];
-    precioCompraPorPieza: number;
+    // precioCompraPorPieza: number;
     precioCompraPorPiezaNeto: number;
     productPrice: ProductPrice;
     purchaseDetails: PurchaseDetail[] = [];
@@ -57,6 +58,7 @@ export class RegisterItemComponent implements OnInit {
     purchases: Purchase[] = [];
     sucursal: Sucursal;
     saleStation: SaleStation;
+    subscriptions: Subscription[] = [];
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -116,10 +118,14 @@ export class RegisterItemComponent implements OnInit {
             price: [null, []],
             factor: [{value: null, disabled: true}, []],
             discount: [null, []],
-            discountPercent: [null, []],
+            discountPercent: [{value: null, disabled: true}, []],
             purchasePrice: [{value: null, disabled: true}, []],
-            salesPrice: this.fb.array([], [])
-        })
+            salesPrice: this.fb.array([], []),
+            unitPurchasePriceNotIgv: [null, []],
+            unitSalePriceNotIgv: [null, []],
+            averagePurchacePrice: [null, []],
+        });
+
         this.onChangeProduct();
         this.onChangeIgv();
         // console.log('this.product : build: ', this.product.value);
@@ -130,6 +136,8 @@ export class RegisterItemComponent implements OnInit {
         //     factor: this.product.value.factor,
         //     product: this.product.value
         // })
+        this.onChangesPurchasePrice();
+        this.onChangesDiscounts();
     }
 
     setPurchasesType() {
@@ -159,7 +167,8 @@ export class RegisterItemComponent implements OnInit {
                 console.log('this.modelDetailForm.value: ', this.modelDetailForm.value);
 
                 this.factor.setValue(product.factor);
-                this.calculatePriceNotIgv();
+                this.price.setValue(product.purchasePrice);
+                //this.calculatePriceNotIgv();
                 product.salesPrice.forEach((pv: any) => {
                     this.addProductPrice(pv);
                 });
@@ -167,7 +176,34 @@ export class RegisterItemComponent implements OnInit {
             }
         })
     }
-
+    onChangesPurchasePrice() {
+        let subscription = this.price.valueChanges.subscribe({
+            next: (purchasePrice) => {
+                this.pricePerSaleUnit.setValue(purchasePrice / this.factor.value);
+                this.discountPercent.setValue(this.discountPercentString);
+            }
+        });
+        this.subscriptions.push(subscription);
+    }
+    onChangesDiscounts() {
+        let subsDiscount = this.discount.valueChanges.subscribe({
+            next: (discount) => {
+                this.discountPercent.setValue(this.discountPercentString);
+            }
+        });
+        // let subsDiscountPercent = this.discountPercent.valueChanges.subscribe({
+        //     next: (discountPercent) => {
+        //         const discount = this.price.value * discountPercent;
+        //         this.discount.setValue(discount);
+        //     }
+        // })
+        this.subscriptions.push(subsDiscount);
+    }
+    get discountPercentString(): string {
+        const discountPercent = (this.discount.value / this.price.value) * 100;
+        const discountPercentString = discountPercent.toFixed(2).toString().concat('%');
+        return discountPercentString;
+    }
     changeSucursal(){
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.sucursalService.change.subscribe(data => {
@@ -254,9 +290,27 @@ export class RegisterItemComponent implements OnInit {
     get price() {
         return this.modelDetailForm.get('price');
     }
+    get pricePerSaleUnit() {
+        return this.modelDetailForm.get('purchasePrice');
+    }
     get discount() {
         return this.modelDetailForm.get('discount');
     }
+    get discountPercent () {
+        return this.modelDetailForm.get('discountPercent');
+    }
+
+    get purchasePriceNet(): string {
+        const purchasePriceNet = this.igv.value ? 0.82 * this.price.value : this.price.value;
+        return purchasePriceNet.toFixed(3);
+    }
+
+    get purchasePriceNetPerUnit(): string {
+        const purchasePriceNetPerUnit = Number(this.purchasePriceNet) / this.factor.value;
+        return purchasePriceNetPerUnit.toFixed(3);
+    }
+
+
     open() {
         this.buildDetailForm();
         this.dialog = true;
@@ -287,24 +341,34 @@ export class RegisterItemComponent implements OnInit {
     calculatePriceNotIgv() {
 
 
-        const {igv, factor} = this.modelDetailForm.getRawValue();
+        //const {igv, factor} = this.modelDetailForm.getRawValue();
+        const igv = 0.18;
+        const factor = 10;
 
-        const price =  this.modelDetailForm.getRawValue().purchasePrice;
+        // const price =  this.modelDetailForm.getRawValue().purchasePrice;
+        const price = 50;
         const unitPurchasePriceNotIgv = price / 1.18;
         if (igv) {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
-            this.modelDetailForm.patchValue({
-                unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
-                unitSalePriceNotIgv: unitSalePriceNotIgv,
-                averagePurchacePrice: averagePurchacePrice
-            });
+            // this.modelDetailForm.patchValue({
+            //     unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
+            //     unitSalePriceNotIgv: unitSalePriceNotIgv,
+            //     averagePurchacePrice: averagePurchacePrice
+            // });
+            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv);
+            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv);
+            this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice);
+
         } else {
-            this.modelDetailForm.patchValue({
-                unitPurchasePriceNotIgv: price,
-                unitSalePriceNotIgv: price / factor,
-                averagePurchacePrice: price / factor
-            });
+            // this.modelDetailForm.patchValue({
+            //     unitPurchasePriceNotIgv: price,
+            //     unitSalePriceNotIgv: price / factor,
+            //     averagePurchacePrice: price / factor
+            // });
+            // this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(price);
+            // this.modelDetailForm.get('unitSalePriceNotIgv').setValue(price / factor);
+            // this.modelDetailForm.get('averagePurchacePrice').setValue(price / factor);
         }
     }
 
@@ -400,5 +464,21 @@ export class RegisterItemComponent implements OnInit {
 
     showMsg(type: 'success' | 'info' | 'warn' | 'error', msg: string) {
         this.messageService.add({ key: 'tst-register-item', severity: type, summary: 'Compra', detail: msg });
+    }
+
+    ngOnDestroy(): void {
+        this.subscriptions.forEach(subscription => {
+            subscription.unsubscribe();
+        });
+    }
+
+    
+    get precioCompraPorPieza() {
+        const {factor, price} = this.modelDetailForm.getRawValue();
+        if (factor && price) {
+            return Number(price) / Number(factor);
+        } else {
+            return 0;
+        }
     }
 }

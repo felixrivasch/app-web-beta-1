@@ -221,7 +221,7 @@
                         <span>
                             <strong>Precio compra x </strong>{{product?.value?.unitPurchase?.description}}:
                         </span>
-                        <input id="price"  formControlName="price" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                        <input (input)="calculatePriceNotIgv()" id="price"  formControlName="price" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
                     </div>
                     <div class="purchase_detail__field">
                         <span>
@@ -231,13 +231,11 @@
                     </div>
                     <div class="purchase_detail__field">
                         <span><strong>Desc x </strong>{{product?.value?.unitPurchase?.description}}:</span>
-                        <input id="discount"  formControlName="discount" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                        <input id="discount"  formControlName="discount" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
                     </div>
                     <div class="purchase_detail__field">
-                        <span>
-                            <span><strong>%Desc x </strong>{{product?.value?.unitPurchase?.description}}:</span>
-                        </span>
-                        <input pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                        <span><strong>%Desc x </strong>{{product?.value?.unitPurchase?.description}}:</span>
+                        <input id="discountPercent" formControlName="discountPercent" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
                     </div>
                 </div>
 
@@ -246,12 +244,12 @@
                     <div style="display: flex; justify-content: space-between;  column-gap: 2rem;">
                         <div style="display: grid; justify-content: center; gap: .3rem;
                                 grid-template-columns: 1fr 1fr;">
-                            <strong>9.20 x</strong>
+                            <strong>{{purchasePriceNet}} x</strong>
                             <span>{{product?.value?.unitPurchase?.description}}</span>
                         </div>
                         <div style="display: grid; justify-content: center; gap: .3rem;
                                 grid-template-columns: 1fr 1fr;">
-                            <strong>9.20 x</strong>
+                            <strong>{{purchasePriceNetPerUnit}} x</strong>
                             <span>{{product?.value?.unitSale?.description}}:</span>
                         </div>
                     </div>
