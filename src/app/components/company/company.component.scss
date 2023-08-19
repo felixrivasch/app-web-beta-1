@@ -66,3 +66,19 @@
         }
     }
 }
+
+.company {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1rem;
+    margin-top: 1rem;
+    .company__actions {
+        display: flex;
+        justify-content: right;
+        gap: 1rem;
+    }
+    .company__table {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    }
+}

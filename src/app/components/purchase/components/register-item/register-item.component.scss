@@ -12,6 +12,11 @@
         grid-template-columns: 1fr;
     }
 }
+.grid-container-detail {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+}
 
 .purchase-detail {
     // width: 100%;

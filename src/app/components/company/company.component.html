@@ -4,7 +4,7 @@
         <div class="card">
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
-            <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
+            <div class="company">
                 <form [formGroup]="formSearch">
                     <div class="grid-container-form-filter">
                         <span class="grid-item-form-filter p-float-label">
@@ -42,14 +42,12 @@
                         </div>
                     </div>
                 </form>
-              
-                <div style="display: flex; justify-content: right; gap: 1rem;">
+                <div class="company__actions">
                     <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
                             (click)="open()">
                     </button>
                 </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
+                <div class="company__table">
                     <p-table #dt1 [columns]="cols" [value]="companies" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                                 [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                                 [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
@@ -104,7 +102,6 @@
                         </ng-template>
                     </p-table>
                 </div>
-                
             </div>
         </div>
 
