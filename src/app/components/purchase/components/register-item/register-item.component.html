@@ -201,7 +201,9 @@
                     </div>
 
                     <div class="purchase_detail__field">
-                        <strong>Cantidad:</strong>
+                        <span>
+                            <strong>Cantidad </strong>({{product?.value?.unitPurchase?.description}}):
+                        </span>
                         <input id="amount"  formControlName="amount" pKeyFilter="money" type="text" pInputText/>
                         <!-- <span class="form_product__invalid" *ngIf="isValidField('purchasePrice')">
                             {{ getFieldMessageError('purchasePrice') }}
@@ -217,23 +219,23 @@
                     </div>
                     <div class="purchase_detail__field">
                         <span>
-                            <strong>Precio compra x </strong>{{product?.value?.unitPurchase?.code}}:
+                            <strong>Precio compra x </strong>{{product?.value?.unitPurchase?.description}}:
                         </span>
                         <input id="price"  formControlName="price" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
                     </div>
                     <div class="purchase_detail__field">
                         <span>
-                            <strong>Precio compra x </strong>{{product?.value?.unitSale?.code}}:
+                            <strong>Precio compra x </strong>{{product?.value?.unitSale?.description}}:
                         </span>
                         <input id="purchasePrice"  formControlName="purchasePrice" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
                     </div>
                     <div class="purchase_detail__field">
-                        <span><strong>Desc x </strong>{{product?.value?.unitPurchase?.code}}:</span>
+                        <span><strong>Desc x </strong>{{product?.value?.unitPurchase?.description}}:</span>
                         <input id="discount"  formControlName="discount" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
                     </div>
                     <div class="purchase_detail__field">
                         <span>
-                            <span><strong>%Desc x </strong>{{product?.value?.unitPurchase?.code}}:</span>
+                            <span><strong>%Desc x </strong>{{product?.value?.unitPurchase?.description}}:</span>
                         </span>
                         <input pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
                     </div>
@@ -245,12 +247,12 @@
                         <div style="display: grid; justify-content: center; gap: .3rem;
                                 grid-template-columns: 1fr 1fr;">
                             <strong>9.20 x</strong>
-                            <span>{{product?.value?.unitPurchase?.code}}</span>
+                            <span>{{product?.value?.unitPurchase?.description}}</span>
                         </div>
                         <div style="display: grid; justify-content: center; gap: .3rem;
                                 grid-template-columns: 1fr 1fr;">
                             <strong>9.20 x</strong>
-                            <span>{{product?.value?.unitSale?.code}}:</span>
+                            <span>{{product?.value?.unitSale?.description}}:</span>
                         </div>
                     </div>
                 </div>

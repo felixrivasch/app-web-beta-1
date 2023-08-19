@@ -117,7 +117,7 @@ export class RegisterItemComponent implements OnInit {
             factor: [{value: null, disabled: true}, []],
             discount: [null, []],
             discountPercent: [null, []],
-            purchasePrice: [null, []],
+            purchasePrice: [{value: null, disabled: true}, []],
             salesPrice: this.fb.array([], [])
         })
         this.onChangeProduct();
