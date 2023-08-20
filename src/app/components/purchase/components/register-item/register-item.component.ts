@@ -1,26 +1,27 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { LazyLoadEvent, MessageService } from 'primeng/api';
-import { PuchaseType } from 'src/app/enum/purchase.emun';
-import { ValidateProducPrice } from 'src/app/components/product/product.component';
-import { Constants } from 'src/app/components/utilities/shared/constants';
-import { findIndexById } from 'src/app/components/utilities/shared/function';
-import { Product } from 'src/app/model/product';
-import { ProductPrice } from 'src/app/model/product-price';
-import { Purchase } from 'src/app/model/purchase';
-import { PurchaseDetail } from 'src/app/model/purchase-detail';
-import { SaleStation } from 'src/app/model/sale-station';
-import { Sucursal } from 'src/app/model/sucursal';
-import { Supplier } from 'src/app/model/supplier';
-import { VoucherType } from 'src/app/model/voucher-type';
-import { LocalStorageService } from 'src/app/service/local-storage.service';
-import { ProductService } from 'src/app/service/product.service';
-import { PurchaseService } from 'src/app/service/purchase.service';
-import { SucursalService } from 'src/app/service/sucursal.service';
-import { SupplierService } from 'src/app/service/supplier.service';
-import { VoucherTypeService } from 'src/app/service/voucher-type.service';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {MessageService} from 'primeng/api';
+import {PuchaseType} from 'src/app/enum/purchase.emun';
+import {ValidateProducPrice} from 'src/app/components/product/product.component';
+import {Constants} from 'src/app/components/utilities/shared/constants';
+import {findIndexById} from 'src/app/components/utilities/shared/function';
+import {Product} from 'src/app/model/product';
+import {ProductPrice} from 'src/app/model/product-price';
+import {Purchase} from 'src/app/model/purchase';
+import {PurchaseDetail} from 'src/app/model/purchase-detail';
+import {SaleStation} from 'src/app/model/sale-station';
+import {Sucursal} from 'src/app/model/sucursal';
+import {Supplier} from 'src/app/model/supplier';
+import {VoucherType} from 'src/app/model/voucher-type';
+import {LocalStorageService} from 'src/app/service/local-storage.service';
+import {ProductService} from 'src/app/service/product.service';
+import {PurchaseService} from 'src/app/service/purchase.service';
+import {SucursalService} from 'src/app/service/sucursal.service';
+import {SupplierService} from 'src/app/service/supplier.service';
+import {VoucherTypeService} from 'src/app/service/voucher-type.service';
 import {SaleStationService} from "../../../../service/sale-station.service";
-import { Subscription } from 'rxjs';
+import {Subscription} from 'rxjs';
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-register-item',
@@ -63,7 +64,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
                 private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
-                private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService) { }
+                private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService,
+                private router: Router) { }
 
     ngOnInit(): void {
         this.builderForm();
@@ -99,7 +101,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     builderForm() {
         this.modelForm = this.fb.group({
             // product: [{value: null}],
-            purchaseDate: [null, [Validators.required]],
+            purchaseDate: [new Date(), [Validators.required]],
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
             voucherNumber: [ null, [Validators.required]],
@@ -154,27 +156,24 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         purchaseDetail.amount = this.amount.value;
         purchaseDetail.price = this.price.value;
         purchaseDetail.discount = this.discount.value;
+        purchaseDetail.igv = this.igv.value;
         console.log('purchaseDetail', purchaseDetail);
 
         return purchaseDetail;
     }
 
     onChangeProduct() {
-        
+
         this.modelDetailForm.get('product')!.valueChanges.subscribe({
             next: (product: Product) => {
-                console.log('entro a onChangeProduct');
-                console.log('prudct', product);
-                console.log('this.modelDetailForm.value: ', this.modelDetailForm.value);
                 this.clearSalesPrice();
                 this.factor.setValue(product.factor);
                 this.price.setValue(product.purchasePrice);
                 //this.calculatePriceNotIgv();
-                this.addProductPrice
                 product.salesPrice.forEach((pv: any) => {
                     this.addProductPrice(pv);
                 });
-                
+
             }
         })
     }
@@ -187,14 +186,14 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         let subscription = this.price.valueChanges.subscribe({
             next: (purchasePrice) => {
                 console.log('purchasePrice: ', purchasePrice);
-                
+
                 if (purchasePrice === null || purchasePrice === undefined || purchasePrice === '') {
                     return;
                 }
                 this.calculatePriceNotIgv();
                 this.pricePerSaleUnit.setValue(purchasePrice / this.factor.value);
                 this.discountPercent.setValue(this.discountPercentString);
-                
+
             }
         });
         this.subscriptions.push(subscription);
@@ -314,15 +313,15 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         return this.modelDetailForm.get('discountPercent');
     }
 
-    get purchasePriceNet(): string {
+    get purchasePriceNet(): number {
         let purchasePriceNet = this.igv.value ? 0.82 * this.price.value : this.price.value;
         purchasePriceNet = purchasePriceNet ? purchasePriceNet : 0;
         return purchasePriceNet.toFixed(3);
     }
 
-    get purchasePriceNetPerUnit(): string {
-        const purchasePriceNetPerUnit = Number(this.purchasePriceNet) / this.factor.value;
-        return purchasePriceNetPerUnit.toFixed(3);
+    get purchasePriceNetPerUnit(): number {
+        const purchasePriceNetPerUnit = this.purchasePriceNet/ this.factor.value;
+        return Number(purchasePriceNetPerUnit.toFixed(3));
     }
 
 
@@ -343,8 +342,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     removeItem (purchaseDetail: PurchaseDetail) {
         this.purchaseDetails = this.purchaseDetails.filter(item => item.id !== purchaseDetail.id)
-        console.log('purchaseDetails:' , this.purchaseDetails);
-
         this.localStorageService.set('purchaseDetails', this.purchaseDetails);
     }
 
@@ -444,19 +441,18 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     savePurchase() {
         let purchase: Purchase;
-        console.log('this.modelForm: ', this.modelForm);
-
         if (this.modelForm.valid) {
             purchase = this.formPurchaseToModel();
-            console.log(purchase);
             const purchaseId = purchase.id;
             this.purchaseService.save(purchase).subscribe(data => {
                 if (purchaseId) {
                     this.purchases[findIndexById(data.id, this.purchases)] = data;
                     this.showMsg('success', 'Registro actualizado');
+                    this.router.navigateByUrl("/main/purchase/register-purchase")
                 } else {
                     this.purchases.push(data);
                     this.showMsg('success', 'Registro creado');
+                    this.router.navigateByUrl("/main/purchase/register-purchase")
                 }
             }, error => {
                 const errorMessage =
@@ -485,7 +481,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         });
     }
 
-    
+
     get precioCompraPorPieza() {
         const {factor, price} = this.modelDetailForm.getRawValue();
         if (factor && price) {
