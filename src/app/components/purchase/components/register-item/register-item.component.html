@@ -68,21 +68,29 @@
                                             </th>
                                         </tr>
                                     </ng-template>
-                                    <ng-template pTemplate="body" let-purchaseDetail let-rowIndex="rowIndex">
+                                    <ng-template pTemplate="body" let-purchaseDetail let-rowIndex="rowIndex" >
                                         <tr>
+                                            <td>{{rowIndex + 1}}</td>
                                             <td>{{purchaseDetail.product.name}}</td>
                                             <td>{{purchaseDetail.product.description}}</td>
                                             <td>{{purchaseDetail.amount}}</td>
-                                            <td>{{purchaseDetail.price}}</td>
-                                            <td>{{getPriceIgv(purchaseDetail)}}</td>
-                                            <td>{{purchaseDetail.discount}}</td>
-                                            <td>{{getTotal(purchaseDetail)}}</td>
+                                            <td>{{purchaseDetail.price | currency:'S/ ':true:'1.2-2'}} </td>
+                                            <td>{{getPriceIgv(purchaseDetail, rowIndex) | currency:'S/ ':true:'1.2-2' }}</td>
+                                            <td>{{purchaseDetail.discount | currency:'S/ ':true:'1.2-2' }}</td>
+                                            <td>{{getTotal(purchaseDetail) | currency:'S/ ':true:'1.2-2'}}</td>
                                             <td class="flex justify-content-around">
                                                 <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2" (click)="edit(purchaseDetail)"></button>
                                                 <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="removeItemByIndex(rowIndex)"></button>
                                             </td>
                                         </tr>
                                     </ng-template>
+                                    <ng-template pTemplate="footer">
+                                        <tr>
+                                            <td colspan="7" class="text-right">Total</td>
+                                            <td><p>{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</p></td>
+                                        </tr>
+                                    </ng-template>
+
                                 </p-table>
                             </div>
                         </div>
@@ -93,13 +101,13 @@
     </div>
 </div>
 
-<p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '600px'}" header="Item de compra"
+<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '600px'}" header="{{titleHeaderDetail}}"
         [modal]="true" class="p-fluid" [draggable]="false" >
 
     <form *ngIf="modelDetailForm"  [formGroup]="modelDetailForm" novalidate>
         <div style="display: grid; gap: 1rem;">
             <p-panel header="Producto" class="purchase-detail">
-                <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true" filterBy="name" [showClear]="true" placeholder="Seleccione un producto">
+                <p-dropdown [options]="products" formControlName="product" [disabled]="dialogType=='edit'" optionLabel="name" [filter]="true" filterBy="name" [showClear]="true" placeholder="Seleccione un producto">
                     <ng-template pTemplate="selectedItem">
                         <div *ngIf="product?.value">
                             <div>{{product?.value.name}}</div>
@@ -128,30 +136,34 @@
                     </div>
                     <div class="field" class="product__field">
                         <strong>Unidad compra:</strong>
-                        <span>{{product?.value?.unitPurchase?.code}}</span>
+                        <span>{{product?.value?.unitPurchase?.description}}</span>
                     </div>
                     <div class="field" class="product__field">
-                        <strong>Unidad venta</strong>
-                        <span>{{product?.value?.unitSale?.code}}</span>
+                        <strong>Unidad venta:</strong>
+                        <span>{{product?.value?.unitSale?.description}}</span>
                     </div>
                     <div class="field" class="product__field">
-                        <strong>Factor</strong>
+                        <strong>Factor:</strong>
                         <span>{{product?.value?.factor}}</span>
                     </div>
                     <div class="field" class="product__field">
-                        <strong>Stock</strong>
+                        <strong>Stock:</strong>
                         <span>{{product?.value?.stock}}</span>
+                    </div>
+                    <div class="field" class="product__field">
+                        <strong>Último precio de compra:</strong>
+                        <span>{{product?.value?.purchasePrice}}</span>
                     </div>
                 </div>
             </p-panel>
-            <p-panel header="Precios" class="purchase-detail">
+            <!-- <p-panel header="Precios" class="purchase-detail">
                 <div class="purchase-prices-container">
                     <div class="field" class="product__field">
                         <strong>Último precio de compra:</strong>
                         <span>{{product?.value?.purchasePrice}}</span>
                     </div>
                     <div class="field" class="product__field">
-                        <strong>Sin impuestos:</strong>
+                        <strong>Último precio sin impuestos:</strong>
                         <span>{{product?.value?.netPurchasePrice}}</span>
                     </div>
                     <div class="field" class="product__field">
@@ -159,10 +171,10 @@
                         <span>1</span>
                     </div>
                     <div class="field" class="product__field">
-                        <strong>Sin impuestos:</strong>
+                        <strong>Precio promedio sin impuestos:</strong>
                         <span>1</span>
                     </div>
-                    <!-- <div style="display: flex; gap: 1rem; align-items: center;">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
                         <div class="field" class="product__field">
                             <strong>Márgenes de utilidad:</strong>
                         </div>
@@ -181,9 +193,9 @@
                                 <span>{{price.salePrice}}</span>
                             </div>
                         </div>
-                    </div> -->
+                    </div>
                 </div>
-            </p-panel>
+            </p-panel> -->
             <p-panel header="Detalle de la compra">
                 <div class="purchase_detail">
                     <div style="grid-row: 1 / span 3;">
@@ -241,16 +253,16 @@
 
                 <div style="display: grid; justify-items: center; gap: 0.5rem; padding-top: 1.5rem;">
                     <strong>Precios de compra sin impuestos</strong>
-                    <div style="display: flex; justify-content: space-between;  column-gap: 2rem;">
-                        <div style="display: grid; justify-content: center; gap: .3rem;
-                                grid-template-columns: 1fr 1fr;">
-                            <strong>{{purchasePriceNet}} x</strong>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; justify-content: center;  column-gap: 2rem;">
+                        <div style="display: flex; justify-content: center; gap: .3rem;">
+                            <strong>{{purchasePriceNet}}</strong>
+                            <strong>x</strong>
                             <span>{{product?.value?.unitPurchase?.description}}</span>
                         </div>
-                        <div style="display: grid; justify-content: center; gap: .3rem;
-                                grid-template-columns: 1fr 1fr;">
-                            <strong>{{purchasePriceNetPerUnit}} x</strong>
-                            <span>{{product?.value?.unitSale?.description}}:</span>
+                        <div style="display: flex; justify-content: center; gap: .3rem;">
+                            <strong>{{purchasePriceNetPerUnit}}</strong>
+                            <strong>x</strong>
+                            <span>{{product?.value?.unitSale?.description}}</span>
                         </div>
                     </div>
                 </div>
@@ -260,7 +272,8 @@
                     <div class="sales-prices-item" formArrayName="salesPrice" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
                         <div [formGroupName]="i" class="sales-price-item">
                             <app-form-price formControlName="productPrice" [index]="i" [precioCompraPorPieza]="precioCompraPorPieza"
-                                            [igv]="this.igv.value" [valorIgv]="0.18" [typeForm]="'purchase'" >
+                                            [igv]="this.igv.value" [valorIgv]="0.18" [typeForm]="'purchase'" 
+                                            (deletePrice)="deleteProductPrice($event)">
                             </app-form-price>
                             <!-- <span class="form_product__invalid" *ngIf="isValidFieldInArray(modelFormItemsProductPrices, i)">
                                 *Estos campos son obligatorios
@@ -274,8 +287,9 @@
 
     <ng-template pTemplate="footer">
         <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
-        <button pButton pRipple label="Agregar" icon="pi pi-check" class="p-button-text"
+        <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text"
                 (click)="addItem()">
         </button>
     </ng-template>
+    <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>
 </p-dialog>

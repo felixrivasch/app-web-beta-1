@@ -4154,10 +4154,13 @@ p-treeselect.p-treeselect-clearable .p-treeselect-clear-icon {
 }
 
 .p-panel .p-panel-header {
-  border: 1px solid #dee2e6;
+  border: 1px solid #6366F1;
+  border: 0px solid #6366F1;
   padding: 1.25rem;
   background: #f8f9fa;
+  background: rgba(99, 102, 241, .5);
   color: #343a40;
+  color: #FFF;
   border-top-right-radius: 6px;
   border-top-left-radius: 6px;
 }

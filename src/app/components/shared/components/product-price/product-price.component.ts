@@ -81,7 +81,8 @@ export class ProductPriceComponent implements OnInit, ControlValueAccessor {
   }
 
   calculePrice(input: string) {
-
+    console.log("enter calculePrice: ", input);
+    
     const salePrice = this.productPrice.salePrice ? this.productPrice.salePrice : 0;
     const montoPrecioUtilidad = salePrice - this.precioCompraPorPieza;
     let margenUtilidadCalculada;

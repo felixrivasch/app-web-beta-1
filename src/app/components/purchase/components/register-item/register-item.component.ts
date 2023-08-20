@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {MessageService} from 'primeng/api';
+import {ConfirmationService, MessageService} from 'primeng/api';
 import {PuchaseType} from 'src/app/enum/purchase.emun';
 import {ValidateProducPrice} from 'src/app/components/product/product.component';
 import {Constants} from 'src/app/components/utilities/shared/constants';
@@ -39,6 +39,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     filteredProducts: Product[];
     products: Product[];
     dialog: boolean = false;
+    dialogType: 'edit' | 'add';
     productSelected: Product;
 
     productTypes: any[] = [];
@@ -60,11 +61,14 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     sucursal: Sucursal;
     saleStation: SaleStation;
     subscriptions: Subscription[] = [];
+    purchaseDetail: PurchaseDetail;
+    indexPurchaseDetail: number = 0;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
                 private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
                 private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService,
+                private readonly confirmationService: ConfirmationService,
                 private router: Router) { }
 
     ngOnInit(): void {
@@ -81,11 +85,12 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     buildCols() {
         this.cols = [
+            { field: 'actions', header: '', width: '20px', minWidth: '4rem' },
             { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
             { field: 'description', header: 'Descripcion', width: '300px', minWidth: '18rem' },
             { field: 'amount', header: 'Cantidad', width: '150px', minWidth: '7rem' },
             { field: 'price', header: 'Precio', width: '150px', minWidth: '7rem' },
-            { field: 'igv', header: 'IGV', width: '150px', minWidth: '7rem' },
+            { field: 'igv', header: 'Precio sin igv', width: '150px', minWidth: '7rem' },
             { field: 'discount', header: 'Descuento', width: '130px', minWidth: '7rem' },
             { field: 'total', header: 'Total', width: '100px', minWidth: '7rem' },
             { field: 'actions', header: '', width: '100px', minWidth: '8rem' }
@@ -119,7 +124,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             amount: [null, [Validators.required]],
             price: [null, []],
             factor: [{value: null, disabled: true}, []],
-            discount: [null, []],
+            discount: [0, []],
             discountPercent: [{value: null, disabled: true}, []],
             purchasePrice: [{value: null, disabled: true}, []],
             salesPrice: this.fb.array([], []),
@@ -155,7 +160,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         purchaseDetail.product = this.product.value;
         purchaseDetail.amount = this.amount.value;
         purchaseDetail.price = this.price.value;
-        purchaseDetail.discount = this.discount.value;
+        purchaseDetail.discount = this.discount.value ? this.discount.value : 0.00;
         purchaseDetail.igv = this.igv.value;
         console.log('purchaseDetail', purchaseDetail);
 
@@ -166,6 +171,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
         this.modelDetailForm.get('product')!.valueChanges.subscribe({
             next: (product: Product) => {
+                console.log('product has changed: ', product);
+                
                 this.clearSalesPrice();
                 this.factor.setValue(product.factor);
                 this.price.setValue(product.purchasePrice);
@@ -183,9 +190,9 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
 
     onChangesPurchasePrice() {
-        let subscription = this.price.valueChanges.subscribe({
+        let subscription = this.price!.valueChanges.subscribe({
             next: (purchasePrice) => {
-                console.log('purchasePrice: ', purchasePrice);
+                console.log('purchasePrice has changed: ', purchasePrice);
 
                 if (purchasePrice === null || purchasePrice === undefined || purchasePrice === '') {
                     return;
@@ -199,7 +206,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.subscriptions.push(subscription);
     }
     onChangesDiscounts() {
-        let subsDiscount = this.discount.valueChanges.subscribe({
+        let subsDiscount = this.discount!.valueChanges.subscribe({
             next: (discount) => {
                 this.discountPercent.setValue(this.discountPercentString);
             }
@@ -327,17 +334,26 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     open() {
         this.buildDetailForm();
+        this.dialogType = 'add';
         this.dialog = true;
     }
 
     hideDialog() {
+        this.destroySubscriptions();
         this.dialog = false;
     }
 
     addItem() {
-        this.purchaseDetails.push(this.formPurchaseDetailToModel());
+        console.log("this.indexPurchaseDetail: ", this.indexPurchaseDetail);
+
+        // this.clearSalesPrice();
+        if (this.dialogType == 'add') {
+            this.purchaseDetails.push(this.formPurchaseDetailToModel());
+        } else {
+            this.purchaseDetails[this.indexPurchaseDetail] = this.formPurchaseDetailToModel();
+        }
         this.localStorageService.set('purchaseDetails', this.purchaseDetails);
-        this.dialog = false;
+        this.hideDialog();
     }
 
     removeItem (purchaseDetail: PurchaseDetail) {
@@ -360,26 +376,26 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         if (igv) {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
-            this.modelDetailForm.patchValue({
-                unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
-                unitSalePriceNotIgv: unitSalePriceNotIgv,
-                averagePurchacePrice: averagePurchacePrice
-            });
-            // this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv);
-            // this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv);
-            // this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice);
+            // this.modelDetailForm.patchValue({
+            //     unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
+            //     unitSalePriceNotIgv: unitSalePriceNotIgv,
+            //     averagePurchacePrice: averagePurchacePrice
+            // });
+            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv);
+            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv);
+            this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice);
 
         } else {
-            this.modelDetailForm.patchValue({
-                unitPurchasePriceNotIgv: price,
-                unitSalePriceNotIgv: price / factor,
-                averagePurchacePrice: price / factor
-            });
-            // this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(price);
-            // this.modelDetailForm.get('unitSalePriceNotIgv').setValue(price / factor);
-            // this.modelDetailForm.get('averagePurchacePrice').setValue(price / factor);
+            // this.modelDetailForm.patchValue({
+            //     unitPurchasePriceNotIgv: price,
+            //     unitSalePriceNotIgv: price / factor,
+            //     averagePurchacePrice: price / factor
+            // });
+            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(price);
+            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(price / factor);
+            this.modelDetailForm.get('averagePurchacePrice').setValue(price / factor);
         }
-        this.precioCompraPorPieza
+        //this.precioCompraPorPieza
     }
 
     calculatePrice() {
@@ -409,14 +425,42 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         }
         return null;
     }
-
+    modelDetailToFormDetail(modelDetail: PurchaseDetail) {
+        this.modelDetailForm.patchValue({
+            product: modelDetail.product,
+            igv: modelDetail.igv,
+            amount: modelDetail.amount,
+            price: modelDetail.price,
+            factor: modelDetail.product.factor,
+            discount: modelDetail.discount,
+            // discountPercent: [{value: null, disabled: true}, []],
+            // purchasePrice: [{value: null, disabled: true}, []],
+            // salesPrice: this.fb.array([], []),
+            // unitPurchasePriceNotIgv: [null, []],
+            // unitSalePriceNotIgv: [null, []],
+            // averagePurchacePrice: [null, []],
+        })
+    }
     edit(purchaseDetail: PurchaseDetail) {
-
+        this.buildDetailForm();
+        this.purchaseDetail = {...purchaseDetail};
+        this.clearSalesPrice();
+        this.modelDetailToFormDetail(purchaseDetail);
+        this.calculatePriceNotIgv();
+        // this.purchaseDetail.product.salesPrice.forEach(pv => {
+        //     this.addProductPrice(pv);
+        // });
+        this.dialogType = 'edit';
+        this.dialog = true;
+    }
+    get titleHeaderDetail(): string {
+        return this.dialogType == 'add' ? 'Agregar Producto' : 'Editar Producto'
     }
     delete(purchaseDetail: PurchaseDetail) {
 
     }
-    getPriceIgv(purchaseDetail: PurchaseDetail): number {
+    getPriceIgv(purchaseDetail: PurchaseDetail, index: number): number {
+        this.indexPurchaseDetail = index;
         let priceIgv: number = 0;
         if (purchaseDetail?.product?.igv) {
             priceIgv = purchaseDetail.price * purchaseDetail.amount * this.VALUE_IGV;
@@ -425,6 +469,14 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
     getTotal(purchaseDetail: PurchaseDetail): number {
         return (purchaseDetail.amount * purchaseDetail.price) - (purchaseDetail.discount || 0);
+    }
+
+    getTotals(purchaseDetails: PurchaseDetail[]): number {
+        let totals = 0;
+        purchaseDetails.map(purchaseDetail => {
+            totals = totals + this.getTotal(purchaseDetail);
+        });
+        return totals;
     }
 
     formPurchaseToModel(): Purchase {
@@ -454,6 +506,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                     this.showMsg('success', 'Registro creado');
                     this.router.navigateByUrl("/main/purchase/register-purchase")
                 }
+                this.localStorageService.removeItem('purchaseDetails');
             }, error => {
                 const errorMessage =
                     error.error.message !== undefined
@@ -475,12 +528,29 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.messageService.add({ key: 'tst-register-item', severity: type, summary: 'Compra', detail: msg });
     }
 
-    ngOnDestroy(): void {
+    deleteProductPrice(i:number) {
+        const itemsFa = this.modelDetailForm.get('salesPrice') as FormArray;
+        this.confirmationService.confirm({
+            key: 'pv',
+            icon: 'pi pi-info-circle',
+            message: `Está seguro de eliminar el precio ${(i + 1)}?`,
+            accept: () => {
+                itemsFa.removeAt(i);
+            },
+            acceptLabel: 'Si',
+            rejectLabel: 'No'
+        });
+    }
+
+    destroySubscriptions(): void {
         this.subscriptions.forEach(subscription => {
             subscription.unsubscribe();
         });
     }
 
+    ngOnDestroy(): void {
+        this.destroySubscriptions();
+    }
 
     get precioCompraPorPieza() {
         const {factor, price} = this.modelDetailForm.getRawValue();
