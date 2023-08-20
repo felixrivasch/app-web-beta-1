@@ -160,27 +160,41 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
 
     onChangeProduct() {
+        
         this.modelDetailForm.get('product')!.valueChanges.subscribe({
             next: (product: Product) => {
                 console.log('entro a onChangeProduct');
                 console.log('prudct', product);
                 console.log('this.modelDetailForm.value: ', this.modelDetailForm.value);
-
+                this.clearSalesPrice();
                 this.factor.setValue(product.factor);
                 this.price.setValue(product.purchasePrice);
                 //this.calculatePriceNotIgv();
+                this.addProductPrice
                 product.salesPrice.forEach((pv: any) => {
                     this.addProductPrice(pv);
                 });
-
+                
             }
         })
     }
+    clearSalesPrice() {
+        const itemsFormArray = this.modelDetailForm.get('salesPrice') as FormArray;
+        itemsFormArray.clear();
+    }
+
     onChangesPurchasePrice() {
         let subscription = this.price.valueChanges.subscribe({
             next: (purchasePrice) => {
+                console.log('purchasePrice: ', purchasePrice);
+                
+                if (purchasePrice === null || purchasePrice === undefined || purchasePrice === '') {
+                    return;
+                }
+                this.calculatePriceNotIgv();
                 this.pricePerSaleUnit.setValue(purchasePrice / this.factor.value);
                 this.discountPercent.setValue(this.discountPercentString);
+                
             }
         });
         this.subscriptions.push(subscription);
@@ -301,7 +315,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
 
     get purchasePriceNet(): string {
-        const purchasePriceNet = this.igv.value ? 0.82 * this.price.value : this.price.value;
+        let purchasePriceNet = this.igv.value ? 0.82 * this.price.value : this.price.value;
+        purchasePriceNet = purchasePriceNet ? purchasePriceNet : 0;
         return purchasePriceNet.toFixed(3);
     }
 
@@ -323,6 +338,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     addItem() {
         this.purchaseDetails.push(this.formPurchaseDetailToModel());
         this.localStorageService.set('purchaseDetails', this.purchaseDetails);
+        this.dialog = false;
     }
 
     removeItem (purchaseDetail: PurchaseDetail) {
@@ -341,35 +357,32 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     calculatePriceNotIgv() {
 
 
-        //const {igv, factor} = this.modelDetailForm.getRawValue();
-        const igv = 0.18;
-        const factor = 10;
-
-        // const price =  this.modelDetailForm.getRawValue().purchasePrice;
-        const price = 50;
+        const {igv, factor} = this.modelDetailForm.getRawValue();
+        const price =  this.modelDetailForm.getRawValue().price;
         const unitPurchasePriceNotIgv = price / 1.18;
         if (igv) {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
-            // this.modelDetailForm.patchValue({
-            //     unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
-            //     unitSalePriceNotIgv: unitSalePriceNotIgv,
-            //     averagePurchacePrice: averagePurchacePrice
-            // });
-            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv);
-            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv);
-            this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice);
+            this.modelDetailForm.patchValue({
+                unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
+                unitSalePriceNotIgv: unitSalePriceNotIgv,
+                averagePurchacePrice: averagePurchacePrice
+            });
+            // this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv);
+            // this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv);
+            // this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice);
 
         } else {
-            // this.modelDetailForm.patchValue({
-            //     unitPurchasePriceNotIgv: price,
-            //     unitSalePriceNotIgv: price / factor,
-            //     averagePurchacePrice: price / factor
-            // });
+            this.modelDetailForm.patchValue({
+                unitPurchasePriceNotIgv: price,
+                unitSalePriceNotIgv: price / factor,
+                averagePurchacePrice: price / factor
+            });
             // this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(price);
             // this.modelDetailForm.get('unitSalePriceNotIgv').setValue(price / factor);
             // this.modelDetailForm.get('averagePurchacePrice').setValue(price / factor);
         }
+        this.precioCompraPorPieza
     }
 
     calculatePrice() {
