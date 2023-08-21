@@ -110,7 +110,7 @@ export class InventoryComponent implements OnInit {
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
         }
-        if (this.sucursal !== undefined) {
+        if (this.inventory !== undefined) {
             params.push(`inventory_id=${this.inventory.id}`);
         }
 

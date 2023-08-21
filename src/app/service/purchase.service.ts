@@ -4,6 +4,7 @@ import {environment} from 'src/environments/environment';
 import {HttpClient} from '@angular/common/http';
 import {Purchase} from "../model/purchase";
 import {Page} from "../model/page";
+import {PurchaseDetail} from "../model/purchase-detail";
 
 @Injectable()
 export class PurchaseService {
@@ -35,5 +36,8 @@ export class PurchaseService {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
     }
 
+    findAllPageDetail(params: any): Observable<Page<PurchaseDetail>>  {
+        return this.http.get<Page<PurchaseDetail>>(`${this.baseUrl}/detail?${params}`);
+    }
 
 }

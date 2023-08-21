@@ -172,7 +172,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.modelDetailForm.get('product')!.valueChanges.subscribe({
             next: (product: Product) => {
                 console.log('product has changed: ', product);
-                
+
                 this.clearSalesPrice();
                 this.factor.setValue(product.factor);
                 this.price.setValue(product.purchasePrice);
@@ -376,26 +376,15 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         if (igv) {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
-            // this.modelDetailForm.patchValue({
-            //     unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
-            //     unitSalePriceNotIgv: unitSalePriceNotIgv,
-            //     averagePurchacePrice: averagePurchacePrice
-            // });
             this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv);
             this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv);
             this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice);
 
         } else {
-            // this.modelDetailForm.patchValue({
-            //     unitPurchasePriceNotIgv: price,
-            //     unitSalePriceNotIgv: price / factor,
-            //     averagePurchacePrice: price / factor
-            // });
             this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(price);
             this.modelDetailForm.get('unitSalePriceNotIgv').setValue(price / factor);
             this.modelDetailForm.get('averagePurchacePrice').setValue(price / factor);
         }
-        //this.precioCompraPorPieza
     }
 
     calculatePrice() {

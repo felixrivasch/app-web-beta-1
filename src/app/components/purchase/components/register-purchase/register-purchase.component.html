@@ -40,7 +40,7 @@
                 </form>
                 <div style="display: flex; justify-content: right; gap: 1rem; margin-top: 1rem;">
                     <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
-                        routerLink="/main/purchase/register-item"></button>
+                        (click)="open()"></button>
                     <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded"
                         (click)="refreshTable()"></button>
                 </div>
@@ -48,7 +48,7 @@
                     <p-table #dt1 [columns]="cols" [value]="purchases" dataKey="id" [rows]="perPage" [rowHover]="true"
                         styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm table_" [paginator]="true"
                         responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
-                        [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]"
+                        [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" rowExpandMode="single"
                         currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
                         <ng-template pTemplate="colgroup" let-columns>
                             <colgroup>
@@ -69,20 +69,21 @@
                                 </th>
                             </tr>
                         </ng-template>
-                        <ng-template pTemplate="body" let-purchase let-rowIndex="rowIndex">
+                        <ng-template pTemplate="body" let-purchase let-rowIndex="rowIndex" let-expanded="expanded">
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{purchase.purchaseDate | date: 'dd-MM-yyyy'}}</td>
                                 <td>{{purchase.saleStation.name}}</td>
                                 <td>{{purchase.supplier.name}}</td>
+                                <td>{{purchase.typePurchaseSale}}</td>
                                 <td>{{purchase.voucherType.name}}</td>
                                 <td>{{purchase.voucherType.code}} - {{purchase.voucherNumber}}</td>
                                 <td>{{totalAmount(purchase.purchaseDetails)}}</td>
                                 <td>
                                     <div style="display: flex; gap: .5rem; justify-content: space-between;">
-                                        <button pButton pRipple icon="pi pi-pencil"
-                                            class="p-button-rounded p-button-success mr-2"
-                                            (click)="edit(purchase)"></button>
+                                        <button pButton pRipple [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-up'"
+                                                class="p-button-rounded p-button-secondary mr-2"
+                                                [pRowToggler]="purchase" (click)="loadDetails(purchase)" pTooltip="Ver detalle"></button>
                                         <button pButton pRipple icon="pi pi-trash"
                                             class="p-button-rounded p-button-danger"
                                             (click)="delete(purchase)"></button>
@@ -91,14 +92,51 @@
 
                             </tr>
                         </ng-template>
+                        <ng-template pTemplate="rowexpansion" let-detail>
+                            <tr>
+                                <td colspan="9">
+                                    <div class="p-3">
+                                        <p-table [value]="purchaseDetails" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
+                                                 (onLazyLoad)="loadLazyDetail($event)" [totalRecords]="totalDetailRecords"
+                                                 currentPageReportTemplate="Total detalles {{totalDetailRecords}}">
+                                            <ng-template pTemplate="header">
+                                            <tr>
+                                                <th pSortableColumn="product">Producto <p-sortIcon field="product"></p-sortIcon></th>
+                                                <th pSortableColumn="amount">Cantidad <p-sortIcon field="amount"></p-sortIcon></th>
+                                                <th pSortableColumn="price">Precio <p-sortIcon field="price"></p-sortIcon></th>
+                                                <th pSortableColumn="price">Precio sin igv <p-sortIcon field="price"></p-sortIcon></th>
+                                                <th pSortableColumn="discount">Descuento <p-sortIcon field="discount"></p-sortIcon></th>
+                                                <th >Total </th>
+                                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-detail>
+                            <tr>
+                                <td>{{detail.product.name}} {{detail.product.description}}</td>
+                                <td>{{detail.amount}}</td>
+                                <td>{{detail.price | currency:'S/ ':true:'1.2-2'}}</td>
+                                <td>{{getPriceIgv(detail) | currency:'S/ ':true:'1.2-2'}}</td>
+                                <td>{{detail.discount | currency:'S/ ':true:'1.2-2'}}</td>
+                                <td>{{getTotal(detail) | currency:'S/ ':true:'1.2-2'}}</td>
+                            </tr>
+                        </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="8">No se encontraron compras.</td>
+                                <td colspan="7">No se encontro detalles</td>
+                            </tr>
+                        </ng-template>
+                        </p-table>
+                            </div>
+                            </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="9">No se encontraron compras.</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">
                             <tr>
-                                <td colspan="8">Cargando compras. Por favor esperar.</td>
+                                <td colspan="9">Cargando compras. Por favor esperar.</td>
                             </tr>
                         </ng-template>
                     </p-table>

@@ -1,24 +1,26 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig } from 'primeng/api';
-import { Product } from 'src/app/model/product';
-import { Purchase } from 'src/app/model/purchase';
-import { PurchaseDetail } from 'src/app/model/purchase-detail';
-import { Sucursal } from 'src/app/model/sucursal';
-import { Supplier } from 'src/app/model/supplier';
-import { VoucherType } from 'src/app/model/voucher-type';
+import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig} from 'primeng/api';
+import {Product} from 'src/app/model/product';
+import {Purchase} from 'src/app/model/purchase';
+import {PurchaseDetail} from 'src/app/model/purchase-detail';
+import {Sucursal} from 'src/app/model/sucursal';
+import {Supplier} from 'src/app/model/supplier';
+import {VoucherType} from 'src/app/model/voucher-type';
 import {TranslateService} from "@ngx-translate/core";
-import { VoucherTypeService } from 'src/app/service/voucher-type.service';
-import { PurchaseService } from 'src/app/service/purchase.service';
-import { SupplierService } from 'src/app/service/supplier.service';
-import { ProductService } from 'src/app/service/product.service';
-import { Constants } from 'src/app/components/utilities/shared/constants';
-import { findIndexById } from 'src/app/components/utilities/shared/function';
-import { SaleStationService } from 'src/app/service/sale-station.service';
-import { SaleStation } from 'src/app/model/sale-station';
+import {VoucherTypeService} from 'src/app/service/voucher-type.service';
+import {PurchaseService} from 'src/app/service/purchase.service';
+import {SupplierService} from 'src/app/service/supplier.service';
+import {ProductService} from 'src/app/service/product.service';
+import {Constants} from 'src/app/components/utilities/shared/constants';
+import {findIndexById} from 'src/app/components/utilities/shared/function';
+import {SaleStationService} from 'src/app/service/sale-station.service';
+import {SaleStation} from 'src/app/model/sale-station';
 import {Table} from "primeng/table";
 import {DatePipe} from "@angular/common";
 import {subtractDaysFromDate} from "../../../utilities/shared/dateUtil";
+import {Router} from "@angular/router";
+import {CashRegisterService} from "../../../../service/cash-register.service";
 
 @Component({
   selector: 'app-register-purchase',
@@ -28,8 +30,10 @@ import {subtractDaysFromDate} from "../../../utilities/shared/dateUtil";
 export class RegisterPurchaseComponent implements OnInit {
 
     totalRecords: number;
+    totalDetailRecords: number;
     perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
+    lazyLoadEventDetail: LazyLoadEvent;
     cols: any[];
     dialog: boolean;
     supliers: Supplier[] = [];
@@ -41,8 +45,6 @@ export class RegisterPurchaseComponent implements OnInit {
     totalPrice: number;
     purchaseDetails: PurchaseDetail [] = [];
     sucursal: Sucursal;
-    selectedProductsAdvanced: Product;
-    filteredProducts: Product[];
     products: Product[];
     saleStation: SaleStation;
     items: MenuItem[];
@@ -52,13 +54,13 @@ export class RegisterPurchaseComponent implements OnInit {
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                  private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
                  private readonly supplierService: SupplierService, private readonly productService: ProductService,
-                 private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe) { }
+                 private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe,
+                 private router: Router, private readonly cashRegisterService: CashRegisterService) { }
 
     ngOnInit(): void {
         this.translate('es');
         this.loadVoucherTypes();
         this.loadSupplier();
-        //this.loadProducts();
         this.buildColums();
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.changeSaleStation();
@@ -73,6 +75,7 @@ export class RegisterPurchaseComponent implements OnInit {
             { field: 'purchaseDate', header: 'Fecha', width: '100px' },
             { field: 'saleStation', header: 'Estación venta', width: '200px' },
             { field: 'supplier', header: 'Proveedor', width: '200px' },
+            { field: 'typePurchaseSale', header: 'Tipo compra', width: '180px' },
             { field: 'voucherType', header: 'Tipo comprobante', width: '180px' },
             { field: 'voucherNumber', header: 'Comprobante', width: '150px' },
             { field: '', header: 'Total', width: '100px' },
@@ -84,14 +87,6 @@ export class RegisterPurchaseComponent implements OnInit {
         this.items = [
             {label: 'Compras', icon: 'pi pi-fw pi-shopping-cart'},
         ];
-    }
-
-    loadProducts() {
-        this.productService.findAll('').subscribe({
-            next: (products) => {
-                this. products = products;
-            }
-        })
     }
 
     loadVoucherTypes() {
@@ -135,7 +130,6 @@ export class RegisterPurchaseComponent implements OnInit {
         this.purchase.purchaseDetails = [];
         this.modelFormDetails.getRawValue().forEach((detail:any) => this.purchase.purchaseDetails.push(detail.purchaseDetail));
         this.purchase.saleStation = this.saleStation;
-        console.log(this.purchase);
 
     }
 
@@ -156,10 +150,6 @@ export class RegisterPurchaseComponent implements OnInit {
 
     get purchaseDate() {
         return this.modelForm.get('purchaseDate');
-    }
-
-    get supplierModel() {
-        return this.modelForm.get('supplier');
     }
 
     get voucherType() {
@@ -219,9 +209,9 @@ export class RegisterPurchaseComponent implements OnInit {
     }
 
     totalAmount(purchaseDetails: PurchaseDetail []): number {
-        var total= 0.0;
+        let total= 0.0;
         purchaseDetails.forEach(it => {
-            total = total + it.amount;
+            total = total + (it.price * it.amount);
         })
 
         return total;
@@ -290,11 +280,20 @@ export class RegisterPurchaseComponent implements OnInit {
 
 
     open() {
-        this.purchase = {};
-        this.supplier = null;
-        this.purchaseDetails = [];
-        this.builderForm();
-        this.dialog = true;
+        let params = [];
+        params.push(`id_sucursal=${this.sucursal.id}`);
+        params.push(`id_sale_station=${this.saleStation.id}`);
+        this.cashRegisterService.findActive(params.join('&')).subscribe( (data) => {
+            console.log(data)
+            this.router.navigateByUrl("/main/purchase/register-item")
+
+        }, error => {
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+        })
     }
 
     edit(purchase: Purchase) {
@@ -321,7 +320,6 @@ export class RegisterPurchaseComponent implements OnInit {
 
     save() {
         this.formDetailToFormPurchase(this.supplier);
-        console.log(this.modelForm);
         if (this.modelForm.valid) {
             this.formToModel();
             const purchaseId = this.purchase.id;
@@ -368,13 +366,55 @@ export class RegisterPurchaseComponent implements OnInit {
         this.buildFormSearch();
     }
 
-    calculateTotalPrice(purchase: Purchase) {
-        let total = 0;
-        for (const detail of purchase.purchaseDetails) {
-            total += detail.price;
+    loadDetails(purchase: Purchase){
+        this.purchase = purchase;
+        if (this.lazyLoadEventDetail) {
+            this.loadLazyDetail(this.lazyLoadEventDetail)
         }
-        this.totalPrice = total;
-        return total;
+
+    }
+
+    loadLazyDetail(event: LazyLoadEvent){
+        const params = [];
+        this.lazyLoadEvent = event;
+        const pageNumber = event.first / this.perPage;
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+        if (this.purchase !== undefined) {
+            params.push(`purchase_id=${this.purchase.id}`);
+        }
+
+        this.purchaseService.findAllPageDetail(params.join('&')).subscribe(data => {
+                this.purchaseDetails = data['content'];
+                this.totalDetailRecords = data['totalElements'];
+            },
+            error => {
+                this.purchaseDetails = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
+
+    getPriceIgv(purchaseDetail: PurchaseDetail): number {
+        let priceIgv: number = 0;
+        if (purchaseDetail?.igv) {
+            priceIgv = purchaseDetail.price / 1.18;
+        }else {
+            priceIgv = purchaseDetail.price;
+        }
+        return priceIgv;
+    }
+    getTotal(purchaseDetail: PurchaseDetail): number {
+        return (purchaseDetail.amount * purchaseDetail.price) - (purchaseDetail.discount || 0);
     }
 
     translate(lang: string) {

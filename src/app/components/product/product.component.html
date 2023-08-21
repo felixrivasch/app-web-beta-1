@@ -70,33 +70,15 @@
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{product.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                                 <td>{{product.code}}</td>
-                                <td>
-                                    {{product.name}}
-                                </td>
-                                <td>
-                                    {{product.description}}
-                                </td>
-                                <td>
-                                    {{product.productType}}
-                                </td>
-                                <td>
-                                    {{product.category.name}}
-                                </td>
-                                <td>
-                                    {{product.unitPurchase.code}}
-                                </td>
-                                <td>
-                                    {{product.unitSale.code}}
-                                </td>
-                                <td>
-                                    {{product.purchasePrice | currency: 'S/.'}}
-                                </td>
-                                <td>
-                                    {{product.factor}}
-                                </td>
-                                <td>
-                                    {{product.isService? 'Si' : 'No'}}
-                                </td>
+                                <td>{{product.name}}</td>
+                                <td>{{product.description}}</td>
+                                <td>{{product.productType}}</td>
+                                <td>{{product.category.name}}</td>
+                                <td>{{product.unitPurchase.description}}</td>
+                                <td>{{product.unitSale.description}}</td>
+                                <td>{{product.purchasePrice | currency: 'S/.'}}</td>
+                                <td>{{product.factor}}</td>
+                                <td>{{product.isService? 'Si' : 'No'}}</td>
                                 <td class="flex justify-content-around">
                                     <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2" (click)="edit(product)"></button>
                                     <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(product)"></button>
@@ -206,7 +188,7 @@
                             <label for="unitPurchase">Unidad compra</label>
                             <p-dropdown [options]="unitCodes"  id="unitPurchase" formControlName="unitPurchase"
                                         emptyMessage="No existe unidad de medida"
-                                        placeholder="Seleccione unidad" optionLabel="code" (onChange)="changeUnitCode()">
+                                        placeholder="Seleccione unidad" optionLabel="description" (onChange)="changeUnitCode()">
                             </p-dropdown>
                             <span class="form_product__invalid" *ngIf="isValidField('unitPurchase')">
                                 {{ getFieldMessageError('unitPurchase') }}
@@ -218,7 +200,7 @@
                             <label for="unitSale">Unidad venta</label>
                             <p-dropdown [options]="unitCodes"  id="unitSale"  formControlName="unitSale"
                                         emptyMessage="No existe unidad de medida"
-                                        placeholder="Seleccione unidad" optionLabel="code" (onChange)="changeUnitCode()"></p-dropdown>
+                                        placeholder="Seleccione unidad" optionLabel="description" (onChange)="changeUnitCode()"></p-dropdown>
                             <span class="form_product__invalid" *ngIf="isValidField('unitSale')">
                                 {{ getFieldMessageError('unitSale') }}
                             </span>

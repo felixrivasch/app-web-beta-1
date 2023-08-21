@@ -50,8 +50,7 @@ export class LoginComponent {
                         this.loginResponse = data;
                         this.localStorageService.set('user', data);
                         this.localStorageService.set('sucursal', data.user.sucursals[0])
-                        // @ts-ignore
-                        this.router.navigateByUrl("/main")
+                        this.router.navigateByUrl(data.user.route)
                     }
                 },
                 (error) => {
@@ -62,7 +61,6 @@ export class LoginComponent {
                         const errorMessage = error.error.message !== undefined ? error.error.message : 'No se pudo procesar la petición. Error ' + error.status;
                         this.showMsg('error', errorMessage, 'Usuario');
                     }
-                    console.log(error)
                 });
         }
 

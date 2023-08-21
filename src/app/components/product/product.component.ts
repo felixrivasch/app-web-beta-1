@@ -122,7 +122,7 @@ export class ProductComponent implements OnInit {
                 this.brands = brands;
             },
             error: error => {
-                this.categories = [];
+                this.brands = [];
                 const errorMessage =
                     error.error.message !== undefined
                         ? error.error.message
@@ -199,7 +199,8 @@ export class ProductComponent implements OnInit {
             factor: model.factor,
             productType: {label: model.productType, value: model.productType},
             category: model.category,
-            purchasePrice: model.purchasePrice
+            purchasePrice: model.purchasePrice,
+            brand: model.brand
         });
 
     }
@@ -312,7 +313,7 @@ export class ProductComponent implements OnInit {
         if (unitPurshase) {
             const unit = this.unitCodes.find(u => u.code === this.modelForm.getRawValue().unitPurchase.code);
             if (this.modelForm.getRawValue().unitPurchase && unit) {
-                return unit.code;
+                return unit.description;
             }
         }
         return null;
@@ -326,7 +327,7 @@ export class ProductComponent implements OnInit {
         if (unitSale) {
             const unit = this.unitCodes.find(u => u.code === this.modelForm.getRawValue().unitSale.code);
             if (this.modelForm.getRawValue().unitSale && unit) {
-                return unit.code;
+                return unit.description;
             }
         }
         return null;
@@ -464,7 +465,7 @@ export class ProductComponent implements OnInit {
             key: 'delete',
             accept: () => {
                 this.product = {};
-                this.productService.delete(product.id).subscribe(data => {
+                this.productService.delete(product.id).subscribe(() => {
                     this.products = this.products.filter(val => val.id !== product.id);
                     this.showMsg('success', 'Se eliminó correctamente');
                 }, error => {
