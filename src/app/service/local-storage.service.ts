@@ -37,7 +37,7 @@ export class LocalStorageService {
     return localStorage.getItem(key);
   }
 
-  public removeItem(key: string): any {
+  public removeItem(key: string): void {
     localStorage.removeItem(key);
   }
 

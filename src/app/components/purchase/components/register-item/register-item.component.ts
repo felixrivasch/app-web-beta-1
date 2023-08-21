@@ -339,6 +339,23 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
 
     hideDialog() {
+        if(!this.product.value) {
+            this.destroyItem();
+            return;
+        }
+        this.confirmationService.confirm({
+            key: 'pv',
+            icon: 'pi pi-info-circle',
+            message: `Está seguro que desea cancelar? Se perderán los datos ingresados del producto "${this.product.value.name}"`,
+            accept: () => {
+                this.destroyItem();
+            },
+            acceptLabel: 'Si',
+            rejectLabel: 'No'
+        });
+    }
+
+    destroyItem(){
         this.destroySubscriptions();
         this.dialog = false;
     }
@@ -512,7 +529,21 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         }
 
     }
-
+    cancelPurchase() {
+        this.confirmationService.confirm({
+            key: 'pv',
+            icon: 'pi pi-info-circle',
+            message: `Está seguro de cancelar la compra? Si escoge "Si", se borrarán todos los datos ingresados.`,
+            accept: () => {
+                this.modelForm.reset();
+                this.localStorageService.removeItem('purchaseDetails');
+                this.purchaseDetails = [];
+            },
+            acceptLabel: 'Si',
+            rejectLabel: 'No'
+        });
+        
+    }
     showMsg(type: 'success' | 'info' | 'warn' | 'error', msg: string) {
         this.messageService.add({ key: 'tst-register-item', severity: type, summary: 'Compra', detail: msg });
     }

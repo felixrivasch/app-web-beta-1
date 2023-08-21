@@ -37,14 +37,13 @@
                         <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText >
                     </div>
                 </div>
-                <div style="display: grid; gap: 1rem; margin-top: 2rem;">
+                <div style="display: grid; gap: 1rem; margin-top: 2rem; margin-bottom: 2rem;">
                     <p-panel header="Detalle de la compra" class="purchase-detail">
                         <div class="grid-container-detail">
                             <div class="grid-item-actions">
-                                    <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-primary mr-2"
-                                            (click)="open()" ></button>
-                                    <button pButton pRipple label="Guardar" icon="pi pi-save" class="p-button-primary mr-2"
-                                            (click)="savePurchase()" ></button>
+                                    <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-primary"
+                                            (click)="open()" >
+                                    </button>
                             </div>
                             <div class="grid-item-table">
                                 <p-table #dt1 [columns]="cols" [value]="purchaseDetails" dataKey="id" [rows]="perPage" [rowHover]="true"
@@ -95,6 +94,14 @@
                             </div>
                         </div>
                     </p-panel>
+                </div>
+                <div style="display: flex; justify-content: right; gap: 1rem;">
+                        <button pButton pRipple label="Candelar" icon="pi pi-times" class="p-button-danger"
+                                (click)="cancelPurchase()" >
+                        </button>
+                        <button pButton pRipple label="Guardar" icon="pi pi-save" class="p-button-primary"
+                                (click)="savePurchase()" >
+                        </button>
                 </div>
             </form>
         </div>
@@ -291,5 +298,5 @@
                 (click)="addItem()">
         </button>
     </ng-template>
-    <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>
 </p-dialog>
+<p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>
