@@ -12,6 +12,7 @@
                                             formControlName="voucherType" optionLabel="name" [showClear]="true">
                                 </p-dropdown>
                                 <label for="dropdown">Tipo comprobante</label>
+                                
                          </span>
                          <div class="grid-item-form-filter">
                             <div class="buttons">
@@ -89,7 +90,11 @@
 
         <p-dialog [(visible)]="dialog" [style]="{width: '400px', height: '280px'}" header="Comprobante" [modal]="true"
                   class="p-fluid">
-
+            <ng-template pTemplate="header">
+                <div class="title-dialog">
+                    <span>Comprobante</span>
+                </div>
+            </ng-template>
             <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>
                 <div class="grid">
                     <div class="col-6">
@@ -98,6 +103,9 @@
                             <p-dropdown id="voucherType" [options]="vouchersType" optionLabel="name" [autoZIndex]="true" [scrollHeight] = "'100px'"
                                         formControlName="voucherType" placeholder="Seleccione tipo comprobante">
                             </p-dropdown>
+                            <span class="from_company__invalid" *ngIf="isInvalidField('voucherType')">
+                                {{ getFieldMessageError('voucherType') }}
+                            </span>
                         </div>
                     </div>
                     <div class="col-6">
@@ -105,13 +113,16 @@
                             <label for="serialNumber">Número de serie</label>
                             <input type="text" pInputText id="serialNumber" formControlName="serialNumber" required
                                    autofocus />
+                            <span class="from_company__invalid" *ngIf="isInvalidField('serialNumber')">
+                                {{ getFieldMessageError('serialNumber') }}
+                            </span>
                         </div>
                     </div>
                 </div>
             </form>
 
             <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text"
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger"
                         (click)="hideDialog()"></button>
                 <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"
                         (click)="save()"></button>

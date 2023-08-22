@@ -23,10 +23,11 @@ export class AppTopBarComponent implements OnInit {
 
     saleStations: SaleStation[] = [];
     saleStation: SaleStation;
-    
+    hasSaleStation: boolean= true;
     constructor(public layoutService: LayoutService, private readonly sucursalService: SucursalService,
                 public readonly saleStationService: SaleStationService,
                 private readonly localStorageService: LocalStorageService, private router: Router) {
+                    
 
     }
 
@@ -35,6 +36,7 @@ export class AppTopBarComponent implements OnInit {
         this.loadSucursals();
         this.sucursal = this.localStorageService.get('sucursal');
         this.loadSaleStations();
+        this.saleStation = this.localStorageService.get('saleStation');
     }
 
 

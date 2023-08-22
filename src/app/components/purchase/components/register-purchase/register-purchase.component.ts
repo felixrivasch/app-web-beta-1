@@ -21,6 +21,7 @@ import {DatePipe} from "@angular/common";
 import {subtractDaysFromDate} from "../../../utilities/shared/dateUtil";
 import {Router} from "@angular/router";
 import {CashRegisterService} from "../../../../service/cash-register.service";
+import { MessageValidators } from 'src/app/validator/message-validators';
 
 @Component({
   selector: 'app-register-purchase',
@@ -63,10 +64,10 @@ export class RegisterPurchaseComponent implements OnInit {
         this.loadSupplier();
         this.buildColums();
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
+        this.saleStation = JSON.parse(localStorage.getItem('saleStation'));
         this.changeSaleStation();
         this.getItemTitle();
         this.buildFormSearch();
-
     }
 
     buildColums() {
@@ -82,7 +83,6 @@ export class RegisterPurchaseComponent implements OnInit {
             { field: 'actions', header: '', width: '100px' }
         ];
     }
-
     getItemTitle(){
         this.items = [
             {label: 'Compras', icon: 'pi pi-fw pi-shopping-cart'},
@@ -99,17 +99,6 @@ export class RegisterPurchaseComponent implements OnInit {
         this.supplierService.findAll().subscribe(data => {
             this.supliers = data;
         })
-    }
-
-    builderForm() {
-        this.modelForm = this.fb.group({
-            product: [null, [Validators.required]],
-            purchaseDate: [null, [Validators.required]],
-            supplier: [ null, [Validators.required]],
-            voucherType: [ null, [Validators.required]],
-            voucherNumber: [ null, [Validators.required]],
-            purchaseDetails: this.fb.array([], [Validators.required]),
-        });
     }
 
     buildFormSearch() {
@@ -211,7 +200,8 @@ export class RegisterPurchaseComponent implements OnInit {
     totalAmount(purchaseDetails: PurchaseDetail []): number {
         let total= 0.0;
         purchaseDetails.forEach(it => {
-            total = total + (it.price * it.amount);
+            let discount = it.discount ? it.discount : 0;
+            total = total + (it.price * it.amount) - discount;
         })
 
         return total;
@@ -282,6 +272,10 @@ export class RegisterPurchaseComponent implements OnInit {
     open() {
         let params = [];
         params.push(`id_sucursal=${this.sucursal.id}`);
+        if (!this.saleStation) {
+            this.showMsg('warn', 'Seleccione una estación de venta');
+            return;
+        }
         params.push(`id_sale_station=${this.saleStation.id}`);
         this.cashRegisterService.findActive(params.join('&')).subscribe( (data) => {
             console.log(data)
@@ -296,11 +290,14 @@ export class RegisterPurchaseComponent implements OnInit {
         })
     }
 
+    selectSaleStationMessage() {
+       
+    }
+
     edit(purchase: Purchase) {
         console.log(purchase);
         this.purchase = {...purchase};
         this.supplier = purchase.supplier;
-        this.builderForm();
         this.modelToForm(purchase);
         this.purchaseDetails = purchase.purchaseDetails;
         this.dialog = true;
@@ -313,39 +310,7 @@ export class RegisterPurchaseComponent implements OnInit {
     changeSaleStation(){
         this.saleStationService.change.subscribe(data => {
             this.saleStation = data;
-            console.log('this.saleStation', this.saleStation);
-
         });
-    }
-
-    save() {
-        this.formDetailToFormPurchase(this.supplier);
-        if (this.modelForm.valid) {
-            this.formToModel();
-            const purchaseId = this.purchase.id;
-            this.purchaseService.save(this.purchase).subscribe(data => {
-                if (purchaseId) {
-                    this.purchases[findIndexById(data.id, this.purchases)] = data;
-                    this.showMsg('success', 'Registro actualizado');
-                } else {
-                    this.purchases.push(data);
-                    this.showMsg('success', 'Registro creado');
-                }
-            }, error => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            });
-
-            this.purchases = [...this.purchases];
-            this.dialog = false;
-            this.purchase = {};
-        } else {
-            this.showMsg('info', 'Complete los datos obligatorios');
-        }
-
     }
 
     refreshTable() {
@@ -358,7 +323,7 @@ export class RegisterPurchaseComponent implements OnInit {
         this.pTable.reset();
     }
 
-    delete(purchase: Purchase){
+    cancel(purchase: Purchase){
 
     }
 
@@ -427,5 +392,11 @@ export class RegisterPurchaseComponent implements OnInit {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Compra', detail: msg });
     }
 
+    isValidField(field: string | number) {
+        return  MessageValidators.show(this.formSearch, field);
+    }
 
+    getFieldMessageError(field: string | number): string | null {
+        return MessageValidators.message(this.formSearch, field);
+    }
 }

@@ -9,8 +9,11 @@
                     <div class="grid-container-form-filter">
                         <span class="grid-item-form-filter p-float-label">
                             <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
-                                        selectionMode="range" [style]="{'width':'100%'}"></p-calendar>
+                                        selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
                             <label for="calendar">Fecha</label>
+                            <span class="from_company__invalid" *ngIf="isValidField('dateFrom')">
+                                {{ getFieldMessageError('dateFrom') }}
+                            </span>
                         </span>
                         <span class="grid-item-form-filter p-float-label p-input-icon-left">
                             <i class="pi pi-search"></i>
@@ -81,12 +84,12 @@
                                 <td>{{totalAmount(purchase.purchaseDetails)}}</td>
                                 <td>
                                     <div style="display: flex; gap: .5rem; justify-content: space-between;">
-                                        <button pButton pRipple [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-up'"
+                                        <button pButton pRipple [icon]="expanded ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
                                                 class="p-button-rounded p-button-secondary mr-2"
                                                 [pRowToggler]="purchase" (click)="loadDetails(purchase)" pTooltip="Ver detalle"></button>
                                         <button pButton pRipple icon="pi pi-trash"
                                             class="p-button-rounded p-button-danger"
-                                            (click)="delete(purchase)"></button>
+                                            (click)="cancel(purchase)"></button>
                                     </div>
                                 </td>
 

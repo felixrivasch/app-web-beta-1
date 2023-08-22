@@ -105,7 +105,11 @@
 
         <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '700px'}" header="Producto" [modal]="true"
                   class="p-fluid" (onHide)="clearProductPrice()">
-
+            <ng-template pTemplate="header">
+                <div class="title-dialog">
+                    <span>Producto</span>
+                </div>
+            </ng-template>
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="grid">
                     <div class="col-3">
@@ -297,7 +301,7 @@
             </form>
 
             <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
                 <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
             </ng-template>
             <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>

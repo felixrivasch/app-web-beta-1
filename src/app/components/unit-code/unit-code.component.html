@@ -66,9 +66,13 @@
 
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '300px'}" header="Unidad de medida" [modal]="true"
+        <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '320px'}" header="Unidad de medida" [modal]="true"
                   class="p-fluid">
-
+            <ng-template pTemplate="header">
+                <div class="title-dialog">
+                    <span>Unidad de medida</span>
+                </div>
+            </ng-template>
             <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>
                 <div class="grid">
                     <div class="col-12">
@@ -93,7 +97,7 @@
             </form>
 
             <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text"
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger"
                         (click)="hideDialog()"></button>
                 <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"
                         (click)="save()"></button>

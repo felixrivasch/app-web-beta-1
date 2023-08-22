@@ -15,14 +15,15 @@
    </div>
 
     <div  style="display: flex; justify-content: center; gap: 1rem">
-        <div class="item_sucursal" style="display: flex; align-items: center;">
+        <div class="item_sucursal" style="display: flex; align-items: center; gap: .2rem;">
             <span>Sede: </span>
-            <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()">
+            <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()"
+                        >
             </p-dropdown>
         </div>
-        <div class="item_sucursal" style="display: flex; align-items: center;">
-            <span>E. Venta: </span>
-            <p-dropdown id="saleStation" [options]="saleStations" optionLabel="name" [(ngModel)]="saleStation" placeholder="Seleccione punto de venta"
+        <div class="item_sucursal" style="display: flex; align-items: center; gap: .2rem;">
+            <span [ngStyle]="{'color': saleStation ? '#000' : 'red', 'font-weight': saleStation ? '100' : '700'}">E. Venta: </span>
+            <p-dropdown [required]="true" id="saleStation" [options]="saleStations" optionLabel="name" [(ngModel)]="saleStation" placeholder="Seleccione punto de venta"
                         [style]="{'width':'100%'}" (onChange)="changeSaleStation()">
             </p-dropdown>
         </div>

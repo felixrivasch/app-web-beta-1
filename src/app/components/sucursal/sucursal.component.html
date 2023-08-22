@@ -71,7 +71,11 @@
 
         <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '550px'}" header="Sucursal" [modal]="true" class="p-fluid"
                 [draggable]="false">
-
+            <ng-template pTemplate="header">
+                <div class="title-dialog">
+                    <span>Sucursal</span>
+                </div>
+            </ng-template>
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="grid">
 
@@ -191,7 +195,7 @@
             </form>
 
             <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
                 <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"
                         (click)="save()">
                 </button>

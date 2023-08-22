@@ -57,16 +57,20 @@
                 </p-table>
             </div>
         </div>
-        <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '200px'}" header="Marca" [modal]="true" class="p-fluid"
+        <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '210px'}" header="Marca" [modal]="true" class="p-fluid"
                   [draggable]="false">
-
+            <ng-template pTemplate="header">
+                <div class="title-dialog">
+                    <span>Marca</span>
+                </div>
+            </ng-template>
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="grid">
 
                     <div class="col-12">
                         <label for="name">Nombre</label>
                         <input type="text" pInputText id="name" formControlName="name" />
-                        <span class="form_category__invalid" *ngIf="isValidField('name')">
+                        <span class="form_brand__invalid" *ngIf="isValidField('name')">
                             {{ getFieldMessageError('name') }}
                         </span>
                     </div>
@@ -75,7 +79,7 @@
             </form>
 
             <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
                 <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"
                         (click)="save()">
                 </button>
