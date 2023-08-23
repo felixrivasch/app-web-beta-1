@@ -297,7 +297,7 @@ export class RegisterPurchaseComponent implements OnInit {
     }
 
     selectSaleStationMessage() {
-       
+
     }
 
     edit(purchase: Purchase) {
@@ -336,17 +336,17 @@ export class RegisterPurchaseComponent implements OnInit {
         this.isObservationValid = true;
     }
     isValidObs() {
-        this.isObservationValid = this.observation ? true : false
+        this.isObservationValid = !!this.observation
     }
     cancelPurchase(){
-        if (this.observation) {
+        if (!this.observation) {
             return;
         }
         this.cancelPurchaseDialog = true;
         this.purchaseService.cancel(this.purchaseToCancel.id, this.observation).subscribe({
             next: (resp) => {
-                console.log('resp: ', resp);
-                this.cancelPurchaseDialog = true;
+                this.cancelPurchaseDialog = false;
+                this.refreshTable();
             }
         })
     }

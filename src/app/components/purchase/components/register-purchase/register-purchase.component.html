@@ -84,7 +84,6 @@
                                 <td>{{purchase.typePurchaseSale}}</td>
                                 <td>{{purchase.voucherType.name}}</td>
                                 <td>{{purchase.voucherType.code}} - {{purchase.voucherNumber}}</td>
-                                <!-- <td>{{totalAmount(purchase.purchaseDetails) | currency :'S/ ':true:'1.2-2'}}</td> -->
                                 <td>{{totalAmount(purchase.purchaseDetails) | currency :'S/ ':true:'1.2-2'}}</td>
                                 <td>
                                     <span [class]="'purchase status-' + purchase.canceled">{{purchase.canceled ? 'Cancelado' : ''}}</span>
@@ -96,7 +95,7 @@
                                                 class="p-button-rounded p-button-secondary mr-2"
                                                 [pRowToggler]="purchase" (click)="loadDetails(purchase)" pTooltip="Ver detalle">
                                         </button>
-                                        <button pButton pRipple icon="pi pi-ban"  pTooltip="Anular"
+                                        <button pButton pRipple icon="pi pi-ban"  pTooltip="Anular" *ngIf="!purchase.canceled"
                                             class="p-button-rounded p-button-danger" tooltipPosition="left"
                                             (click)="selectPurchaseToCancel(purchase)">
                                         </button>
@@ -161,6 +160,11 @@
 
         <p-dialog [(visible)]="cancelPurchaseDialog" [style]="{width: '300px', height: '190px'}" header="Cancelar compra"
                     [modal]="true" class="p-fluid" [draggable]="false" >
+            <ng-template pTemplate="header">
+                <div class="title-dialog">
+                    <span>Cancelar compra</span>
+                </div>
+            </ng-template>
             <div style="display: grid; grid-template-columns: 1fr; align-items: center; margin-top: 1.2rem;">
                 <div style=" height: 100%; align-self: center;">
                     <span class="grid-item-form-filter p-float-label">
