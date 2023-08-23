@@ -59,7 +59,7 @@ export class SucursalComponent implements OnInit {
             { field: 'cellphone', header: 'Celular', width: '9rem', minWidth: '5rem' },
             { field: 'phone', header: 'Teléfono', width: '8rem', minWidth: '5rem' },
             { field: 'active', header: 'Estado', width: '8rem', minWidth: '5rem' },
-            { field: 'actions', header: '', width: '8rem', minWidth: '5rem' },
+            { field: 'actions', header: '', width: '7rem', minWidth: '4rem' },
         ];
     }
 

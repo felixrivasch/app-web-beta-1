@@ -43,8 +43,8 @@
                                     <span [class]="'sucursal-badge status-' + sucursal.active">{{sucursal.active?'ACTIVO':'INACTIVO'}}</span>
                                 </td>
                                 <td>
-                                    <div class="flex justify-content-between align-items-center">
-                                        <button *ngIf="sucursal.name != 'Principal'"  pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(sucursal)"
+                                    <div class="flex justify-content-between">
+                                        <button *ngIf="sucursal.name != 'Principal'"  pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success" (click)="edit(sucursal)"
                                         ></button>
                                         <button  *ngIf="sucursal.name != 'Principal'" pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(sucursal)"
                                         ></button>

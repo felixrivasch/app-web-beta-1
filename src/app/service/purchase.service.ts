@@ -1,7 +1,7 @@
 import {Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Purchase} from "../model/purchase";
 import {Page} from "../model/page";
 import {PurchaseDetail} from "../model/purchase-detail";
@@ -38,6 +38,13 @@ export class PurchaseService {
 
     findAllPageDetail(params: any): Observable<Page<PurchaseDetail>>  {
         return this.http.get<Page<PurchaseDetail>>(`${this.baseUrl}/detail?${params}`);
+    }
+
+    cancel(id: number, observation: string): Observable<any> {
+        // const param = new HttpParams()
+        // .set('observation', observation);
+        // return this.http.delete(`${this.baseUrl}/cancel/${id}`, {params: param});
+        return this.http.delete(`${this.baseUrl}/cancel/${id}?observation=${observation}`);
     }
 
 }

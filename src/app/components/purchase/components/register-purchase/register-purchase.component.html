@@ -16,8 +16,11 @@
                             </span>
                         </span>
                         <span class="grid-item-form-filter p-float-label p-input-icon-left">
-                            <i class="pi pi-search"></i>
-                            <input type="text" pInputText id="code" formControlName="supplier" />
+                            <!-- <i class="pi pi-search"></i> -->
+                            <!-- <input type="text" pInputText id="code" formControlName="supplier" /> -->
+                            <p-dropdown id="supliers" [options]="supliers" [style]="{'width':'100%'}"
+                                    formControlName="supplier" placeholder="Seleccione proveedor" optionLabel="businessName"
+                                    [showClear]="true"></p-dropdown>
                             <label for="inputtext-left">Proveedor</label>
                         </span>
                         <span class="grid-item-form-filter p-float-label">
@@ -77,19 +80,26 @@
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{purchase.purchaseDate | date: 'dd-MM-yyyy'}}</td>
                                 <td>{{purchase.saleStation.name}}</td>
-                                <td>{{purchase.supplier.name}}</td>
+                                <td>{{purchase.supplier.businessName}}</td>
                                 <td>{{purchase.typePurchaseSale}}</td>
                                 <td>{{purchase.voucherType.name}}</td>
                                 <td>{{purchase.voucherType.code}} - {{purchase.voucherNumber}}</td>
-                                <td>{{totalAmount(purchase.purchaseDetails)}}</td>
+                                <!-- <td>{{totalAmount(purchase.purchaseDetails) | currency :'S/ ':true:'1.2-2'}}</td> -->
+                                <td>{{totalAmount(purchase.purchaseDetails) | currency :'S/ ':true:'1.2-2'}}</td>
+                                <td>
+                                    <span [class]="'purchase status-' + purchase.canceled">{{purchase.canceled ? 'Cancelado' : ''}}</span>
+                                </td>
+                                <td>{{purchase.observation}}</td>
                                 <td>
                                     <div style="display: flex; gap: .5rem; justify-content: space-between;">
                                         <button pButton pRipple [icon]="expanded ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
                                                 class="p-button-rounded p-button-secondary mr-2"
-                                                [pRowToggler]="purchase" (click)="loadDetails(purchase)" pTooltip="Ver detalle"></button>
-                                        <button pButton pRipple icon="pi pi-trash"
-                                            class="p-button-rounded p-button-danger"
-                                            (click)="cancel(purchase)"></button>
+                                                [pRowToggler]="purchase" (click)="loadDetails(purchase)" pTooltip="Ver detalle">
+                                        </button>
+                                        <button pButton pRipple icon="pi pi-ban"  pTooltip="Anular"
+                                            class="p-button-rounded p-button-danger" tooltipPosition="left"
+                                            (click)="selectPurchaseToCancel(purchase)">
+                                        </button>
                                     </div>
                                 </td>
 
@@ -97,7 +107,7 @@
                         </ng-template>
                         <ng-template pTemplate="rowexpansion" let-detail>
                             <tr>
-                                <td colspan="9">
+                                <td colspan="11">
                                     <div class="p-3">
                                         <p-table [value]="purchaseDetails" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
                                                  (onLazyLoad)="loadLazyDetail($event)" [totalRecords]="totalDetailRecords"
@@ -105,6 +115,7 @@
                                             <ng-template pTemplate="header">
                                             <tr>
                                                 <th pSortableColumn="product">Producto <p-sortIcon field="product"></p-sortIcon></th>
+                                                <th pSortableColumn="amount">Unidad Compra <p-sortIcon field="amount"></p-sortIcon></th>
                                                 <th pSortableColumn="amount">Cantidad <p-sortIcon field="amount"></p-sortIcon></th>
                                                 <th pSortableColumn="price">Precio <p-sortIcon field="price"></p-sortIcon></th>
                                                 <th pSortableColumn="price">Precio sin igv <p-sortIcon field="price"></p-sortIcon></th>
@@ -115,6 +126,7 @@
                         <ng-template pTemplate="body" let-detail>
                             <tr>
                                 <td>{{detail.product.name}} {{detail.product.description}}</td>
+                                <td>{{detail.product.unitPurchase?.description}}</td>
                                 <td>{{detail.amount}}</td>
                                 <td>{{detail.price | currency:'S/ ':true:'1.2-2'}}</td>
                                 <td>{{getPriceIgv(detail) | currency:'S/ ':true:'1.2-2'}}</td>
@@ -134,12 +146,12 @@
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="9">No se encontraron compras.</td>
+                                <td colspan="11">No se encontraron compras.</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">
                             <tr>
-                                <td colspan="9">Cargando compras. Por favor esperar.</td>
+                                <td colspan="11">Cargando compras. Por favor esperar.</td>
                             </tr>
                         </ng-template>
                     </p-table>
@@ -147,8 +159,27 @@
             </div>
         </div>
 
-        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteCategory">
-        </p-confirmDialog>
+        <p-dialog [(visible)]="cancelPurchaseDialog" [style]="{width: '300px', height: '190px'}" header="Cancelar compra"
+                    [modal]="true" class="p-fluid" [draggable]="false" >
+            <div style="display: grid; grid-template-columns: 1fr; align-items: center; margin-top: 1.2rem;">
+                <div style=" height: 100%; align-self: center;">
+                    <span class="grid-item-form-filter p-float-label">
+                        <input type="text" pInputText id="voucherNumber" [(ngModel)]="observation"
+                                (blur)="isValidObs()"/>
+                        <label for="inputtext-left">Observación</label>
+                    </span>
+                    <span class="from_company__invalid" *ngIf="!isObservationValid">
+                        *Este campo es requerido
+                    </span>
+                </div>
+            </div>
+            <ng-template pTemplate="footer">
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
+                <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text"
+                        (click)="cancelPurchase()">
+                </button>
+            </ng-template>
+        </p-dialog>
     </div>
 
 </div>

@@ -50,6 +50,10 @@ export class RegisterPurchaseComponent implements OnInit {
     saleStation: SaleStation;
     items: MenuItem[];
     formSearch: FormGroup;
+    cancelPurchaseDialog: boolean = false;
+    purchaseToCancel: Purchase;
+    observation: string = '';
+    isObservationValid: boolean = true;
     @ViewChild('dt1') pTable: Table;
     constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
@@ -72,15 +76,17 @@ export class RegisterPurchaseComponent implements OnInit {
 
     buildColums() {
         this.cols = [
-            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
-            { field: 'purchaseDate', header: 'Fecha', width: '100px' },
-            { field: 'saleStation', header: 'Estación venta', width: '200px' },
-            { field: 'supplier', header: 'Proveedor', width: '200px' },
-            { field: 'typePurchaseSale', header: 'Tipo compra', width: '180px' },
-            { field: 'voucherType', header: 'Tipo comprobante', width: '180px' },
-            { field: 'voucherNumber', header: 'Comprobante', width: '150px' },
-            { field: '', header: 'Total', width: '100px' },
-            { field: 'actions', header: '', width: '100px' }
+            { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
+            { field: 'purchaseDate', header: 'Fecha', width: '100px', minWidth: '7rem' },
+            { field: 'saleStation', header: 'Estación venta', width: '200px', minWidth: '10rem' },
+            { field: 'supplier', header: 'Proveedor', width: '200px', minWidth: '15rem' },
+            { field: 'typePurchaseSale', header: 'Tipo compra', width: '180px', minWidth: '10rem' },
+            { field: 'voucherType', header: 'Tipo comprobante', width: '180px', minWidth: '12rem' },
+            { field: 'voucherNumber', header: 'Comprobante', width: '150px', minWidth: '10rem' },
+            { field: 'total', header: 'Total', width: '170px', minWidth: '10rem' },
+            { field: 'canceled', header: 'Estado', width: '85px', minWidth: '9rem' },
+            { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
+            { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
         ];
     }
     getItemTitle(){
@@ -304,7 +310,7 @@ export class RegisterPurchaseComponent implements OnInit {
     }
 
     hideDialog() {
-        this.dialog = false;
+        this.cancelPurchaseDialog = false;
     }
 
     changeSaleStation(){
@@ -323,8 +329,26 @@ export class RegisterPurchaseComponent implements OnInit {
         this.pTable.reset();
     }
 
-    cancel(purchase: Purchase){
-
+    selectPurchaseToCancel(purchase: Purchase) {
+        this.observation = null;
+        this.purchaseToCancel = purchase;
+        this.cancelPurchaseDialog = true;
+        this.isObservationValid = true;
+    }
+    isValidObs() {
+        this.isObservationValid = this.observation ? true : false
+    }
+    cancelPurchase(){
+        if (this.observation) {
+            return;
+        }
+        this.cancelPurchaseDialog = true;
+        this.purchaseService.cancel(this.purchaseToCancel.id, this.observation).subscribe({
+            next: (resp) => {
+                console.log('resp: ', resp);
+                this.cancelPurchaseDialog = true;
+            }
+        })
     }
 
     clearFilter(){

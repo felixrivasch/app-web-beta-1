@@ -57,7 +57,7 @@
                                 </ng-template>
                                 <ng-template pTemplate="header" let-columns>
                                     <tr>
-                                        <th colspan="9">DETALLE DE LA COMPRA</th>
+                                        <th colspan="10">DETALLE DE LA COMPRA</th>
                                     </tr>
                                     <tr>
                                         <th *ngFor="let col of columns"
@@ -76,6 +76,7 @@
                                         <td>{{purchaseDetail.product.name}}</td>
                                         <td>{{purchaseDetail.product.description}}</td>
                                         <td>{{purchaseDetail.amount}}</td>
+                                        <td>{{purchaseDetail.product.unitPurchase?.description}}</td>
                                         <td>{{purchaseDetail.price | currency:'S/ ':true:'1.2-2'}} </td>
                                         <td>{{getPriceIgv(purchaseDetail, rowIndex) | currency:'S/ ':true:'1.2-2' }}</td>
                                         <td>{{purchaseDetail.discount | currency:'S/ ':true:'1.2-2' }}</td>
@@ -118,8 +119,8 @@
     </ng-template>
     <form *ngIf="modelDetailForm"  [formGroup]="modelDetailForm" novalidate>
         <div style="display: grid; gap: 1rem;">
-            <p-panel header="Producto" class="purchase-detail">
-                <p-dropdown [options]="products" formControlName="product" [disabled]="dialogType=='edit'" optionLabel="name" [filter]="true" filterBy="name" [showClear]="true" placeholder="Seleccione un producto">
+            <p-panel [hidden]="dialogType === 'edit'" header="Producto" class="purchase-detail">
+                <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true" filterBy="name" [showClear]="true" placeholder="Seleccione un producto">
                     <ng-template pTemplate="selectedItem">
                         <div *ngIf="product?.value">
                             <div>{{product?.value.name}}</div>
@@ -298,7 +299,9 @@
     </form>
 
     <ng-template pTemplate="footer">
-        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
+        <button pButton pRipple label="Cerrar" icon="pi pi-times" class="p-button-text p-button-danger"
+                (click)="hideDialog()" >
+        </button>
         <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text"
                 (click)="addItem()">
         </button>
