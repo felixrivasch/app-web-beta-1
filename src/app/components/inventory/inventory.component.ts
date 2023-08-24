@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig} from "primeng/api";
 import {SaleStation} from "../../model/sale-station";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Sucursal} from "../../model/sucursal";
@@ -12,6 +12,11 @@ import {MessageValidators} from "../../validator/message-validators";
 import {Inventory} from "../../model/inventory";
 import {InventoryService} from "../../service/inventory.service";
 import {InventoryRecord} from "../../model/inventory-record";
+import { InventoryMovementConcept, InventoryMovementType } from 'src/app/enum/inventory.enum';
+import { TranslateService } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { Product } from 'src/app/model/product';
+import { ProductService } from 'src/app/service/product.service';
 
 @Component({
   selector: 'app-inventory',
@@ -28,15 +33,20 @@ export class InventoryComponent implements OnInit {
     inventories: Inventory[] = [];
     inventory: Inventory;
     modelForm: FormGroup;
-    filterGlobal: string;
     sucursal: Sucursal;
     inventoryRecords: InventoryRecord[];
     totalInventoryRecords: number;
     lazyLoadEventRecords: LazyLoadEvent;
     items: MenuItem[];
-
+    formSearch: FormGroup;
+    formSearchDetail: FormGroup;
+    movements = Object.keys(InventoryMovementType).map(key => ({ value: key, label: InventoryMovementType[key] }));
+    concepts = Object.keys(InventoryMovementConcept).map(key => ({ value: key, label: InventoryMovementConcept[key] }));
+    products: Product[];
     @ViewChild('dt1') pTable: Table;
+    @ViewChild('dt2') pTableDetail: Table;
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
+                private readonly translateService: TranslateService, private readonly config: PrimeNGConfig, private readonly datepipe: DatePipe, private readonly productService: ProductService,
                 public fb: FormBuilder, private readonly sucursalService: SucursalService,private readonly inventoryService: InventoryService) {
 
     }
@@ -46,6 +56,14 @@ export class InventoryComponent implements OnInit {
         this.changeSucursal();
         this.buildColsTable();
         this.getItemTitle();
+        this.buildFormSearch();
+        this.buildFormDetailSearch();
+        this.translate('es');
+        this.loadProducts();
+    }
+    translate(lang: string) {
+        this.translateService.use(lang);
+        this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
     }
     getItemTitle(){
         this.items = [
@@ -58,7 +76,6 @@ export class InventoryComponent implements OnInit {
             this.search();
         });
     }
-
     buildColsTable() {
         this.cols = [
             { field: 'actions', header: '', width: '5rem', minWidth: '5rem' },
@@ -70,14 +87,93 @@ export class InventoryComponent implements OnInit {
             { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];
     }
-
     builderForm() {
         this.modelForm = this.fb.group({
             name: ['', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ]],
             active: [ true, [Validators.required]]
         });
     }
+    get datePrincipalSearch() {
+        return this.formSearch.get('date');
+    }
+    get productSearch() {
+        return this.formSearch.get('product');
+    }
+    loadProducts() {
+        this.productService.findAll('').subscribe({
+            next: (products) => {
+                this.products = products;
+            }
+        })
+    }
+    get filterParams(): string[] {
+        const params = [];
+        if (this.datePrincipalSearch.value != undefined && this.datePrincipalSearch.value.length > 0) {
+            let dateFrom = this.datepipe.transform(this.datePrincipalSearch.value[0], 'dd-MM-yyyy');
+            params.push(`date_from=${dateFrom}`);
+            let dateTo = this.datePrincipalSearch.value[1] != null
+                ? this.datepipe.transform(this.datePrincipalSearch.value[1], 'dd-MM-yyyy')
+                : null;
+            if (dateTo){
+                params.push(`date_to=${dateTo}`);
+            }
+        }
+        if (this.productSearch.value){
+            params.push(`id_product=${this.productSearch.value.id}`);
+        }
+        return params;
+    }
 
+    loadLazy(event: LazyLoadEvent) {
+        let params = [];
+        this.lazyLoadEvent = event;
+        this.perPage = event.rows;
+        const pageNumber = event.first / this.perPage;
+
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+        if (this.sucursal !== undefined) {
+            params.push(`sucursal_id=${this.sucursal.id}`);
+        }
+
+        params = params.concat(this.filterParams);
+
+        this.inventoryService.findAllPage(params.join('&')).subscribe(data => {
+                this.inventories = data['content'];
+                this.totalRecords = data['totalElements'];
+            },
+            error => {
+                this.inventories = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
+
+
+    buildFormSearch() {
+        this.formSearch = this.fb.group({
+            date: [null, [Validators.required]],
+            sucursal: [null, []],
+            product: [null, []]
+        });
+    }
+    buildFormDetailSearch() {
+        this.formSearchDetail = this.fb.group({
+            date: [null, []],
+            concept: [null, []],
+            movement: [null, []]
+        });
+    }
     formToModel(): void {
         // this.saleStation.name = this.modelForm.value.name;
         // this.saleStation.active = this.modelForm.value.active;
@@ -99,7 +195,7 @@ export class InventoryComponent implements OnInit {
 
     }
     loadLazyDetail(event: LazyLoadEvent) {
-        const params = [];
+        let params = [];
         this.lazyLoadEvent = event;
         const pageNumber = event.first / this.perPage;
         params.push(`pageNumber=${pageNumber}`);
@@ -113,6 +209,8 @@ export class InventoryComponent implements OnInit {
         if (this.inventory !== undefined) {
             params.push(`inventory_id=${this.inventory.id}`);
         }
+
+        params = params.concat(this.filterDetailParams);
 
         this.inventoryService.findInventoryRecordPage(params.join('&')).subscribe(data => {
                 this.inventoryRecords = data['content'];
@@ -129,40 +227,34 @@ export class InventoryComponent implements OnInit {
 
     }
 
-
-    loadLazy(event: LazyLoadEvent) {
+    get dateSearch() {
+        return this.formSearchDetail.get('date');
+    }
+    get concept() {
+        return this.formSearchDetail.get('concept');
+    }
+    get movement() {
+        return this.formSearchDetail.get('movement');
+    }
+    get filterDetailParams(): string[] {
         const params = [];
-        this.lazyLoadEvent = event;
-        this.perPage = event.rows;
-        const pageNumber = event.first / this.perPage;
-
-        params.push(`pageNumber=${pageNumber}`);
-        params.push(`perPage=${this.perPage}`);
-
-        if (event.sortOrder) {
-            params.push(`sortOrder=${event.sortOrder}`);
+        if (this.dateSearch.value != undefined && this.dateSearch.value.length > 0) {
+            let dateFrom = this.datepipe.transform(this.dateSearch.value[0], 'dd-MM-yyyy');
+            params.push(`date_from=${dateFrom}`);
+            let dateTo = this.dateSearch.value[1] != null
+                ? this.datepipe.transform(this.dateSearch.value[1], 'dd-MM-yyyy')
+                : null;
+            if (dateTo){
+                params.push(`date_to=${dateTo}`);
+            }
         }
-        if (event.sortField) {
-            params.push(`sortField=${event.sortField}`);
+        if (this.concept.value){
+            params.push(`inventory_movement_concept=${this.concept.value.value}`);
         }
-
-        if (this.sucursal !== undefined) {
-            params.push(`sucursal_id=${this.sucursal.id}`);
+        if (this.movement.value){
+            params.push(`inventory_movement_type=${this.movement.value.value}`);
         }
-
-
-        this.inventoryService.findAllPage(params.join('&')).subscribe(data => {
-                this.inventories = data['content'];
-                this.totalRecords = data['totalElements'];
-            },
-            error => {
-                this.inventories = [];
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
-            });
+        return params;
     }
 
     open() {
@@ -227,13 +319,23 @@ export class InventoryComponent implements OnInit {
             this.loadLazy(this.lazyLoadEvent);
         }
     }
-
+    refreshTableDetail() {
+        if (this.lazyLoadEventRecords) {
+            this.loadLazyDetail(this.lazyLoadEventRecords);
+        }
+    }
     search() {
         this.pTable.reset();
     }
+    searchDetail() {
+        this.pTableDetail.reset();
 
+    }
     clearFilter() {
-        this.filterGlobal = undefined;
+        this.formSearch.reset();
+    }
+    clearFilterDetail() {
+        this.formSearchDetail.reset();
     }
 
     showMsg(type: string, msg: string) {
@@ -242,11 +344,11 @@ export class InventoryComponent implements OnInit {
 
 
     getFieldMessageError(field: string | number): string | null {
-        return MessageValidators.message(this.modelForm, field);
+        return MessageValidators.message(this.formSearchDetail, field);
     }
 
     isValidField(field: string | number) {
-        return  MessageValidators.show(this.modelForm, field);
+        return  MessageValidators.show(this.formSearchDetail, field);
     }
 
 }

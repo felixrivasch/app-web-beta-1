@@ -1,0 +1,53 @@
+.grid-container-form-filter {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    justify-content: space-around;
+    row-gap: 1.9rem;
+    column-gap: 2rem;
+
+    .grid-item-form-filter {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        .buttons {
+            display: flex;
+            justify-content: right;
+            gap: 2rem;
+        }
+    }
+}
+
+.inventory {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+ 
+    &.status-ENTRADA{
+        background: #C8E6C9;
+        color: #256029;
+    }
+
+    &.status-SALIDA {
+        background: #ffdee0;
+        color: #C63737;
+    }
+
+
+    &.status-ALMACENADO {
+        background: #C8E6C9;
+        color: #C63737;
+    }
+
+    &.status-true {
+        background: #FFCDD2;
+        color: #C63737;
+    }
+    &.status-AJUSTADO {
+        background: #AEF1E9;
+        color: #C63737;
+    }
+}

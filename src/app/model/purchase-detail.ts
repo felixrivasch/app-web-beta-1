@@ -8,4 +8,5 @@ export class PurchaseDetail {
     factor?: number;
     discount?: number;
     igv?: boolean;
+    igvValue?: number;
 }

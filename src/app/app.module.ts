@@ -39,6 +39,7 @@ import {PurchaseService} from "./service/purchase.service";
 import {SaleStationService} from "./service/sale-station.service";
 import {BrandService} from "./service/brand.service";
 import {InventoryService} from "./service/inventory.service";
+import { ParameterService } from './service/parameter.service';
 
 @NgModule({
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -69,7 +70,7 @@ import {InventoryService} from "./service/inventory.service";
         LoaderRequestService, MessageService, ProfileService, ConfirmationService, CompanyService,CommercialItemService,
         SucursalService, UbigeeService, AccessProfileService, ModuleAccessService, DocumentTypeService, SupplierService,
         CategoryService, UnitCodeService, VoucherConfigurationService, VoucherTypeService, PurchaseService,
-        SaleStationService, BrandService, DatePipe, InventoryService
+        SaleStationService, BrandService, DatePipe, InventoryService, ParameterService
     ],
     bootstrap: [AppComponent]
 })

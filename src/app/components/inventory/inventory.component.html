@@ -5,12 +5,38 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
-                <div style="display: flex; justify-content: right; gap: 1rem;">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
-                                (click)="open()"></button>
-                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded"
-                            (click)="refreshTable()"></button>
-                </div>
+                <form [formGroup]="formSearch">
+                    <div class="grid-container-form-filter">
+                        <span class="grid-item-form-filter p-float-label">
+                            <p-calendar inputId="calendar" formControlName="date" dateFormat="dd-mm-yy"
+                                        selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
+                            <label for="calendar">Fecha</label>
+                        </span>
+                        <div class="grid-item-form-filter">
+                            <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true" filterBy="name"
+                                [showClear]="true" placeholder="Seleccione un producto" [style]="{'width':'100%'}">
+                                <ng-template pTemplate="selectedItem">
+                                    <div *ngIf="productSearch?.value">
+                                        <div>{{productSearch?.value.name}}</div>
+                                    </div>
+                                </ng-template>
+                                <ng-template let-product pTemplate="item">
+                                    <div class="product-item">
+                                        <div>{{product?.name}}</div>
+                                    </div>
+                                </ng-template>
+                            </p-dropdown>
+                        </div>
+                        <div class="grid-item-form-filter">
+                            <div class="buttons">
+                                <button pButton pRipple pTooltip="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
+                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                                <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
                     <p-table #dt1 [columns]="cols" [value]="inventories"  [rows]="perPage" [rowHover]="true" dataKey="id"
                             styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
@@ -61,11 +87,40 @@
                         <ng-template pTemplate="rowexpansion" let-inventory>
                             <tr>
                                 <td colspan="7">
-                                    <div>
-                                        filtros
-                                    </div>
-                                    <div class="p-3">
-                                        <p-table [value]="inventoryRecords" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
+                                    <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin: .5rem">
+                                        <form [formGroup]="formSearchDetail">
+                                            <div class="grid-container-form-filter">
+                                                <span class="grid-item-form-filter p-float-label">
+                                                    <p-calendar inputId="calendar" formControlName="date" dateFormat="dd-mm-yy"
+                                                                selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
+                                                    <label for="calendar">Fecha</label>
+                                                    <span class="from_company__invalid" *ngIf="isValidField('date')">
+                                                        {{ getFieldMessageError('date') }}
+                                                    </span>
+                                                </span>
+                                                <span class="grid-item-form-filter p-float-label">
+                                                    <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="movements"
+                                                                formControlName="movement" optionLabel="value" [showClear]="true"
+                                                                [style]="{'width':'100%'}">
+                                                    </p-dropdown>
+                                                    <label for="dropdown">Tipo movimiento</label>
+                                                </span>
+                                                <span class="grid-item-form-filter p-float-label p-input-icon-left">
+                                                    <p-dropdown id="supliers" [options]="concepts" [style]="{'width':'100%'}"
+                                                            formControlName="concept" placeholder="Seleccione proveedor" optionLabel="value"
+                                                            [showClear]="true"></p-dropdown>
+                                                    <label for="inputtext-left">Concepto</label>
+                                                </span>
+                                                <div class="grid-item-form-filter">
+                                                    <div class="buttons">
+                                                        <button pButton pRipple pTooltip="Buscar" icon="pi pi-search" class="p-button-primary" (click)="searchDetail()"></button>
+                                                        <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilterDetail()"></button>
+                                                        <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTableDetail()"></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <p-table #dt2 [value]="inventoryRecords" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
                                                     (onLazyLoad)="loadLazyDetail($event)" [totalRecords]="totalInventoryRecords"
                                                     currentPageReportTemplate="Total detalles {{totalInventoryRecords}}">
                                             <ng-template pTemplate="header">
@@ -81,7 +136,9 @@
                                             <ng-template pTemplate="body" let-record>
                                                 <tr>
                                                     <td>{{record.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                                                    <td>{{record.inventoryMovementType}}</td>
+                                                    <td>
+                                                        <span [class]="'inventory status-' + record.inventoryMovementType">{{record.inventoryMovementType}}</span>
+                                                    </td>
                                                     <td>{{record.inventoryMovementConcept}}</td>
                                                     <td>{{record.amount}}</td>
                                                     <td>{{record.observation}}</td>

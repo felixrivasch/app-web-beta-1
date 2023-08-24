@@ -22,6 +22,7 @@ import {VoucherTypeService} from 'src/app/service/voucher-type.service';
 import {SaleStationService} from "../../../../service/sale-station.service";
 import {Subscription} from 'rxjs';
 import {Router} from "@angular/router";
+import { ParameterService } from 'src/app/service/parameter.service';
 
 @Component({
   selector: 'app-register-item',
@@ -55,7 +56,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     cols: any = [];
     perPage: number = 10;
     totalRecords: number = 0;
-    private readonly VALUE_IGV = 0.18;
 
     purchases: Purchase[] = [];
     sucursal: Sucursal;
@@ -63,12 +63,13 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     subscriptions: Subscription[] = [];
     purchaseDetail: PurchaseDetail;
     indexPurchaseDetail: number = 0;
+    igvValue: number;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
                 private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
                 private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService,
-                private readonly confirmationService: ConfirmationService,
+                private readonly confirmationService: ConfirmationService, private readonly parameterService: ParameterService,
                 private router: Router) { }
 
     ngOnInit(): void {
@@ -81,8 +82,15 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.changeSucursal();
         this.changeSaleStation();
         this.setPurchasesType();
+        this.getIgvValue(Constants.IGV);
     }
-
+    getIgvValue(code: string) {
+        this.parameterService.findByCode(code).subscribe({
+            next: (parameter) => {
+                this.igvValue = Number(parameter.value);
+            }
+        })
+    }
     buildCols() {
         this.cols = [
             { field: 'actions', header: '', width: '20px', minWidth: '4rem' },
@@ -163,6 +171,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         purchaseDetail.price = this.price.value;
         purchaseDetail.discount = this.discount.value ? this.discount.value : 0.00;
         purchaseDetail.igv = this.igv.value;
+        purchaseDetail.factor = this.product.value.factor;
+        purchaseDetail.igvValue = this.igvValue;
         console.log('purchaseDetail', purchaseDetail);
 
         return purchaseDetail;
@@ -373,7 +383,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
         const {igv, factor} = this.modelDetailForm.getRawValue();
         const price =  this.modelDetailForm.getRawValue().price;
-        const unitPurchasePriceNotIgv = price / 1.18;
+        const unitPurchasePriceNotIgv = price / (1 + this.igvValue);
         if (igv) {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
@@ -453,7 +463,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.indexPurchaseDetail = index;
         let priceIgv: number = 0;
         if (purchaseDetail?.product?.igv) {
-            priceIgv = purchaseDetail.price * purchaseDetail.amount * this.VALUE_IGV;
+            priceIgv = purchaseDetail.price * purchaseDetail.amount * this.igvValue;
         }
         return priceIgv;
     }

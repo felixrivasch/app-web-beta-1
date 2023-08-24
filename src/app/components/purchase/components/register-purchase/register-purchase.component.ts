@@ -22,6 +22,7 @@ import {subtractDaysFromDate} from "../../../utilities/shared/dateUtil";
 import {Router} from "@angular/router";
 import {CashRegisterService} from "../../../../service/cash-register.service";
 import { MessageValidators } from 'src/app/validator/message-validators';
+import { error } from 'console';
 
 @Component({
   selector: 'app-register-purchase',
@@ -340,6 +341,7 @@ export class RegisterPurchaseComponent implements OnInit {
     }
     cancelPurchase(){
         if (!this.observation) {
+            this.isValidObs();
             return;
         }
         this.cancelPurchaseDialog = true;
@@ -347,6 +349,13 @@ export class RegisterPurchaseComponent implements OnInit {
             next: (resp) => {
                 this.cancelPurchaseDialog = false;
                 this.refreshTable();
+            },
+            error: (error: any) => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
             }
         })
     }
@@ -389,7 +398,7 @@ export class RegisterPurchaseComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                console.log('');
             });
     }
 
@@ -412,7 +421,7 @@ export class RegisterPurchaseComponent implements OnInit {
 
     }
 
-    showMsg(type: string, msg: string) {
+    showMsg(type: 'error' | 'info' | 'warn', msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Compra', detail: msg });
     }
 

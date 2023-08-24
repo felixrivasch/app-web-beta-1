@@ -281,7 +281,7 @@
                                 <div formArrayName="salesPrice" class="col-4" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
                                     <div [formGroupName]="i" class="sales-price-item">
                                         <app-form-price formControlName="productPrice" [index]="i" [precioCompraPorPieza]="precioCompraPorPieza"
-                                                        [igv]="this.igv.value" [valorIgv]="0.18"
+                                                        [igv]="this.igv.value" [valorIgv]="igvValue"
                                                         (deletePrice)="deleteProductPrice($event)" >
                                         </app-form-price>
                                         <span class="form_product__invalid" *ngIf="isValidFieldInArray(modelFormItemsProductPrices, i)">

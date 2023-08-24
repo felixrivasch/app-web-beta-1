@@ -16,4 +16,5 @@ export class Purchase {
     voucherNumber?: string;
     saleStation?: SaleStation;
     typePurchaseSale?: string;
+    total?: number;
 }

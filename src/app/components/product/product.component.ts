@@ -17,6 +17,7 @@ import { Brand } from 'src/app/model/brand';
 import { DatePipe } from '@angular/common';
 import { Table } from 'primeng/table';
 import {subtractDaysFromDate} from "../utilities/shared/dateUtil";
+import { ParameterService } from 'src/app/service/parameter.service';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -59,11 +60,13 @@ export class ProductComponent implements OnInit {
     items: MenuItem[];
     brands: Brand[];
     formSearch: FormGroup;
+    igvValue: number;
     @ViewChild('dt1') pTable: Table;
 
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly  categoryService: CategoryService,
                 private readonly brandService: BrandService, private readonly datepipe: DatePipe,
+                private readonly parameterService: ParameterService,
                 private readonly unitCodeService: UnitCodeService, private fb: FormBuilder) { }
 
     ngOnInit(): void {
@@ -96,6 +99,7 @@ export class ProductComponent implements OnInit {
         this.loadCategories();
         this.loadUnicodes();
         this.loadBrands();
+        this.getIgvValue(Constants.IGV);
     }
 
     getItemTitle(){
@@ -103,7 +107,13 @@ export class ProductComponent implements OnInit {
             {label: 'Productos', icon: 'pi pi-fw pi-apple'},
         ];
     }
-
+    getIgvValue(code: string) {
+        this.parameterService.findByCode(code).subscribe({
+            next: (parameter) => {
+                this.igvValue = Number(parameter.value);
+            }
+        })
+    }
     loadCategories() {
         this.categoryService.findAll().subscribe((data: Category[]) => {
             this.categories = data;
@@ -338,7 +348,7 @@ export class ProductComponent implements OnInit {
     calculatePriceNotIgv() {
         const {igv, factor} = this.modelForm.getRawValue();
         const price =  this.modelForm.getRawValue().purchasePrice;
-        const unitPurchasePriceNotIgv = price / 1.18;
+        const unitPurchasePriceNotIgv = price / (1 + this.igvValue);
         if (igv) {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
