@@ -196,7 +196,7 @@ export class InventoryComponent implements OnInit {
     }
     loadLazyDetail(event: LazyLoadEvent) {
         let params = [];
-        this.lazyLoadEvent = event;
+        this.lazyLoadEventRecords = event;
         const pageNumber = event.first / this.perPage;
         params.push(`pageNumber=${pageNumber}`);
         params.push(`perPage=${this.perPage}`);
