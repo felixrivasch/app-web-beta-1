@@ -1,11 +1,10 @@
 
 .grid-container-purchase {
+    margin-top: 1rem;
     display: grid;
-    // grid-template-columns: repeat(5, 1fr);
     grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    // grid-row: 1;
     justify-content: space-around;
-    gap: 1rem;
+    gap: 2rem;
 
     .grid-item-purchase {
         display: grid;
@@ -57,7 +56,7 @@
 
 .purchase_detail__field {
     display: grid;
-    grid-template-columns: 4fr 6fr;
+    grid-template-columns: 1fr;
     align-items: center;
 }
 
@@ -100,4 +99,8 @@
     gap: .5rem;
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     // grid-template-columns: 2fr 1fr 2fr 1fr 3fr 3fr;
+}
+
+.from_purchase__invalid{
+    color: rgb(255, 3, 3);
 }

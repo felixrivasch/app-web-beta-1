@@ -11,7 +11,7 @@
                             <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
                                         selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
                             <label for="calendar">Fecha</label>
-                            <span class="from_company__invalid" *ngIf="isValidField('dateFrom')">
+                            <span class="from_purchase__invalid" *ngIf="isValidField('dateFrom')">
                                 {{ getFieldMessageError('dateFrom') }}
                             </span>
                         </span>
@@ -158,11 +158,11 @@
             </div>
         </div>
 
-        <p-dialog [(visible)]="cancelPurchaseDialog" [style]="{width: '300px', height: '190px'}" header="Cancelar compra"
+        <p-dialog [(visible)]="cancelPurchaseDialog" [style]="{width: '400px', height: '220px'}"
                     [modal]="true" class="p-fluid" [draggable]="false" >
             <ng-template pTemplate="header">
                 <div class="title-dialog">
-                    <span>Cancelar compra</span>
+                    <span>Anular compra</span>
                 </div>
             </ng-template>
             <div style="display: grid; grid-template-columns: 1fr; align-items: center; margin-top: 1.2rem;">
@@ -172,14 +172,14 @@
                                 (blur)="isValidObs()"/>
                         <label for="inputtext-left">Observación</label>
                     </span>
-                    <span class="from_company__invalid" *ngIf="!isObservationValid">
+                    <span class="from_purchase__invalid" *ngIf="!isObservationValid">
                         *Este campo es requerido
                     </span>
                 </div>
             </div>
             <ng-template pTemplate="footer">
                 <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
-                <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text"
+                <button pButton pRipple label="Anular" icon="pi pi-check" class="p-button-text"
                         (click)="cancelPurchase()">
                 </button>
             </ng-template>

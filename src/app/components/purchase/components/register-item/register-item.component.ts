@@ -23,6 +23,8 @@ import {SaleStationService} from "../../../../service/sale-station.service";
 import {Subscription} from 'rxjs';
 import {Router} from "@angular/router";
 import { ParameterService } from 'src/app/service/parameter.service';
+import { MessageValidators } from 'src/app/validator/message-validators';
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 
 @Component({
   selector: 'app-register-item',
@@ -118,8 +120,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             purchaseDate: [new Date(), [Validators.required]],
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
-            voucherNumber: [ null, [Validators.required]],
-            purchaseType: [null, []],
+            voucherNumber: [ null, [Validators.required, CustomValidators.alphaNumeric]],
+            purchaseType: [null, [Validators.required]],
             purchaseDetails: this.fb.array([], []),
         });
 
@@ -130,10 +132,10 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.modelDetailForm = this.fb.group({
             product: [null, [Validators.required]],
             igv: [true],
-            amount: [null, [Validators.required]],
-            price: [null, []],
+            amount: [null, [Validators.required, CustomValidators.number]],
+            price: [null, [Validators.required]],
             factor: [{value: null, disabled: true}, []],
-            discount: [0, []],
+            discount: [0, [CustomValidators.number]],
             discountPercent: [{value: null, disabled: true}, []],
             purchasePrice: [{value: null, disabled: true}, []],
             salesPrice: this.fb.array([], []),
@@ -144,8 +146,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
         this.onChangeProduct();
         this.onChangeIgv();
-        // console.log('this.product : build: ', this.product.value);
-
         // this.modelDetailForm.get('product').setValue(this.product.value);
         // this.modelDetailForm.patchValue({
         //     // ...this.modelDetailForm.value,
@@ -173,17 +173,12 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         purchaseDetail.igv = this.igv.value;
         purchaseDetail.factor = this.product.value.factor;
         purchaseDetail.igvValue = this.igvValue;
-        console.log('purchaseDetail', purchaseDetail);
-
         return purchaseDetail;
     }
 
     onChangeProduct() {
-
         this.modelDetailForm.get('product')!.valueChanges.subscribe({
             next: (product: Product) => {
-                console.log('product has changed: ', product);
-
                 this.clearSalesPrice();
                 this.factor.setValue(product.factor);
                 this.price.setValue(product.purchasePrice);
@@ -191,7 +186,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 product.salesPrice.forEach((pv: any) => {
                     this.addProductPrice(pv);
                 });
-
             }
         })
     }
@@ -203,8 +197,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     onChangesPurchasePrice() {
         let subscription = this.price!.valueChanges.subscribe({
             next: (purchasePrice) => {
-                console.log('purchasePrice has changed: ', purchasePrice);
-
                 if (purchasePrice === null || purchasePrice === undefined || purchasePrice === '') {
                     return;
                 }
@@ -252,17 +244,12 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     onChangeIgv() {
         this.modelDetailForm.get('igv')!.valueChanges.subscribe({
             next: (igv: number) => {
-                console.log('entro a onChangeIgv');
-                console.log('igv', igv);
-                console.log('this.modelDetailForm.value: ', this.modelDetailForm.value);
                 this.calculatePriceNotIgv();
             }
         })
     }
 
     addProductPrice(productPrice?:any) {
-        console.log('productPrice : addProductPrice: ', productPrice);
-
         this.productPrice = {};
         const itemsFa = this.modelDetailForm.get('salesPrice') as FormArray;
         if (productPrice) {
@@ -355,10 +342,15 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
 
     addItem() {
-        console.log("this.indexPurchaseDetail: ", this.indexPurchaseDetail);
-
+        
+        if(this.isInvalidFormDetail) return;
+        if(this.isPristineFormDetail) return;
         // this.clearSalesPrice();
         if (this.dialogType == 'add') {
+            if (this.existProduct()) {
+                this.showMsg('info', 'El producto ya se encuentra agregado');
+                return;
+            }
             this.purchaseDetails.push(this.formPurchaseDetailToModel());
         } else {
             this.purchaseDetails[this.indexPurchaseDetail] = this.formPurchaseDetailToModel();
@@ -493,41 +485,38 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     savePurchase() {
         let purchase: Purchase;
-        if (this.modelForm.valid) {
-            purchase = this.formPurchaseToModel();
-            const purchaseId = purchase.id;
-            this.purchaseService.save(purchase).subscribe(data => {
-                if (purchaseId) {
-                    this.purchases[findIndexById(data.id, this.purchases)] = data;
-                    this.showMsg('success', 'Registro actualizado');
-                    this.router.navigateByUrl("/main/purchase/register-purchase")
-                } else {
-                    this.purchases.push(data);
-                    this.showMsg('success', 'Registro creado');
-                    this.router.navigateByUrl("/main/purchase/register-purchase")
-                }
-                this.localStorageService.removeItem('purchaseDetails');
-            }, error => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            });
+        if (this.isInvalidForm) return;
+        if (this.isPristineForm) return;
+        purchase = this.formPurchaseToModel();
+        const purchaseId = purchase.id;
+        this.purchaseService.save(purchase).subscribe(data => {
+            if (purchaseId) {
+                this.purchases[findIndexById(data.id, this.purchases)] = data;
+                this.showMsg('success', 'Registro actualizado');
+                this.router.navigateByUrl("/main/purchase/register-purchase")
+            } else {
+                this.purchases.push(data);
+                this.showMsg('success', 'Registro creado');
+                this.router.navigateByUrl("/main/purchase/register-purchase")
+            }
+            this.localStorageService.removeItem('purchaseDetails');
+        }, error => {
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+        });
 
-            this.purchases = [...this.purchases];
-            this.dialog = false;
-            purchase = {};
-        } else {
-            this.showMsg('info', 'Complete los datos obligatorios');
-        }
-
+        this.purchases = [...this.purchases];
+        this.dialog = false;
+        purchase = {};
     }
     cancelPurchase() {
         this.confirmationService.confirm({
             key: 'pv',
             icon: 'pi pi-info-circle',
-            message: `Está seguro de cancelar la compra? Si escoge "Si", se borrarán todos los datos ingresados.`,
+            message: `Está seguro de cancelar la compra?`,
             accept: () => {
                 this.modelForm.reset();
                 this.localStorageService.removeItem('purchaseDetails');
@@ -573,5 +562,46 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         } else {
             return 0;
         }
+    }
+
+    isValidField(form: FormGroup, field: string | number) {
+        return  MessageValidators.show(form, field);
+    }
+
+    getFieldMessageError(form: FormGroup, field: string | number): string | null {
+        return MessageValidators.message(form, field);
+    }
+    get isInvalidForm(): boolean {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
+        }
+        return this.modelForm.invalid;
+    }
+
+    get isPristineForm(): boolean {
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.')
+        }
+        return this.modelForm.pristine;
+    }
+    get isInvalidFormDetail(): boolean {
+        if (this.modelDetailForm.invalid) {
+            this.modelDetailForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
+        }
+        return this.modelDetailForm.invalid;
+    }
+
+    get isPristineFormDetail(): boolean {
+        if (this.modelDetailForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.')
+        }
+        return this.modelDetailForm.pristine;
+    }
+
+    existProduct() {
+        let idsProduct: number[] = this.purchaseDetails.map(purchaseDetail => purchaseDetail.product.id);
+        return idsProduct.includes(this.product.value.id);
     }
 }
