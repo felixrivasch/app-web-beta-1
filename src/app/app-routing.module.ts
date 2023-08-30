@@ -43,6 +43,8 @@ import {LoginComponent} from "./components/auth/login/login.component";
                     { path: 'payment-type', loadChildren: () => import('./components/payment-type/payment-type.module').then(m => m.PaymentTypeModule) },
                     { path: 'brand', loadChildren: () => import('./components/brand/brand.module').then(m => m.BrandModule) },
                     { path: 'inventory', loadChildren: () => import('./components/inventory/inventory.module').then(m => m.InventoryModule) },
+                    { path: 'inventory-adjusment', loadChildren: () => import('./components/inventory-adjusment/inventory-adjusment.module').then(m => m.InventoryAdjusmentModule) },
+
                 ],
             },
             { path: 'auth', loadChildren: () => import('./components/auth/auth.module').then(m => m.AuthModule) },
