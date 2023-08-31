@@ -59,7 +59,8 @@
                     </div>
                     <div class="grid-item-purchase">
                         <span class="p-float-label">
-                            <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText [style]="{'width':'100%'}">
+                            <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText
+                                [style]="{'width':'100%'}">
                             <label for="voucherNumber">Número de comprobante</label>
                         </span>
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'voucherNumber')">
@@ -138,8 +139,8 @@
                     <button pButton pRipple label="Candelar" icon="pi pi-times" class="p-button-danger"
                         (click)="cancelPurchase()">
                     </button>
-                    <button pButton pRipple label="Guardar" icon="pi pi-save" class="p-button-primary"
-                        (click)="savePurchase()">
+                    <button pButton pRipple label="Pagar" icon="pi pi-money-bill" class="p-button-primary"
+                        (click)="payPurchase()">
                     </button>
                 </div>
             </form>
@@ -375,5 +376,46 @@
         <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text" (click)="addItem()">
         </button>
     </ng-template>
+</p-dialog>
+<p-dialog [(visible)]="dialogPay" [style]="{width: '600px', height: '600px'}" [modal]="true" class="p-fluid"
+    [draggable]="false">
+    <ng-template pTemplate="header">
+        <div class="title-dialog">
+            <span style="justify-self: start;"></span>
+            <span>Pagar Compra</span>
+        </div>
+    </ng-template>
+    <form *ngIf="formPay" [formGroup]="formPay" novalidate>
+        <div style="display: grid; justify-content: center; row-gap: 2rem; grid-template-columns: 1fr; margin: 0rem 2rem 0rem 2rem;">
+            <div style="justify-self: center; display: grid; grid-template-columns: 1fr; justify-content: center; gap: .6rem;">
+                <div style="justify-self: center; font-size: 1.4;">Total a pagar</div>
+                <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{totalPay | currency: 'S/ '}}</div>
+                <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{totalPayLetters}}</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 1rem;">
+                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Efectivo</div>
+                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Tarjeta</div>
+                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Yape</div>
+                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Transferencia</div>
+                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Plin</div>
+                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Crédito</div>
+            </div>
+            <div>
+                <div class="field">
+                    <label><strong>Referencia:</strong></label>
+                    <input id="reference" formControlName="reference" style="width: 100%; margin-bottom: 0.2em"
+                        type="text" pInputText />
+                </div>
+            </div>
+            <div>
+                <button pButton pRipple label="Pagar" icon="pi pi-check" 
+                        class="p-button-text" (click)="savePurchase()">
+                </button>
+                <button pButton pRipple label="Cancelar Transacción" icon="pi pi-times"
+                    class="p-button-text p-button-danger" (click)="hideDialog()">
+                </button>
+            </div>
+        </div>
+    </form>
 </p-dialog>
 <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>

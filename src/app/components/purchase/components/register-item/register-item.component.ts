@@ -25,6 +25,7 @@ import {Router} from "@angular/router";
 import { ParameterService } from 'src/app/service/parameter.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
+import { NumerosALetras } from 'src/app/components/utilities/shared/numberToWords';
 
 @Component({
   selector: 'app-register-item',
@@ -66,6 +67,11 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     purchaseDetail: PurchaseDetail;
     indexPurchaseDetail: number = 0;
     igvValue: number;
+
+    dialogPay = false;
+    formPay: FormGroup;
+    totalPay = 50000.60;
+    totalPayLetters = NumerosALetras(50000.60);
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -154,6 +160,13 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         // })
         this.onChangesPurchasePrice();
         this.onChangesDiscounts();
+    }
+
+    buildFormPay() {
+        this.formPay = this.fb.group({
+            paymentType: [null, [Validators.required]],
+            reference: [null, [Validators.required]]
+        });
     }
 
     setPurchasesType() {
@@ -483,6 +496,13 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         return purchase
     }
 
+    payPurchase() {
+        this.showDialogPay();
+        this.buildFormPay();
+    }
+    showDialogPay() {
+        this.dialogPay = true;
+    }
     savePurchase() {
         let purchase: Purchase;
         if (this.isInvalidForm) return;

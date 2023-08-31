@@ -21,6 +21,7 @@ import { CalendarModule } from 'primeng/calendar';
 import {DividerModule} from "primeng/divider";
 import {PanelModule} from "primeng/panel";
 import {TabMenuModule} from 'primeng/tabmenu';
+import { SelectButtonModule } from 'primeng/selectbutton';
 
 const MODULES = [
     CommonModule,
@@ -45,7 +46,8 @@ const MODULES = [
     CalendarModule,
     TabMenuModule,
     PanelModule,
-    DividerModule
+    DividerModule,
+    SelectButtonModule
 ]
 @NgModule({
     imports: [

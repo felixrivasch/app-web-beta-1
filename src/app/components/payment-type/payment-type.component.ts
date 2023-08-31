@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MenuItem, MessageService } from 'primeng/api';
-import { FormaPagoMovimientoCaja, TipoTarjeta } from 'src/app/enum/cash-register';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { LazyLoadEvent, MenuItem, MessageService } from 'primeng/api';
+import { FormaPagoMovimientoCaja, TipoMovimientoCaja, TipoTarjeta } from 'src/app/enum/cash-register';
 import { PaymentType } from 'src/app/model/payment-type';
 import { PaymentTypeService } from 'src/app/service/payment-type.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { Constants } from '../utilities/shared/constants';
+import { Subscription } from 'rxjs';
+import { Table } from 'primeng/table';
 
 @Component({
     selector: 'app-payment-type',
@@ -17,15 +19,23 @@ export class PaymentTypeComponent implements OnInit {
 
     formRegister: FormGroup;
     formSearch: FormGroup;
+    cols: any[];
+    perPage = 10;
+    totalRecords: number;
+    lazyLoadEvent: LazyLoadEvent;
     paymentTypes: PaymentType[] = [];
     formPays = Object.keys(FormaPagoMovimientoCaja).map(key => ({ value: key, label: FormaPagoMovimientoCaja[key] }));
     cardTypes = Object.keys(TipoTarjeta).map(key => ({ value: key, label: TipoTarjeta[key] }));
+    movementTypes = Object.keys(TipoMovimientoCaja).map(key => ({ value: key, label: TipoMovimientoCaja[key] }));
+    
     paymentType: PaymentType;
     items: MenuItem[];
     dialog = false;
-    hideName = true;
-    hideCardType = true;
-    hideVoucher = true;
+    showName = false;
+    showCardType = false;
+    showLogo = false;
+    subscription: Subscription;
+    @ViewChild('dt1') pTable: Table;
     constructor(private readonly fb: FormBuilder, private readonly messageService: MessageService,
                 private readonly paymentTypeService: PaymentTypeService) {
         this.getItemTitle();
@@ -34,49 +44,122 @@ export class PaymentTypeComponent implements OnInit {
 
     ngOnInit(): void {
         this.getItemTitle();
+        this.buildColsTable();
+    }
+
+    buildColsTable() {
+        this.cols = [
+            { field: 'actions', header: '', width: '5rem', minWidth: '5rem' },
+            { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
+            { field: 'methodPayment', header: 'Método de Pago', width: '7rem', minWidth: '15rem' },
+            { field: 'cardType', header: 'Tipo de Tarjeta', width: '11rem', minWidth: '10rem' },
+            { field: 'name', header: 'Nombre', width: '11rem', minWidth: '10rem' },
+            { field: 'movementType', header: 'Tipo Movimiento', width: '28rem', minWidth: '13rem' },
+            { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
+        ];
+    }
+    
+    loadLazy(event: LazyLoadEvent) {
+        let params = [];
+        this.lazyLoadEvent = event;
+        this.perPage = event.rows;
+        const pageNumber = event.first / this.perPage;
+
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+        // if (this.sucursal !== undefined) {
+        //     params.push(`sucursal_id=${this.sucursal.id}`);
+        // }
+
+        // params = params.concat(this.filterParams);
+
+        this.paymentTypeService.findPage(params.join('&')).subscribe(data => {
+                this.paymentTypes = data['content'];
+                this.totalRecords = data['totalElements'];
+            },
+            error => {
+                this.paymentTypes = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                console.log(errorMessage);
+            });
+    }
+    refreshTable() {
+        if (this.lazyLoadEvent) {
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+    edit(paymentType: PaymentType) {
+
+    }
+    delete(paymentType: PaymentType){
+
     }
     buildFormRegister() {
         this.formRegister = this.fb.group({
             methodPayment: [{value:FormaPagoMovimientoCaja.EFECTIVO, label:FormaPagoMovimientoCaja.EFECTIVO}, [ Validators.required]],
+            movementType: [{value:TipoMovimientoCaja.INGRESO, label:TipoMovimientoCaja.INGRESO}, [Validators.required]],
             name: [ null, []],
             cardType: [null, []],
-            voucher: [null, []]
+            logo: [null, []]
         });
         this.onChangeFormPay();
     }
-    get name() {
-        return this.formRegister.get('name');
-    }
-    get cardType() {
-        return this.formRegister.get('cardType');
-    }
-    get voucher() {
-        return this.formRegister.get('voucher');
+    clearValidators() {
+        if(this.formRegister.get('name')) {
+            this.formRegister.get('name').clearValidators();
+            this.formRegister.get('name').updateValueAndValidity();
+        }
+        if(this.formRegister.get('cardType')) {
+            this.formRegister.get('cardType').clearValidators();
+            this.formRegister.get('cardType').updateValueAndValidity();
+        }
+        if (this.formRegister.get('logo')) {
+            this.formRegister.get('logo').clearValidators();
+            this.formRegister.get('logo').updateValueAndValidity();
+
+        }
     }
     onChangeFormPay() {
-        this.formRegister.get('methodPayment').valueChanges.subscribe({
+        if (!this.formRegister) return;
+        this.subscription = this.formRegister.get('methodPayment').valueChanges.subscribe({
             next: (methodPayment: {value: string, label: string}) => {
-                this.hideName = true;
-                this.hideCardType = true;
+                this.clearValidators();
+                this.showName = false;
+                this.showCardType = false;
+                this.showLogo = false;
                 if (!methodPayment) return;
                 switch (methodPayment.value) {
                     case FormaPagoMovimientoCaja.TRANSFERENCIA:
-                        this.hideName = false;
-                        this.hideVoucher = false;
-                        this.name.setValidators([Validators.required])
-                        this.voucher.setValidators([Validators.required]);
+                        this.showName = true;
+                        this.showLogo = true;
+                        this.formRegister.get('name').addValidators(Validators.required);
+                        this.formRegister.get('logo').addValidators(Validators.required);
+                        this.formRegister.get('logo').updateValueAndValidity();
                         break;
                     case FormaPagoMovimientoCaja.TARJETA:
-                        this.hideCardType = false
-                        this.cardType.setValidators([Validators.required])
+                        this.showCardType = true
+                        this.formRegister.get('cardType').addValidators(Validators.required);
+                        this.formRegister.get('cardType').updateValueAndValidity();
                         break;
                     case FormaPagoMovimientoCaja.YAPE:
-                        this.hideVoucher = false
-                        this.voucher.setValidators([Validators.required]);
+                        this.showLogo = true
+                        this.formRegister.get('logo').addValidators(Validators.required);
+                        this.formRegister.get('logo').updateValueAndValidity();
                         break;
                     case FormaPagoMovimientoCaja.PLIN:
-                        this.hideVoucher = false
-                        this.voucher.setValidators([Validators.required]);
+                        this.showLogo = true
+                        this.formRegister.get('logo').addValidators(Validators.required);
+                        this.formRegister.get('logo').updateValueAndValidity();
                         break;
                     default:
                         break;
@@ -117,27 +200,33 @@ export class PaymentTypeComponent implements OnInit {
         ];
     }
     hideDialog() {
-
+        this.subscription.unsubscribe();
+        this.showName = false;
+        this.showCardType = false;
+        this.showLogo = false;
+        this.dialog = false;
     }
     open() {
-        this.buildFormRegister();
         this.dialog = true
+        this.buildFormRegister();
     }
     get formToModel(): PaymentType {
         this.paymentType = {}
-        this.paymentType.methodPayment = this.formRegister.value.methodPayment.value;
+        this.paymentType.methodPayment = this.formRegister.value.methodPayment?.value;
+        this.paymentType.movementType = this.formRegister.value.movementType.value;
         this.paymentType.name = this.formRegister.value.name;
-        this.paymentType.cardType = this.formRegister.value.cardType.value;
-        this.paymentType.imageUrl = this.formRegister.value.voucher;
+        this.paymentType.cardType = this.formRegister.value.cardType?.value;
+        this.paymentType.imageUrl = this.formRegister.value.logo;
         return this.paymentType;
     }
     save() {
         if (this.isInvalidForm) return;
-        if (this.isPristineForm) return;
+        // if (this.isPristineForm) return;
         this.paymentTypeService.save(this.formToModel).subscribe({
             next: (paymentType) => {
                 console.log(paymentType);
                 this.showMsg('success', 'Se registró correctamente')
+                this.hideDialog();
             },
             error: (error)=> {
                 const errorMessage =

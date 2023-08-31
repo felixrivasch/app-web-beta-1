@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { PaymentType } from '../model/payment-type';
+import { Page } from '../model/page';
 
 @Injectable({
     providedIn: 'root'
@@ -12,5 +13,9 @@ export class PaymentTypeService {
 
     save(body: PaymentType) {
         return this.http.post<PaymentType>(`${this.baseUrl}`, body);
+    }
+
+    findPage(params: string) {
+        return this.http.get<Page<PaymentType>>(`${this.baseUrl}?${params}`);
     }
 }
