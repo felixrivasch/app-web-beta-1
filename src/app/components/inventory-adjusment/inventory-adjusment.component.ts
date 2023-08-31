@@ -8,8 +8,8 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {ProductService} from "../../service/product.service";
 import {Product} from "../../model/product";
 import {Table} from "primeng/table";
-import {CustomValidators} from "../../validator/sync/custom-validators";
 import {InventoryMovementType} from "../../enum/inventory.enum";
+
 
 @Component({
   selector: 'app-inventory-adjusment',
