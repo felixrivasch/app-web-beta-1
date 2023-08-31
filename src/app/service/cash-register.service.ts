@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { Page } from '../model/page';
@@ -26,5 +26,11 @@ export class CashRegisterService {
 
     findActive(params: any) : Observable<CashRegister>{
         return this.http.get<CashRegister>(this.baseUrl + '/active-cash-register?' + params);
+    }
+
+    closed(body: any, cash_register_id: number) {
+        const httpParams = new HttpParams()
+                            .set('cash_register_id', 1);
+        // return this.http.patch(`${this.baseUrl}/open`, body, {params: param})
     }
 }

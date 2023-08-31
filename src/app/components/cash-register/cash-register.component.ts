@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { LazyLoadEvent } from 'primeng/api';
+import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { SaleStation } from 'src/app/model/sale-station';
 import { Sucursal } from 'src/app/model/sucursal';
 import { CashRegisterService } from 'src/app/service/cash-register.service';
@@ -8,6 +8,8 @@ import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { CashStatement } from '../../enum/cash-register';
 import { CashRegister } from 'src/app/model/cash-register';
 import { CashRegisterDetail } from 'src/app/model/cash-register-detail';
+import { SaleStationService } from 'src/app/service/sale-station.service';
+import { Constants } from '../utilities/shared/constants';
 
 @Component({
     selector: 'app-cash-register',
@@ -21,6 +23,7 @@ export class CashRegisterComponent implements OnInit {
     startDate: Date = new Date();
     cols: any[];
     cashRegisters: CashRegister[] = [];
+    cashRegister: CashRegister;
     perPage: number = 10;
     lazyLoadEvent: LazyLoadEvent;
     totalRecords: number = 0;
@@ -30,9 +33,9 @@ export class CashRegisterComponent implements OnInit {
     cashRegisterDetails: CashRegisterDetail[] = [];
     selectedIncome: CashRegisterDetail;
 
-    constructor(private readonly localStorageService: LocalStorageService,
+    constructor(private readonly localStorageService: LocalStorageService, private readonly saleStationService: SaleStationService,
         private readonly cashRegisterService: CashRegisterService,
-        private readonly datePipe: DatePipe) { }
+        private readonly datePipe: DatePipe, private readonly messageService: MessageService) { }
 
     ngOnInit(): void {
         this.saleStation = this.localStorageService.get('saleStation');
@@ -40,10 +43,12 @@ export class CashRegisterComponent implements OnInit {
         this.dataUser = this.localStorageService.get('user');
         this.buildColsTable();
         this.setSaleStation();
+        this.changeSaleStation();
     }
 
     buildColsTable() {
         this.cols = [
+            { field: 'actions', header: '', width: '5rem', minWidth: '5rem' },
             { field: 'starDate', header: 'Fecha registro', width: '10rem', minWidth: '12rem' },
             { field: 'name', header: 'Turno', width: '10rem', minWidth: '12rem' },
             { field: 'ruc', header: 'Saldo inicial', width: '12rem', minWidth: '12rem' },
@@ -64,6 +69,10 @@ export class CashRegisterComponent implements OnInit {
     }
 
     apertura() {
+        if (!this.saleStation) {
+            this.showMsg('warn', 'Seleccione una estación de venta');
+            return;
+        }
         const bodyCashRegister = {
             sucursal: this.sucursal,
             saleStation: this.saleStation,
@@ -73,11 +82,13 @@ export class CashRegisterComponent implements OnInit {
         this.cashRegisterService.regiter(bodyCashRegister).subscribe({
             next: (resp: any) => {
                 console.log('resp: ', resp);
-
             },
-            error: (error: any) => {
-                console.log('error: ', error);
-
+            error: error => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
             }
         })
     }
@@ -91,6 +102,31 @@ export class CashRegisterComponent implements OnInit {
     }
 
     loadLazy(event: LazyLoadEvent) {
+        const params = [];
+        this.lazyLoadEvent = event;
+        this.perPage = event.rows;
+        const pageNumber = event.first / this.perPage;
+
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+        const fullParams = params.concat(this.filterParams);
+
+        this.cashRegisterService.findAllPage(fullParams.join('&')).subscribe({
+            next: (data) => {
+                this.cashRegisters = data.content;
+                this.totalRecords = data.totalElements;
+            }
+        })
+    }
+
+    loadLazyDetail(event: LazyLoadEvent) {
         const params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
@@ -129,7 +165,7 @@ export class CashRegisterComponent implements OnInit {
         return this.cashRegisters.filter(cr => cr.cashStatement === CashStatement.CERRADA).length + 1;
     }
 
-    edit(cashRegister: any) {
+    show(cashRegister: any) {
 
     }
     print(cashRegister: any) {
@@ -147,4 +183,20 @@ export class CashRegisterComponent implements OnInit {
 
     }
 
+    loadInventoryRecord(cashRegister: CashRegister){
+        this.cashRegister = cashRegister;
+        if (this.lazyLoadEvent) {
+            this.loadLazyDetail(this.lazyLoadEvent);
+        }
+
+    }
+
+    changeSaleStation(){
+        this.saleStationService.change.subscribe(data => {
+            this.saleStation = data;
+        });
+    }
+    showMsg(type: 'error' | 'info' | 'warn', msg: string) {
+        this.messageService.add({ key: 'tstBox', severity: type, summary: 'Caja', detail: msg });
+    }
 }

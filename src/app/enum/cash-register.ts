@@ -10,8 +10,10 @@ export enum ConceptoMovimientoCaja {
 
 export enum FormaPagoMovimientoCaja {
     EFECTIVO = 'EFECTIVO',
-    TRANSFERENCIA = 'TRANSFERENCIA',
     TARJETA = 'TARJETA',
+    YAPE = 'YAPE',
+    PLIN = 'PLIN',
+    TRANSFERENCIA = 'TRANSFERENCIA',
     CREDITO = 'CREDITO',
 }
 
