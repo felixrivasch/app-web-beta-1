@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {ConfirmationService, MessageService} from 'primeng/api';
 import {PuchaseType} from 'src/app/enum/purchase.emun';
 import {ValidateProducPrice} from 'src/app/components/product/product.component';
@@ -20,12 +20,15 @@ import {SucursalService} from 'src/app/service/sucursal.service';
 import {SupplierService} from 'src/app/service/supplier.service';
 import {VoucherTypeService} from 'src/app/service/voucher-type.service';
 import {SaleStationService} from "../../../../service/sale-station.service";
-import {Subscription} from 'rxjs';
+import {Subscription, flatMap} from 'rxjs';
 import {Router} from "@angular/router";
 import { ParameterService } from 'src/app/service/parameter.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { NumerosALetras } from 'src/app/components/utilities/shared/numberToWords';
+import { FormaPagoMovimientoCaja, TipoTarjeta } from 'src/app/enum/cash-register';
+import { CashRegisterDetail } from 'src/app/model/cash-register-detail';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-register-item',
@@ -69,9 +72,14 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     igvValue: number;
 
     dialogPay = false;
-    formPay: FormGroup;
+    formPayment: FormGroup;
     totalPay = 50000.60;
     totalPayLetters = NumerosALetras(50000.60);
+    methodPayments = Object.keys(FormaPagoMovimientoCaja).map(key => ({ value: key, label: FormaPagoMovimientoCaja[key] }));
+    formPays = Object.keys(PuchaseType).map(key => ({ value: key, label: PuchaseType[key]}));
+    cardTypes = Object.keys(TipoTarjeta).map(key => ({ value: key, label: TipoTarjeta[key]}));
+    showCardType = false;
+    showOperationNumber = false;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -163,10 +171,14 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
 
     buildFormPay() {
-        this.formPay = this.fb.group({
-            paymentType: [null, [Validators.required]],
-            reference: [null, [Validators.required]]
+        this.formPayment = this.fb.group({
+            methodPayment: [null, [Validators.required]],
+            formPays: [null, [Validators.required]],
+            cardType: [null, []],
+            operationNumber: [null, []],
+            reference: [null, []]
         });
+        this.onChangeCardType();
     }
 
     setPurchasesType() {
@@ -351,6 +363,15 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     hideDialog() {
         this.destroySubscriptions();
+        this.formPayment.get('cardType').clearValidators();
+        this.formPayment.get('cardType').reset();
+        this.formPayment.get('cardType').updateValueAndValidity();
+        this.formPayment.get('operationNumber').clearValidators();
+        this.formPayment.get('operationNumber').reset();
+        this.formPayment.get('operationNumber').updateValueAndValidity();
+        this.showCardType = false;
+        this.showOperationNumber = false;
+
         this.dialog = false;
     }
 
@@ -486,16 +507,53 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     formPurchaseToModel(): Purchase {
         let purchase: Purchase = {};
+        let paymentDetail = {
+            methodPayment: this.formPayment.value.methodPayment,
+            cardType: TipoTarjeta.VISA,
+            operationNumber: this.formPayment.value.operationNumber
+        }
         purchase = {
             ...(this.modelForm.value as Purchase),
             purchaseDetails: this.purchaseDetails,
             sucursal: this.sucursal,
             saleStation: this.saleStation,
-            typePurchaseSale: this.typePurchaseSale.value.label
+            typePurchaseSale: this.typePurchaseSale.value.label,
+            paymentDetail: paymentDetail
         }
         return purchase
     }
 
+    onChangeCardType() {
+        this.formPayment.get('methodPayment').valueChanges.subscribe({
+            next: formPayment => {
+                if (formPayment === FormaPagoMovimientoCaja.TARJETA) {
+                    this.formPayment.get('cardType').addValidators([Validators.required]);
+                    this.formPayment.get('operationNumber').clearValidators();
+                    this.formPayment.get('operationNumber').reset();
+                    this.showOperationNumber = false;
+                    this.showCardType = true;
+                } else if(formPayment === FormaPagoMovimientoCaja.YAPE
+                        || formPayment === FormaPagoMovimientoCaja.PLIN
+                        || formPayment === FormaPagoMovimientoCaja.TRANSFERENCIA) {
+                    this.formPayment.get('operationNumber').addValidators([Validators.required]);
+                    this.formPayment.get('cardType').clearValidators();
+                    this.formPayment.get('cardType').reset();
+                    this.showCardType = false;
+                    this.showOperationNumber = true;
+                } else {
+                    this.formPayment.get('cardType').clearValidators();
+                    this.formPayment.get('cardType').reset();
+                    this.formPayment.get('operationNumber').clearValidators();
+                    this.formPayment.get('operationNumber').reset();
+
+                    this.showCardType = false;
+                    this.showOperationNumber = false;
+                }
+                this.formPayment.updateValueAndValidity()
+
+            } 
+        })
+    }
     payPurchase() {
         this.showDialogPay();
         this.buildFormPay();
@@ -520,9 +578,10 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 this.router.navigateByUrl("/main/purchase/register-purchase")
             }
             this.localStorageService.removeItem('purchaseDetails');
-        }, error => {
+        }, (error: HttpErrorResponse) => {
+            console.log('error', error);
             const errorMessage =
-                error.error.message !== undefined
+                error.error.message != undefined
                     ? error.error.message
                     : Constants.ERROR_MESSAGE;
             this.showMsg('error', errorMessage);

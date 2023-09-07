@@ -377,45 +377,68 @@
         </button>
     </ng-template>
 </p-dialog>
-<p-dialog [(visible)]="dialogPay" [style]="{width: '600px', height: '600px'}" [modal]="true" class="p-fluid"
-    [draggable]="false">
+<p-dialog [(visible)]="dialogPay" [style]="{width: '450px', height: '600px'}" [modal]="true" class="p-fluid"
+    [draggable]="false" (onHide)="hideDialog()">
     <ng-template pTemplate="header">
         <div class="title-dialog">
             <span style="justify-self: start;"></span>
             <span>Pagar Compra</span>
         </div>
     </ng-template>
-    <form *ngIf="formPay" [formGroup]="formPay" novalidate>
-        <div style="display: grid; justify-content: center; row-gap: 2rem; grid-template-columns: 1fr; margin: 0rem 2rem 0rem 2rem;">
+    <form *ngIf="formPayment" [formGroup]="formPayment" novalidate>
+        <div class="grid-container-pay">
             <div style="justify-self: center; display: grid; grid-template-columns: 1fr; justify-content: center; gap: .6rem;">
-                <div style="justify-self: center; font-size: 1.4;">Total a pagar</div>
+                <div style="justify-self: center; font-size: 1.4rem;">Total a pagar</div>
                 <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{totalPay | currency: 'S/ '}}</div>
                 <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{totalPayLetters}}</div>
             </div>
-            <div style="display: flex; justify-content: space-between; gap: 1rem;">
-                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Efectivo</div>
-                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Tarjeta</div>
-                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Yape</div>
-                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Transferencia</div>
-                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Plin</div>
-                <div style="border: 1px solid #ffde92; padding: 1rem 1rem; border-radius: .5rem;">Crédito</div>
-            </div>
-            <div>
-                <div class="field">
-                    <label><strong>Referencia:</strong></label>
-                    <input id="reference" formControlName="reference" style="width: 100%; margin-bottom: 0.2em"
-                        type="text" pInputText />
+            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
+                <span class="p-float-label">
+                    <p-dropdown id="methodPay" [options]="methodPayments" [style]="{'width':'100%'}"
+                        formControlName="methodPayment" placeholder="Seleccione un método de pago" optionLabel="label"
+                        [showClear]="true" optionValue="value">
+                    </p-dropdown>
+                    <label for="supliers">Método de Pago</label>
+                </span>
+                <span class="p-float-label">
+                    <p-dropdown id="formPays" [options]="formPays" [style]="{'width':'100%'}"
+                        formControlName="formPays" placeholder="Seleccione una forma de pago" optionLabel="label"
+                        [showClear]="true" optionValue="value">
+                    </p-dropdown>
+                    <label for="supliers">Forma de Pago</label>
+                </span>
+                <span class="p-float-label" *ngIf="showCardType">
+                    <p-dropdown id="cardType" [options]="cardTypes" [style]="{'width':'100%'}"
+                        formControlName="cardType" placeholder="Seleccione una tipo de tarjeta" optionLabel="label"
+                        [showClear]="true" optionValue="value">
+                    </p-dropdown>
+                    <label for="cardType">Tipo de Tarjeta</label>
+                </span>
+                <span class="p-float-label" *ngIf="showOperationNumber">
+                    <span class="p-float-label">
+                        <input id="operationNumber" type="text" formControlName="operationNumber" pInputText
+                            [style]="{'width':'100%'}">
+                        <label for="operationNumber">Número de Operación</label>
+                    </span>
+                </span>
+                <!-- <div>
+                    <span class="p-float-label">
+                        <input id="Referencia" type="text" formControlName="referencia" pInputText
+                            [style]="{'width':'100%'}">
+                        <label for="Referencia">Referencia</label>
+                    </span>
+                </div> -->
+                <div>
+                    <button pButton pRipple label="Pagar"
+                            class="p-button-text" (click)="savePurchase()">
+                    </button>
+                    <button pButton pRipple label="Cancelar Transacción"
+                        class="p-button-text p-button-danger" (click)="hideDialog()">
+                    </button>
                 </div>
             </div>
-            <div>
-                <button pButton pRipple label="Pagar" icon="pi pi-check" 
-                        class="p-button-text" (click)="savePurchase()">
-                </button>
-                <button pButton pRipple label="Cancelar Transacción" icon="pi pi-times"
-                    class="p-button-text p-button-danger" (click)="hideDialog()">
-                </button>
-            </div>
         </div>
+
     </form>
 </p-dialog>
 <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>

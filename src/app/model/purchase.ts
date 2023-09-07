@@ -4,6 +4,8 @@ import {Company} from "./company";
 import {Supplier} from "./supplier";
 import {PurchaseDetail} from "./purchase-detail";
 import { SaleStation } from "./sale-station";
+import { CashRegisterDetail } from "./cash-register-detail";
+import { FormaPagoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
 
 export class Purchase {
     id?: number;
@@ -17,4 +19,6 @@ export class Purchase {
     saleStation?: SaleStation;
     typePurchaseSale?: string;
     total?: number;
+    cashRegisterDetail?: CashRegisterDetail;
+    paymentDetail?: {methodPayment: FormaPagoMovimientoCaja, cardType: TipoTarjeta}
 }
