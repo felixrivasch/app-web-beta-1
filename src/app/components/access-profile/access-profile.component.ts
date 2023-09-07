@@ -379,7 +379,7 @@ export class AccessProfileComponent implements OnInit {
             this.showMsg('error', errorMessage);
         });
         this.profile = {};
-        
+
     }
 
     refreshTable() {

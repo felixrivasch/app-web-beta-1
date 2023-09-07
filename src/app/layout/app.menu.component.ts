@@ -9,242 +9,137 @@ import { LayoutService } from './service/app.layout.service';
 export class AppMenuComponent implements OnInit {
 
     model: any[] = [];
+    user: any;
 
     constructor(public layoutService: LayoutService) { }
 
     ngOnInit() {
+        const tkn = localStorage.getItem('user');
+        this.user = JSON.parse(tkn)['user'];
         this.model = [
             {
                 label: 'Super Usuario', icon: 'fa fa-unlock-alt',
+                visible: false,
                 items: [
-                    { label: 'Empresas', icon: 'pi pi-building', routerLink: ['/main/company'], rol: ['SUPER_USUARIO','EMPRESA_VER'] },
+                    { label: 'Empresas', icon: 'pi pi-building', routerLink: ['/main/company'], rol: ['SUPER_USUARIO','EMPRESA_VER'], visible: false, },
+
                 ],
                 rol: ['SUPER_USUARIO']
             },
             {
                 label: 'Dashboard',
+                visible: false,
                 items: [
-                    { label: 'Dashboard', icon: 'pi pi-fw pi-chart-pie', routerLink: ['/main/dashboard'],  rol: ['SUPER_USUARIO', 'DASHBOARD_VER']}
+                    { label: 'Dashboard', icon: 'pi pi-fw pi-chart-pie', routerLink: ['/main/dashboard'],  rol: ['SUPER_USUARIO', 'DASHBOARD_VER'], visible: false,}
                 ]
             },
             {
                 label: 'Administración',
+                visible: false,
                 items: [
-                    { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], rol: ['SUPER_USUARIO', 'SUCURSAL_VER'] },
-                    { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], rol: ['SUPER_USUARIO', 'USUARIOS_VER'] },
-                    { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], rol: ['SUPER_USUARIO', 'PERFIL_ACCESO_VER']},
-                    { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], rol: ['SUPER_USUARIO', 'COMPROBANTE_VER'] },
-                    { label: 'Estacion de venta', icon: 'pi pi-fw pi-desktop', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
-                    { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/unit-code'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
-                    { label: 'Metodos de pago', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/payment-type'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'] },
+                    { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], rol: ['SUPER_USUARIO', 'SUCURSAL_VER'] ,visible: false,},
+                    { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], rol: ['SUPER_USUARIO', 'USUARIOS_VER'], visible: false, },
+                    { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], rol: ['SUPER_USUARIO', 'PERFIL_ACCESO_VER'], visible: false,},
+                    { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], rol: ['SUPER_USUARIO', 'COMPROBANTE_VER'], visible: false, },
+                    { label: 'Estacion de venta', icon: 'pi pi-fw pi-desktop', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
+                    { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/unit-code'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
+                    { label: 'Metodos de pago', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/payment-type'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
                     {
                         label: 'Productos', icon: 'pi pi-fw pi-list',
+                        visible: false,
                         items: [
                             {
                                 label: 'Articulos',
                                 icon: 'pi pi-fw pi-apple',
                                 routerLink: ['/main/product'],
-                                rol: ['SUPER_USUARIO', 'PRODUCTOS_VER']
+                                rol: ['SUPER_USUARIO', 'PRODUCTO_VER'],
+                                visible: false,
                             },
                             {
                                 label: 'Categorías',
                                 icon: 'pi pi-fw pi-box',
                                 routerLink: ['/main/category'],
-                                rol: ['SUPER_USUARIO', 'CATEGORIAS_VER']
+                                rol: ['SUPER_USUARIO', 'CATEGORIA_VER'],
+                                visible: false,
                             },
                             {
                                 label: 'Marcas',
                                 icon: 'pi pi-fw pi-tags',
                                 routerLink: ['/main/brand'],
-                                rol: ['SUPER_USUARIO', 'MARCAS_VER']
+                                rol: ['SUPER_USUARIO', 'MARCA_VER'],
+                                visible: false,
                             }
                         ],
-                        rol: ['SUPER_USUARIO', 'PRODUCTOS_VER', 'CATEGORIAS_VER', 'MARCAS_VER']
+                        rol: ['SUPER_USUARIO', 'PRODUCTO_VER', 'CATEGORIA_VER', 'MARCA_VER']
                     },
-                    { label: 'Proveedores', icon: 'pi pi-fw pi-briefcase', routerLink: ['/main/supplier'], rol: ['SUPER_USUARIO', 'PROVEEDOR_VER'] },
-                    { label: 'Clientes', icon: 'pi pi-fw pi-id-card', routerLink: ['/main/customer'], rol: ['SUPER_USUARIO', 'CLIENTE_VER'] },
+                    { label: 'Proveedores', icon: 'pi pi-fw pi-briefcase', routerLink: ['/main/supplier'], rol: ['SUPER_USUARIO', 'PROVEEDOR_VER'], visible: false, },
+                    { label: 'Clientes', icon: 'pi pi-fw pi-id-card', routerLink: ['/main/customer'], rol: ['SUPER_USUARIO', 'CLIENTE_VER'], visible: false, },
                 ]
             },
             {
                 label: 'Operaciones',
+                visible: false,
                 items: [
-                    { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], badge: 'NEW' },
-                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], badge: 'NEW' },
-                    { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/cash-register'], badge: 'NEW' },
+                    { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: false, },
+                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], rol: ['SUPER_USUARIO', 'VENTAS_VER'], visible: false, },
+                    { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/cash-register'], rol: ['SUPER_USUARIO', 'CAJA_VER'], visible: false, },
                     {
                         label: 'Inventario',
                         icon: 'pi pi-fw pi-list',
-                        rol: ['SUPER_USUARIO', 'INVENTARIO_VER', 'INVENTARIO_AJUSTAR', 'INVENTARIO_TRASLADAR'],
+                        rol: ['SUPER_USUARIO', 'INVENTARIO_VER', 'AJUSTE_INVENTARIO_VER', 'TRANSFERENCIA_INVENTARIO_VER'],
+                        visible: false,
                         items: [
                             {
                                 label: 'Inventario de productos',
                                 icon: 'pi pi-fw pi-book',
                                 routerLink: ['/main/inventory'],
-                                rol: ['SUPER_USUARIO', 'INVENTARIO_VER']
+                                rol: ['SUPER_USUARIO', 'INVENTARIO_VER'],
+                                visible: false,
                             },
                             {
                                 label: 'Lotes y series',
                                 icon: 'pi pi-fw pi-box',
                                 routerLink: ['/inventario/lotes'],
-                                rol: ['SUPER_USUARIO', 'INVENTARIO_VER']
+                                rol: ['SUPER_USUARIO', 'INVENTARIO_VER'],
+                                visible: false,
                             },
                             {
                                 label: 'Ajustes de inventario',
                                 icon: 'pi pi-fw pi-cog',
                                 routerLink: ['/main/inventory-adjusment'],
-                                rol: ['SUPER_USUARIO', 'INVENTARIO_AJUSTAR']
+                                rol: ['SUPER_USUARIO', 'AJUSTE_INVENTARIO_VER'],
+                                visible: false,
                             },
                             {
                                 label: 'Traslados de inventario',
                                 icon: 'pi pi-fw pi-arrows-h',
-                                routerLink: ['/inventario-traslados'],
-                                rol: ['SUPER_USUARIO', 'INVENTARIO_TRASLADAR']
+                                routerLink: ['/main/inventory-transfer'],
+                                rol: ['SUPER_USUARIO', 'TRANSFERENCIA_INVENTARIO_VER'],
+                                visible: false,
                             }
                         ],
                     },
                 ]
-            },
-            {
-                label: 'UI Components',
-                items: [
-                    { label: 'Form Layout', icon: 'pi pi-fw pi-id-card', routerLink: ['/main/uikit/formlayout'] },
-                    { label: 'Input', icon: 'pi pi-fw pi-check-square', routerLink: ['/main/uikit/input'] },
-                    { label: 'Float Label', icon: 'pi pi-fw pi-bookmark', routerLink: ['/main/uikit/floatlabel'] },
-                    { label: 'Invalid State', icon: 'pi pi-fw pi-exclamation-circle', routerLink: ['/main/uikit/invalidstate'] },
-                    { label: 'Button', icon: 'pi pi-fw pi-mobile', routerLink: ['/main/uikit/button'], class: 'rotated-icon' },
-                    { label: 'Table', icon: 'pi pi-fw pi-table', routerLink: ['/main/uikit/table'] },
-                    { label: 'List', icon: 'pi pi-fw pi-list', routerLink: ['/main/uikit/list'] },
-                    { label: 'Tree', icon: 'pi pi-fw pi-share-alt', routerLink: ['/main/uikit/tree'] },
-                    { label: 'Panel', icon: 'pi pi-fw pi-tablet', routerLink: ['/main/uikit/panel'] },
-                    { label: 'Overlay', icon: 'pi pi-fw pi-clone', routerLink: ['/main/uikit/overlay'] },
-                    { label: 'Media', icon: 'pi pi-fw pi-image', routerLink: ['/main/uikit/media'] },
-                    { label: 'Menu', icon: 'pi pi-fw pi-bars', routerLink: ['/main/uikit/menu'], preventExact: true },
-                    { label: 'Message', icon: 'pi pi-fw pi-comment', routerLink: ['/main/uikit/message'] },
-                    { label: 'File', icon: 'pi pi-fw pi-file', routerLink: ['/main/uikit/file'] },
-                    { label: 'Chart', icon: 'pi pi-fw pi-chart-bar', routerLink: ['/main/uikit/charts'] },
-                    { label: 'Misc', icon: 'pi pi-fw pi-circle', routerLink: ['/main/uikit/misc'] }
-                ]
-            },
-            {
-                label: 'Prime Blocks',
-                items: [
-                    { label: 'Free Blocks', icon: 'pi pi-fw pi-eye', routerLink: ['/blocks'], badge: 'NEW' },
-                    { label: 'All Blocks', icon: 'pi pi-fw pi-globe', url: ['https://www.primefaces.org/primeblocks-ng'], target: '_blank' },
-                ]
-            },
-            {
-                label: 'Utilities',
-                items: [
-                    { label: 'PrimeIcons', icon: 'pi pi-fw pi-prime', routerLink: ['/main/utilities/icons'] },
-                    { label: 'PrimeFlex', icon: 'pi pi-fw pi-desktop', url: ['https://www.primefaces.org/primeflex/'], target: '_blank' },
-                ]
-            },
-            {
-                label: 'Pages',
-                icon: 'pi pi-fw pi-briefcase',
-                routerLink: ['/pages'],
-                items: [
-                    {
-                        label: 'Landing',
-                        icon: 'pi pi-fw pi-globe',
-                        routerLink: ['/landing']
-                    },
-                    {
-                        label: 'Auth',
-                        icon: 'pi pi-fw pi-user',
-                        items: [
-                            {
-                                label: 'Login',
-                                icon: 'pi pi-fw pi-sign-in',
-                                routerLink: ['/auth/login']
-                            },
-                            {
-                                label: 'Error',
-                                icon: 'pi pi-fw pi-times-circle',
-                                routerLink: ['/auth/error']
-                            },
-                            {
-                                label: 'Access Denied',
-                                icon: 'pi pi-fw pi-lock',
-                                routerLink: ['/auth/access']
-                            }
-                        ]
-                    },
-                    {
-                        label: 'Crud',
-                        icon: 'pi pi-fw pi-pencil',
-                        routerLink: ['/pages/crud']
-                    },
-                    {
-                        label: 'Timeline',
-                        icon: 'pi pi-fw pi-calendar',
-                        routerLink: ['/pages/timeline']
-                    },
-                    {
-                        label: 'Not Found',
-                        icon: 'pi pi-fw pi-exclamation-circle',
-                        routerLink: ['/pages/notfound']
-                    },
-                    {
-                        label: 'Empty',
-                        icon: 'pi pi-fw pi-circle-off',
-                        routerLink: ['/pages/empty']
-                    },
-                ]
-            },
-            {
-                label: 'Hierarchy',
-                items: [
-                    {
-                        label: 'Submenu 1', icon: 'pi pi-fw pi-bookmark',
-                        items: [
-                            {
-                                label: 'Submenu 1.1', icon: 'pi pi-fw pi-bookmark',
-                                items: [
-                                    { label: 'Submenu 1.1.1', icon: 'pi pi-fw pi-bookmark' },
-                                    { label: 'Submenu 1.1.2', icon: 'pi pi-fw pi-bookmark' },
-                                    { label: 'Submenu 1.1.3', icon: 'pi pi-fw pi-bookmark' },
-                                ]
-                            },
-                            {
-                                label: 'Submenu 1.2', icon: 'pi pi-fw pi-bookmark',
-                                items: [
-                                    { label: 'Submenu 1.2.1', icon: 'pi pi-fw pi-bookmark' }
-                                ]
-                            },
-                        ]
-                    },
-                    {
-                        label: 'Submenu 2', icon: 'pi pi-fw pi-bookmark',
-                        items: [
-                            {
-                                label: 'Submenu 2.1', icon: 'pi pi-fw pi-bookmark',
-                                items: [
-                                    { label: 'Submenu 2.1.1', icon: 'pi pi-fw pi-bookmark' },
-                                    { label: 'Submenu 2.1.2', icon: 'pi pi-fw pi-bookmark' },
-                                ]
-                            },
-                            {
-                                label: 'Submenu 2.2', icon: 'pi pi-fw pi-bookmark',
-                                items: [
-                                    { label: 'Submenu 2.2.1', icon: 'pi pi-fw pi-bookmark' },
-                                ]
-                            },
-                        ]
-                    }
-                ]
-            },
-            {
-                label: 'Get Started',
-                items: [
-                    {
-                        label: 'Documentation', icon: 'pi pi-fw pi-question', routerLink: ['/documentation']
-                    },
-                    {
-                        label: 'View Source', icon: 'pi pi-fw pi-search', url: ['https://github.com/primefaces/sakai-ng'], target: '_blank'
-                    }
-                ]
             }
         ];
+
+        this.loadMenu(this.model);
+    }
+
+    loadMenu(menu: any[]) {
+        let autorities = this.user.authorities.map((aut:any) => aut.authority);
+        menu.forEach(it => {
+            it.items.forEach( (op:any) => {
+                const auths = autorities.filter((rol:any) => op.rol.includes(rol))
+                if (auths.length > 0) op.visible = true;
+
+                op.items?.forEach((iop:any) => {
+                    const auths2 = autorities.filter((rol:any) => iop.rol.includes(rol));
+                    if (auths2.length > 0) iop.visible = true;
+                })
+            });
+            let option = it.items.filter((op:any) => op.visible);
+            it.visible = option.length > 0;
+        });
     }
 }

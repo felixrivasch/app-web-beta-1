@@ -125,10 +125,15 @@
                             </ng-template>
                             <ng-template pTemplate="footer">
                                 <tr>
-                                    <td colspan="7" class="text-right">Total</td>
+                                    <td colspan="8" class="text-right">Total</td>
                                     <td>
                                         <p>{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</p>
                                     </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <tr>
+                                    <td colspan="10">No se encontraron items.</td>
                                 </tr>
                             </ng-template>
 
@@ -400,6 +405,20 @@
                     </p-dropdown>
                     <label for="supliers">Método de Pago</label>
                 </span>
+                <span class="p-float-label" *ngIf="showCardType">
+                    <p-dropdown id="cardType" [options]="cardTypes" [style]="{'width':'100%'}"
+                                formControlName="cardType" placeholder="Seleccione una tipo de tarjeta" optionLabel="label"
+                                [showClear]="true" optionValue="value">
+                    </p-dropdown>
+                    <label for="cardType">Tipo de Tarjeta</label>
+                </span>
+                <span class="p-float-label" *ngIf="showOperationNumber">
+                    <span class="p-float-label">
+                        <input id="operationNumber" type="text" formControlName="operationNumber" pInputText
+                               [style]="{'width':'100%'}">
+                        <label for="operationNumber">Número de Operación</label>
+                    </span>
+                </span>
                 <span class="p-float-label">
                     <p-dropdown id="formPays" [options]="formPays" [style]="{'width':'100%'}"
                         formControlName="formPays" placeholder="Seleccione una forma de pago" optionLabel="label"
@@ -407,20 +426,7 @@
                     </p-dropdown>
                     <label for="supliers">Forma de Pago</label>
                 </span>
-                <span class="p-float-label" *ngIf="showCardType">
-                    <p-dropdown id="cardType" [options]="cardTypes" [style]="{'width':'100%'}"
-                        formControlName="cardType" placeholder="Seleccione una tipo de tarjeta" optionLabel="label"
-                        [showClear]="true" optionValue="value">
-                    </p-dropdown>
-                    <label for="cardType">Tipo de Tarjeta</label>
-                </span>
-                <span class="p-float-label" *ngIf="showOperationNumber">
-                    <span class="p-float-label">
-                        <input id="operationNumber" type="text" formControlName="operationNumber" pInputText
-                            [style]="{'width':'100%'}">
-                        <label for="operationNumber">Número de Operación</label>
-                    </span>
-                </span>
+
                 <!-- <div>
                     <span class="p-float-label">
                         <input id="Referencia" type="text" formControlName="referencia" pInputText

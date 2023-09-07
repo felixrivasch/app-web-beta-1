@@ -116,7 +116,7 @@ export class CompanyComponent implements OnInit {
             ruc: [null, []],
             name: [null, []],
             active: [null, []],
-            dateFrom: [[subtractDaysFromDate(new Date(), 30), new Date()], []],
+            dateFrom: [null, []],
             serviceEndDate: [null, []]
         })
     }
@@ -268,7 +268,7 @@ export class CompanyComponent implements OnInit {
 
     get filterParams(): string[] {
         const params = [];
-        if (this.dateSearch.value !== undefined && this.dateSearch.value.length > 0) {
+        if (this.dateSearch.value !== null && this.dateSearch.value.length > 0) {
             let dateFrom = this.datepipe.transform(this.dateSearch.value[0], 'dd-MM-yyyy');
             params.push(`date_from=${dateFrom}`);
             let dateTo = this.dateSearch.value[1] != null

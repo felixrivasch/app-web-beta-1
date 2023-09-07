@@ -44,6 +44,7 @@ import {LoginComponent} from "./components/auth/login/login.component";
                     { path: 'brand', loadChildren: () => import('./components/brand/brand.module').then(m => m.BrandModule) },
                     { path: 'inventory', loadChildren: () => import('./components/inventory/inventory.module').then(m => m.InventoryModule) },
                     { path: 'inventory-adjusment', loadChildren: () => import('./components/inventory-adjusment/inventory-adjusment.module').then(m => m.InventoryAdjusmentModule) },
+                    { path: 'inventory-transfer', loadChildren: () => import('./components/inventory-transfer/inventory-transfer.module').then(m => m.InventoryTransferModule) },
 
                 ],
             },
