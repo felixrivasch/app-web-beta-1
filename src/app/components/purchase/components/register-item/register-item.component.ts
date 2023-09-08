@@ -73,7 +73,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     dialogPay = false;
     formPayment: FormGroup;
-    
+
     methodPayments = Object.keys(FormaPagoMovimientoCaja).map(key => ({ value: key, label: FormaPagoMovimientoCaja[key] }));
     formPays = Object.keys(PuchaseType).map(key => ({ value: key, label: PuchaseType[key]}));
     cardTypes = Object.keys(TipoTarjeta).map(key => ({ value: key, label: TipoTarjeta[key]}));
@@ -176,7 +176,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.formPayment = this.fb.group({
             methodPayment: [null, [Validators.required]],
             formPays: [null, [Validators.required]],
-            installementNumbers: [{value: 0, disabled: true}, [Validators.required, 
+            installementNumbers: [{value: 0, disabled: true}, [Validators.required,
                 CustomValidators.number, Validators.min(1), Validators.max(12)]],
             cardType: [null, []],
             operationNumber: [null, []],
@@ -389,7 +389,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
 
     addItem() {
-        
+
         if(this.isInvalidForm(this.modelDetailForm)) return;
         if(this.isPristineForm(this.modelDetailForm)) return;
         // this.clearSalesPrice();
@@ -565,7 +565,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 }
                 this.formPayment.updateValueAndValidity()
 
-            } 
+            }
         })
     }
     onChangeformPays() {
@@ -588,6 +588,16 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     fixedNumber(value: number) {
         return value.toFixed(2);
     }
+    calculateCuotas(montoTotal: number, numeroCuotas: number, index: number) {
+        const montoCuota = Math.floor(montoTotal / numeroCuotas);
+        const montoRestante = montoTotal - (montoCuota * numeroCuotas);
+        let cuota = montoCuota;
+
+        if (montoRestante > 0 && index == numeroCuotas) {
+            cuota = montoCuota + montoRestante;
+        }
+        return cuota.toFixed(2);
+    }
     onChangesInstallementNumbers() {
         this.formPayment.get('installementNumbers').valueChanges.subscribe({
             next: (installementNumbers: number) => {
@@ -597,12 +607,12 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                         const formGroup =  this.fb.group({
                             name: [{value: `Cuota ${index}`, disabled: true}, [Validators.required]],
                             paymentFeeDate: [new Date(), [Validators.required]],
-                            amount: [this.fixedNumber(this.getTotals(this.purchaseDetails)/installementNumbers), [Validators.required, Validators.min(0.01)]]
+                            amount: [this.calculateCuotas(this.getTotals(this.purchaseDetails),installementNumbers, index), [Validators.required, Validators.min(0.01)]]
                         });
                         (this.formPayment.get('installments') as FormArray).push(formGroup);
                     }
                 }
-                
+
             }
         })
     }
@@ -611,7 +621,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         if(this.invalidFormArrayNoVacio()) {
             this.showMsg('warn', 'Por favor, agregue al menos un detalle de compra.');
             return;
-        } 
+        }
         this.showDialogPayment();
         this.buildFormPayment();
     }
