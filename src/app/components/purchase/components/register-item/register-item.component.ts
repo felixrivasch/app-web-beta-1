@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {ConfirmationService, MessageService} from 'primeng/api';
 import {PuchaseType} from 'src/app/enum/purchase.emun';
 import {ValidateProducPrice} from 'src/app/components/product/product.component';
@@ -80,6 +80,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     cardTypes = Object.keys(TipoTarjeta).map(key => ({ value: key, label: TipoTarjeta[key]}));
     showCardType = false;
     showOperationNumber = false;
+    showInstallements = false;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -170,17 +171,32 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.onChangesDiscounts();
     }
 
-    buildFormPay() {
+    buildFormPayment() {
         this.formPayment = this.fb.group({
             methodPayment: [null, [Validators.required]],
             formPays: [null, [Validators.required]],
+            installementNumbers: [{value: 0, disabled: true}, [Validators.required, CustomValidators.number, Validators.min(1)]],
             cardType: [null, []],
             operationNumber: [null, []],
-            reference: [null, []]
+            reference: [null, []],
+            installments: this.fb.array([
+                this.fb.group({
+                    installmentNumber: [1, [Validators.required]],
+                    date: [new Date(), [Validators.required]],
+                    amount: [0, [Validators.required]]
+                })
+            ], [])
         });
         this.onChangeCardType();
+        this.onChangeformPays();
     }
-
+    get installements() {
+        return this.formPayment.get('installments') as FormArray;
+    }
+    isValidGroupInArray(formArray: FormArray, index: number) {
+        return formArray.controls[index].errors
+            && this.formPayment.controls[index].touched
+    }
     setPurchasesType() {
         const purchasesType: {code: string, label: string}[] = [
             { code: PuchaseType[PuchaseType.CASH_PURCHASE], label: PuchaseType.CASH_PURCHASE },
@@ -525,16 +541,16 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     onChangeCardType() {
         this.formPayment.get('methodPayment').valueChanges.subscribe({
-            next: formPayment => {
-                if (formPayment === FormaPagoMovimientoCaja.TARJETA) {
+            next: methodPayment => {
+                if (methodPayment === FormaPagoMovimientoCaja.TARJETA) {
                     this.formPayment.get('cardType').addValidators([Validators.required]);
                     this.formPayment.get('operationNumber').clearValidators();
                     this.formPayment.get('operationNumber').reset();
                     this.showOperationNumber = false;
                     this.showCardType = true;
-                } else if(formPayment === FormaPagoMovimientoCaja.YAPE
-                        || formPayment === FormaPagoMovimientoCaja.PLIN
-                        || formPayment === FormaPagoMovimientoCaja.TRANSFERENCIA) {
+                } else if(methodPayment === FormaPagoMovimientoCaja.YAPE
+                        || methodPayment === FormaPagoMovimientoCaja.PLIN
+                        || methodPayment === FormaPagoMovimientoCaja.TRANSFERENCIA) {
                     this.formPayment.get('operationNumber').addValidators([Validators.required]);
                     this.formPayment.get('cardType').clearValidators();
                     this.formPayment.get('cardType').reset();
@@ -554,11 +570,28 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             } 
         })
     }
-    payPurchase() {
-        this.showDialogPay();
-        this.buildFormPay();
+    onChangeformPays() {
+        this.formPayment.get('formPays').valueChanges.subscribe({
+            next: (formPay: PuchaseType) => {
+                if (formPay === PuchaseType.PURCHASE_ON_CREDIT) {
+                    this.formPayment.get('installments').addValidators([Validators.required]);
+                    this.formPayment.get('installementNumbers').setValue(1);
+                    this.formPayment.get('installementNumbers').enable();
+                    this.showInstallements = true;
+                } else {
+                    this.formPayment.get('installments').clearValidators();
+                    this.formPayment.get('installementNumbers').setValue(0);
+                    this.formPayment.get('installementNumbers').disable();
+                    this.showInstallements = false;
+                }
+            }
+        })
     }
-    showDialogPay() {
+    payPurchase() {
+        this.showDialogPayment();
+        this.buildFormPayment();
+    }
+    showDialogPayment() {
         this.dialogPay = true;
     }
     savePurchase() {
@@ -567,24 +600,27 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         if (this.isPristineForm) return;
         purchase = this.formPurchaseToModel();
         const purchaseId = purchase.id;
-        this.purchaseService.save(purchase).subscribe(data => {
-            if (purchaseId) {
-                this.purchases[findIndexById(data.id, this.purchases)] = data;
-                this.showMsg('success', 'Registro actualizado');
-                this.router.navigateByUrl("/main/purchase/register-purchase")
-            } else {
-                this.purchases.push(data);
-                this.showMsg('success', 'Registro creado');
-                this.router.navigateByUrl("/main/purchase/register-purchase")
+        this.purchaseService.save(purchase).subscribe({
+            next: data => {
+                if (purchaseId) {
+                    this.purchases[findIndexById(data.id, this.purchases)] = data;
+                    this.showMsg('success', 'Registro actualizado');
+                    this.router.navigateByUrl("/main/purchase/register-purchase")
+                } else {
+                    this.purchases.push(data);
+                    this.showMsg('success', 'Registro creado');
+                    this.router.navigateByUrl("/main/purchase/register-purchase")
+                }
+                this.localStorageService.removeItem('purchaseDetails');
+            },
+            error: (error: HttpErrorResponse) => {
+                console.log('error', error);
+                const errorMessage =
+                    error.error.message != undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
             }
-            this.localStorageService.removeItem('purchaseDetails');
-        }, (error: HttpErrorResponse) => {
-            console.log('error', error);
-            const errorMessage =
-                error.error.message != undefined
-                    ? error.error.message
-                    : Constants.ERROR_MESSAGE;
-            this.showMsg('error', errorMessage);
         });
 
         this.purchases = [...this.purchases];
@@ -643,12 +679,14 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         }
     }
 
-    isValidField(form: FormGroup, field: string | number) {
-        return  MessageValidators.show(form, field);
+    isValidField(form: FormGroup | AbstractControl, field: string | number) {
+        let formGroup = form as FormGroup;
+        return  MessageValidators.show(formGroup, field);
     }
 
-    getFieldMessageError(form: FormGroup, field: string | number): string | null {
-        return MessageValidators.message(form, field);
+    getFieldMessageError(form: FormGroup | AbstractControl, field: string | number): string | null {
+        let formGroup = form as FormGroup;
+        return MessageValidators.message(formGroup, field);
     }
     get isInvalidForm(): boolean {
         if (this.modelForm.invalid) {
