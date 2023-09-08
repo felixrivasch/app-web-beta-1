@@ -443,29 +443,29 @@
                         </span>
                     </div>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr" formArrayName="installments" *ngIf="showInstallements">
+                <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;" formArrayName="installments" *ngIf="showInstallements">
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;"
                         *ngFor="let installment of installements.controls; let i = index" [formGroupName]="i">
                         <div>
                             <span class="p-float-label">
-                                <input id="installmentNumber" type="text" formControlName="installmentNumber" pInputText
+                                <input id="name" type="text" formControlName="name" pInputText
                                     [style]="{'width':'100%'}">
-                                <label for="installmentNumber">Cuota Nro {{i + 1}}</label>
+                                <label for="name">Cuota</label>
                             </span>
-                            <span class="from_purchase__invalid" *ngIf="isValidField(installements.controls[i], 'installmentNumber')">
-                                {{ getFieldMessageError(installements.controls[i], 'installmentNumber') }}
+                            <span class="from_purchase__invalid" *ngIf="isValidField(installements.controls[i], 'name')">
+                                {{ getFieldMessageError(installements.controls[i], 'name') }}
                             </span>
                         </div>
                         <div>
                             <span class="p-float-label">
-                                <p-calendar id="purchaseDate" formControlName="date" inputId="date"
+                                <p-calendar id="paymentFeeDate" formControlName="paymentFeeDate" inputId="paymentFeeDate"
                                     [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" dateFormat="dd-mm-yy"
                                     [readonlyInput]="false" [showIcon]="true">
                                 </p-calendar>
-                                <label for="purchaseDate">Fecha de pago</label>
+                                <label for="paymentFeeDate">Fecha de pago</label>
                             </span>
-                            <span class="from_purchase__invalid" *ngIf="isValidField(installements.controls[i], 'date')">
-                                {{ getFieldMessageError(installements.controls[i], 'date') }}
+                            <span class="from_purchase__invalid" *ngIf="isValidField(installements.controls[i], 'paymentFeeDate')">
+                                {{ getFieldMessageError(installements.controls[i], 'paymentFeeDate') }}
                             </span>
                         </div>
                         <div>

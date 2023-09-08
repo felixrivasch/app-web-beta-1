@@ -175,20 +175,16 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.formPayment = this.fb.group({
             methodPayment: [null, [Validators.required]],
             formPays: [null, [Validators.required]],
-            installementNumbers: [{value: 0, disabled: true}, [Validators.required, CustomValidators.number, Validators.min(1)]],
+            installementNumbers: [{value: 0, disabled: true}, [Validators.required, 
+                CustomValidators.number, Validators.min(1), Validators.max(12)]],
             cardType: [null, []],
             operationNumber: [null, []],
             reference: [null, []],
-            installments: this.fb.array([
-                this.fb.group({
-                    installmentNumber: [1, [Validators.required]],
-                    date: [new Date(), [Validators.required]],
-                    amount: [0, [Validators.required]]
-                })
-            ], [])
+            installments: this.fb.array([], [])
         });
         this.onChangeCardType();
         this.onChangeformPays();
+        this.onChangesInstallementNumbers();
     }
     get installements() {
         return this.formPayment.get('installments') as FormArray;
@@ -526,7 +522,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         let paymentDetail = {
             methodPayment: this.formPayment.value.methodPayment,
             cardType: TipoTarjeta.VISA,
-            operationNumber: this.formPayment.value.operationNumber
+            operationNumber: this.formPayment.value.operationNumber,
+            feePayments: this.formPayment.get('installments').getRawValue()
         }
         purchase = {
             ...(this.modelForm.value as Purchase),
@@ -584,6 +581,24 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                     this.formPayment.get('installementNumbers').disable();
                     this.showInstallements = false;
                 }
+            }
+        })
+    }
+    onChangesInstallementNumbers() {
+        this.formPayment.get('installementNumbers').valueChanges.subscribe({
+            next: (installementNumbers: number) => {
+                (this.formPayment.get('installments') as FormArray).clear();
+                if (installementNumbers >= 1 && installementNumbers <= 12) {
+                    for (let index = 1; index <= installementNumbers; index++) {
+                        const formGroup =  this.fb.group({
+                            name: [{value: `Cuota ${index}`, disabled: true}, [Validators.required]],
+                            paymentFeeDate: [new Date(), [Validators.required]],
+                            amount: [0, [Validators.required]]
+                        });
+                        (this.formPayment.get('installments') as FormArray).push(formGroup);
+                    }
+                }
+                
             }
         })
     }
