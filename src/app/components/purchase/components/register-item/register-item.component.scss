@@ -108,25 +108,67 @@
 .grid-container-pay {
     display: grid;
     justify-content: center;
-    row-gap: .5rem;
+    row-gap: 1rem;
     grid-template-columns: 1fr;
     margin: 0rem 1rem 0rem 1rem;
     .grid-item-pay__title {
         justify-self: center;
         display: grid;
         grid-template-columns: 1fr; 
-        justify-content: center; gap: .6rem;
+        justify-content: center; 
+        gap: .1rem;
+
+        .label {
+            justify-self: center;
+            font-size: 1.4rem;
+        }
+        .amount {
+            justify-self: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .amount-letters {
+            justify-self: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
     }
     .grid-item-pay__logo {
         display: grid;
         justify-content: center;
         grid-template-columns: 1fr 1fr 1fr 1fr;
-        gap: 2rem;
+        row-gap: 2rem;
+        .logo {
+            justify-self: center
+        }
     }
     .grid-item-pay__body {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 2rem;
-        padding-top: 1.5rem;
+        row-gap: 2.2rem;
+        column-gap: 2rem;
+        padding-top: 1rem;
+        .form-pays {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            row-gap: 1rem;
+            column-gap: 2rem;
+        }
+        .installements {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            .installement {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                row-gap: 1rem;
+                column-gap: 2rem;
+            }
+        }
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            row-gap: .5rem;
+        }
     }
 }

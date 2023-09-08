@@ -393,21 +393,21 @@
     <form *ngIf="formPayment" [formGroup]="formPayment" novalidate>
         <div class="grid-container-pay">
             <div class="grid-item-pay__title">
-                <div style="justify-self: center; font-size: 1.4rem;">Total a pagar</div>
-                <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</div>
-                <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{ totalPayLetters }}</div>
+                <div class="label">Total a pagar</div>
+                <div class="amount">{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</div>
+                <div class="amount-letters">{{ totalPayLetters }}</div>
             </div>
             <div class="grid-item-pay__logo">
-                <div style="justify-self: center">
+                <div class="logo">
                     <img src="./assets/layout/images/cash.jpeg" alt="" width="50px" height="30">
                 </div>
-                <div style="justify-self: center">
+                <div class="logo">
                     <img src="./assets/layout/images/visa.jpeg" alt="" width="50px" height="30">
                 </div>
-                <div style="justify-self: center">
+                <div class="logo">
                     <img src="./assets/layout/images/yape.jpeg" alt="" width="50px" height="30">
                 </div>
-                <div style="justify-self: center">
+                <div class="logo">
                     <img src="./assets/layout/images/plin.jpeg" alt="" width="50px" height="30">
                 </div>
             </div>
@@ -415,8 +415,8 @@
                 <div>
                     <span class="p-float-label">
                         <p-dropdown id="methodPay" [options]="methodPayments" [style]="{'width':'100%'}"
-                            formControlName="methodPayment" placeholder="Seleccione un método de pago" optionLabel="label"
-                            [showClear]="true" optionValue="value">
+                            formControlName="methodPayment" placeholder="Seleccione un método de pago"
+                            optionLabel="label" [showClear]="true" optionValue="value">
                         </p-dropdown>
                         <label for="supliers">Método de Pago</label>
                     </span>
@@ -446,7 +446,7 @@
                         {{ getFieldMessageError(formPayment, 'operationNumber') }}
                     </span>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;" >
+                <div class="form-pays">
                     <div>
                         <span class="p-float-label">
                             <p-dropdown id="formPays" [options]="formPays" [style]="{'width':'100%'}"
@@ -470,49 +470,53 @@
                         </span>
                     </div>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;" formArrayName="installments" *ngIf="showInstallements">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;"
-                        *ngFor="let installment of installements.controls; let i = index" [formGroupName]="i">
+                <div class="installements" formArrayName="installments" *ngIf="showInstallements">
+                    <div class="installement" *ngFor="let installment of installements.controls; let i = index"
+                        [formGroupName]="i">
                         <div>
                             <span class="p-float-label">
                                 <input id="name" type="text" formControlName="name" pInputText
                                     [style]="{'width':'100%'}">
                                 <label for="name">Cuota</label>
                             </span>
-                            <span class="from_purchase__invalid" *ngIf="isValidField(installements.controls[i], 'name')">
+                            <span class="from_purchase__invalid"
+                                *ngIf="isValidField(installements.controls[i], 'name')">
                                 {{ getFieldMessageError(installements.controls[i], 'name') }}
                             </span>
                         </div>
                         <div>
                             <span class="p-float-label">
-                                <p-calendar id="paymentFeeDate" formControlName="paymentFeeDate" inputId="paymentFeeDate"
-                                    [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" dateFormat="dd-mm-yy"
-                                    [readonlyInput]="true" [showIcon]="true">
+                                <p-calendar id="paymentFeeDate" formControlName="paymentFeeDate"
+                                    inputId="paymentFeeDate" [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}"
+                                    dateFormat="dd-mm-yy" [readonlyInput]="true" [showIcon]="true">
                                 </p-calendar>
                                 <label for="paymentFeeDate">Fecha de pago</label>
                             </span>
-                            <span class="from_purchase__invalid" *ngIf="isValidField(installements.controls[i], 'paymentFeeDate')">
+                            <span class="from_purchase__invalid"
+                                *ngIf="isValidField(installements.controls[i], 'paymentFeeDate')">
                                 {{ getFieldMessageError(installements.controls[i], 'paymentFeeDate') }}
                             </span>
                         </div>
                         <div>
                             <span class="p-float-label">
-                                <input id="operationNumber" type="text" formControlName="amount" pInputText
-                                    [style]="{'width':'100%'}">
+                                <!-- <input id="operationNumber" type="text" formControlName="amount" pInputText
+                                    [style]="{'width':'100%'}"> -->
+                                <p-inputNumber formControlName="amount" mode="decimal" [minFractionDigits]="2"
+                                    prefix="S/ ">
+                                </p-inputNumber>
                                 <label for="operationNumber">Monto</label>
                             </span>
-                            <span class="from_purchase__invalid" *ngIf="isValidField(installements.controls[i], 'amount')">
+                            <span class="from_purchase__invalid"
+                                *ngIf="isValidField(installements.controls[i], 'amount')">
                                 {{ getFieldMessageError(installements.controls[i], 'amount') }}
                             </span>
                         </div>
                     </div>
                 </div>
-                <div>
-                    <button pButton pRipple label="Pagar"
-                            class="p-button-text" (click)="savePurchase()">
+                <div class="actions">
+                    <button pButton pRipple label="Pagar" class="p-button-text" (click)="savePurchase()">
                     </button>
-                    <button pButton pRipple label="Cancelar Transacción"
-                        class="p-button-text p-button-danger" (click)="hideDialog()">
+                    <button pButton pRipple label="Salir" class="p-button-text p-button-danger" (click)="hideDialog()">
                     </button>
                 </div>
             </div>
