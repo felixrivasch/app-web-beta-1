@@ -28,9 +28,13 @@ export class MessageValidators {
                 case 'phoneStart':
                     return `*El número de celular debe inicar con 9`;
                 case 'minlength':
-                    return `*Mínimo ${ errors['minlength'].requiredLength } caracteres.`;
+                    return `*Mínimo ${ errors['minlength'].requiredLength } caracteres`;
                 case 'maxlength':
-                    return `*Máximo ${ errors['maxlength'].requiredLength } caracteres.`;
+                    return `*Máximo ${ errors['maxlength'].requiredLength } caracteres`;
+                case 'max':
+                    return `*El valor máximo permitido es ${ errors['max'].max }`;
+                case 'min':
+                    return `*El valor mínimo permitido es ${ errors['min'].min }`;
                 case 'email':
                     return `*Ingrese un email válido`;
                 case 'invalidEmail':

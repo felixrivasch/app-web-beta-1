@@ -73,8 +73,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     dialogPay = false;
     formPayment: FormGroup;
-    totalPay = 50000.60;
-    totalPayLetters = NumerosALetras(50000.60);
+    
     methodPayments = Object.keys(FormaPagoMovimientoCaja).map(key => ({ value: key, label: FormaPagoMovimientoCaja[key] }));
     formPays = Object.keys(PuchaseType).map(key => ({ value: key, label: PuchaseType[key]}));
     cardTypes = Object.keys(TipoTarjeta).map(key => ({ value: key, label: TipoTarjeta[key]}));
@@ -170,7 +169,9 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.onChangesPurchasePrice();
         this.onChangesDiscounts();
     }
-
+    get totalPayLetters () {
+        return NumerosALetras(this.getTotals(this.purchaseDetails));
+    }
     buildFormPayment() {
         this.formPayment = this.fb.group({
             methodPayment: [null, [Validators.required]],
@@ -389,8 +390,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     addItem() {
         
-        if(this.isInvalidFormDetail) return;
-        if(this.isPristineFormDetail) return;
+        if(this.isInvalidForm(this.modelDetailForm)) return;
+        if(this.isPristineForm(this.modelDetailForm)) return;
         // this.clearSalesPrice();
         if (this.dialogType == 'add') {
             if (this.existProduct()) {
@@ -548,7 +549,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 } else if(methodPayment === FormaPagoMovimientoCaja.YAPE
                         || methodPayment === FormaPagoMovimientoCaja.PLIN
                         || methodPayment === FormaPagoMovimientoCaja.TRANSFERENCIA) {
-                    this.formPayment.get('operationNumber').addValidators([Validators.required]);
+                    this.formPayment.get('operationNumber').addValidators([Validators.required, CustomValidators.alphaNumeric]);
                     this.formPayment.get('cardType').clearValidators();
                     this.formPayment.get('cardType').reset();
                     this.showCardType = false;
@@ -584,6 +585,9 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             }
         })
     }
+    fixedNumber(value: number) {
+        return value.toFixed(2);
+    }
     onChangesInstallementNumbers() {
         this.formPayment.get('installementNumbers').valueChanges.subscribe({
             next: (installementNumbers: number) => {
@@ -593,7 +597,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                         const formGroup =  this.fb.group({
                             name: [{value: `Cuota ${index}`, disabled: true}, [Validators.required]],
                             paymentFeeDate: [new Date(), [Validators.required]],
-                            amount: [0, [Validators.required]]
+                            amount: [this.fixedNumber(this.getTotals(this.purchaseDetails)/installementNumbers), [Validators.required, Validators.min(0.01)]]
                         });
                         (this.formPayment.get('installments') as FormArray).push(formGroup);
                     }
@@ -603,6 +607,11 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         })
     }
     payPurchase() {
+        if (this.isInvalidForm(this.modelForm)) return;
+        if(this.invalidFormArrayNoVacio()) {
+            this.showMsg('warn', 'Por favor, agregue al menos un detalle de compra.');
+            return;
+        } 
         this.showDialogPayment();
         this.buildFormPayment();
     }
@@ -610,9 +619,10 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.dialogPay = true;
     }
     savePurchase() {
+        if (this.isInvalidForm(this.modelForm)) return;
+        if (this.isPristineForm(this.modelForm)) return;
+        if (this.isInvalidForm(this.formPayment)) return;
         let purchase: Purchase;
-        if (this.isInvalidForm) return;
-        if (this.isPristineForm) return;
         purchase = this.formPurchaseToModel();
         const purchaseId = purchase.id;
         this.purchaseService.save(purchase).subscribe({
@@ -703,33 +713,24 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         let formGroup = form as FormGroup;
         return MessageValidators.message(formGroup, field);
     }
-    get isInvalidForm(): boolean {
-        if (this.modelForm.invalid) {
-            this.modelForm.markAllAsTouched();
-            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
-        }
-        return this.modelForm.invalid;
+
+    invalidFormArrayNoVacio() {
+        return this.purchaseDetails.length <= 0;
     }
 
-    get isPristineForm(): boolean {
-        if (this.modelForm.pristine) {
-            this.showMsg('info', 'Por favor, edite al menos un campo.')
+    isInvalidForm(form: FormGroup): boolean {
+        if (form.invalid) {
+            form.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.');
         }
-        return this.modelForm.pristine;
-    }
-    get isInvalidFormDetail(): boolean {
-        if (this.modelDetailForm.invalid) {
-            this.modelDetailForm.markAllAsTouched();
-            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')
-        }
-        return this.modelDetailForm.invalid;
+        return form.invalid;
     }
 
-    get isPristineFormDetail(): boolean {
-        if (this.modelDetailForm.pristine) {
+    isPristineForm(form: FormGroup): boolean {
+        if (form.pristine) {
             this.showMsg('info', 'Por favor, edite al menos un campo.')
         }
-        return this.modelDetailForm.pristine;
+        return form.pristine;
     }
 
     existProduct() {

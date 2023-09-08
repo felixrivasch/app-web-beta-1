@@ -382,7 +382,7 @@
         </button>
     </ng-template>
 </p-dialog>
-<p-dialog [(visible)]="dialogPay" [style]="{width: '500px', height: '650px'}" [modal]="true" class="p-fluid"
+<p-dialog [(visible)]="dialogPay" [style]="{width: '530px', height: '650px'}" [modal]="true" class="p-fluid"
     [draggable]="false" (onHide)="hideDialog()">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -392,33 +392,60 @@
     </ng-template>
     <form *ngIf="formPayment" [formGroup]="formPayment" novalidate>
         <div class="grid-container-pay">
-            <div style="justify-self: center; display: grid; grid-template-columns: 1fr; justify-content: center; gap: .6rem;">
+            <div class="grid-item-pay__title">
                 <div style="justify-self: center; font-size: 1.4rem;">Total a pagar</div>
-                <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{totalPay | currency: 'S/ '}}</div>
-                <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{totalPayLetters}}</div>
+                <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</div>
+                <div style="justify-self: center; font-size: 1.5rem; font-weight: 700;">{{ totalPayLetters }}</div>
             </div>
-            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
-                <span class="p-float-label">
-                    <p-dropdown id="methodPay" [options]="methodPayments" [style]="{'width':'100%'}"
-                        formControlName="methodPayment" placeholder="Seleccione un método de pago" optionLabel="label"
-                        [showClear]="true" optionValue="value">
-                    </p-dropdown>
-                    <label for="supliers">Método de Pago</label>
-                </span>
-                <span class="p-float-label" *ngIf="showCardType">
-                    <p-dropdown id="cardType" [options]="cardTypes" [style]="{'width':'100%'}"
-                        formControlName="cardType" placeholder="Seleccione una tipo de tarjeta" optionLabel="label"
-                        [showClear]="true" optionValue="value">
-                    </p-dropdown>
-                    <label for="cardType">Tipo de Tarjeta</label>
-                </span>
-                <span class="p-float-label" *ngIf="showOperationNumber">
+            <div class="grid-item-pay__logo">
+                <div style="justify-self: center">
+                    <img src="./assets/layout/images/cash.jpeg" alt="" width="50px" height="30">
+                </div>
+                <div style="justify-self: center">
+                    <img src="./assets/layout/images/visa.jpeg" alt="" width="50px" height="30">
+                </div>
+                <div style="justify-self: center">
+                    <img src="./assets/layout/images/yape.jpeg" alt="" width="50px" height="30">
+                </div>
+                <div style="justify-self: center">
+                    <img src="./assets/layout/images/plin.jpeg" alt="" width="50px" height="30">
+                </div>
+            </div>
+            <div class="grid-item-pay__body">
+                <div>
+                    <span class="p-float-label">
+                        <p-dropdown id="methodPay" [options]="methodPayments" [style]="{'width':'100%'}"
+                            formControlName="methodPayment" placeholder="Seleccione un método de pago" optionLabel="label"
+                            [showClear]="true" optionValue="value">
+                        </p-dropdown>
+                        <label for="supliers">Método de Pago</label>
+                    </span>
+                    <span class="from_purchase__invalid" *ngIf="isValidField(formPayment, 'methodPayment')">
+                        {{ getFieldMessageError(formPayment, 'methodPayment') }}
+                    </span>
+                </div>
+                <div *ngIf="showCardType">
+                    <span class="p-float-label">
+                        <p-dropdown id="cardType" [options]="cardTypes" [style]="{'width':'100%'}"
+                            formControlName="cardType" placeholder="Seleccione una tipo de tarjeta" optionLabel="label"
+                            [showClear]="true" optionValue="value">
+                        </p-dropdown>
+                        <label for="cardType">Tipo de Tarjeta</label>
+                    </span>
+                    <span class="from_purchase__invalid" *ngIf="isValidField(formPayment, 'cardType')">
+                        {{ getFieldMessageError(formPayment, 'cardType') }}
+                    </span>
+                </div>
+                <div *ngIf="showOperationNumber">
                     <span class="p-float-label">
                         <input id="operationNumber" type="text" formControlName="operationNumber" pInputText
                             [style]="{'width':'100%'}">
                         <label for="operationNumber">Número de Operación</label>
                     </span>
-                </span>
+                    <span class="from_purchase__invalid" *ngIf="isValidField(formPayment, 'operationNumber')">
+                        {{ getFieldMessageError(formPayment, 'operationNumber') }}
+                    </span>
+                </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;" >
                     <div>
                         <span class="p-float-label">
@@ -460,7 +487,7 @@
                             <span class="p-float-label">
                                 <p-calendar id="paymentFeeDate" formControlName="paymentFeeDate" inputId="paymentFeeDate"
                                     [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" dateFormat="dd-mm-yy"
-                                    [readonlyInput]="false" [showIcon]="true">
+                                    [readonlyInput]="true" [showIcon]="true">
                                 </p-calendar>
                                 <label for="paymentFeeDate">Fecha de pago</label>
                             </span>
