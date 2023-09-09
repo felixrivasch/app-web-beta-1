@@ -4,6 +4,7 @@ import {environment} from 'src/environments/environment';
 import {Product} from "../model/product";
 import {Observable} from "rxjs";
 import {Page} from "../model/page";
+import {Ubigee} from "../model/ubigee";
 
 @Injectable()
 export class ProductService {
@@ -39,5 +40,9 @@ export class ProductService {
 
     generateCode() {
         return this.http.get(this.baseUrl + '/generate-code-product', { responseType: 'text'});
+    }
+
+    findName(name: any): Observable<Product[]> {
+        return this.http.get<Product[]>(`${this.baseUrl}/find-by-name?name=${name}`);
     }
 }

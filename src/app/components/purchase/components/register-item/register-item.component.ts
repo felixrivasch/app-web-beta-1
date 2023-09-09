@@ -230,7 +230,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 this.clearSalesPrice();
                 this.factor.setValue(product.factor);
                 this.price.setValue(product.purchasePrice);
-                product.salesPrice.forEach((pv: any) => {
+                product.salesPrice?.forEach((pv: any) => {
                     this.addProductPrice(pv);
                 });
             }
@@ -711,6 +711,13 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             },
             acceptLabel: 'Si',
             rejectLabel: 'No'
+        });
+    }
+
+    filterProductByName(event: any){
+        const query = event.query;
+        this.productService.findName(query).subscribe(data => {
+            this.products = data;
         });
     }
 

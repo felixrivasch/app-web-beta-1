@@ -165,19 +165,26 @@
     <form *ngIf="modelDetailForm" [formGroup]="modelDetailForm" novalidate>
         <div style="display: grid; gap: 1rem;">
             <p-panel [hidden]="dialogType === 'edit'" header="Producto" class="purchase-detail">
-                <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true"
-                    filterBy="name" [showClear]="true" placeholder="Seleccione un producto">
-                    <ng-template pTemplate="selectedItem">
-                        <div *ngIf="product?.value">
-                            <div>{{product?.value.name}}</div>
-                        </div>
+                <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
+                                placeholder="Bucar producto" [minLength]="1"
+                                (completeMethod)="filterProductByName($event)">
+                    <ng-template let-d pTemplate="item">
+                        {{d.name}} {{d.description}}
                     </ng-template>
-                    <ng-template let-product pTemplate="item">
-                        <div class="product-item">
-                            <div>{{product?.name}}</div>
-                        </div>
-                    </ng-template>
-                </p-dropdown>
+                </p-autoComplete>
+<!--                <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true"-->
+<!--                    filterBy="name" [showClear]="true" placeholder="Seleccione un producto">-->
+<!--                    <ng-template pTemplate="selectedItem">-->
+<!--                        <div *ngIf="product?.value">-->
+<!--                            <div>{{product?.value.name}}</div>-->
+<!--                        </div>-->
+<!--                    </ng-template>-->
+<!--                    <ng-template let-product pTemplate="item">-->
+<!--                        <div class="product-item">-->
+<!--                            <div>{{product?.name}}</div>-->
+<!--                        </div>-->
+<!--                    </ng-template>-->
+<!--                </p-dropdown>-->
                 <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'product')">
                     {{ getFieldMessageError(modelDetailForm, 'product') }}
                 </span>
@@ -510,9 +517,9 @@
                                 <label for="operationNumber">Monto</label>
                             </span>
                         </div>
-                       
+
                     </div>
-                    
+
                 </div>
                 <p-message *ngIf="isValidField(formPayment, 'installments')"
                     severity="error" [text]="getFieldMessageError(formPayment, 'installments')" styleClass="mr-2">
