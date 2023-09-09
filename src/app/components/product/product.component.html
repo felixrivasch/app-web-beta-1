@@ -78,10 +78,11 @@
                                 <td>{{product.category.name}}</td>
                                 <td>{{product.unitPurchase.description}}</td>
                                 <td>{{product.unitSale.description}}</td>
-                                <td>{{product.stock ? product.stock : 0}}</td>
+                                <td>{{product.stock ? product.stock : 0}} <i class="pi pi-box" style="color: green"></i></td>
                                 <td>{{product.purchasePrice | currency: 'S/.'}}</td>
                                 <td>{{product.factor}}</td>
-                                <td>{{product.isService? 'Si' : 'No'}}</td>
+                                <td *ngIf="product.isService"> <i class="pi pi-check-circle" style="font-size: 1.5rem"></i></td>
+                                <td *ngIf="!product.isService"> <i class="pi pi-times-circle" style="font-size: 1.5rem"></i></td>
                                 <td class="flex justify-content-around">
                                     <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2" (click)="edit(product)"></button>
                                     <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(product)"></button>
