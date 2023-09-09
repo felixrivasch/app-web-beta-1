@@ -59,6 +59,7 @@ export class CustomValidators {
         return null;
     }
 
+    // static date(control: A)
     static number(control: AbstractControl): ValidationErrors | null {
         const number: string = String(control.value);
         const regExp: RegExp = /^[0-9]\d*$/;

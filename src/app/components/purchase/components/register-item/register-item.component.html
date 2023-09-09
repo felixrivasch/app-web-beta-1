@@ -486,10 +486,13 @@
                         </div>
                         <div>
                             <span class="p-float-label">
-                                <p-calendar id="paymentFeeDate" formControlName="paymentFeeDate"
+                                <!-- <p-calendar id="paymentFeeDate" formControlName="paymentFeeDate"
                                     inputId="paymentFeeDate" [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}"
                                     dateFormat="dd-mm-yy" [readonlyInput]="true" [showIcon]="true">
-                                </p-calendar>
+                                </p-calendar> -->
+                                <p-inputMask mask="99/99/9999" formControlName="paymentFeeDate" placeholder="dd/mm/yyyy" slotChar="dd/mm/yyyy"
+                                    characterPattern="[/^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/\d{4}$/]"
+                                ></p-inputMask>
                                 <label for="paymentFeeDate">Fecha de pago</label>
                             </span>
                             <span class="from_purchase__invalid"

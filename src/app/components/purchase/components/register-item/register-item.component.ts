@@ -29,6 +29,9 @@ import { NumerosALetras } from 'src/app/components/utilities/shared/numberToWord
 import { FormaPagoMovimientoCaja, TipoTarjeta } from 'src/app/enum/cash-register';
 import { CashRegisterDetail } from 'src/app/model/cash-register-detail';
 import { HttpErrorResponse } from '@angular/common/http';
+import { DatePipe } from '@angular/common';
+import { group } from 'console';
+import { convertStringToDate } from 'src/app/components/utilities/shared/dateUtil';
 
 @Component({
   selector: 'app-register-item',
@@ -54,7 +57,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     categories: any[] = [];
     unitCodes: any[] = [];
     equalUnits: any[] = [];
-    // precioCompraPorPieza: number;
     precioCompraPorPiezaNeto: number;
     productPrice: ProductPrice;
     purchaseDetails: PurchaseDetail[] = [];
@@ -81,11 +83,14 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     showCardType = false;
     showOperationNumber = false;
     showInstallements = false;
+    regExpDate = /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(\d{4})$/;
+
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
                 private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
                 private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService,
                 private readonly confirmationService: ConfirmationService, private readonly parameterService: ParameterService,
+                private readonly datePipe: DatePipe,
                 private router: Router) { }
 
     ngOnInit(): void {
@@ -135,7 +140,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            // product: [{value: null}],
             purchaseDate: [new Date(), [Validators.required]],
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
@@ -143,8 +147,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             purchaseType: [null, [Validators.required]],
             purchaseDetails: this.fb.array([], []),
         });
-
-        // this.office = getOffice(localStorage.getItem('office'));
     }
 
     buildDetailForm() {
@@ -165,12 +167,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
         this.onChangeProduct();
         this.onChangeIgv();
-        // this.modelDetailForm.get('product').setValue(this.product.value);
-        // this.modelDetailForm.patchValue({
-        //     // ...this.modelDetailForm.value,
-        //     factor: this.product.value.factor,
-        //     product: this.product.value
-        // })
         this.onChangesPurchasePrice();
         this.onChangesDiscounts();
     }
@@ -230,7 +226,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 this.clearSalesPrice();
                 this.factor.setValue(product.factor);
                 this.price.setValue(product.purchasePrice);
-                //this.calculatePriceNotIgv();
                 product.salesPrice.forEach((pv: any) => {
                     this.addProductPrice(pv);
                 });
@@ -262,12 +257,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 this.discountPercent.setValue(this.discountPercentString);
             }
         });
-        // let subsDiscountPercent = this.discountPercent.valueChanges.subscribe({
-        //     next: (discountPercent) => {
-        //         const discount = this.price.value * discountPercent;
-        //         this.discount.setValue(discount);
-        //     }
-        // })
         this.subscriptions.push(subsDiscount);
     }
     get discountPercentString(): string {
@@ -402,7 +391,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
         if(this.isInvalidForm(this.modelDetailForm)) return;
         if(this.isPristineForm(this.modelDetailForm)) return;
-        // this.clearSalesPrice();
         if (this.dialogType == 'add') {
             if (this.existProduct()) {
                 this.showMsg('info', 'El producto ya se encuentra agregado');
@@ -482,12 +470,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             price: modelDetail.price,
             factor: modelDetail.product.factor,
             discount: modelDetail.discount,
-            // discountPercent: [{value: null, disabled: true}, []],
-            // purchasePrice: [{value: null, disabled: true}, []],
-            // salesPrice: this.fb.array([], []),
-            // unitPurchasePriceNotIgv: [null, []],
-            // unitSalePriceNotIgv: [null, []],
-            // averagePurchacePrice: [null, []],
         })
     }
     edit(purchaseDetail: PurchaseDetail) {
@@ -496,9 +478,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.clearSalesPrice();
         this.modelDetailToFormDetail(purchaseDetail);
         this.calculatePriceNotIgv();
-        // this.purchaseDetail.product.salesPrice.forEach(pv => {
-        //     this.addProductPrice(pv);
-        // });
+
         this.dialogType = 'edit';
         this.dialog = true;
     }
@@ -530,11 +510,22 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     formPurchaseToModel(): Purchase {
         let purchase: Purchase = {};
-        let paymentDetail = {
+        let paymentDetails = {
             methodPayment: this.formPayment.value.methodPayment,
             cardType: TipoTarjeta.VISA,
             operationNumber: this.formPayment.value.operationNumber,
             feePayments: this.formPayment.get('installments').getRawValue()
+        }
+        paymentDetails = {
+            ...paymentDetails,
+            feePayments: [
+                ...paymentDetails.feePayments
+            ].map(feePay => {
+                return {
+                    ...feePay,
+                    paymentFeeDate: convertStringToDate(feePay.paymentFeeDate)
+                }
+            })
         }
         purchase = {
             ...(this.modelForm.value as Purchase),
@@ -542,7 +533,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             sucursal: this.sucursal,
             saleStation: this.saleStation,
             typePurchaseSale: this.typePurchaseSale.value.label,
-            paymentDetail: paymentDetail
+            paymentDetail: paymentDetails
         }
         return purchase
     }
@@ -627,7 +618,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                     for (let index = 1; index <= installementNumbers; index++) {
                         const formGroup =  this.fb.group({
                             name: [{value: `Cuota ${index}`, disabled: true}, [Validators.required]],
-                            paymentFeeDate: [new Date(), [Validators.required]],
+                            paymentFeeDate: [null, [Validators.required, Validators.pattern(this.regExpDate)]],
                             amount: [this.calculateCuotas(this.getTotals(this.purchaseDetails),installementNumbers, index), [Validators.required, Validators.min(0.01)]]
                         });
                         (this.formPayment.get('installments') as FormArray).push(formGroup);
@@ -670,7 +661,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 this.localStorageService.removeItem('purchaseDetails');
             },
             error: (error: HttpErrorResponse) => {
-                console.log('error', error);
                 const errorMessage =
                     error.error.message != undefined
                         ? error.error.message
