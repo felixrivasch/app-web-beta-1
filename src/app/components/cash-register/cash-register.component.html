@@ -71,7 +71,6 @@
                             <td>{{cashRegister.endDate | date: 'dd-MM-yyyy'}}</td>
                             <td>
                                 <div class="actions">
-                                    <button pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-success" (click)="show(cashRegister)"></button>
                                     <button pButton pRipple icon="pi pi-print" class="p-button-rounded p-button-info" (click)="print(cashRegister)"></button>
                                     <button pButton pRipple icon="pi pi-lock" class="p-button-rounded p-button-warning" (click)="closed(cashRegister)"></button>
                                 </div>
@@ -80,9 +79,111 @@
                     </ng-template>
                     <ng-template pTemplate="rowexpansion" let-inventory>
                         <tr>
-                            <td colspan="7">
-                                <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin: .5rem">
-                                    aaaBBB
+                            <td colspan="10">
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));">
+                                    <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin: .5rem">
+                                        <p-panel header="Ingresos">
+                                            <div style="display: grid; grid-template-columns: 1fr; font-weight: 700;">
+                                                Ingresos
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                                <div>Concepto</div>
+                                                <div>Monto</div>
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;">
+                                                <div>Ventas</div>
+                                                <div>0</div>
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;">
+                                                <div>Otros Ingresos</div>
+                                                <div>0</div>
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr; font-weight: 700; padding-top: 1rem;">
+                                                Métodos de pago
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                                <div>Concepto</div>
+                                                <div>Monto</div>
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;"
+                                                *ngFor="let item of paymentMethods">
+                                                <div>{{item.concept}}</div>
+                                                <div>{{item.amount}}</div>
+                                            </div>
+                                        </p-panel>
+                                        <p-panel header="Egresos">
+                                            <div style="display: grid; grid-template-columns: 1fr; font-weight: 700;">
+                                                Engresos
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                                <div>Concepto</div>
+                                                <div>Monto</div>
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;">
+                                                <div>Ventas</div>
+                                                <div>0</div>
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;">
+                                                <div>Otros Ingresos</div>
+                                                <div>0</div>
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr; font-weight: 700; padding-top: 1rem;">
+                                                Métodos de pago
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                                <div>Concepto</div>
+                                                <div>Monto</div>
+                                            </div>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;"
+                                                *ngFor="let item of paymentMethods">
+                                                <div>{{item.concept}}</div>
+                                                <div>{{item.amount}}</div>
+                                            </div>
+                                        </p-panel>
+                                    </div>
+                                    <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin: .5rem">
+                                        <div style="display: grid; grid-template-columns: 1fr; background-color: #fff;
+                                        border-radius: .5rem;">
+                                            <span>RESUMEN DE SUCURSAL</span>
+                                            <span>
+                                                <strong>Sucursal: </strong> SUCURSAL PRINCIPAL
+                                            </span>
+                                            <span>
+                                                <strong>Fecha: </strong> 09/09/2023
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <p-panel header="Detalles">
+                                                <div style="display: grid; grid-template-columns: 1fr; font-weight: 700;">
+                                                    Ingresos
+                                                </div>
+                                                <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                                    <div>Concepto</div>
+                                                    <div>Monto</div>
+                                                </div>
+                                                <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;">
+                                                    <div>Ventas</div>
+                                                    <div>0</div>
+                                                </div>
+                                                <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;">
+                                                    <div>Otros Ingresos</div>
+                                                    <div>0</div>
+                                                </div>
+                                                <div style="display: grid; grid-template-columns: 1fr; font-weight: 700; padding-top: 1rem;">
+                                                    Métodos de pago
+                                                </div>
+                                                <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                                    <div>Concepto</div>
+                                                    <div>Monto</div>
+                                                </div>
+                                                <div style="display: grid; grid-template-columns: 1fr 1fr; padding: .2rem .2rem; border-bottom: 1px solid;"
+                                                    *ngFor="let item of paymentMethods">
+                                                    <div>{{item.concept}}</div>
+                                                    <div>{{item.amount}}</div>
+                                                </div>
+                                            </p-panel>
+                                        </div>
+                                    </div>
                                 </div>
                             </td>
                         </tr>

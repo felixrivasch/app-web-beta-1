@@ -20,7 +20,7 @@ export class CashRegisterComponent implements OnInit {
 
     saleStation: SaleStation;
     sucursal: Sucursal;
-    startDate: Date = new Date();
+    startDate: Date = new Date('09/06/2023');
     cols: any[];
     cashRegisters: CashRegister[] = [];
     cashRegister: CashRegister;
@@ -28,11 +28,17 @@ export class CashRegisterComponent implements OnInit {
     lazyLoadEvent: LazyLoadEvent;
     totalRecords: number = 0;
     dataUser: any;
-    dialog: boolean= true;
+    dialog: boolean= false;
 
     cashRegisterDetails: CashRegisterDetail[] = [];
     selectedIncome: CashRegisterDetail;
-
+    paymentMethods = [
+        {concept: 'EFECTIVO', amount: 0},
+        {concept: 'PLIN', amount: 0},
+        { concept: 'TRANSFERENCIA BANCARIA', amount: 0},
+        {concept: 'TARJETA', amount: 0},
+        {concept: 'YAPE', amount: 0}
+    ];
     constructor(private readonly localStorageService: LocalStorageService, private readonly saleStationService: SaleStationService,
         private readonly cashRegisterService: CashRegisterService,
         private readonly datePipe: DatePipe, private readonly messageService: MessageService) { }
@@ -48,16 +54,16 @@ export class CashRegisterComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
-            { field: 'actions', header: '', width: '5rem', minWidth: '5rem' },
-            { field: 'starDate', header: 'Fecha registro', width: '10rem', minWidth: '12rem' },
-            { field: 'name', header: 'Turno', width: '10rem', minWidth: '12rem' },
-            { field: 'ruc', header: 'Saldo inicial', width: '12rem', minWidth: '12rem' },
-            { field: 'ubigee', header: 'Ingreso total', width: '9rem', minWidth: '12rem' },
-            { field: 'address', header: 'Egresos total', width: '13rem', minWidth: '12rem' },
-            { field: 'serviceEndDate', header: 'Saldo', width: '14rem', minWidth: '12rem' },
-            { field: 'cashStatement', header: 'Estado', width: '6rem', minWidth: '12em' },
-            { field: 'endDate', header: 'Fecha de cierre', width: '10rem', minWidth: '12rem' },
-            { field: 'actions', header: '', width: '12rem', minWidth: '12rem' }
+            { field: 'actions', header: '', width: '5rem', minWidth: '4rem' },
+            { field: 'starDate', header: 'Fecha registro', width: '10rem', minWidth: '10rem' },
+            { field: 'name', header: 'Turno', width: '10rem', minWidth: '6rem' },
+            { field: 'ruc', header: 'Saldo inicial', width: '12rem', minWidth: '9rem' },
+            { field: 'ubigee', header: 'Ingreso total', width: '9rem', minWidth: '9rem' },
+            { field: 'address', header: 'Egresos total', width: '13rem', minWidth: '9rem' },
+            { field: 'serviceEndDate', header: 'Saldo', width: '14rem', minWidth: '7rem' },
+            { field: 'cashStatement', header: 'Estado', width: '6rem', minWidth: '9em' },
+            { field: 'endDate', header: 'Fecha cierre', width: '10rem', minWidth: '10rem' },
+            { field: 'actions', header: '', width: '12rem', minWidth: '7rem' }
         ];
     }
 
