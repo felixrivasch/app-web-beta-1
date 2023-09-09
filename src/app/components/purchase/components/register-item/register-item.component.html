@@ -78,7 +78,7 @@
                         <p-table #dt1 [columns]="cols" [value]="purchaseDetails" dataKey="id" [rows]="perPage"
                             [rowHover]="true" responsiveLayout="scroll"
                             styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
-                            responsiveLayout="scroll" dataKey="id" [totalRecords]="totalRecords">
+                            dataKey="id" [totalRecords]="totalRecords">
                             <ng-template pTemplate=""></ng-template>
 
                             <ng-template pTemplate="colgroup" let-columns>
@@ -105,8 +105,9 @@
                             <ng-template pTemplate="body" let-purchaseDetail let-rowIndex="rowIndex">
                                 <tr>
                                     <td>{{rowIndex + 1}}</td>
-                                    <td>{{purchaseDetail.product.name}}</td>
-                                    <td>{{purchaseDetail.product.description}}</td>
+                                    <td>{{purchaseDetail.product.name}} - {{purchaseDetail.product.description}}</td>
+                                    <!-- <td>{{purchaseDetail.product.name}}</td>
+                                    <td>{{purchaseDetail.product.description}}</td> -->
                                     <td>{{purchaseDetail.amount}}</td>
                                     <td>{{purchaseDetail.product.unitPurchase?.description}}</td>
                                     <td>{{purchaseDetail.price | currency:'S/ ':true:'1.2-2'}} </td>
@@ -125,7 +126,7 @@
                             </ng-template>
                             <ng-template pTemplate="footer">
                                 <tr>
-                                    <td colspan="8" class="text-right">Total</td>
+                                    <td colspan="7" class="text-right">Total</td>
                                     <td>
                                         <p>{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</p>
                                     </td>
@@ -133,14 +134,14 @@
                             </ng-template>
                             <ng-template pTemplate="emptymessage">
                                 <tr>
-                                    <td colspan="10">No se encontraron items.</td>
+                                    <td colspan="9">No se encontraron items.</td>
                                 </tr>
                             </ng-template>
 
                         </p-table>
                     </div>
                 </div>
-                <div style="display: flex; justify-content: right; gap: 1rem;">
+                <div style="display: flex; justify-content: right; gap: 1rem; padding-top: 1rem;">
                     <button pButton pRipple label="Candelar" icon="pi pi-times" class="p-button-danger"
                         (click)="cancelPurchase()">
                     </button>
@@ -383,7 +384,7 @@
     </ng-template>
 </p-dialog>
 <p-dialog [(visible)]="dialogPay" [style]="{width: '530px', height: '650px'}" [modal]="true" class="p-fluid"
-    [draggable]="false" (onHide)="hideDialog()">
+    [draggable]="false" (onHide)="hideDialogPayment()">
     <ng-template pTemplate="header">
         <div class="title-dialog">
             <span style="justify-self: start;"></span>
@@ -399,16 +400,16 @@
             </div>
             <div class="grid-item-pay__logo">
                 <div class="logo">
-                    <img src="./assets/layout/images/cash.jpeg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/cash_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/visa.jpeg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/visa_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/yape.jpeg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/yape_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/plin.jpeg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/plin_min.jpg" alt="" width="50px" height="30">
                 </div>
             </div>
             <div class="grid-item-pay__body">
@@ -485,14 +486,15 @@
                             </span>
                         </div>
                         <div>
-                            <span class="p-float-label">
+                            <span class="p-float-label p-input-icon-right">
                                 <!-- <p-calendar id="paymentFeeDate" formControlName="paymentFeeDate"
                                     inputId="paymentFeeDate" [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}"
                                     dateFormat="dd-mm-yy" [readonlyInput]="true" [showIcon]="true">
                                 </p-calendar> -->
-                                <p-inputMask mask="99/99/9999" formControlName="paymentFeeDate" placeholder="dd/mm/yyyy" slotChar="dd/mm/yyyy"
-                                    characterPattern="[/^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/\d{4}$/]"
-                                ></p-inputMask>
+                                <i class="pi pi-calendar" style="color: blue;"></i>
+                                <p-inputMask mask="99/99/9999" formControlName="paymentFeeDate"
+                                    placeholder="dd/mm/yyyy" slotChar="dd/mm/yyyy">
+                                </p-inputMask>
                                 <label for="paymentFeeDate">Fecha de pago</label>
                             </span>
                             <span class="from_purchase__invalid"
@@ -516,9 +518,9 @@
                     severity="error" [text]="getFieldMessageError(formPayment, 'installments')" styleClass="mr-2">
                 </p-message>
                 <div class="actions">
-                    <button pButton pRipple label="Pagar" class="p-button-text" (click)="savePurchase()">
+                    <button pButton pRipple label="Pagar" (click)="savePurchase()">
                     </button>
-                    <button pButton pRipple label="Salir" class="p-button-text p-button-danger" (click)="hideDialog()">
+                    <button pButton pRipple label="Salir" class="p-button-danger" (click)="hideDialogPayment()">
                     </button>
                 </div>
             </div>

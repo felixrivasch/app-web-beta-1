@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, SelectItem} from "primeng/api";
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig, SelectItem} from "primeng/api";
 import {Product} from "../../model/product";
 import {Category} from "../../model/category";
 import {UnitCode} from "../../model/unit-code";
@@ -18,6 +18,7 @@ import { DatePipe } from '@angular/common';
 import { Table } from 'primeng/table';
 import {subtractDaysFromDate} from "../utilities/shared/dateUtil";
 import { ParameterService } from 'src/app/service/parameter.service';
+import { TranslateService } from '@ngx-translate/core';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -46,7 +47,7 @@ export class ProductComponent implements OnInit {
     totalRecords: number;
     perPage = 10;
     lazyLoadEvent: LazyLoadEvent;
-    cols: any[];
+    // cols: any[];
     dialog: boolean;
     submitted: boolean;
     products: Product[] = [];
@@ -66,11 +67,29 @@ export class ProductComponent implements OnInit {
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly  categoryService: CategoryService,
                 private readonly brandService: BrandService, private readonly datepipe: DatePipe,
+                private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                 private readonly parameterService: ParameterService,
                 private readonly unitCodeService: UnitCodeService, private fb: FormBuilder) { }
 
     ngOnInit(): void {
-        this.cols = [
+        this.productTypes = [
+            {label: 'ARTICULO', value: 'ARTICULO'},
+            {label: 'PAQUETE', value: 'PAQUETE'},
+            {label: 'PLATILLO', value: 'PLATILLO'},
+            {label: 'INSUMO', value: 'INSUMO'},
+            {label: 'COMBO', value: 'COMBO'},
+        ];
+        this.getItemTitle();
+        this.translate('es');
+        this.buildFormSearch();
+        this.loadCategories();
+        this.loadUnicodes();
+        this.loadBrands();
+        this.getIgvValue(Constants.IGV);
+    }
+
+    get cols() {
+        return [
             { field: 'index', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha creación', width: '200px', minWidth: '10rem' },
             { field: 'barcode', header: 'Código', width: '200px', minWidth: '8rem' },
@@ -86,22 +105,7 @@ export class ProductComponent implements OnInit {
             { field: 'isService', header: 'Servicio', width: '100px', minWidth: '7rem' },
             { field: 'actions', header: '', width: '100px', minWidth: '8rem' }
         ];
-
-        this.productTypes = [
-            {label: 'ARTICULO', value: 'ARTICULO'},
-            {label: 'PAQUETE', value: 'PAQUETE'},
-            {label: 'PLATILLO', value: 'PLATILLO'},
-            {label: 'INSUMO', value: 'INSUMO'},
-            {label: 'COMBO', value: 'COMBO'},
-        ];
-        this.getItemTitle();
-        this.buildFormSearch();
-        this.loadCategories();
-        this.loadUnicodes();
-        this.loadBrands();
-        this.getIgvValue(Constants.IGV);
     }
-
     getItemTitle(){
         this.items = [
             {label: 'Productos', icon: 'pi pi-fw pi-apple'},
@@ -192,7 +196,7 @@ export class ProductComponent implements OnInit {
             code: [null, []],
             name: [null, []],
             category: [null, []],
-            dateFrom: [[subtractDaysFromDate(new Date(), 7), new Date()], []]
+            dateFrom: [null, []]
         })
     }
 
@@ -449,7 +453,7 @@ export class ProductComponent implements OnInit {
 
     get filterParams(): string[] {
         const params = [];
-        if (this.dateSearch.value !== undefined && this.dateSearch.value.length > 0) {
+        if (this.dateSearch.value != null && this.dateSearch.value.length > 0) {
             let dateFrom = this.datepipe.transform(this.dateSearch.value[0], 'dd-MM-yyyy');
             params.push(`date_from=${dateFrom}`);
             let dateTo = this.dateSearch.value[1] != null
@@ -616,4 +620,9 @@ export class ProductComponent implements OnInit {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Producto', detail: msg });
     }
 
+    translate(lang: string) {
+        this.translateService.use(lang);
+        this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
+
+    }
 }

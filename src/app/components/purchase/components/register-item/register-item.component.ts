@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
-import {ConfirmationService, MessageService} from 'primeng/api';
+import {ConfirmationService, MessageService, PrimeNGConfig} from 'primeng/api';
 import {PuchaseType} from 'src/app/enum/purchase.emun';
 import {ValidateProducPrice} from 'src/app/components/product/product.component';
 import {Constants} from 'src/app/components/utilities/shared/constants';
@@ -32,6 +32,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { group } from 'console';
 import { convertStringToDate } from 'src/app/components/utilities/shared/dateUtil';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-register-item',
@@ -90,11 +91,13 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
                 private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService,
                 private readonly confirmationService: ConfirmationService, private readonly parameterService: ParameterService,
+                private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                 private readonly datePipe: DatePipe,
                 private router: Router) { }
 
     ngOnInit(): void {
         this.builderForm();
+        this.translate('es');
         this.loadProducts();
         this.loadVoucherTypes();
         this.loadSupplier();
@@ -120,8 +123,9 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     buildCols() {
         this.cols = [
             { field: 'actions', header: '', width: '20px', minWidth: '4rem' },
-            { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
-            { field: 'description', header: 'Descripcion', width: '300px', minWidth: '18rem' },
+            { field: 'name', header: 'Producto', width: '200px', minWidth: '20rem' },
+            // { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
+            // { field: 'description', header: 'Descripcion', width: '300px', minWidth: '18rem' },
             { field: 'amount', header: 'Cantidad', width: '150px', minWidth: '7rem' },
             { field: 'unitPurchase', header: 'Unidad Compra', width: '150px', minWidth: '7rem' },
             { field: 'price', header: 'Precio', width: '150px', minWidth: '7rem' },
@@ -375,6 +379,10 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     hideDialog() {
         this.destroySubscriptions();
+        this.dialog = false;
+    }
+
+    hideDialogPayment() {
         this.formPayment.get('cardType').clearValidators();
         this.formPayment.get('cardType').reset();
         this.formPayment.get('cardType').updateValueAndValidity();
@@ -384,7 +392,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.showCardType = false;
         this.showOperationNumber = false;
 
-        this.dialog = false;
+        this.dialogPay = false;
     }
 
     addItem() {
@@ -618,7 +626,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                     for (let index = 1; index <= installementNumbers; index++) {
                         const formGroup =  this.fb.group({
                             name: [{value: `Cuota ${index}`, disabled: true}, [Validators.required]],
-                            paymentFeeDate: [null, [Validators.required, Validators.pattern(this.regExpDate)]],
+                            paymentFeeDate: [null, [Validators.required, CustomValidators.date]],
                             amount: [this.calculateCuotas(this.getTotals(this.purchaseDetails),installementNumbers, index), [Validators.required, Validators.min(0.01)]]
                         });
                         (this.formPayment.get('installments') as FormArray).push(formGroup);
@@ -757,5 +765,11 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     existProduct() {
         let idsProduct: number[] = this.purchaseDetails.map(purchaseDetail => purchaseDetail.product.id);
         return idsProduct.includes(this.product.value.id);
+    }
+
+    translate(lang: string) {
+        this.translateService.use(lang);
+        this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
+
     }
 }

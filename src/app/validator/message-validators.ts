@@ -39,6 +39,8 @@ export class MessageValidators {
                     return `*Ingrese un email válido`;
                 case 'invalidEmail':
                     return `*El email no es válido`;
+                case 'invalidDate':
+                    return `*Formato de fecha inválido`;
                 case 'invalidNumber':
                     return `*El campo solo admite números`;
                 case 'numberWithWhiteSpace':

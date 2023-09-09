@@ -19,13 +19,15 @@
                         </span>
                         <span class="grid-item-form-filter p-float-label">
                             <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="categories"
-                                        formControlName="category" optionLabel="name" [style]="{'width':'100%'}">
+                                        formControlName="category" optionLabel="name" [style]="{'width':'100%'}"
+                                        [showClear]="true" >
                             </p-dropdown>
                             <label for="dropdown">Categoría</label>
                         </span>
                         <span class="grid-item-form-filter p-float-label">
                             <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
-                                        selectionMode="range" [style]="{'width':'100%'}">
+                                        selectionMode="range" [style]="{'width':'100%'}" [showIcon]="true"
+                                        [readonlyInput]="true">
                             </p-calendar>
                             <label for="calendar">Fecha</label>
                         </span>
