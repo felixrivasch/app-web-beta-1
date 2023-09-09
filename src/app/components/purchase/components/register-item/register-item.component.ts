@@ -33,7 +33,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 @Component({
   selector: 'app-register-item',
   templateUrl: './register-item.component.html',
-  styleUrls: ['./register-item.component.scss']
+  styleUrls: ['./register-item.component.scss'],
+  providers: [MessageService]
 })
 export class RegisterItemComponent implements OnInit, OnDestroy {
 
@@ -80,7 +81,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     showCardType = false;
     showOperationNumber = false;
     showInstallements = false;
-
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
                 private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
@@ -99,6 +99,11 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.changeSaleStation();
         this.setPurchasesType();
         this.getIgvValue(Constants.IGV);
+    }
+    getMessage(message: string) {
+        return [
+            {severity:'warn', summary:'Advertencia', detail: message},
+        ];
     }
     getIgvValue(code: string) {
         this.parameterService.findByCode(code).subscribe({
@@ -174,6 +179,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
     buildFormPayment() {
         this.formPayment = this.fb.group({
+            totalPayment: [{value: this.getTotals(this.purchaseDetails), disabled: true}, []],
             methodPayment: [null, [Validators.required]],
             formPays: [null, [Validators.required]],
             installementNumbers: [{value: 0, disabled: true}, [Validators.required,
@@ -182,6 +188,10 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             operationNumber: [null, []],
             reference: [null, []],
             installments: this.fb.array([], [])
+        }, {
+            validators: [
+                CustomValidators.installement
+            ]
         });
         this.onChangeCardType();
         this.onChangeformPays();
@@ -585,8 +595,19 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             }
         })
     }
-    fixedNumber(value: number) {
-        return value.toFixed(2);
+    getInstallementFixed(indexInstallement: number, installementNumbers: number) {
+        const totals = this.getTotals(this.purchaseDetails);
+        let installement: number;
+        installement = totals/installementNumbers;
+        if (indexInstallement == installementNumbers) {
+            const installementFixed = Number(installement.toFixed(2));
+            const totalsFixed = installementFixed * installementNumbers;
+            const remainder = totals - totalsFixed;
+            if (remainder != 0) {
+                installement = installement + remainder;
+            }
+        }
+        return installement.toFixed(2);
     }
     calculateCuotas(montoTotal: number, numeroCuotas: number, index: number) {
         const montoCuota = Math.floor(montoTotal / numeroCuotas);

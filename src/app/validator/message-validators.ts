@@ -51,6 +51,9 @@ export class MessageValidators {
                     return `El ${errors['documentNumberLength'].documentType} debería tener ${errors['documentNumberLength'].requiredLength} dígitos`;
                 case 'invalidAlphaNumeric':
                     return `El campo solo admite caracteres alfanuméricos`;
+                case 'installement':
+                    const remainder: number = errors['installement'].remainder;
+                    return remainder > 0 ? `Sobran S/ ${remainder.toFixed(2)}` : `Faltan S/ ${(remainder * - 1).toFixed(2)}`
                 default :
                     return null;
             }

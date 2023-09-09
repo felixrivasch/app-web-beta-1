@@ -499,20 +499,19 @@
                         </div>
                         <div>
                             <span class="p-float-label">
-                                <!-- <input id="operationNumber" type="text" formControlName="amount" pInputText
-                                    [style]="{'width':'100%'}"> -->
                                 <p-inputNumber formControlName="amount" mode="decimal" [minFractionDigits]="2"
-                                    prefix="S/ ">
+                                            [maxFractionDigits]="2" prefix="S/ ">
                                 </p-inputNumber>
                                 <label for="operationNumber">Monto</label>
                             </span>
-                            <span class="from_purchase__invalid"
-                                *ngIf="isValidField(installements.controls[i], 'amount')">
-                                {{ getFieldMessageError(installements.controls[i], 'amount') }}
-                            </span>
                         </div>
+                       
                     </div>
+                    
                 </div>
+                <p-message *ngIf="isValidField(formPayment, 'installments')"
+                    severity="error" [text]="getFieldMessageError(formPayment, 'installments')" styleClass="mr-2">
+                </p-message>
                 <div class="actions">
                     <button pButton pRipple label="Pagar" class="p-button-text" (click)="savePurchase()">
                     </button>

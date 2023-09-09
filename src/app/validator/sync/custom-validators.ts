@@ -1,10 +1,11 @@
-import { AbstractControl, FormGroup, ValidationErrors, ValidatorFn } from "@angular/forms";
+import { AbstractControl, FormArray, FormGroup, ValidationErrors, ValidatorFn } from "@angular/forms";
+import { error } from "console";
 
 export class CustomValidators {
 
     static ruc(control: AbstractControl): ValidationErrors | null {
         const isValidStart = control.value.startsWith(20) || control.value.startsWith(10);
-        if(!isValidStart) {
+        if (!isValidStart) {
             return {
                 ruc: 'Should start with 10 or 20'
             }
@@ -23,7 +24,7 @@ export class CustomValidators {
             return {
                 startWhiteSpace: 'Not enable start blank'
             }
-        } 
+        }
         else if (valueString != valueString.trimEnd()) {
             return {
                 endWhiteSpace: 'Not enable start blank'
@@ -38,7 +39,7 @@ export class CustomValidators {
             return {
                 phoneStart: 'Should start with 9'
             }
-        } 
+        }
         else if (valueString.length != 9) {
             return {
                 phoneLength: 'Should have 9 digits'
@@ -98,7 +99,7 @@ export class CustomValidators {
     // static documentNumber(documentType: string, documentNumber: string): ValidatorFn {
     //     return (formGroup: AbstractControl): ValidationErrors | null => {
     //         console.log('formGroup: ', formGroup);
-        
+
     //         let documentType = formGroup.get('documentType').value;
     //         // const documentTypeLength = documentType.length;
     //         let documentTypeLength: number = 8;
@@ -111,7 +112,7 @@ export class CustomValidators {
     //         else if(documentType.id === 3) {
     //             documentTypeLength = 11
     //         }
-    
+
     //         let documentNumber = formGroup.get('documentNumber').value;
     //         let documentNumberLength = documentNumber.length;
     //         if (documentNumberLength != documentTypeLength) {
@@ -163,5 +164,44 @@ export class CustomValidators {
             documentNumber.setErrors(null);
             return null;
         }
+    }
+
+    static installement(formGroup: FormGroup): ValidationErrors | null {
+        const totalPayment = formGroup.get('totalPayment').value;
+        const installementNumbers = formGroup.get('installementNumbers').value;
+        let installementsFormArray = formGroup.get('installments') as FormArray;
+        let installementsTotal = 0;
+
+        for (let index = 0; index < installementNumbers; index++) {
+            let group = installementsFormArray.controls[index];
+            if (!group) {
+                return null;
+            }
+            installementsTotal = installementsTotal + Number(group.get('amount').value);
+        }
+        if (totalPayment != installementsTotal) {
+            let errors = () => {
+                return {
+                    installement: {
+                        invalid: true,
+                        remainder: installementsTotal - totalPayment
+                    }
+                }
+            }
+            for (let index = 0; index < installementNumbers; index++) {
+                let arrayItem = installementsFormArray.controls[index];
+                installementsFormArray.setErrors(errors());
+                arrayItem.get('amount').setErrors(errors(), {emitEvent: true});
+            }
+            return errors();
+        } else {
+            for (let index = 0; index < installementNumbers; index++) {
+                let arrayItem = installementsFormArray.controls[index];
+                installementsFormArray.setErrors(null);
+                arrayItem.get('amount').setErrors(null, {emitEvent: true});
+            }
+        }
+        installementsFormArray.setErrors(null);
+        return null;
     }
 }
