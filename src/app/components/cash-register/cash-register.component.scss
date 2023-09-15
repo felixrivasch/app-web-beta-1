@@ -5,6 +5,7 @@
     // grid-template-columns: 2fr 2fr 2fr 2fr 1fr;
     justify-content: space-around;
     gap: 2rem;
+
     // flex-wrap: wrap;
     // justify-content: space-around;
     .cash__field {
@@ -46,4 +47,97 @@
         justify-content: space-around;
         gap: 0.5rem;
     }
+}
+
+.purchase {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-ACTIVO {
+        background: #C8E6C9;
+        color: #256029;
+    }
+
+    &.status-ANULADO {
+        background: #FFCDD2;
+        color: #C63737;
+    }
+}
+
+.voucher {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    // &.status-FAC {
+    //     background-color: #3498db;
+    //     color: #fff;
+    // }
+    // &.status-BOL {
+    //     background-color: #e74c3c;
+    //     color: #fff;
+    // }
+    // &.status-NC {
+    //     background-color: #27ae60;
+    //     color: #fff;
+    // }
+    // &.status-ND {
+    //     background-color: #f1c40f;
+    //     color: #fff;
+    // }
+    // &.status-NV {
+    //     background-color: #9b59b6;
+    //     color: #fff;
+    // }
+
+    &.status-FAC {
+        background-color: rgba($color: #3498db, $alpha: 0.1);
+        color: #3498db;
+    }
+
+    &.status-BOL {
+        background-color: rgba($color: #e74c3c, $alpha: 0.1);
+        color: #e74c3c;
+    }
+
+    &.status-NC {
+        background-color: rgba($color: #27ae60, $alpha: 0.1);
+        color: #27ae60;
+    }
+
+    &.status-ND {
+        background-color: rgba($color: #c9a413, $alpha: 0.1);
+        color: #c9a413;
+    }
+
+    &.status-NV {
+        background-color: rgba($color: #9b59b6, $alpha: 0.1);
+        color: #9b59b6;
+    }
+
+}
+
+.item-payment-method {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: .3rem .2rem;
+    border-bottom: 1px solid;
+}
+.item-payment-method :hover{
+    background-color: #cbe7fa;
+    color: #3498db;
+    font-weight: bold;
+}
+.item-payment-method-sub {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: .3rem .2rem;
+    cursor: pointer;
 }

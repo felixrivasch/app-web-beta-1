@@ -20,5 +20,6 @@ export class Purchase {
     typePurchaseSale?: string;
     total?: number;
     cashRegisterDetail?: CashRegisterDetail;
-    paymentDetail?: {methodPayment: FormaPagoMovimientoCaja, cardType: TipoTarjeta}
+    paymentDetail?: {methodPayment: FormaPagoMovimientoCaja, cardType: TipoTarjeta};
+    canceled?: boolean;
 }
