@@ -66,7 +66,7 @@ export class CashRegisterComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
-            { field: 'actions', header: '', width: '5rem', minWidth: '4rem' },
+            { field: 'actions', header: '', width: '4rem', minWidth: '3rem' },
             { field: 'starDate', header: 'Fecha registro', width: '10rem', minWidth: '10rem' },
             { field: 'name', header: 'Turno', width: '10rem', minWidth: '6rem' },
             { field: 'ruc', header: 'Saldo inicial', width: '12rem', minWidth: '9rem' },
@@ -81,12 +81,12 @@ export class CashRegisterComponent implements OnInit {
 
     get colsDetail() {
         return [
-            { field: 'actions', header: '', width: '6rem', minWidth: '5rem' },
-            { field: 'createdAt', header: 'Fecha', width: '10rem', minWidth: '10rem' },
-            { field: 'description', header: 'Descripción', width: '12rem', minWidth: '10rem' },
-            { field: 'stateMovement', header: 'Estado', width: '10rem', minWidth: '9rem' },
+            { field: 'actions', header: '', width: '4rem', minWidth: '3rem' },
+            { field: 'createdAt', header: 'Fecha', width: '7rem', minWidth: '7rem' },
+            { field: 'description', header: 'Descripción', width: '9rem', minWidth: '8rem' },
+            { field: 'stateMovement', header: 'Estado', width: '9rem', minWidth: '7rem' },
             { field: 'amount', header: 'Monto', width: '10rem', minWidth: '9rem' },
-            { field: 'actions', header: 'Acciones', width: '10rem', minWidth: '7rem' }
+            { field: 'actions', header: 'Acciones', width: '3rem', minWidth: '3rem' }
         ];
     }
 

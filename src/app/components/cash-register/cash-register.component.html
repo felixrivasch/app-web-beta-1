@@ -80,86 +80,82 @@
                     <ng-template pTemplate="rowexpansion" let-inventory>
                         <tr>
                             <td colspan="10">
-                                <div style="display: grid; grid-template-columns: 2fr 3fr">
-                                    <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin: .5rem">
+                                <div class="cash-detail">
+                                    <div class="cash-detail__resume">
                                         <p-panel header="Ingresos">
-                                            <!-- <div style="display: grid; grid-template-columns: 1fr; font-weight: 700;">
-                                                Ingresos
-                                            </div> -->
-                                            <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                            <div class="header">
                                                 <div>Concepto</div>
                                                 <div>Monto</div>
                                             </div>
-                                            <div class="item-payment-method">
-                                                <div class="item-payment-method-sub">
+                                            <div class="payment-method-item">
+                                                <div class="payment-method-item-sub">
                                                     <div (click)="searchDetail('VENTAS', null)">Ventas</div>
                                                     <div>{{totalMovements?.totalSales}}</div>
                                                 </div>
                                             </div>
-                                            <div class="item-payment-method">
-                                                <div class="item-payment-method-sub">
+                                            <div class="payment-method-item">
+                                                <div class="payment-method-item-sub">
                                                     <div (click)="searchDetail('OTROS_INGRESOS', null)">Otros Ingresos</div>
                                                     <div>{{totalMovements?.totalOtherIncome}}</div>
                                                 </div>
                                             </div>
-                                            <div style="display: grid; grid-template-columns: 1fr; font-weight: 700; padding-top: 1rem;">
+                                            <div class="payment-method-title">
                                                 Métodos de pago
                                             </div>
-                                            <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                            <div class="header">
                                                 <div>Concepto</div>
                                                 <div>Monto</div>
                                             </div>
-                                            <div class="item-payment-method" *ngFor="let item of paymentMethodsIncome">
-                                                <div class="item-payment-method-sub" (click)="searchDetail('VENTAS', item.concept)">
+                                            <div class="payment-method-item" *ngFor="let item of paymentMethodsIncome">
+                                                <div class="payment-method-item-sub" (click)="searchDetail('VENTAS', item.concept)">
                                                     <div>{{item.concept}}</div>
                                                     <div>{{item.amount}}</div>
                                                 </div>
                                             </div>
                                         </p-panel>
                                         <p-panel header="Egresos">
-                                            <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .3rem; border-bottom: 1px solid;">
+                                            <div class="header">
                                                 <div>Concepto</div>
                                                 <div>Monto</div>
                                             </div>
-                                            <div class="item-payment-method">
-                                                <div class="item-payment-method-sub">
+                                            <div class="payment-method-item">
+                                                <div class="payment-method-item-sub">
                                                     <div (click)="searchDetail('COMPRAS', null)">Compras</div>
                                                     <div>{{totalMovements?.totalPurchase}}</div>
                                                 </div>
                                             </div>
-                                            <div class="item-payment-method">
-                                                <div class="item-payment-method-sub">
+                                            <div class="payment-method-item">
+                                                <div class="payment-method-item-sub">
                                                     <div (click)="searchDetail('OTROS_EGRESOS', null)">Otros Egresos</div>
                                                     <div>{{totalMovements?.totalOtherExpenses}}</div>
                                                 </div>
                                             </div>
-                                            <div style="display: grid; grid-template-columns: 1fr; font-weight: 700; padding-top: 1rem;">
+                                            <div class="payment-method-title">
                                                 Métodos de pago
                                             </div>
-                                            <div style="display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; padding-bottom: .2rem; border-bottom: 1px solid;">
+                                            <div class="header">
                                                 <div>Concepto</div>
                                                 <div>Monto</div>
                                             </div>
-                                            <div class="item-payment-method" *ngFor="let item of paymentMethodsExpense">
-                                                <div class="item-payment-method-sub" (click)="searchDetail('COMPRAS', item.concept)">
+                                            <div class="payment-method-item" *ngFor="let item of paymentMethodsExpense">
+                                                <div class="payment-method-item-sub" (click)="searchDetail('COMPRAS', item.concept)">
                                                     <div>{{item.concept}}</div>
                                                     <div>{{item.amount}}</div>
                                                 </div>
                                             </div>
                                         </p-panel>
                                     </div>
-                                    <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; grid-template-rows: 7rem 1fr; margin: .5rem">
-                                        <div style="display: grid; grid-template-columns: 1fr; background-color: #fff;
-                                        border-radius: .5rem;">
-                                            <span>RESUMEN DE SUCURSAL</span>
-                                            <span>
+                                    <div class="cash-detail__content">
+                                        <div class="grid-container-summary">
+                                            <span class="grid-item-summary">RESUMEN DE SUCURSAL</span>
+                                            <span class="grid-item-summary">
                                                 <strong>Sucursal: </strong> SUCURSAL PRINCIPAL
                                             </span>
-                                            <span>
+                                            <span class="grid-item-summary">
                                                 <strong>Fecha: </strong> 09/09/2023
                                             </span>
                                         </div>
-                                        <div>
+                                        <div class="grid-container-detail">
                                             <p-panel header="Detalles de concepto">
                                                 <p-table #dt1 [columns]="colsDetail" [value]="cashRegisterDetails" dataKey="id" [rows]="perPageDetail" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                                                             [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazyDetail($event)" dataKey="id"

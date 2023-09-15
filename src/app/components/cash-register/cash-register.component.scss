@@ -2,19 +2,11 @@
     margin-top: 1rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    // grid-template-columns: 2fr 2fr 2fr 2fr 1fr;
     justify-content: space-around;
     gap: 2rem;
-
-    // flex-wrap: wrap;
-    // justify-content: space-around;
     .cash__field {
         display: grid;
         grid-template-columns: 1fr;
-        // justify-self: center;
-        // display: flex;
-        // align-items: center;
-        // gap: 0.5rem;
     }
 }
 
@@ -46,6 +38,64 @@
         display: flex;
         justify-content: space-around;
         gap: 0.5rem;
+    }
+    .cash-detail {
+        display: grid; 
+        grid-template-columns: 2fr 3fr;
+        gap: .5rem;
+        .cash-detail__resume {
+            display: grid;
+            gap: .5rem;
+            grid-template-columns: 1fr;
+            .header {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                font-weight: 700;
+                padding-bottom: .4rem;
+                border-bottom: 1px solid;
+            }
+            .payment-method-title {
+                display: grid;
+                grid-template-columns: 1fr;
+                font-weight: 700;
+                padding-top: 1rem;
+                padding-bottom: .3rem;
+            }
+            .payment-method-item {
+                display: grid;
+                grid-template-columns: 1fr;
+                padding: .3rem .2rem;
+                border-bottom: 1px solid;
+            }
+            .payment-method-item :hover{
+                background-color: #cbe7fa;
+                color: #3498db;
+                font-weight: bold;
+            }
+            .payment-method-item-sub {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                padding: .3rem .2rem;
+                cursor: pointer;
+                border-radius: .5rem;
+            }
+        }
+        .cash-detail__content {
+            display: grid;
+            gap: .5rem;
+            grid-template-columns: 1fr;
+            grid-template-rows: 5rem 1fr;
+            .grid-container-summary {
+                display: grid;
+                grid-template-columns: 1fr;
+                background-color: #fff;
+                border-radius: .5rem;
+                align-items: center;
+                .grid-item-summary {
+                    align-self: center;
+                }
+            }
+        }
     }
 }
 
@@ -122,22 +172,4 @@
         color: #9b59b6;
     }
 
-}
-
-.item-payment-method {
-    display: grid;
-    grid-template-columns: 1fr;
-    padding: .3rem .2rem;
-    border-bottom: 1px solid;
-}
-.item-payment-method :hover{
-    background-color: #cbe7fa;
-    color: #3498db;
-    font-weight: bold;
-}
-.item-payment-method-sub {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: .3rem .2rem;
-    cursor: pointer;
 }
