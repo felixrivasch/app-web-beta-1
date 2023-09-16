@@ -1,19 +1,20 @@
-import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { LazyLoadEvent, MenuItem, MessageService } from 'primeng/api';
-import { SaleStation } from 'src/app/model/sale-station';
-import { Sucursal } from 'src/app/model/sucursal';
-import { CashRegisterService } from 'src/app/service/cash-register.service';
-import { LocalStorageService } from 'src/app/service/local-storage.service';
-import { CashStatement, FormaPagoMovimientoCaja, TipoMovimientoCaja } from '../../enum/cash-register';
-import { CashRegister } from 'src/app/model/cash-register';
-import { CashRegisterDetail } from 'src/app/model/cash-register-detail';
-import { SaleStationService } from 'src/app/service/sale-station.service';
-import { Constants } from '../utilities/shared/constants';
-import { CashRegisterDetailService } from 'src/app/service/cash-register-detail.service';
-import { TotalMovements } from 'src/app/model/total-movements';
-import { tap } from 'rxjs';
-import { CashRegisterCurrentAmount } from 'src/app/model/CashRegisterCurrentAmount';
+import {DatePipe} from '@angular/common';
+import {Component, OnInit, ViewChild} from '@angular/core';
+import {LazyLoadEvent, MenuItem, MessageService} from 'primeng/api';
+import {SaleStation} from 'src/app/model/sale-station';
+import {Sucursal} from 'src/app/model/sucursal';
+import {CashRegisterService} from 'src/app/service/cash-register.service';
+import {LocalStorageService} from 'src/app/service/local-storage.service';
+import {CashStatement, TipoMovimientoCaja} from '../../enum/cash-register';
+import {CashRegister} from 'src/app/model/cash-register';
+import {CashRegisterDetail} from 'src/app/model/cash-register-detail';
+import {SaleStationService} from 'src/app/service/sale-station.service';
+import {Constants} from '../utilities/shared/constants';
+import {CashRegisterDetailService} from 'src/app/service/cash-register-detail.service';
+import {TotalMovements} from 'src/app/model/total-movements';
+import {CashRegisterCurrentAmount} from 'src/app/model/CashRegisterCurrentAmount';
+import {findIndexById} from "../utilities/shared/function";
+import {Table} from "primeng/table";
 
 @Component({
     selector: 'app-cash-register',
@@ -25,24 +26,16 @@ export class CashRegisterComponent implements OnInit {
     saleStation: SaleStation;
     sucursal: Sucursal;
     startDate: Date = new Date('09/06/2023');
+    initialBalance: number = 0;
     cols: any[];
     cashRegisters: CashRegister[] = [];
-    cashRegister: CashRegister;
     perPage: number = 10;
     lazyLoadEvent: LazyLoadEvent;
     totalRecords: number = 0;
     dataUser: any;
     dialog: boolean= false;
-
-    selectedIncome: CashRegisterDetail;
     paymentMethodsIncome: any[] = [];
     paymentMethodsExpense: any[] = [];
-        // {concept: 'EFECTIVO', amount: 0},
-        // {concept: 'PLIN', amount: 0},
-        // { concept: 'TRANSFERENCIA BANCARIA', amount: 0},
-        // {concept: 'TARJETA', amount: 0},
-        // {concept: 'YAPE', amount: 0}
-    //];
     totalMovements: TotalMovements;
     incomesExpenses: CashRegisterDetail[] = [];
     cashRegisterDetails: CashRegisterDetail[] = [];
@@ -53,7 +46,8 @@ export class CashRegisterComponent implements OnInit {
     movementConceptSelected: string;
     items: MenuItem[];
     cashRegisterSelected: CashRegister;
-
+    cashRegisterCurrentAmounts: CashRegisterCurrentAmount[] =[];
+    @ViewChild('dt1') pTable: Table;
     constructor(private readonly localStorageService: LocalStorageService, private readonly saleStationService: SaleStationService,
         private readonly cashRegisterService: CashRegisterService, private readonly cashRegisterDetailService: CashRegisterDetailService,
         private readonly datePipe: DatePipe, private readonly messageService: MessageService) { }
@@ -72,13 +66,13 @@ export class CashRegisterComponent implements OnInit {
         this.cols = [
             { field: 'actions', header: '', width: '4rem', minWidth: '3rem' },
             { field: 'starDate', header: 'Fecha registro', width: '10rem', minWidth: '10rem' },
-            { field: 'name', header: 'Turno', width: '10rem', minWidth: '6rem' },
-            { field: 'ruc', header: 'Saldo inicial', width: '12rem', minWidth: '9rem' },
-            { field: 'ubigee', header: 'Ingreso total', width: '9rem', minWidth: '9rem' },
-            { field: 'address', header: 'Egresos total', width: '13rem', minWidth: '9rem' },
-            { field: 'serviceEndDate', header: 'Saldo', width: '14rem', minWidth: '7rem' },
+            { field: 'workshift', header: 'Turno', width: '10rem', minWidth: '6rem' },
+            { field: 'initialBalance', header: 'Saldo inicial', width: '12rem', minWidth: '9rem' },
+            { field: 'income', header: 'Ingreso total', width: '11rem', minWidth: '9rem' },
+            { field: 'expense', header: 'Egreso total', width: '13rem', minWidth: '9rem' },
+            { field: 'cashBalance', header: 'Saldo', width: '14rem', minWidth: '7rem' },
             { field: 'cashStatement', header: 'Estado', width: '6rem', minWidth: '9em' },
-            { field: 'endDate', header: 'Fecha cierre', width: '10rem', minWidth: '10rem' },
+            { field: 'closeDate', header: 'Fecha cierre', width: '10rem', minWidth: '10rem' },
             // { field: 'actions', header: '', width: '12rem', minWidth: '7rem' }
         ];
     }
@@ -93,7 +87,7 @@ export class CashRegisterComponent implements OnInit {
             { field: 'actions', header: 'Acciones', width: '3rem', minWidth: '3rem' }
         ];
     }
-    
+
     getItemTitle(){
         this.items = [
             {label: 'Caja', icon: 'pi pi-money-bill'},
@@ -115,12 +109,14 @@ export class CashRegisterComponent implements OnInit {
         const bodyCashRegister = {
             sucursal: this.sucursal,
             saleStation: this.saleStation,
-            starDate: this.startDate
+            starDate: this.startDate,
+            initialBalance: this.initialBalance
         }
 
-        this.cashRegisterService.regiter(bodyCashRegister).subscribe({
-            next: (resp: any) => {
-                console.log('resp: ', resp);
+        this.cashRegisterService.register(bodyCashRegister).subscribe({
+            next: data => {
+                this.cashRegisters.push(data);
+                this.showMsg('success', 'Aperturado correctamente');
             },
             error: error => {
                 const errorMessage =
@@ -132,13 +128,6 @@ export class CashRegisterComponent implements OnInit {
         })
     }
 
-
-    search() {
-        if (this.lazyLoadEvent) {
-            this.lazyLoadEvent.first = 0;
-            this.loadLazy(this.lazyLoadEvent);
-        }
-    }
 
     loadLazy(event: LazyLoadEvent) {
         const params = [];
@@ -166,8 +155,6 @@ export class CashRegisterComponent implements OnInit {
     }
 
     loadLazyDetail(event: LazyLoadEvent) {
-        console.log('event: ', event);
-        
         const params = [];
         this.lazyLoadEventDetail = event;
         this.perPageDetail = event.rows;
@@ -192,6 +179,16 @@ export class CashRegisterComponent implements OnInit {
         })
     }
 
+    search() {
+        this.pTable.reset();
+    }
+
+    refreshTable() {
+        if (this.lazyLoadEvent) {
+            this.loadLazy(this.lazyLoadEvent);
+        }
+    }
+
     searchDetail(movementConcept: string, methodPayment: string) {
         this.methodPaymentSelected = methodPayment;
         this.movementConceptSelected = movementConcept;
@@ -214,7 +211,7 @@ export class CashRegisterComponent implements OnInit {
         const filterParams = [];
         filterParams.push(`id_cash_register=${this.dataUser.user.idCompany}`);
         // filterParams.push(`movement_concept=${this.sucursal.id}`);
-        
+
         if (this.movementConceptSelected) {
             filterParams.push(`movement_concept=${this.movementConceptSelected}`);
         }
@@ -228,21 +225,7 @@ export class CashRegisterComponent implements OnInit {
         return this.cashRegisters.filter(cr => cr.cashStatement === CashStatement.CERRADA).length + 1;
     }
 
-    show(cashRegister: any) {
-
-    }
     print(cashRegister: any) {
-
-    }
-    closed(cashRegister: any) {
-
-    }
-    delete(cashRegister: any) {
-
-    }
-
-    showSales() {
-        console.log('show sales');
 
     }
 
@@ -251,7 +234,7 @@ export class CashRegisterComponent implements OnInit {
             this.saleStation = data;
         });
     }
-    
+
     findTotal(cashRegister: CashRegister, expanded: boolean) {
         const param = [];
         if (!expanded) {
@@ -306,7 +289,7 @@ export class CashRegisterComponent implements OnInit {
                         .map((key, value) => {
                             return {concept: key, amount: groupedDataIncome[key]}
                         })];
-                    
+
                     incomesExpenses
                     .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.EGRESO)
                     .forEach(incomeExpense => {
@@ -336,15 +319,51 @@ export class CashRegisterComponent implements OnInit {
         }
     }
 
-    closeCashRegister() {
-        let cashRegisterCurrentAmounts: CashRegisterCurrentAmount;
-        let cashRegister: CashRegister;
-        let amount: 0;
-
-        // this.cashRegisterService.closed()
+    getTotalIncome(cashRegister: CashRegister): number{
+        let totalIncome = 0;
+        cashRegister.cashRegisterDetails
+            .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.INGRESO)
+            .forEach(detail => {
+                totalIncome += detail.amount;
+            })
+        return totalIncome;
     }
 
-    showMsg(type: 'error' | 'info' | 'warn', msg: string) {
+    getTotalExpense(cashRegister: CashRegister): number{
+        let totalExpense = 0;
+        cashRegister.cashRegisterDetails
+            .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.EGRESO)
+            .forEach(detail => {
+                totalExpense += detail.amount;
+            })
+        return totalExpense;
+    }
+
+    closeCashRegister() {
+        this.incomesExpenses.forEach( incomeExpense => {
+            let cashRegisterCurrentAmounts = {
+                amount: incomeExpense.amount,
+                cashRegister: this.cashRegisterSelected
+            }
+            this.cashRegisterCurrentAmounts.push(cashRegisterCurrentAmounts);
+        })
+         this.cashRegisterService.closed(this.cashRegisterCurrentAmounts, this.cashRegisterSelected.id).subscribe( {
+             next: data => {
+                 this.cashRegisters[findIndexById(data.id, this.cashRegisters)] = data;
+                 this.showMsg('success', 'Cerrada correctamente');
+            }, error: error => {
+                 const errorMessage =
+                     error?.error.message != undefined
+                         ? error.error.message
+                         : Constants.ERROR_MESSAGE;
+                 this.showMsg('error', errorMessage);
+             }
+         })
+    }
+
+
+
+    showMsg(type: 'error' | 'info' | 'warn' | 'success', msg: string) {
         this.messageService.add({ key: 'tstBox', severity: type, summary: 'Caja', detail: msg });
     }
 }

@@ -6,7 +6,7 @@
             </p-tabMenu>
             <div class="cash__container">
                 <span class="cash__field p-float-label">
-                    <p-calendar inputId="calendarStart" 
+                    <p-calendar inputId="calendarStart"
                         [(ngModel)]="startDate"
                         [showTime]="false" [showIcon]="true"
                         [readonlyInput]="true"
@@ -20,7 +20,7 @@
                     <label for="">Turno:</label>
                 </span>
                 <span class="cash__field p-float-label">
-                    <input type="text" pInputText [value]="turno"/>
+                    <input type="text" pInputText [(ngModel)]="initialBalance"/>
                     <label for="">Saldo inicial:</label>
                 </span>
                 <div class="cash__field">
@@ -64,13 +64,13 @@
                             <td>{{cashRegister.starDate | date: 'dd-MM-yyyy'}}</td>
                             <td>{{cashRegister.workshift}}</td>
                             <td>{{cashRegister.initialBalance}}</td>
-                            <td>{{cashRegister.totalIncome}}</td>
-                            <td>{{cashRegister.totalOutgoing}}</td>
-                            <td>{{cashRegister.balance}}</td>
+                            <td>{{getTotalIncome(cashRegister) | currency :'S/ ':true:'1.2-2'}}</td>
+                            <td>{{getTotalExpense(cashRegister) | currency :'S/ ':true:'1.2-2'}}</td>
+                            <td>{{(getTotalIncome(cashRegister) - getTotalExpense(cashRegister)) | currency :'S/ ':true:'1.2-2'}}</td>
                             <td>
                                 <span [class]="'cash-badge status-' + cashRegister.cashStatement.toLowerCase()">{{cashRegister?.cashStatement}}</span>
                             </td>
-                            <td>{{cashRegister.endDate | date: 'dd-MM-yyyy'}}</td>
+                            <td>{{cashRegister.closeDate | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                             <!-- <td>
                                 <div class="actions">
                                     <button pButton pRipple icon="pi pi-print" class="p-button-rounded p-button-info" (click)="print(cashRegister)"></button>
@@ -149,7 +149,7 @@
                                     </div>
                                     <div class="cash-detail__content">
                                         <div class="grid-container-summary">
-                                            <span class="grid-item-summary"><strong>RESUMEN DE CAJA - {{cashRegisterSelected.starDate}}</strong></span>
+                                            <span class="grid-item-summary"><strong>RESUMEN DE CAJA : {{cashRegisterSelected.starDate}}</strong></span>
                                             <div style="display: grid; grid-template-columns: 2fr 3fr;">
                                                 <div style="justify-content: start;">
                                                     <div class="grid-item-summary">
@@ -181,7 +181,7 @@
                                         </div>
                                         <div class="grid-container-detail">
                                             <p-panel header="Detalles de concepto">
-                                                <p-table #dt1 [columns]="colsDetail" [value]="cashRegisterDetails" dataKey="id" [rows]="perPageDetail" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+                                                <p-table #dt2 [columns]="colsDetail" [value]="cashRegisterDetails" dataKey="id" [rows]="perPageDetail" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                                                             [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazyDetail($event)" dataKey="id"
                                                             [totalRecords]="totalRecordsDetail" [rowsPerPageOptions]="[5,10,25,50]" currentPageReportTemplate="Total {{totalRecordsDetail}}"
                                                             [showCurrentPageReport]="true">

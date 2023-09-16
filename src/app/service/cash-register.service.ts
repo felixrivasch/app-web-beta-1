@@ -14,10 +14,9 @@ export class CashRegisterService {
 
     constructor(private readonly http: HttpClient) { }
 
-    regiter(body: any) {
+    register(body: any) : Observable<CashRegister>{
         const path = `${this.baseUrl}/open`;
-
-        return this.http.post(path, body);
+        return this.http.post<CashRegister>(path, body);
     }
 
     findAllPage(params: any) {
@@ -28,9 +27,9 @@ export class CashRegisterService {
         return this.http.get<CashRegister>(this.baseUrl + '/active-cash-register?' + params);
     }
 
-    closed(body: any, cash_register_id: number) {
+    closed(body: any, cash_register_id: number): Observable<CashRegister> {
         const httpParams = new HttpParams()
-                            .set('cash_register_id', 1);
-        // return this.http.patch(`${this.baseUrl}/open`, body, {params: param})
+                            .set('cash_register_id', cash_register_id);
+         return this.http.patch<CashRegister>(`${this.baseUrl}/close`, body, {params: httpParams})
     }
 }
