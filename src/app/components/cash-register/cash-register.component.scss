@@ -1,5 +1,5 @@
 .cash__container {
-    margin-top: 1rem;
+    margin-top: 2.4rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     justify-content: space-around;
@@ -41,12 +41,12 @@
     }
     .cash-detail {
         display: grid; 
-        grid-template-columns: 2fr 3fr;
+        grid-template-columns: 4fr 3fr;
         gap: .5rem;
         .cash-detail__resume {
             display: grid;
             gap: .5rem;
-            grid-template-columns: 1fr;
+            grid-template-columns: 1fr 1fr;
             .header {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
@@ -84,15 +84,30 @@
             display: grid;
             gap: .5rem;
             grid-template-columns: 1fr;
-            grid-template-rows: 5rem 1fr;
+            grid-template-rows: 11rem 1fr;
             .grid-container-summary {
                 display: grid;
                 grid-template-columns: 1fr;
                 background-color: #fff;
                 border-radius: .5rem;
                 align-items: center;
+                padding: 0.5rem 0rem;
                 .grid-item-summary {
                     align-self: center;
+                    font-size: 1.2rem;
+                }
+                .field-amount {
+                    font-size: 1.2rem;
+                    .field{
+                        font-weight: 700;
+                    }
+                }
+                .actions-detail {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+                    gap: .4rem;
+                    padding: .3rem .7rem;
+                    
                 }
             }
         }

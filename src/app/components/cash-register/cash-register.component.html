@@ -2,6 +2,8 @@
     <p-toast key="tstBox" [baseZIndex]="99999"></p-toast>
     <div class="col-12">
         <div class="card">
+            <p-tabMenu [model]="items" [activeItem]="items[0]">
+            </p-tabMenu>
             <div class="cash__container">
                 <span class="cash__field p-float-label">
                     <p-calendar inputId="calendarStart" 
@@ -55,7 +57,7 @@
                     <ng-template pTemplate="body" let-cashRegister let-expanded="expanded">
                         <tr>
                             <td>
-                                <button type="button" pButton pRipple (click)="findTotal(cashRegister.id, expanded)" [pRowToggler]="cashRegister"
+                                <button type="button" pButton pRipple (click)="findTotal(cashRegister, expanded)" [pRowToggler]="cashRegister"
                                         class="p-button-text p-button-rounded p-button-plain"
                                         [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
                             </td>
@@ -66,15 +68,15 @@
                             <td>{{cashRegister.totalOutgoing}}</td>
                             <td>{{cashRegister.balance}}</td>
                             <td>
-                                <span [class]="'cash-badge status-' + cashRegister.cashStatement.toLowerCase()">{{cashRegister.cashStatement}}</span>
+                                <span [class]="'cash-badge status-' + cashRegister.cashStatement.toLowerCase()">{{cashRegister?.cashStatement}}</span>
                             </td>
                             <td>{{cashRegister.endDate | date: 'dd-MM-yyyy'}}</td>
-                            <td>
+                            <!-- <td>
                                 <div class="actions">
                                     <button pButton pRipple icon="pi pi-print" class="p-button-rounded p-button-info" (click)="print(cashRegister)"></button>
                                     <button pButton pRipple icon="pi pi-lock" class="p-button-rounded p-button-warning" (click)="closed(cashRegister)"></button>
                                 </div>
-                            </td>
+                            </td> -->
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="rowexpansion" let-inventory>
@@ -147,19 +149,41 @@
                                     </div>
                                     <div class="cash-detail__content">
                                         <div class="grid-container-summary">
-                                            <span class="grid-item-summary">RESUMEN DE SUCURSAL</span>
-                                            <span class="grid-item-summary">
-                                                <strong>Sucursal: </strong> SUCURSAL PRINCIPAL
-                                            </span>
-                                            <span class="grid-item-summary">
-                                                <strong>Fecha: </strong> 09/09/2023
-                                            </span>
+                                            <span class="grid-item-summary"><strong>RESUMEN DE CAJA - {{cashRegisterSelected.starDate}}</strong></span>
+                                            <div style="display: grid; grid-template-columns: 2fr 3fr;">
+                                                <div style="justify-content: start;">
+                                                    <div class="grid-item-summary">
+                                                        <strong>Sucursal: </strong>{{sucursal.name}}
+                                                    </div>
+                                                    <div class="grid-item-summary">
+                                                        <strong>E. Venta: </strong> {{saleStation.name}}
+                                                    </div>
+                                                    <div class="field-amount">
+                                                        <!-- <div class="field">Total Ingresos</div> -->
+                                                        <strong>Total Ingresos: </strong> {{totalMovements?.totalIncome | currency :'S/ ':true:'1.2-2' }}
+                                                    </div>
+                                                    <div class="field-amount">
+                                                        <!-- <div class="field">Total Egresos</div> -->
+                                                        <strong>Total Egresos: </strong> {{totalMovements?.totalExpenses | currency :'S/ ':true:'1.2-2' }}
+
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div class="actions-detail">
+                                                        <button pButton pRipple label="Cerrar caja" class="p-button-secondary" icon="pi pi-lock"
+                                                        (click)="closeCashRegister()"></button>
+                                                        <button pButton pRipple label="Imprimir caja" class="p-button-info p-button-raised p-button-text" icon="pi pi-print"
+                                                        (click)="apertura()"></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span class="grid-item-summary"><strong>TOTAL EN CAJA: {{totalMovements?.totalIncome - totalMovements?.totalExpenses | currency :'S/ ':true:'1.2-2'}}</strong></span>
                                         </div>
                                         <div class="grid-container-detail">
                                             <p-panel header="Detalles de concepto">
                                                 <p-table #dt1 [columns]="colsDetail" [value]="cashRegisterDetails" dataKey="id" [rows]="perPageDetail" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                                                             [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazyDetail($event)" dataKey="id"
-                                                            [totalRecords]="totalRecordsDetail" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecordsDetail}}"
+                                                            [totalRecords]="totalRecordsDetail" [rowsPerPageOptions]="[5,10,25,50]" currentPageReportTemplate="Total {{totalRecordsDetail}}"
                                                             [showCurrentPageReport]="true">
                                                     <ng-template pTemplate="colgroup" let-columns>
                                                         <colgroup>
