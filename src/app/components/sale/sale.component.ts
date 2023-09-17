@@ -10,6 +10,8 @@ export class SaleComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    console.log('Entró a Sale');
+    
   }
 
 }

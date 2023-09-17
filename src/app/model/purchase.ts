@@ -23,4 +23,5 @@ export class Purchase {
     paymentDetail?: {methodPayment: FormaPagoMovimientoCaja, cardType: TipoTarjeta};
     canceled?: boolean;
     serie?: string;
+    observation?: string;
 }

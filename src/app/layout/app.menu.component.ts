@@ -81,7 +81,7 @@ export class AppMenuComponent implements OnInit {
                 visible: false,
                 items: [
                     { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: false, },
-                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], rol: ['SUPER_USUARIO', 'VENTAS_VER'], visible: false, },
+                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false, },
                     { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/cash-register'], rol: ['SUPER_USUARIO', 'CAJA_VER'], visible: false, },
                     {
                         label: 'Inventario',
