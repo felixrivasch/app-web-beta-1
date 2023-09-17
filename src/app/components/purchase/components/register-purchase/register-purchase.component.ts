@@ -208,7 +208,7 @@ export class RegisterPurchaseComponent implements OnInit {
         let total= 0.0;
         purchaseDetails.forEach(it => {
             let discount = it.discount ? it.discount : 0;
-            total = total + (it.price * it.amount) - discount;
+            total = total + (it.price * it.quantity) - discount;
         })
 
         return total;
@@ -412,7 +412,7 @@ export class RegisterPurchaseComponent implements OnInit {
         return priceIgv;
     }
     getTotal(purchaseDetail: PurchaseDetail): number {
-        return (purchaseDetail.amount * purchaseDetail.price) - (purchaseDetail.discount || 0);
+        return (purchaseDetail.quantity * purchaseDetail.price) - (purchaseDetail.discount || 0);
     }
 
     translate(lang: string) {

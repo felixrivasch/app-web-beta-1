@@ -3,7 +3,7 @@ import {Product} from "./product";
 export class PurchaseDetail {
     id?: number;
     product?: Product;
-    amount?: number;
+    quantity?: number;
     price?: number;
     factor?: number;
     discount?: number;

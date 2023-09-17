@@ -15,31 +15,31 @@
                                 {{ getFieldMessageError('dateFrom') }}
                             </span>
                         </span>
-                        <span class="grid-item-form-filter p-float-label p-input-icon-left">
-                            <!-- <i class="pi pi-search"></i> -->
-                            <!-- <input type="text" pInputText id="code" formControlName="supplier" /> -->
+                        <span class="grid-item-form-filter p-float-label">
                             <p-dropdown id="supliers" [options]="supliers" [style]="{'width':'100%'}"
-                                    formControlName="supplier" placeholder="Seleccione proveedor" optionLabel="businessName"
-                                    [showClear]="true"></p-dropdown>
-                            <label for="inputtext-left">Proveedor</label>
+                                    formControlName="supplier" optionLabel="businessName" [showClear]="true"
+                                    [autoDisplayFirst]="false">
+                            </p-dropdown>
+                            <label for="dropdown">Proveedor</label>
                         </span>
                         <span class="grid-item-form-filter p-float-label">
-                            <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="vouchersType"
-                                        formControlName="voucherType" optionLabel="name" [showClear]="true"
-                                        [style]="{'width':'100%'}">
+                            <p-dropdown id="vouchersType" [options]="vouchersType" [style]="{'width':'100%'}"
+                                    formControlName="voucherType" optionLabel="name" [showClear]="true"
+                                    [autoDisplayFirst]="false">
                             </p-dropdown>
                             <label for="dropdown">Tipo comprobante</label>
                         </span>
 
-                        <span class="grid-item-form-filter p-float-label p-input-icon-left">
-                            <i class="pi pi-search"></i>
+                        <span class="grid-item-form-filter p-float-label">
                             <input type="text" pInputText id="voucherNumber" formControlName="voucherNumber" />
                             <label for="inputtext-left">Número comprobante</label>
                         </span>
                         <div class="grid-item-form-filter">
                             <div class="buttons">
-                                <button pButton pRipple pTooltip="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
-                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                                <button pButton pRipple pTooltip="Buscar" icon="pi pi-search" class="p-button-primary"
+                                    (click)="search()" style="width: 5rem;"></button>
+                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning"
+                                        (click)="clearFilter()" style="width: 5rem;"></button>
                             </div>
                         </div>
                     </div>
@@ -83,7 +83,7 @@
                                 <td>{{purchase.supplier.businessName}}</td>
                                 <td>{{purchase.typePurchaseSale}}</td>
                                 <td>{{purchase.voucherType.name}}</td>
-                                <td>{{purchase.voucherType.code}} - {{purchase.voucherNumber}}</td>
+                                <td>{{purchase.serie}} - {{purchase.voucherNumber}}</td>
                                 <td>{{totalAmount(purchase.purchaseDetails) | currency :'S/ ':true:'1.2-2'}}</td>
                                 <td>
                                     <span [class]="'purchase status-' + purchase.canceled">{{purchase.canceled ? 'Anulado' : ''}}</span>
@@ -114,8 +114,8 @@
                                             <ng-template pTemplate="header">
                                             <tr>
                                                 <th pSortableColumn="product">Producto <p-sortIcon field="product"></p-sortIcon></th>
-                                                <th pSortableColumn="amount">Unidad Compra <p-sortIcon field="amount"></p-sortIcon></th>
-                                                <th pSortableColumn="amount">Cantidad <p-sortIcon field="amount"></p-sortIcon></th>
+                                                <th pSortableColumn="unitPurchase">Unidad Compra <p-sortIcon field="unitPurchase"></p-sortIcon></th>
+                                                <th pSortableColumn="quantity">Cantidad <p-sortIcon field="quantity"></p-sortIcon></th>
                                                 <th pSortableColumn="price">Precio <p-sortIcon field="price"></p-sortIcon></th>
                                                 <th pSortableColumn="price">Precio sin igv <p-sortIcon field="price"></p-sortIcon></th>
                                                 <th pSortableColumn="discount">Descuento <p-sortIcon field="discount"></p-sortIcon></th>
@@ -126,7 +126,7 @@
                             <tr>
                                 <td>{{detail.product.name}} {{detail.product.description}}</td>
                                 <td>{{detail.product.unitPurchase?.description}}</td>
-                                <td>{{detail.amount}}</td>
+                                <td>{{detail.quantity}}</td>
                                 <td>{{detail.price | currency:'S/ ':true:'1.2-2'}}</td>
                                 <td>{{getPriceIgv(detail) | currency:'S/ ':true:'1.2-2'}}</td>
                                 <td>{{detail.discount | currency:'S/ ':true:'1.2-2'}}</td>

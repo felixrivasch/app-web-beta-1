@@ -24,11 +24,13 @@
                     <label for="">Saldo inicial:</label>
                 </span>
                 <div class="cash__field">
-                    <button pButton pRipple label="Aperturar caja" class="p-button-primary" [style]="{'width':'100%'}"
+                    <button pButton pRipple label="Aperturar caja" class="p-button-warning" icon="pi pi-lock-open"
+                    [style]="{'width':'100%'}"
                             (click)="apertura()"></button>
                 </div>
                 <div class="cash__field">
-                    <button pButton pRipple label="Buscar" class="p-button-primary" [style]="{'width':'100%'}"
+                    <button pButton pRipple label="Buscar" class="p-button-info" icon="pi pi-search"
+                    [style]="{'width':'100%'}"
                             (click)="search()"></button>
                 </div>
             </div>
@@ -66,7 +68,7 @@
                             <td>{{cashRegister.initialBalance}}</td>
                             <td>{{getTotalIncome(cashRegister) | currency :'S/ ':true:'1.2-2'}}</td>
                             <td>{{getTotalExpense(cashRegister) | currency :'S/ ':true:'1.2-2'}}</td>
-                            <td>{{(getTotalIncome(cashRegister) - getTotalExpense(cashRegister)) | currency :'S/ ':true:'1.2-2'}}</td>
+                            <td>{{getTotalCash(cashRegister) | currency :'S/ ':true:'1.2-2'}}</td>
                             <td>
                                 <span [class]="'cash-badge status-' + cashRegister.cashStatement.toLowerCase()">{{cashRegister?.cashStatement}}</span>
                             </td>
@@ -92,13 +94,13 @@
                                             <div class="payment-method-item">
                                                 <div class="payment-method-item-sub">
                                                     <div (click)="searchDetail('VENTAS', null)">Ventas</div>
-                                                    <div>{{totalMovements?.totalSales}}</div>
+                                                    <div>{{(totalMovements?.totalSales || 0) | currency :'S/ ':true:'1.2-2'}}</div>
                                                 </div>
                                             </div>
                                             <div class="payment-method-item">
                                                 <div class="payment-method-item-sub">
                                                     <div (click)="searchDetail('OTROS_INGRESOS', null)">Otros Ingresos</div>
-                                                    <div>{{totalMovements?.totalOtherIncome}}</div>
+                                                    <div>{{(totalMovements?.totalOtherIncome || 0) | currency :'S/ ':true:'1.2-2'}}</div>
                                                 </div>
                                             </div>
                                             <div class="payment-method-title">
@@ -111,7 +113,7 @@
                                             <div class="payment-method-item" *ngFor="let item of paymentMethodsIncome">
                                                 <div class="payment-method-item-sub" (click)="searchDetail('VENTAS', item.concept)">
                                                     <div>{{item.concept}}</div>
-                                                    <div>{{item.amount}}</div>
+                                                    <div>{{item.amount | currency :'S/ ':true:'1.2-2'}}</div>
                                                 </div>
                                             </div>
                                         </p-panel>
@@ -123,13 +125,13 @@
                                             <div class="payment-method-item">
                                                 <div class="payment-method-item-sub">
                                                     <div (click)="searchDetail('COMPRAS', null)">Compras</div>
-                                                    <div>{{totalMovements?.totalPurchase}}</div>
+                                                    <div>{{(totalMovements?.totalPurchase || 0) | currency :'S/ ':true:'1.2-2'}}</div>
                                                 </div>
                                             </div>
                                             <div class="payment-method-item">
                                                 <div class="payment-method-item-sub">
                                                     <div (click)="searchDetail('OTROS_EGRESOS', null)">Otros Egresos</div>
-                                                    <div>{{totalMovements?.totalOtherExpenses}}</div>
+                                                    <div>{{(totalMovements?.totalOtherExpenses || 0) | currency :'S/ ':true:'1.2-2'}}</div>
                                                 </div>
                                             </div>
                                             <div class="payment-method-title">
@@ -142,7 +144,7 @@
                                             <div class="payment-method-item" *ngFor="let item of paymentMethodsExpense">
                                                 <div class="payment-method-item-sub" (click)="searchDetail('COMPRAS', item.concept)">
                                                     <div>{{item.concept}}</div>
-                                                    <div>{{item.amount}}</div>
+                                                    <div>{{item.amount | currency :'S/ ':true:'1.2-2'}}</div>
                                                 </div>
                                             </div>
                                         </p-panel>
@@ -160,82 +162,89 @@
                                                     </div>
                                                     <div class="field-amount">
                                                         <!-- <div class="field">Total Ingresos</div> -->
-                                                        <strong>Total Ingresos: </strong> {{totalMovements?.totalIncome | currency :'S/ ':true:'1.2-2' }}
+                                                        <strong>Saldo inicial: </strong> {{(cashRegisterSelected?.initialBalance || 0) | currency :'S/ ':true:'1.2-2' }}
+                                                    </div>
+                                                    <div class="field-amount">
+                                                        <!-- <div class="field">Total Ingresos</div> -->
+                                                        <strong>Total Ingresos: </strong> {{(totalMovements?.totalIncome || 0) | currency :'S/ ':true:'1.2-2' }}
                                                     </div>
                                                     <div class="field-amount">
                                                         <!-- <div class="field">Total Egresos</div> -->
-                                                        <strong>Total Egresos: </strong> {{totalMovements?.totalExpenses | currency :'S/ ':true:'1.2-2' }}
+                                                        <strong>Total Egresos: </strong> {{(totalMovements?.totalExpenses || 0) | currency :'S/ ':true:'1.2-2' }}
 
                                                     </div>
                                                 </div>
                                                 <div>
                                                     <div class="actions-detail">
                                                         <button pButton pRipple label="Cerrar caja" class="p-button-secondary" icon="pi pi-lock"
-                                                        (click)="closeCashRegister()"></button>
+                                                        (click)="confirmClose()" [disabled]="cashRegisterSelected.cashStatement === 'CERRADA'"></button>
                                                         <button pButton pRipple label="Imprimir caja" class="p-button-info p-button-raised p-button-text" icon="pi pi-print"
-                                                        (click)="apertura()"></button>
+                                                        (click)="print(cashRegisterSelected)"></button>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <span class="grid-item-summary"><strong>TOTAL EN CAJA: {{totalMovements?.totalIncome - totalMovements?.totalExpenses | currency :'S/ ':true:'1.2-2'}}</strong></span>
+                                            <span class="grid-item-summary"><strong>TOTAL EN CAJA: {{ getTotalCash(cashRegisterSelected) | currency :'S/ ':true:'1.2-2'}}</strong></span>
                                         </div>
                                         <div class="grid-container-detail">
-                                            <p-panel header="Detalles de concepto">
-                                                <p-table #dt2 [columns]="colsDetail" [value]="cashRegisterDetails" dataKey="id" [rows]="perPageDetail" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
-                                                            [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazyDetail($event)" dataKey="id"
-                                                            [totalRecords]="totalRecordsDetail" [rowsPerPageOptions]="[5,10,25,50]" currentPageReportTemplate="Total {{totalRecordsDetail}}"
-                                                            [showCurrentPageReport]="true">
-                                                    <ng-template pTemplate="colgroup" let-columns>
-                                                        <colgroup>
-                                                            <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
-                                                        </colgroup>
-                                                    </ng-template>
-                                                    <ng-template pTemplate="header" let-columns>
-                                                        <tr>
-                                                            <th *ngFor="let col of columns"
-                                                                [pSortableColumn]="col.field"
-                                                                [pSortableColumnDisabled]="col.field === 'actions'">
-                                                                {{col.header}}
-                                                                <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
-                                                                <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
-                                                                </div>
-                                                            </th>
-                                                        </tr>
-                                                    </ng-template>
-                                                    <ng-template pTemplate="body" let-detail let-rowIndex="rowIndex">
-                                                        <tr>
-                                                            <td>{{rowIndex + 1}}</td>
-                                                            <td>{{detail.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                                                            <!-- <td>{{detail.description}}</td> -->
-                                                            <td>
-                                                                <span [class]="'voucher status-' + detail.purchase.voucherType.prefix"> {{detail.description}}</span>
-                                                            </td>
-                                                            <td>
-                                                                <span [class]="'purchase status-' + detail.stateMovement">{{detail.stateMovement}}</span>
-                                                            </td>
-                                                            <td>{{detail.amount | currency :'S/ ':true:'1.2-2'}}</td>
-                                                            <td>
-                                                                <div class="flex">
-                                                                    <!-- <button pButton pRipple icon="pi pi-user-plus" class="p-button-rounded p-button-info mr-2" (click)="showUserRegister(company)"></button>
-                                                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(company)"></button>
-                                                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(company)"></button> -->
-                                                                    <button pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-success"></button>
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    </ng-template>
-                                                    <ng-template pTemplate="emptymessage">
-                                                        <tr>
-                                                            <td colspan="6">No se encontraron detalles.</td>
-                                                        </tr>
-                                                    </ng-template>
-                                                    <ng-template pTemplate="loadingbody">
-                                                        <tr>
-                                                            <td colspan="6">Cargando detalles. Por favor esperar.</td>
-                                                        </tr>
-                                                    </ng-template>
-                                                </p-table>
-                                            </p-panel>
+                                            <p-table #dt2 [columns]="colsDetail" [value]="cashRegisterDetails" dataKey="id" [rows]="perPageDetail" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+                                                        [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazyDetail($event)" dataKey="id"
+                                                        [totalRecords]="totalRecordsDetail" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecordsDetail}}"
+                                                        [showCurrentPageReport]="true">
+                                                <ng-template pTemplate="caption">
+                                                    <div class="detail-header">
+                                                        Detalles de concepto
+                                                    </div>
+                                                </ng-template>
+                                                <ng-template pTemplate="colgroup" let-columns>
+                                                    <colgroup>
+                                                        <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                                                    </colgroup>
+                                                </ng-template>
+                                                <ng-template pTemplate="header" let-columns>
+                                                    <tr>
+                                                        <th *ngFor="let col of columns"
+                                                            [pSortableColumn]="col.field"
+                                                            [pSortableColumnDisabled]="col.field === 'actions'">
+                                                            {{col.header}}
+                                                            <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                                                            <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
+                                                            </div>
+                                                        </th>
+                                                    </tr>
+                                                </ng-template>
+                                                <ng-template pTemplate="body" let-detail let-rowIndex="rowIndex">
+                                                    <tr>
+                                                        <td>{{rowIndex + 1}}</td>
+                                                        <td>{{detail.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                                        <!-- <td>{{detail.description}}</td> -->
+                                                        <td>
+                                                            <span [class]="'voucher status-' + detail.purchase.voucherType.prefix">{{detail.purchase.voucherType.prefix}}</span> {{detail.description}}
+                                                        </td>
+                                                        <td>
+                                                            <span [class]="'purchase status-' + detail.stateMovement">{{detail.stateMovement}}</span>
+                                                        </td>
+                                                        <td>{{detail.amount | currency :'S/ ':true:'1.2-2'}}</td>
+                                                        <td>
+                                                            <div class="flex">
+                                                                <!-- <button pButton pRipple icon="pi pi-user-plus" class="p-button-rounded p-button-info mr-2" (click)="showUserRegister(company)"></button>
+                                                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(company)"></button>
+                                                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(company)"></button> -->
+                                                                <button pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-success"></button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </ng-template>
+                                                <ng-template pTemplate="emptymessage">
+                                                    <tr>
+                                                        <td colspan="6">No se encontraron detalles.</td>
+                                                    </tr>
+                                                </ng-template>
+                                                <ng-template pTemplate="loadingbody">
+                                                    <tr>
+                                                        <td colspan="6">Cargando detalles. Por favor esperar.</td>
+                                                    </tr>
+                                                </ng-template>
+                                            </p-table>
                                         </div>
                                     </div>
                                 </div>
@@ -256,6 +265,8 @@
             </div>
         </div>
     </div>
+    <p-confirmDialog #mm [style]="{width: '450px'}" key="cashClose">
+    </p-confirmDialog>
     <!-- <div class="col-12">
         <div class="card"></div>
     </div> -->

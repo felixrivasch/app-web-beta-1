@@ -7,8 +7,9 @@ export interface CashRegister {
     id: number,
     company: Company,
     sucursal: Sucursal,
-    cashStatement: string,
+    cashStatement: 'APERTURADA'| 'CERRADA',
     saleStation: SaleStation,
     starDate: Date
     cashRegisterDetails: CashRegisterDetail [];
+    initialBalance: number;
 }

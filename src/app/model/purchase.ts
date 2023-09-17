@@ -15,11 +15,12 @@ export class Purchase {
     purchaseDetails?: PurchaseDetail[];
     purchaseDate?: Date;
     voucherType?: VoucherType;
-    voucherNumber?: string;
+    voucherNumber?: number;
     saleStation?: SaleStation;
     typePurchaseSale?: string;
     total?: number;
     cashRegisterDetail?: CashRegisterDetail;
     paymentDetail?: {methodPayment: FormaPagoMovimientoCaja, cardType: TipoTarjeta};
     canceled?: boolean;
+    serie?: string;
 }

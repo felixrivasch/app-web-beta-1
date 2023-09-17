@@ -1,6 +1,6 @@
 import {DatePipe} from '@angular/common';
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {LazyLoadEvent, MenuItem, MessageService} from 'primeng/api';
+import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig} from 'primeng/api';
 import {SaleStation} from 'src/app/model/sale-station';
 import {Sucursal} from 'src/app/model/sucursal';
 import {CashRegisterService} from 'src/app/service/cash-register.service';
@@ -15,6 +15,7 @@ import {TotalMovements} from 'src/app/model/total-movements';
 import {CashRegisterCurrentAmount} from 'src/app/model/CashRegisterCurrentAmount';
 import {findIndexById} from "../utilities/shared/function";
 import {Table} from "primeng/table";
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-cash-register',
@@ -25,7 +26,7 @@ export class CashRegisterComponent implements OnInit {
 
     saleStation: SaleStation;
     sucursal: Sucursal;
-    startDate: Date = new Date('09/06/2023');
+    startDate: Date = new Date();
     initialBalance: number = 0;
     cols: any[];
     cashRegisters: CashRegister[] = [];
@@ -39,7 +40,7 @@ export class CashRegisterComponent implements OnInit {
     totalMovements: TotalMovements;
     incomesExpenses: CashRegisterDetail[] = [];
     cashRegisterDetails: CashRegisterDetail[] = [];
-    perPageDetail: number = 5;
+    perPageDetail: number = 10;
     lazyLoadEventDetail: LazyLoadEvent;
     totalRecordsDetail: number = 0;
     methodPaymentSelected: string;
@@ -50,6 +51,8 @@ export class CashRegisterComponent implements OnInit {
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly localStorageService: LocalStorageService, private readonly saleStationService: SaleStationService,
         private readonly cashRegisterService: CashRegisterService, private readonly cashRegisterDetailService: CashRegisterDetailService,
+        private readonly confirmationService: ConfirmationService,
+        private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
         private readonly datePipe: DatePipe, private readonly messageService: MessageService) { }
 
     ngOnInit(): void {
@@ -60,6 +63,7 @@ export class CashRegisterComponent implements OnInit {
         this.setSaleStation();
         this.changeSaleStation();
         this.getItemTitle();
+        this.translate('es');
     }
 
     buildColsTable() {
@@ -79,18 +83,18 @@ export class CashRegisterComponent implements OnInit {
 
     get colsDetail() {
         return [
-            { field: 'actions', header: '', width: '4rem', minWidth: '3rem' },
+            { field: 'actions', header: '#', width: '3rem', minWidth: '2rem' },
             { field: 'createdAt', header: 'Fecha', width: '7rem', minWidth: '7rem' },
-            { field: 'description', header: 'Descripción', width: '9rem', minWidth: '8rem' },
+            { field: 'description', header: 'Descripción', width: '14rem', minWidth: '14rem' },
             { field: 'stateMovement', header: 'Estado', width: '9rem', minWidth: '7rem' },
-            { field: 'amount', header: 'Monto', width: '10rem', minWidth: '9rem' },
+            { field: 'amount', header: 'Monto', width: '9rem', minWidth: '9rem' },
             { field: 'actions', header: 'Acciones', width: '3rem', minWidth: '3rem' }
         ];
     }
 
     getItemTitle(){
         this.items = [
-            {label: 'Caja', icon: 'pi pi-money-bill'},
+            {label: 'Caja', icon: 'pi pi-desktop'},
         ];
     }
 
@@ -209,7 +213,7 @@ export class CashRegisterComponent implements OnInit {
 
     get filterParamsDetail(): string[] {
         const filterParams = [];
-        filterParams.push(`id_cash_register=${this.dataUser.user.idCompany}`);
+        filterParams.push(`id_cash_register=${this.cashRegisterSelected.id}`);
         // filterParams.push(`movement_concept=${this.sucursal.id}`);
 
         if (this.movementConceptSelected) {
@@ -339,7 +343,11 @@ export class CashRegisterComponent implements OnInit {
         return totalExpense;
     }
 
+    getTotalCash(cashRegister: CashRegister): number {
+        return cashRegister.initialBalance + this.getTotalIncome(cashRegister) - this.getTotalExpense(cashRegister);
+    }
     closeCashRegister() {
+
         this.incomesExpenses.forEach( incomeExpense => {
             let cashRegisterCurrentAmounts = {
                 amount: incomeExpense.amount,
@@ -361,7 +369,24 @@ export class CashRegisterComponent implements OnInit {
          })
     }
 
+    confirmClose() {
+        this.confirmationService.confirm({
+            message: `¿Esta seguro de cerrar la caja?`,
+            header: 'Confirmar',
+            icon: 'pi pi-exclamation-triangle',
+            key: 'cashClose',
+            accept: () => {
+                this.closeCashRegister();
+                this.cashRegisterSelected.cashStatement = 'CERRADA';
+            }
+        });
+    }
 
+    translate(lang: string) {
+        this.translateService.use(lang);
+        this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
+
+    }
 
     showMsg(type: 'error' | 'info' | 'warn' | 'success', msg: string) {
         this.messageService.add({ key: 'tstBox', severity: type, summary: 'Caja', detail: msg });

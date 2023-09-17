@@ -1,7 +1,7 @@
 .cash__container {
     margin-top: 2.4rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     justify-content: space-around;
     gap: 2rem;
     .cash__field {
@@ -41,12 +41,12 @@
     }
     .cash-detail {
         display: grid; 
-        grid-template-columns: 4fr 3fr;
+        grid-template-columns: 1fr 1fr;
         gap: .5rem;
         .cash-detail__resume {
             display: grid;
             gap: .5rem;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             .header {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
@@ -84,7 +84,7 @@
             display: grid;
             gap: .5rem;
             grid-template-columns: 1fr;
-            grid-template-rows: 11rem 1fr;
+            grid-template-rows: 13rem 1fr;
             .grid-container-summary {
                 display: grid;
                 grid-template-columns: 1fr;
@@ -187,4 +187,13 @@
         color: #9b59b6;
     }
 
+}
+
+.grid-container-detail {
+    background-color: #fff;
+    border-radius: .5rem;
+    padding: .5rem .5rem;
+    .detail-header {
+        padding: .3rem 0rem;
+    }
 }

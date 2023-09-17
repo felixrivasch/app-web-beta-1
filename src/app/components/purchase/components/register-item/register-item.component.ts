@@ -126,7 +126,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             { field: 'name', header: 'Producto', width: '200px', minWidth: '20rem' },
             // { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
             // { field: 'description', header: 'Descripcion', width: '300px', minWidth: '18rem' },
-            { field: 'amount', header: 'Cantidad', width: '150px', minWidth: '7rem' },
+            { field: 'quantity', header: 'Cantidad', width: '150px', minWidth: '7rem' },
             { field: 'unitPurchase', header: 'Unidad Compra', width: '150px', minWidth: '7rem' },
             { field: 'price', header: 'Precio', width: '150px', minWidth: '7rem' },
             { field: 'igv', header: 'Precio sin igv', width: '150px', minWidth: '7rem' },
@@ -147,8 +147,9 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             purchaseDate: [new Date(), [Validators.required]],
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
-            voucherNumber: [ null, [Validators.required, CustomValidators.alphaNumeric]],
+            voucherNumber: [ null, [Validators.required, CustomValidators.number]],
             purchaseType: [null, [Validators.required]],
+            serie: [null, [Validators.required, CustomValidators.alphaNumeric]],
             purchaseDetails: this.fb.array([], []),
         });
     }
@@ -215,7 +216,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     formPurchaseDetailToModel(): PurchaseDetail {
         let purchaseDetail: PurchaseDetail = {};
         purchaseDetail.product = this.product.value;
-        purchaseDetail.amount = this.amount.value;
+        purchaseDetail.quantity = this.amount.value;
         purchaseDetail.price = this.price.value;
         purchaseDetail.discount = this.discount.value ? this.discount.value : 0.00;
         purchaseDetail.igv = this.igv.value;
@@ -474,7 +475,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.modelDetailForm.patchValue({
             product: modelDetail.product,
             igv: modelDetail.igv,
-            amount: modelDetail.amount,
+            amount: modelDetail.quantity,
             price: modelDetail.price,
             factor: modelDetail.product.factor,
             discount: modelDetail.discount,
@@ -500,12 +501,12 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.indexPurchaseDetail = index;
         let priceIgv: number = 0;
         if (purchaseDetail?.product?.igv) {
-            priceIgv = purchaseDetail.price * purchaseDetail.amount * this.igvValue;
+            priceIgv = purchaseDetail.price * purchaseDetail.quantity * this.igvValue;
         }
         return priceIgv;
     }
     getTotal(purchaseDetail: PurchaseDetail): number {
-        return (purchaseDetail.amount * purchaseDetail.price) - (purchaseDetail.discount || 0);
+        return (purchaseDetail.quantity * purchaseDetail.price) - (purchaseDetail.discount || 0);
     }
 
     getTotals(purchaseDetails: PurchaseDetail[]): number {
@@ -586,6 +587,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                     this.formPayment.get('installementNumbers').enable();
                     this.showInstallements = true;
                 } else {
+                    this.formPayment.clearValidators();
+                    this.formPayment.updateValueAndValidity();
                     this.formPayment.get('installments').clearValidators();
                     this.formPayment.get('installementNumbers').setValue(0);
                     this.formPayment.get('installementNumbers').disable();

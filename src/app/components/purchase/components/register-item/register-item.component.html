@@ -59,6 +59,16 @@
                     </div>
                     <div class="grid-item-purchase">
                         <span class="p-float-label">
+                            <input id="serie" type="text" formControlName="serie" pInputText
+                                [style]="{'width':'100%'}">
+                            <label for="serie">Serie</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'serie')">
+                            {{ getFieldMessageError(modelForm, 'serie') }}
+                        </span>
+                    </div>
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
                             <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText
                                 [style]="{'width':'100%'}">
                             <label for="voucherNumber">Número de comprobante</label>
@@ -108,7 +118,7 @@
                                     <td>{{purchaseDetail.product.name}} - {{purchaseDetail.product.description}}</td>
                                     <!-- <td>{{purchaseDetail.product.name}}</td>
                                     <td>{{purchaseDetail.product.description}}</td> -->
-                                    <td>{{purchaseDetail.amount}}</td>
+                                    <td>{{purchaseDetail.quantity}}</td>
                                     <td>{{purchaseDetail.product.unitPurchase?.description}}</td>
                                     <td>{{purchaseDetail.price | currency:'S/ ':true:'1.2-2'}} </td>
                                     <td>{{getPriceIgv(purchaseDetail, rowIndex) | currency:'S/ ':true:'1.2-2' }}</td>
