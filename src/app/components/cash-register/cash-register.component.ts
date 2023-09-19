@@ -174,7 +174,7 @@ export class CashRegisterComponent implements OnInit {
             params.push(`sortField=${event.sortField}`);
         }
         const fullParams = params.concat(this.filterParamsDetail);
-
+        
         this.cashRegisterDetailService.findAllPage(fullParams.join('&')).subscribe({
             next: (data) => {
                 this.cashRegisterDetails = data.content;
@@ -280,7 +280,7 @@ export class CashRegisterComponent implements OnInit {
                     incomesExpenses
                     .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.INGRESO)
                     .forEach(incomeExpense => {
-                        const methodPayment = incomeExpense.purchase.paymentDetail?.methodPayment;
+                        const methodPayment = incomeExpense.sale.paymentDetail?.methodPayment;
                             const amount = incomeExpense.amount;
 
                             if (!groupedDataIncome[methodPayment]) {
@@ -345,6 +345,12 @@ export class CashRegisterComponent implements OnInit {
 
     getTotalCash(cashRegister: CashRegister): number {
         return cashRegister.initialBalance + this.getTotalIncome(cashRegister) - this.getTotalExpense(cashRegister);
+    }
+
+    getVoucherTypePrefix(detail: CashRegisterDetail): string {
+        return (detail.movementConcept == 'COMPRAS' || detail.movementConcept == 'OTROS_EGRESOS') 
+                    ? detail.purchase.voucherType.prefix
+                    : detail.sale.voucherType.prefix
     }
     closeCashRegister() {
 

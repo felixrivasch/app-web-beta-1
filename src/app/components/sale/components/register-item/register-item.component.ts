@@ -21,7 +21,7 @@ import { SaleService } from 'src/app/service/sale.service';
 import { SucursalService } from 'src/app/service/sucursal.service';
 import { VoucherTypeService } from 'src/app/service/voucher-type.service';
 
-import { Subscription } from 'rxjs';
+import { Subscription, first } from 'rxjs';
 import { FormaPagoMovimientoCaja, TipoTarjeta } from 'src/app/enum/cash-register';
 import { PuchaseType } from 'src/app/enum/purchase.emun';
 import { Constants } from 'src/app/components/utilities/shared/constants';
@@ -32,6 +32,7 @@ import { convertStringToDate } from 'src/app/components/utilities/shared/dateUti
 import { findIndexById } from 'src/app/components/utilities/shared/function';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MessageValidators } from 'src/app/validator/message-validators';
+import { Brand } from 'src/app/model/brand';
 
 @Component({
     selector: 'app-register-item',
@@ -123,7 +124,7 @@ export class RegisterItemComponent implements OnInit {
             { field: 'name', header: 'Producto', width: '200px', minWidth: '20rem' },
             { field: 'quantity', header: 'Cantidad', width: '150px', minWidth: '7rem' },
             { field: 'unitSale', header: 'Unidad Venta', width: '150px', minWidth: '7rem' },
-            { field: 'price', header: 'Precio', width: '150px', minWidth: '7rem' },
+            { field: 'price', header: 'Precio Unitario', width: '150px', minWidth: '7rem' },
             { field: 'igv', header: 'Precio sin igv', width: '150px', minWidth: '7rem' },
             { field: 'discount', header: 'Descuento', width: '130px', minWidth: '7rem' },
             { field: 'total', header: 'Total', width: '100px', minWidth: '7rem' },
@@ -153,8 +154,8 @@ export class RegisterItemComponent implements OnInit {
         this.modelDetailForm = this.fb.group({
             product: [null, [Validators.required]],
             igv: [true],
-            amount: [null, [Validators.required, CustomValidators.number]],
-            price: [null, [Validators.required]],
+            quantity: [null, [Validators.required, CustomValidators.number]],
+            price: [{value: null, disabled: true}, [Validators.required]],
             discount: [0, [CustomValidators.number]],
             discountPercent: [{ value: null, disabled: true }, []],
             salePrice: [{ value: null, disabled: true }, []],
@@ -165,8 +166,6 @@ export class RegisterItemComponent implements OnInit {
         });
 
         this.onChangeProduct();
-        this.onChangeIgv();
-        this.onChangesPurchasePrice();
         this.onChangesDiscounts();
     }
     get totalPayLetters() {
@@ -210,7 +209,7 @@ export class RegisterItemComponent implements OnInit {
     formSaleDetailToModel(): SaleDetail {
         let saleDetail: SaleDetail = {};
         saleDetail.product = this.product.value;
-        saleDetail.quantity = this.amount.value;
+        saleDetail.quantity = this.quantity.value;
         saleDetail.price = this.price.value;
         saleDetail.discount = this.discount.value ? this.discount.value : 0.00;
         saleDetail.igv = this.igv.value;
@@ -222,7 +221,7 @@ export class RegisterItemComponent implements OnInit {
         this.modelDetailForm.get('product')!.valueChanges.subscribe({
             next: (product: Product) => {
                 this.clearSalesPrice();
-                this.price.setValue(product.purchasePrice);
+                // this.price.setValue(product.purchasePrice);
                 product.salesPrice?.forEach((pv: any) => {
                     this.addProductPrice(pv);
                 });
@@ -234,20 +233,6 @@ export class RegisterItemComponent implements OnInit {
         itemsFormArray.clear();
     }
 
-    onChangesPurchasePrice() {
-        let subscription = this.price!.valueChanges.subscribe({
-            next: (purchasePrice) => {
-                if (purchasePrice === null || purchasePrice === undefined || purchasePrice === '') {
-                    return;
-                }
-                this.calculatePriceNotIgv();
-                this.pricePerSaleUnit.setValue(purchasePrice / 1);
-                this.discountPercent.setValue(this.discountPercentString);
-
-            }
-        });
-        this.subscriptions.push(subscription);
-    }
     onChangesDiscounts() {
         let subsDiscount = this.discount!.valueChanges.subscribe({
             next: (discount) => {
@@ -273,14 +258,6 @@ export class RegisterItemComponent implements OnInit {
         this.saleStationService.change.subscribe(data => {
             this.saleStation = data;
         });
-    }
-
-    onChangeIgv() {
-        this.modelDetailForm.get('igv')!.valueChanges.subscribe({
-            next: (igv: number) => {
-                this.calculatePriceNotIgv();
-            }
-        })
     }
 
     addProductPrice(productPrice?: any) {
@@ -330,8 +307,8 @@ export class RegisterItemComponent implements OnInit {
     get igv() {
         return this.modelDetailForm.get('igv');
     }
-    get amount() {
-        return this.modelDetailForm.get('amount');
+    get quantity() {
+        return this.modelDetailForm.get('quantity');
     }
     get price() {
         return this.modelDetailForm.get('price');
@@ -409,26 +386,21 @@ export class RegisterItemComponent implements OnInit {
         this.localStorageService.set('saleDetails', this.saleDetails);
     }
 
-    calculatePriceNotIgv() {
-        const { igv, factor } = this.modelDetailForm.getRawValue();
-        const price = this.modelDetailForm.getRawValue().price;
-        const unitPurchasePriceNotIgv = price / (1 + this.igvValue);
-        if (igv) {
-            const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
-            const averagePurchacePrice = price / factor;
-            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv);
-            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv);
-            this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice);
-
-        } else {
-            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(price);
-            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(price / factor);
-            this.modelDetailForm.get('averagePurchacePrice').setValue(price / factor);
-        }
+    calcultePriceSale() {
+        const quantity = this.modelDetailForm.get('quantity').value;
+        let itemsArray = (this.modelDetailForm.get('salesPrice').value as Array<{productPrice: ProductPrice}>)
+        .sort((firstValue, nextValue) => nextValue.productPrice.wholesaleUnit - firstValue.productPrice.wholesaleUnit);
+        for (let index = 0; index < itemsArray.length; index++) {
+            const salePrice = itemsArray[index];
+            if (quantity >= salePrice.productPrice.wholesaleUnit) {
+                this.modelDetailForm.get('price').setValue(salePrice.productPrice.salePrice);
+                break;
+            }
+        };
     }
 
     calculatePrice() {
-        const quantity = this.amount.value;
+        const quantity = this.quantity.value;
         const price = this.price.value;
     }
 
@@ -469,7 +441,6 @@ export class RegisterItemComponent implements OnInit {
         this.saleDetail = { ...saleDetail };
         this.clearSalesPrice();
         this.modelDetailToFormDetail(saleDetail);
-        this.calculatePriceNotIgv();
 
         this.dialogType = 'edit';
         this.dialog = true;
@@ -479,11 +450,10 @@ export class RegisterItemComponent implements OnInit {
     }
     getPriceIgv(saleDetail: SaleDetail, index: number): number {
         this.indexSaleDetail = index;
-        let priceIgv: number = 0;
         if (saleDetail?.product?.igv) {
-            priceIgv = saleDetail.price * saleDetail.quantity * this.igvValue;
+            return (saleDetail.price * saleDetail.quantity) / (1 + this.igvValue);
         }
-        return priceIgv;
+        return saleDetail.price * saleDetail.quantity;
     }
     getTotal(saleDetail: SaleDetail): number {
         return (saleDetail.quantity * saleDetail.price) - (saleDetail.discount || 0);

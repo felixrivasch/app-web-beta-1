@@ -218,7 +218,7 @@
                                                         <td>{{detail.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                                                         <!-- <td>{{detail.description}}</td> -->
                                                         <td>
-                                                            <span [class]="'voucher status-' + detail.purchase.voucherType.prefix">{{detail.purchase.voucherType.prefix}}</span> {{detail.description}}
+                                                            <span [class]="'voucher status-' + getVoucherTypePrefix(detail)">{{getVoucherTypePrefix(detail)}}</span> {{detail.description}}
                                                         </td>
                                                         <td>
                                                             <span [class]="'purchase status-' + detail.stateMovement">{{detail.stateMovement}}</span>

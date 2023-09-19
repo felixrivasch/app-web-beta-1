@@ -111,7 +111,7 @@
                                     <td>{{rowIndex + 1}}</td>
                                     <td>{{purchaseDetail.product.name}} - {{purchaseDetail.product.description}}</td>
                                     <td>{{purchaseDetail.quantity}}</td>
-                                    <td>{{purchaseDetail.product.unitPurchase?.description}}</td>
+                                    <td>{{purchaseDetail.product.unitSale?.description}} ({{purchaseDetail.product.unitSale?.code}})</td>
                                     <td>{{purchaseDetail.price | currency:'S/ ':true:'1.2-2'}} </td>
                                     <td>{{getPriceIgv(purchaseDetail, rowIndex) | currency:'S/ ':true:'1.2-2' }}</td>
                                     <td>{{purchaseDetail.discount | currency:'S/ ':true:'1.2-2' }}</td>
@@ -156,7 +156,7 @@
     </div>
 </div>
 
-<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '600px'}" [modal]="true" class="p-fluid"
+<p-dialog [(visible)]="dialog" [style]="{width: '550px', height: '500px'}" [modal]="true" class="p-fluid"
     [draggable]="false">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -165,73 +165,65 @@
     </ng-template>
     <form *ngIf="modelDetailForm" [formGroup]="modelDetailForm" novalidate>
         <div style="display: grid; gap: 1rem;">
-            <p-panel [hidden]="dialogType === 'edit'" header="Producto" class="purchase-detail">
-                <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
-                    placeholder="Bucar producto" [minLength]="1" (completeMethod)="filterProductByName($event)">
-                    <ng-template let-d pTemplate="item">
-                        {{d.name}} {{d.description}}
-                    </ng-template>
-                </p-autoComplete>
-                <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'product')">
-                    {{ getFieldMessageError(modelDetailForm, 'product') }}
-                </span>
-            </p-panel>
             <p-panel header="Información del producto" class="purchase-detail">
-                <div class="info-product-container">
-                    <div class="field" class="product__field">
-                        <strong>Código:</strong>
-                        <span>{{product?.value?.code}}</span>
+                <div style="display: grid; gap: 2rem;">
+                    <div class="info-product-container">
+                        <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
+                            placeholder="Buscar producto" [minLength]="1" (completeMethod)="filterProductByName($event)">
+                            <ng-template let-d pTemplate="item">
+                                {{d.name}} {{d.description}}
+                            </ng-template>
+                        </p-autoComplete>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'product')">
+                            {{ getFieldMessageError(modelDetailForm, 'product') }}
+                        </span>
                     </div>
-
-                    <div class="field" class="product__field">
-                        <strong>Nombre:</strong>
-                        <span>{{product?.value?.name}}</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Descripcion:</strong>
-                        <span>{{product?.value?.description}}</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Unidad compra:</strong>
-                        <span>{{product?.value?.unitPurchase?.description}}</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Unidad venta:</strong>
-                        <span>{{product?.value?.unitSale?.description}}</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Factor:</strong>
-                        <span>{{product?.value?.factor}}</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Stock:</strong>
-                        <span>{{product?.value?.stock}}</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Último precio de compra:</strong>
-                        <span>{{product?.value?.purchasePrice}}</span>
+                    <div class="info-product-container">
+                        <div class="field" class="product__field">
+                            <strong>Código:</strong>
+                            <span>{{product?.value?.code}}</span>
+                        </div>
+    
+                        <div class="field" class="product__field">
+                            <strong>Nombre:</strong>
+                            <span>{{product?.value?.name}}</span>
+                        </div>
+                        <div class="field" class="product__field">
+                            <strong>Descripcion:</strong>
+                            <span>{{product?.value?.description}}</span>
+                        </div>
+                        <div class="field" class="product__field">
+                            <strong>Unidad venta:</strong>
+                            <span>{{product?.value?.unitSale?.description}}</span>
+                        </div>
+                        <div class="field" class="product__field">
+                            <strong>Stock:</strong>
+                            <span>{{product?.value?.stock}}</span>
+                        </div>
                     </div>
                 </div>
+                
             </p-panel>
             <p-panel header="Detalle de la venta">
                 <div class="purchase_detail">
                     <div class="purchase_detail__field">
                         <div class="field">
                             <label>
-                                <strong>Cantidad </strong>({{product?.value?.unitPurchase?.description}}):
+                                <strong>Cantidad </strong>({{product?.value?.unitSale?.description}}):
                             </label>
-                            <input id="amount" formControlName="amount" pKeyFilter="money" type="text" pInputText />
-                            <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'amount')">
-                                {{ getFieldMessageError(modelDetailForm, 'amount') }}
+                            <input id="quantity" formControlName="quantity" pKeyFilter="money" type="text" pInputText
+                                (input)="calcultePriceSale()" />
+                            <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'quantity')">
+                                {{ getFieldMessageError(modelDetailForm, 'quantity') }}
                             </span>
                         </div>
                     </div>
                         <div class="purchase_detail__field">
                         <div class="field">
                             <label>
-                                <strong>Precio compra x </strong>{{product?.value?.unitPurchase?.description}}:
+                                <strong>Precio venta x </strong>{{product?.value?.unitSale?.description}}:
                             </label>
-                            <input (input)="calculatePriceNotIgv()" id="price" formControlName="price"
+                            <input id="price" formControlName="price"
                                 pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText />
                             <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'price')">
                                 {{ getFieldMessageError(modelDetailForm, 'price') }}
@@ -240,7 +232,7 @@
                     </div>
                     <div class="purchase_detail__field">
                         <div class="field">
-                            <label><strong>Desc x </strong>{{product?.value?.unitPurchase?.description}}:</label>
+                            <label><strong>Desc x </strong>{{product?.value?.unitSale?.description}}:</label>
                             <input id="discount" formControlName="discount" style="width: 100%; margin-bottom: 0.2em"
                                 type="text" pInputText />
                         </div>

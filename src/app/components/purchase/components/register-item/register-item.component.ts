@@ -499,11 +499,10 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
     getPriceIgv(purchaseDetail: PurchaseDetail, index: number): number {
         this.indexPurchaseDetail = index;
-        let priceIgv: number = 0;
         if (purchaseDetail?.product?.igv) {
-            priceIgv = purchaseDetail.price * purchaseDetail.quantity * this.igvValue;
+            return (purchaseDetail.price * purchaseDetail.quantity) / (1 + this.igvValue);
         }
-        return priceIgv;
+        return (purchaseDetail.price * purchaseDetail.quantity);
     }
     getTotal(purchaseDetail: PurchaseDetail): number {
         return (purchaseDetail.quantity * purchaseDetail.price) - (purchaseDetail.discount || 0);
