@@ -33,6 +33,8 @@ import { findIndexById } from 'src/app/components/utilities/shared/function';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { Brand } from 'src/app/model/brand';
+import { VoucherConfigurationService } from 'src/app/service/voucher-configuration.service';
+import { VoucherConfiguration } from 'src/app/model/voucher-configuration';
 
 @Component({
     selector: 'app-register-item',
@@ -85,13 +87,18 @@ export class RegisterItemComponent implements OnInit {
     showInstallements = false;
     regExpDate = /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(\d{4})$/;
 
+    voucherConfiguration: VoucherConfiguration;
+
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
         private readonly saleService: SaleService, private readonly voucherTypeService: VoucherTypeService,
         private readonly customerService: CustomerService, private readonly localStorageService: LocalStorageService,
         private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService,
         private readonly confirmationService: ConfirmationService, private readonly parameterService: ParameterService,
         private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
-        private readonly datePipe: DatePipe, private router: Router) { }
+        private readonly voucherConfigurationService: VoucherConfigurationService,
+        private readonly datePipe: DatePipe, private router: Router) {
+
+        }
 
     ngOnInit(): void {
         this.builderForm();
@@ -143,11 +150,12 @@ export class RegisterItemComponent implements OnInit {
             saleDate: [new Date(), [Validators.required]],
             customer: [null, [Validators.required]],
             voucherType: [null, [Validators.required]],
-            voucherNumber: [null, [Validators.required, CustomValidators.number]],
+            // voucherNumber: [{value: null, disabled: true}, [Validators.required, CustomValidators.number]],
             purchaseType: [null, [Validators.required]],
-            serie: [null, [Validators.required, CustomValidators.alphaNumeric]],
+            serie: [{value: null, disabled: true}, [Validators.required, CustomValidators.alphaNumeric]],
             saleDetails: this.fb.array([], []),
         });
+        this.onChangesVoucherType();
     }
 
     buildDetailForm() {
@@ -168,6 +176,26 @@ export class RegisterItemComponent implements OnInit {
         this.onChangeProduct();
         this.onChangesDiscounts();
     }
+    get voucherType() {
+        return this.modelForm.get('voucherType');
+    }
+    get serie() {
+        return this.modelForm.get('serie');
+    }
+    // get voucherNumber() {
+    //     return this.modelForm.get('voucherNumber');
+    // }
+    onChangesVoucherType() {
+        this.voucherType.valueChanges.subscribe({
+            next: (voucherType: VoucherType) => {
+                if (!voucherType) {
+                    this.serie.setValue(null);
+                }
+                this.loadVoucherConfiguration();
+            }
+        })
+    }
+
     get totalPayLetters() {
         return NumerosALetras(this.getTotals(this.saleDetails));
     }
@@ -648,7 +676,7 @@ export class RegisterItemComponent implements OnInit {
         });
     }
     showMsg(type: 'success' | 'info' | 'warn' | 'error', msg: string) {
-        this.messageService.add({ key: 'tst-register-item', severity: type, summary: 'Venta', detail: msg });
+        this.messageService.add({ key: 'tst-register-item', severity: type, summary: 'Venta', detail: msg, life: 5000});
     }
 
     deleteProductPrice(i: number) {
@@ -671,7 +699,14 @@ export class RegisterItemComponent implements OnInit {
             this.products = data;
         });
     }
-
+    filterCustomerByName(event: any) {
+        const query = event.query;
+        this.customerService.findByName(query).subscribe({
+            next: customers => {
+                this.customers = customers;
+            }
+        })
+    }
     destroySubscriptions(): void {
         this.subscriptions.forEach(subscription => {
             subscription.unsubscribe();
@@ -720,6 +755,25 @@ export class RegisterItemComponent implements OnInit {
         return form.pristine;
     }
 
+    loadVoucherConfiguration() {
+        if (!this.sucursal || !this.voucherType.value) {
+            return;
+        }
+        this.voucherConfigurationService.findBySucursalAndType(this.sucursal.id, this.voucherType.value.id).subscribe({
+            next: voucherConfiguration => {
+                this.serie.setValue(voucherConfiguration.serialNumber);
+                // this.voucherNumber.setValue(voucherConfiguration.voucherCorrelative + 1);
+            },
+            error: (error: HttpErrorResponse) => {
+                const errorMessage:string =
+                    error.error.message != undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('warn', errorMessage);
+                this.serie.setValue(null);
+            }
+        })
+    }
     existProduct() {
         let idsProduct: number[] = this.saleDetails.map(saleDetail => saleDetail.product.id);
         return idsProduct.includes(this.product.value.id);

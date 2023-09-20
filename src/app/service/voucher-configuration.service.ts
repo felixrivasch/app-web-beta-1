@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from "rxjs";
 import {VoucherConfiguration} from "../model/voucher-configuration";
 
@@ -24,5 +24,13 @@ export class VoucherConfigurationService {
 
     delete(id: number) {
         return this.http.delete(this.baseUrl + '/' + id);
+    }
+
+    findBySucursalAndType(idSucursal: number, idVoucherType: number) {
+        const param = new HttpParams()
+            .set('sucursal_id', idSucursal)
+            .set('voucher_type_id', idVoucherType);
+
+        return this.http.get<VoucherConfiguration>(`${this.baseUrl}/find-sucursal-type`, {params: param});
     }
 }

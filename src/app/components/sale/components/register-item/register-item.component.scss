@@ -8,7 +8,7 @@
 
     .grid-item-purchase {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));;
     }
 }
 .grid-container-detail {
@@ -90,12 +90,16 @@
     }
 }
 
+.product-container {
+    display: grid;
+    gap: .5rem;
+    grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+}
 .info-product-container {
     display: grid;
     gap: .5rem;
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
 }
-
 .purchase-prices-container {
     display: grid;
     gap: .5rem;

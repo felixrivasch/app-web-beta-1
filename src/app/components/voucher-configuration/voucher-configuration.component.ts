@@ -73,7 +73,7 @@ export class VoucherConfigurationComponent implements OnInit {
             { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'serialNumber', header: 'Numero de serie', width: '7rem', minWidth: '15rem' },
-            { field: 'voucherCorrelative', header: 'Correlativo', width: '11rem', minWidth: '15rem' },
+            { field: 'voucherCorrelative', header: 'Correlativo Actual', width: '11rem', minWidth: '15rem' },
             { field: 'voucherType', header: 'Tipo comprobante', width: '17rem', minWidth: '15rem' },
             { field: 'sucursal', header: 'Sucursal', width: '28rem', minWidth: '13rem' },
             { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }

@@ -1,4 +1,4 @@
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {environment} from "../../environments/environment";
 import {Observable} from "rxjs";
@@ -36,4 +36,9 @@ export class CustomerService {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
     }
 
+    findByName(name: string): Observable<Customer[]> {
+        const param = new HttpParams()
+                        .set('name', name);
+        return this.http.get<Customer[]>(`${this.baseUrl}/find-by-name`, {params: param});
+    }
 }

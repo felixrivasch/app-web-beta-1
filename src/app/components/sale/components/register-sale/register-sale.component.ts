@@ -76,9 +76,9 @@ export class RegisterSaleComponent implements OnInit {
     buildColums() {
         this.cols = [
             { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
-            { field: 'purchaseDate', header: 'Fecha', width: '100px', minWidth: '7rem' },
+            { field: 'saleDate', header: 'Fecha', width: '100px', minWidth: '7rem' },
             { field: 'saleStation', header: 'Estación venta', width: '200px', minWidth: '10rem' },
-            { field: 'supplier', header: 'Proveedor', width: '200px', minWidth: '15rem' },
+            { field: 'customer', header: 'Cliente', width: '200px', minWidth: '15rem' },
             { field: 'typePurchaseSale', header: 'Tipo compra', width: '180px', minWidth: '10rem' },
             { field: 'voucherType', header: 'Tipo comprobante', width: '180px', minWidth: '12rem' },
             { field: 'voucherNumber', header: 'Comprobante', width: '150px', minWidth: '10rem' },
@@ -371,6 +371,15 @@ export class RegisterSaleComponent implements OnInit {
 
     }
 
+    filterCustomerByName(event: any) {
+        const query = event.query;
+        this.customerService.findByName(query).subscribe({
+            next: customers => {
+                this.customers = customers;
+            }
+        })
+    }
+    
     loadLazyDetail(event: LazyLoadEvent) {
         const params = [];
         this.lazyLoadEvent = event;

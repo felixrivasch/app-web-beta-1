@@ -18,13 +18,29 @@
                             {{ getFieldMessageError(modelForm, 'saleDate') }}
                         </span>
                     </div>
-                    <div class="grid-item-purchase">
+                    <!-- <div class="grid-item-purchase">
                         <span class="p-float-label">
                             <p-dropdown id="customers" [options]="customers" [style]="{'width':'100%'}"
                                 formControlName="customer" placeholder="Seleccione cliente" optionLabel="name"
                                 [showClear]="true">
                             </p-dropdown>
                             <label for="customers">Cliente</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'customer')">
+                            {{ getFieldMessageError(modelForm, 'customer') }}
+                        </span>
+                    </div> -->
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <p-autoComplete field="nameComplete" formControlName="customer" name="customer"
+                                [inputStyle]="{'width':'100%'}" placeholder="Buscar cliente" 
+                                [minLength]="1" [showClear]="true" [style]="{'width':'100%'}"
+                                [suggestions]="customers" (completeMethod)="filterCustomerByName($event)">
+                                <ng-template let-d pTemplate="item">
+                                    {{d.nameComplete}}
+                                </ng-template>
+                            </p-autoComplete>
+                            <label for="customer">Cliente</label>
                         </span>
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'customer')">
                             {{ getFieldMessageError(modelForm, 'customer') }}
@@ -36,7 +52,7 @@
                                 formControlName="purchaseType" placeholder="Seleccione" optionLabel="label"
                                 [showClear]="true">
                             </p-dropdown>
-                            <label for="purchaseType">Tipo de Venta</label>
+                            <label  for="purchaseType">Tipo de Venta</label>
                         </span>
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'purchaseType')">
                             {{ getFieldMessageError(modelForm, 'purchaseType') }}
@@ -63,7 +79,7 @@
                             {{ getFieldMessageError(modelForm, 'serie') }}
                         </span>
                     </div>
-                    <div class="grid-item-purchase">
+                    <!-- <div class="grid-item-purchase">
                         <span class="p-float-label">
                             <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText
                                 [style]="{'width':'100%'}">
@@ -72,7 +88,7 @@
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'voucherNumber')">
                             {{ getFieldMessageError(modelForm, 'voucherNumber') }}
                         </span>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="grid-container-detail">
                     <div class="grid-item-actions">
@@ -167,7 +183,7 @@
         <div style="display: grid; gap: 1rem;">
             <p-panel header="Información del producto" class="purchase-detail">
                 <div style="display: grid; gap: 2rem;">
-                    <div class="info-product-container">
+                    <div class="product-container">
                         <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
                             placeholder="Buscar producto" [minLength]="1" (completeMethod)="filterProductByName($event)">
                             <ng-template let-d pTemplate="item">
