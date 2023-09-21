@@ -1,6 +1,6 @@
 
 .grid-container-purchase {
-    margin-top: 1rem;
+    margin-top: 2rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
     justify-content: space-around;
@@ -178,4 +178,8 @@
             row-gap: .5rem;
         }
     }
+}
+
+.breadcrumb {
+    color: #ca9c45;
 }

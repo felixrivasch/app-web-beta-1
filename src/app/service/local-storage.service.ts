@@ -45,4 +45,16 @@ export class LocalStorageService {
     localStorage.clear();
   }
 
+  public setEncrypt(key: string, value: string) {
+    const valueEncrypt = btoa(value);
+    localStorage.setItem(key, valueEncrypt);
+  }
+
+  public getDecrypt(key: string) {
+    const valueEncrypt = localStorage.getItem(key);
+    if (!valueEncrypt) {
+        return null;
+    }
+    return atob(valueEncrypt);
+  }
 }

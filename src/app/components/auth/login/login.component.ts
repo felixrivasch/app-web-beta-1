@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
 import {LoginResponse} from "../../../model/login-response";
 import {Router} from "@angular/router";
 import {LocalStorageService} from "../../../service/local-storage.service";
 import {MessageService} from "primeng/api";
 import {AuthService} from "../../../service/auth.service";
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
     selector: 'app-login',
@@ -28,16 +29,26 @@ import {AuthService} from "../../../service/auth.service";
         }
     `]
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit{
 
-    valCheck: string[] = ['remember'];
-
-    password!: string;
-    username!: string;
     loginResponse!: LoginResponse;
+    username: string;
+    password: string;
+    isSaveCredentials: boolean;
 
     constructor(public layoutService: LayoutService, private router: Router, private readonly loginService: AuthService,
-                private messageService: MessageService, private localStorageService: LocalStorageService ) { }
+                private messageService: MessageService, private localStorageService: LocalStorageService ) {
+                }
+
+    ngOnInit(): void {
+        const username = this.localStorageService.get('username');
+        const password = this.localStorageService.getDecrypt('password');
+        if (username && password) {
+            this.isSaveCredentials = true;
+            this.username = username;
+            this.password = password;
+        }
+    }
 
     login() {
         if (!this.username || !this.password) {
@@ -64,6 +75,17 @@ export class LoginComponent {
                 });
         }
 
+    }
+
+    onChangeIsSaveCredentials(isSaveCredentials: boolean) {
+        if (isSaveCredentials && this.username && this.password) {
+            this.localStorageService.set('username', this.username.trim());
+            this.localStorageService.setEncrypt('password', this.password.trim());
+        }
+        if (!isSaveCredentials) {
+            this.localStorageService.removeItem('username');
+            this.localStorageService.removeItem('password');
+        }
     }
 
     showMsg(type: string, msg: string, title: string) {

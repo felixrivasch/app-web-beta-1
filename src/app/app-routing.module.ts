@@ -7,7 +7,8 @@ import {LoginComponent} from "./components/auth/login/login.component";
 @NgModule({
     imports: [
         RouterModule.forRoot([
-            { path: '', component: LoginComponent,
+            { 
+                path: '', component: LoginComponent,
                 children: [
                     {
                         path: '',
@@ -17,6 +18,9 @@ import {LoginComponent} from "./components/auth/login/login.component";
                     { path: 'auth', loadChildren: () => import('./components/auth/auth.module').then(m => m.AuthModule) },
                 ]
             },
+            // {
+            //     path: '', redirectTo: 'auth', pathMatch: 'full'
+            // },
             {
                 path: 'main', component: AppLayoutComponent,
                 children: [

@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { ConfirmationService, MessageService, PrimeNGConfig } from 'primeng/api';
+import { ConfirmationService, MenuItem, MessageService, PrimeNGConfig } from 'primeng/api';
 import { Customer } from 'src/app/model/customer';
 import { Product } from 'src/app/model/product';
 import { ProductPrice } from 'src/app/model/product-price';
@@ -88,6 +88,7 @@ export class RegisterItemComponent implements OnInit {
     regExpDate = /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(\d{4})$/;
 
     voucherConfiguration: VoucherConfiguration;
+    items: MenuItem[];
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
         private readonly saleService: SaleService, private readonly voucherTypeService: VoucherTypeService,
@@ -112,7 +113,16 @@ export class RegisterItemComponent implements OnInit {
         this.changeSaleStation();
         this.setPurchasesType();
         this.getIgvValue(Constants.IGV);
+        this.getItems();
     }
+
+    getItems() {
+        this.items = [
+            {label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: '/main/sale'},
+            {label: 'Registrar Venta', icon: 'pi pi-angle-right'}
+        ]
+    }
+
     getMessage(message: string) {
         return [
             { severity: 'warn', summary: 'Advertencia', detail: message },

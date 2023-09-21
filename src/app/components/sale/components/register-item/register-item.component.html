@@ -2,8 +2,15 @@
 <div class="grid">
     <div class="col-12">
         <div class="card">
-            <button pButton pRipple label="Regresar" icon="pi pi-angle-left" class="p-button-text"
-                routerLink="/main/sale/register-sale"></button>
+            <!-- <div style="display: grid; grid-template-columns: 1fr;">
+                <button style="justify-self: end; max-width: 8rem;" pButton pRipple label="Regresar" icon="pi pi-angle-left" class="p-button-text"
+                    routerLink="/main/sale/register-sale">
+                </button>
+            </div> -->
+           
+            <p-tabMenu [model]="items" [activeItem]="items[1]">
+            </p-tabMenu>
+            
             <form [formGroup]="modelForm" novalidate>
                 <div class="grid-container-purchase">
                     <div class="grid-item-purchase">
@@ -52,7 +59,7 @@
                                 formControlName="purchaseType" placeholder="Seleccione" optionLabel="label"
                                 [showClear]="true">
                             </p-dropdown>
-                            <label  for="purchaseType">Tipo de Venta</label>
+                            <label for="purchaseType">Tipo de Venta</label>
                         </span>
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'purchaseType')">
                             {{ getFieldMessageError(modelForm, 'purchaseType') }}

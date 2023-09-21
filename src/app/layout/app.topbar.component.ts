@@ -81,7 +81,12 @@ export class AppTopBarComponent implements OnInit {
     }
 
     exit(){
-        this.localStorageService.clearStorage();
+        // this.localStorageService.clearStorage();
+        this.localStorageService.removeItem('sucursal');
+        this.localStorageService.removeItem('saleStation');
+        this.localStorageService.removeItem('user');
+        this.localStorageService.removeItem('saleDetails');
+        this.localStorageService.removeItem('purchaseDetails');
         this.router.navigate(['/auth']);
     }
 }
