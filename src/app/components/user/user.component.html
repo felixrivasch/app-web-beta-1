@@ -35,7 +35,9 @@
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                 <div style="display: flex; justify-content: left; gap: 1rem;">
-                                    <button pButton pRipple pTooltip="Exportar Excel" icon="pi pi-file-excel" class="p-button-success p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">
                                     <button pButton pRipple pTooltip="Nuevo" icon="pi pi-user-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>

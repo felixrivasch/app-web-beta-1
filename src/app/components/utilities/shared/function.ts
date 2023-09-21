@@ -20,3 +20,8 @@ export function isJson(json: string) {
     }
 }
 
+export function getLoadPercentaje(numberLoadPages: number, totalPages: number) {
+    const percentageDecimal = (numberLoadPages / totalPages) * 100;
+    let percentage = percentageDecimal.toFixed(0);
+    return Number.parseInt(percentage);
+}

@@ -1,0 +1,82 @@
+.contenido-principal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    background-color:rgb(128, 128, 128,.8);
+    // opacity: .8;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .contenido-card{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: .9;
+        width: 300px;
+        height:350px;
+        background-color: white;
+        border-radius: 5%;
+        box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+        .campo1{
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            div{
+                width:170px;
+                font-size: 1.1rem;
+                font-weight: bold;
+            }
+        }
+    }
+}
+.disable_t{
+    i{
+
+    }
+    div{
+        label{
+            color: gray !important;
+        }
+    } 
+}
+.in-process{
+    i{
+        color: rgb(85, 201, 255) !important;
+    }
+    div{
+        label{
+            color: rgb(85, 201, 255) !important;
+        }
+    }
+}
+.success{
+    i{
+        color: green !important;
+    }
+    div{
+        label{
+            color: green !important;
+        }
+    }
+}
+.progress{
+    width: '30px';
+    height: '30px';
+    // font-size: '1.3rem';
+    padding: '10px';
+}
+.progressBar{
+    width: 260px;
+}
+p-progressbar-label, p-progressbar-value, p-progressbar-value {
+    padding: 0 0;
+}

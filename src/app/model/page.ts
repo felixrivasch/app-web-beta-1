@@ -11,5 +11,10 @@ export interface Page<T> {
     first: true;
     numberOfElements: number;
     payload?: any;
-    sort?: any;
+    sort: {
+        empty: boolean,
+        sorted: boolean,
+        unsorted: boolean
+    },
+    empty: boolean
 }

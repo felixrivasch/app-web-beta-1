@@ -6,6 +6,9 @@ import {UserService} from "../../service/user.service";
 import {Constants} from "../utilities/shared/constants";
 import {findIndexById} from "../utilities/shared/function";
 import {Table} from "primeng/table";
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { UserExcel } from 'src/app/model/user-excel';
+import { HEADERS_NAME, HEADERS_WIDTH } from '../const/user-params';
 
 @Component({
   selector: 'app-user',
@@ -25,7 +28,11 @@ export class UserComponent implements OnInit {
     items: MenuItem[];
     formSearch: FormGroup;
     @ViewChild('dt1') pTable: Table;
+    headersName = HEADERS_NAME;
+    headersWidth = HEADERS_WIDTH;
+
     constructor(private readonly userService: UserService, private readonly messageService: MessageService,
+                private readonly excelExportService: ExcelExportService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder) { }
 
     ngOnInit(): void {
@@ -195,6 +202,19 @@ export class UserComponent implements OnInit {
 
     search() {
        this.pTable.reset();
+    }
+
+    exportExcel() {
+        const LoadDataRequest: LoadDataRequest<User, UserExcel> = {
+            service: this.userService,
+            generalExcel: new UserExcel(User.initialize()),
+            rowsPerPage: 1000,
+            filterParams: this.filterParams,
+            filename: 'User',
+            headers: this.headersName,
+            headersWidth: this.headersWidth,
+        }
+        this.excelExportService.loadData(LoadDataRequest);
     }
 
     showMsg(type: string, msg: string, title: string) {

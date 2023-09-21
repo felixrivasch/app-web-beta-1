@@ -4,9 +4,11 @@ import {environment} from 'src/environments/environment';
 import {Observable} from "rxjs";
 import {User} from "../model/user";
 import {PasswordRequest} from "../model/password-request";
+import { DownloadData } from '../model/download-data';
+import { Page } from '../model/page';
 
 @Injectable()
-export class UserService {
+export class UserService implements DownloadData<User> {
 
     constructor(private http: HttpClient) { }
     baseUrl: string = environment.END_POINT + 'api/v1/user';
@@ -37,5 +39,9 @@ export class UserService {
 
     restorePassword(id: number) {
         return this.http.patch(this.baseUrl + '/restore-password/'+ id, null);
+    }
+
+    load(params: string) {
+        return this.http.get<Page<User>>(this.baseUrl + '?' + params);
     }
 }
