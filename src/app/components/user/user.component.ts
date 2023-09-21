@@ -32,7 +32,7 @@ export class UserComponent implements OnInit {
     headersWidth = HEADERS_WIDTH;
 
     constructor(private readonly userService: UserService, private readonly messageService: MessageService,
-                private readonly excelExportService: ExcelExportService,
+                readonly excelExportService: ExcelExportService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder) { }
 
     ngOnInit(): void {
@@ -208,7 +208,7 @@ export class UserComponent implements OnInit {
         const LoadDataRequest: LoadDataRequest<User, UserExcel> = {
             service: this.userService,
             generalExcel: new UserExcel(User.initialize()),
-            rowsPerPage: 1000,
+            rowsPerPage: 5,
             filterParams: this.filterParams,
             filename: 'User',
             headers: this.headersName,

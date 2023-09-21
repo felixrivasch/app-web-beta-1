@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ProcessMessage } from '../domain/process-message';
+import { ProcessMessage } from 'src/app/model/process-message';
 
 @Component({
   selector: 'app-modal-dialog-excel-generation',
@@ -9,7 +9,7 @@ import { ProcessMessage } from '../domain/process-message';
 export class ModalDialogExcelGenerationComponent implements OnInit {
 
   @Input() dataProcess: ProcessMessage;
-  constructor() { }
+  constructor() {}
 
   ngOnInit(): void {
   }

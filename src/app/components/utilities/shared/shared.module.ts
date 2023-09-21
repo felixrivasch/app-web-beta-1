@@ -25,6 +25,7 @@ import { SelectButtonModule } from 'primeng/selectbutton';
 import { MessagesModule } from 'primeng/messages';
 import { MessageModule } from 'primeng/message';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
+import { ProgressBarModule } from 'primeng/progressbar';
 
 const MODULES = [
     CommonModule,
@@ -53,7 +54,8 @@ const MODULES = [
     SelectButtonModule,
     MessagesModule,
     MessageModule,
-    BreadcrumbModule
+    BreadcrumbModule,
+    ProgressBarModule
 ]
 @NgModule({
     imports: [
