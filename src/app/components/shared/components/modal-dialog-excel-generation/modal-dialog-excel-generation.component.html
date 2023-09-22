@@ -1,38 +1,51 @@
-<div class="contenido-principal" *ngIf="dataProcess.isModalActive" style="z-index: 100000;">
-    <div class="contenido-card">
-        <p-progressBar [value]="dataProcess.loadPercentaje" class="progressBar" >
-
-        </p-progressBar>
-        <ng-container class="campo1">
-            <div class="campo1" [ngClass]="{'in-process': dataProcess.isDataDownloadInProcess, 'success': dataProcess.dataDownload}">
-                <i class="pi pi-spin pi-spinner" style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.isDataDownloadInProcess"></i>
-                <i class="pi pi-minus-circle" style="font-size: 1.3rem;padding: 10px;" *ngIf="!(dataProcess.isDataDownloadInProcess || dataProcess.dataDownload)"></i>
-                <i class="pi pi-check-circle" style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.dataDownload"></i>
-                <div>
-                    <label for="">Descargando datos</label>
+<ng-container *ngIf="blocking; else elseTemplate">
+    <div class="contenido-principal" *ngIf="dataProcess.isModalActive" style="z-index: 100000;">
+        <div class="contenido-card">
+            <p-progressBar [value]="dataProcess.loadPercentaje" class="progressBar" >
+    
+            </p-progressBar>
+            <ng-container class="campo1">
+                <div class="campo1" [ngClass]="{'in-process': dataProcess.isDataDownloadInProcess, 'success': dataProcess.dataDownload}">
+                    <i class="pi pi-spin pi-spinner" style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.isDataDownloadInProcess"></i>
+                    <i class="pi pi-minus-circle" style="font-size: 1.3rem;padding: 10px;" *ngIf="!(dataProcess.isDataDownloadInProcess || dataProcess.dataDownload)"></i>
+                    <i class="pi pi-check-circle" style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.dataDownload"></i>
+                    <div>
+                        <label for="">Descargando datos</label>
+                    </div>
                 </div>
-            </div>
-        </ng-container>
-        <ng-container class="campo1">
-            <div class="campo1 disable_t" [ngClass]="{'in-process': dataProcess.isExcelGenerateInProcess, 'success': dataProcess.excelGenerate}">
-                <i class="pi pi-spin pi-spinner"  style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.isExcelGenerateInProcess"></i>
-                <i class="pi pi-minus-circle"  style="font-size: 1.3rem;padding: 10px;" *ngIf="!(dataProcess.isExcelGenerateInProcess || dataProcess.excelGenerate)"></i>
-                <i class="pi pi-check-circle" style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.excelGenerate"></i>
-
-                <div>
-                    <label for="">Generando Excel</label>
+            </ng-container>
+            <ng-container class="campo1">
+                <div class="campo1 disable_t" [ngClass]="{'in-process': dataProcess.isExcelGenerateInProcess, 'success': dataProcess.excelGenerate}">
+                    <i class="pi pi-spin pi-spinner"  style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.isExcelGenerateInProcess"></i>
+                    <i class="pi pi-minus-circle"  style="font-size: 1.3rem;padding: 10px;" *ngIf="!(dataProcess.isExcelGenerateInProcess || dataProcess.excelGenerate)"></i>
+                    <i class="pi pi-check-circle" style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.excelGenerate"></i>
+    
+                    <div>
+                        <label for="">Generando Excel</label>
+                    </div>
                 </div>
-            </div>
-        </ng-container>
-        <ng-container class="campo1">
-            <div class="campo1 disable_t" [ngClass]="{'in-process': dataProcess.isExcelDownloadInProcess, 'success': dataProcess.excelDownload}">
-                <i class="pi pi-spin pi-spinner"  style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.isExcelDownloadInProcess"></i>
-                <i class="pi pi-minus-circle"  style="font-size: 1.3rem;padding: 10px;" *ngIf="!(dataProcess.isExcelDownloadInProcess || dataProcess.excelDownload)"></i>
-                <i class="pi pi-check-circle" style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.excelDownload"></i>
-                <div>
-                    <label for="">Descargando Excel</label>
+            </ng-container>
+            <ng-container class="campo1">
+                <div class="campo1 disable_t" [ngClass]="{'in-process': dataProcess.isExcelDownloadInProcess, 'success': dataProcess.excelDownload}">
+                    <i class="pi pi-spin pi-spinner"  style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.isExcelDownloadInProcess"></i>
+                    <i class="pi pi-minus-circle"  style="font-size: 1.3rem;padding: 10px;" *ngIf="!(dataProcess.isExcelDownloadInProcess || dataProcess.excelDownload)"></i>
+                    <i class="pi pi-check-circle" style="font-size: 1.3rem;padding: 10px;" *ngIf="dataProcess.excelDownload"></i>
+                    <div>
+                        <label for="">Descargando Excel</label>
+                    </div>
                 </div>
-            </div>
-        </ng-container>
+            </ng-container>
+        </div>
     </div>
-</div>
+    
+</ng-container>
+<ng-template #elseTemplate>
+    <p-progressBar *ngIf="dataProcess.isModalActive" [value]="dataProcess.loadPercentaje" class="progressBar">
+    </p-progressBar>
+    <button *ngIf="!dataProcess.isModalActive && showExcelIcon" pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+        (click)="showIcon(false)" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+    </button>
+</ng-template>
+
+
+

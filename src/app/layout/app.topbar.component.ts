@@ -8,6 +8,7 @@ import {LocalStorageService} from "../service/local-storage.service";
 import {Router} from "@angular/router";
 import { SaleStation } from '../model/sale-station';
 import { SaleStationService } from '../service/sale-station.service';
+import { ExcelExportService } from '../service/excel-export.service';
 
 @Component({
     selector: 'app-topbar',
@@ -25,7 +26,7 @@ export class AppTopBarComponent implements OnInit {
     saleStation: SaleStation;
     hasSaleStation: boolean= true;
     constructor(public layoutService: LayoutService, private readonly sucursalService: SucursalService,
-                public readonly saleStationService: SaleStationService,
+                public readonly saleStationService: SaleStationService, readonly excelExportService: ExcelExportService,
                 private readonly localStorageService: LocalStorageService, private router: Router) {
                     
 

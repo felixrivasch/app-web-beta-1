@@ -9,9 +9,15 @@ import { ProcessMessage } from 'src/app/model/process-message';
 export class ModalDialogExcelGenerationComponent implements OnInit {
 
   @Input() dataProcess: ProcessMessage;
+  @Input() blocking: boolean;
+  showExcelIcon: boolean = false;
+
   constructor() {}
 
   ngOnInit(): void {
   }
 
+  showIcon(hideIcon: boolean) {
+    this.showExcelIcon = hideIcon;
+  }
 }

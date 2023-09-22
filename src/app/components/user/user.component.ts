@@ -213,6 +213,7 @@ export class UserComponent implements OnInit {
             filename: 'User',
             headers: this.headersName,
             headersWidth: this.headersWidth,
+            isNotBlocking: true
         }
         this.excelExportService.loadData(LoadDataRequest);
     }

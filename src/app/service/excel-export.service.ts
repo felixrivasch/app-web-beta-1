@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, concat } from 'rxjs';
 import { ProcessMessage } from '../model/process-message';
-import { delay, last, tap, toArray } from 'rxjs/operators';
+import { delay, tap, toArray } from 'rxjs/operators';
 import { getLoadPercentaje } from '../components/utilities/shared/function';
 import { MessageService } from 'primeng/api';
 import { Page } from '../model/page';
@@ -9,6 +9,7 @@ import { dateTimeFormatCurrent } from '../components/utilities/shared/dateUtil';
 import { DownloadData } from '../model/download-data';
 import { GeneralExcel } from '../model/general-excel';
 import { HttpErrorResponse } from '@angular/common/http';
+import { LoaderRequestService } from './loader-request.service';
 
 @Injectable({
     providedIn: 'root'
@@ -17,7 +18,8 @@ export class ExcelExportService {
 
     messageProcess: ProcessMessage = new ProcessMessage();
 
-    constructor(private readonly messageService: MessageService) { }
+    constructor(private readonly messageService: MessageService,
+                private readonly loaderService: LoaderRequestService) { }
 
     loadData<T, E>({ service,
         generalExcel,
@@ -26,7 +28,8 @@ export class ExcelExportService {
         filename,
         headers,
         headersWidth,
-        optionalValue }: LoadDataRequest<T, E>) {
+        optionalValue
+    }: LoadDataRequest<T, E>) {
 
         let pageParams: string[] = [];
         let fullParams: string[] = [];
@@ -59,12 +62,10 @@ export class ExcelExportService {
                         loadResponse$ => loadResponse$.pipe(
                             tap(loadResponse => {
                                 console.log('loadResponse: ', loadResponse);
-
                                 percent = getLoadPercentaje(numberLoadPages + numberLoadPagesAlready, loadResponse.totalPages);
                                 this.messageProcess.setLoadPercentaje(percent);
                                 numberLoadPages++;
-                            }),
-                            delay(1000)
+                            })
                         )
                     ))
                         .pipe(toArray()).subscribe({
@@ -193,5 +194,6 @@ export interface LoadDataRequest<T, E> {
     filename: string,
     headers: string[][],
     headersWidth: { wch: number }[],
-    optionalValue?: any
+    optionalValue?: any,
+    isNotBlocking: boolean
 }
