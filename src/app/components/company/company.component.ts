@@ -531,6 +531,10 @@ export class CompanyComponent implements OnInit {
         })
     }
 
+    exportExcel() {
+        
+    }
+    
     translate(lang: string) {
         this.translateService.use(lang);
         this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));

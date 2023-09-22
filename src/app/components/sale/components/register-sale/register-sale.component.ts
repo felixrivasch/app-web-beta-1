@@ -1,4 +1,5 @@
 import { DatePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -17,6 +18,7 @@ import { VoucherType } from 'src/app/model/voucher-type';
 import { CashRegisterService } from 'src/app/service/cash-register.service';
 import { CustomerService } from 'src/app/service/customer.service';
 import { ProductService } from 'src/app/service/product.service';
+import { ReportService } from 'src/app/service/report.service';
 import { SaleStationService } from 'src/app/service/sale-station.service';
 import { SaleService } from 'src/app/service/sale.service';
 import { VoucherTypeService } from 'src/app/service/voucher-type.service';
@@ -59,6 +61,7 @@ export class RegisterSaleComponent implements OnInit {
         private readonly confirmationService: ConfirmationService, private readonly saleService: SaleService,
         private readonly customerService: CustomerService, private readonly productService: ProductService,
         private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe,
+        private readonly reportService: ReportService,
         private router: Router, private readonly cashRegisterService: CashRegisterService) { }
 
     ngOnInit(): void {
@@ -429,6 +432,19 @@ export class RegisterSaleComponent implements OnInit {
         this.translateService.use(lang);
         this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
 
+    }
+    print(sale: Sale) {
+        this.reportService.exportVoucherPdf(sale.id).subscribe({
+            next: (dataPdf) => {
+                console.log('dataPdf: ', dataPdf);
+                // const blob = new Blob([dataPdf], { type: 'application/pdf' });
+                // const url = window.URL.createObjectURL(blob);
+                // window.open(url); // Abre el PDF en una nueva ventana
+            },
+            error: (error: HttpErrorResponse) => {
+
+            }
+        })
     }
 
     showMsg(type: 'error' | 'info' | 'warn', msg: string) {

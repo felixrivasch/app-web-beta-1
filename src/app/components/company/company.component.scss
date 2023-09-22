@@ -62,7 +62,8 @@
 
         .buttons {
             display: flex;
-            justify-content: space-around
+            gap: 1rem;
+            justify-content: space-between
         }
     }
 }
@@ -78,6 +79,7 @@
         gap: 1rem;
     }
     .company__table {
+        padding-top: 1rem;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     }

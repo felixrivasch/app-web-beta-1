@@ -62,6 +62,19 @@
                         responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                         [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" rowExpandMode="single"
                         currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
+                        <!-- <ng-template pTemplate="caption">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                </div>
+                                <div style="display: flex; justify-content: right; gap: 1rem;">
+                                    <button pButton pRipple pTooltip="Nuevo" icon="pi pi-user-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-rounded p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
+                                </div>
+                            </div>
+                        </ng-template> -->
                         <ng-template pTemplate="colgroup" let-columns>
                             <colgroup>
                                 <col *ngFor="let col of columns"
@@ -98,12 +111,15 @@
                                 <td>
                                     <div style="display: flex; gap: .5rem; justify-content: space-between;">
                                         <button pButton pRipple [icon]="expanded ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
-                                                class="p-button-rounded p-button-secondary mr-2"
-                                                [pRowToggler]="sale" (click)="loadDetails(sale)" pTooltip="Ver detalle">
+                                            class="p-button-outlined p-button-rounded p-button-secondary"
+                                            [pRowToggler]="sale" (click)="loadDetails(sale)" pTooltip="Ver detalle">
                                         </button>
                                         <button pButton pRipple icon="pi pi-ban"  pTooltip="Anular" *ngIf="!sale.canceled"
-                                            class="p-button-rounded p-button-danger" tooltipPosition="left"
+                                            class="p-button-outlined p-button-rounded p-button-danger" tooltipPosition="left"
                                             (click)="selectSaleToCancel(sale)">
+                                        </button>
+                                        <button pButton pRipple class="p-button-primary p-button-outlined p-button-rounded"
+                                            (click)="print(sale)" pTooltip="Exportar Excel" icon="pi pi-print">
                                         </button>
                                     </div>
                                 </td>
