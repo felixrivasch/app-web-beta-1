@@ -1,7 +1,7 @@
 import { Data } from "./data";
 
-export class FormatExcel {
-    constructor(data: Data) {}
+export class FormatExcel<T> {
+    constructor(data: T) {}
 
     getDescErrCode(errCode: number | string) {
         return errCode == 1000  ? 'ERROR'

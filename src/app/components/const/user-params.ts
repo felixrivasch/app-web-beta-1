@@ -1,5 +1,6 @@
 export const _HEADERS: {name: string, width: number}[] = [
     { name: 'ID', width: 10 },
+    { name: 'Fecha de creación', width: 15 },
     { name: 'Usuario', width: 15 },
     { name: 'Estado', width: 10 },
     { name: 'Perfil', width: 9 },

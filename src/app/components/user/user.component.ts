@@ -207,7 +207,7 @@ export class UserComponent implements OnInit {
     exportExcel() {
         const LoadDataRequest: LoadDataRequest<User, UserExcel> = {
             service: this.userService,
-            generalExcel: new UserExcel(UserExcel.initialize()),
+            generalExcel: new UserExcel(User.initialize()),
             filterParams: this.filterParams,
             rowsPerPage: 500,
             filename: 'User',
