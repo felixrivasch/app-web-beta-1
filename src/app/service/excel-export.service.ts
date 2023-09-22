@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, concat } from 'rxjs';
 import { ProcessMessage } from '../model/process-message';
-import { delay, tap, toArray } from 'rxjs/operators';
+import { tap, toArray } from 'rxjs/operators';
 import { getLoadPercentaje } from '../components/utilities/shared/function';
 import { MessageService } from 'primeng/api';
 import { Page } from '../model/page';
@@ -10,6 +10,7 @@ import { DownloadData } from '../model/download-data';
 import { GeneralExcel } from '../model/general-excel';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LoaderRequestService } from './loader-request.service';
+import { Workbook, Cell, Worksheet } from "exceljs";
 
 @Injectable({
     providedIn: 'root'
@@ -17,20 +18,32 @@ import { LoaderRequestService } from './loader-request.service';
 export class ExcelExportService {
 
     messageProcess: ProcessMessage = new ProcessMessage();
+    private readonly APPLICATION_NAME = 'Business';
+    private readonly CREATOR = 'Business Team';
+    private readonly LAST_MODIFIED_BY = 'Business Team';
+    private readonly CREATED = new Date();
+    private readonly MODIFIED = new Date();
+    private readonly LAST_PRINTED = new Date();
+
+    private alingRow: 'left' | 'right' | 'center' | 'justify';
 
     constructor(private readonly messageService: MessageService,
                 private readonly loaderService: LoaderRequestService) { }
 
-    loadData<T, E>({ service,
+    loadData<T, E>({
+        service,
         generalExcel,
         filterParams,
         rowsPerPage,
         filename,
-        headers,
-        headersWidth,
+        headerColumns,
+        headerHeight,
+        rowHeight,
+        tableColor,
+        alingRow,
         optionalValue
     }: LoadDataRequest<T, E>) {
-
+        this.alingRow = alingRow;
         let pageParams: string[] = [];
         let fullParams: string[] = [];
         let fullParamsString: string = '';
@@ -74,7 +87,7 @@ export class ExcelExportService {
                                     dataResponse = dataResponse.concat(loadResponse.content);
                                 });
                                 this.messageProcess.activeExcelGenerate();
-                                this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headers, headersWidth);
+                                this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns, headerHeight, rowHeight, tableColor);
                             },
                             error: (error: HttpErrorResponse) => {
                                 this.messageProcess.reset();
@@ -84,7 +97,7 @@ export class ExcelExportService {
                 } else {
                     this.messageProcess.setLoadPercentaje(100);
                     this.messageProcess.activeExcelGenerate();
-                    this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headers, headersWidth);
+                    this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns, headerHeight, rowHeight, tableColor);
                 }
             },
             error: (error: HttpErrorResponse) => {
@@ -94,14 +107,16 @@ export class ExcelExportService {
         })
     }
 
-    exportExcel<E>(dataExcel: E[], filename: string, headers: string[][], headersWidth: { wch: number }[]) {
+    exportExcel<E>(dataExcel: E[], filename: string, headerColumns: string[], headerHeight: number, rowHeight: number, tableColor: string) {
         this.messageProcess.activeModal(true);
         this.messageProcess.activeExcelGenerate();
         const excelRequest: BuildExcelRequest<E> = {
             dataExcel: dataExcel,
             filename: filename,
-            headers: headers,
-            headersWidth: headersWidth
+            headerColumns: headerColumns,
+            headerHeight: headerHeight,
+            rowHeight: rowHeight,
+            tableColor: tableColor
         };
 
         this.buildExcel(excelRequest)
@@ -130,26 +145,103 @@ export class ExcelExportService {
     }
 
     buildExcel<E>(buildExcelRequest: BuildExcelRequest<E>): Promise<any> {
+        const colorText = false;
         return new Promise((resolve, reject) => {
             setTimeout(() => {
                 try {
-                    let isSkipHeader: boolean = false;
-                    let start: string = 'B2';
+                    const workbook = new Workbook();
+                    workbook.creator = this.CREATOR;
+                    workbook.lastModifiedBy = this.LAST_MODIFIED_BY;
+                    workbook.created = this.CREATED;
+                    workbook.modified = this.MODIFIED;
+                    workbook.lastPrinted = this.LAST_PRINTED;
 
-                    const XLSX = require('xlsx');
-                    const workbook = XLSX.utils.book_new();
-                    if (buildExcelRequest.headers?.length > 0) {
-                        isSkipHeader = true;
-                        start = 'B3'
+                    const worksheet = workbook.addWorksheet(buildExcelRequest.filename, {
+                        properties: {
+                            tabColor: { argb: "DDDDDD" }
+                        },
+                        views: [
+                            { showGridLines: false }
+                        ]
+                    });
+                    worksheet.addRow([]);
+
+                    const headerRow = worksheet.addRow(['', ...buildExcelRequest.headerColumns]);
+                    headerRow.alignment = {
+                        horizontal: 'center',
+                        wrapText: true,
+                        vertical: 'distributed'
+                    };
+                    headerRow.height = buildExcelRequest.headerHeight ? buildExcelRequest.headerHeight : 18;
+                    headerRow.eachCell((cell: Cell, numberCell: number) => {
+                        if (numberCell > 1) {
+                            cell.fill = {
+                                type: 'pattern',
+                                pattern: 'solid',
+                                fgColor: {
+                                    argb: buildExcelRequest.tableColor ? buildExcelRequest.tableColor : "606469"
+                                }
+                            };
+                            cell.font = {
+                                name: 'Lucida Sans',
+                                family: 4,
+                                size: 10,
+                                bold: true,
+                                color: {
+                                    argb: "0000FD"
+                                }
+                            };
+                        }
+                    });
+
+                    buildExcelRequest.dataExcel.forEach((data) => {
+                        const onlyValues: any[] = Object.values(data);
+                        const row = worksheet.addRow(['', ...onlyValues]);
+                        row.height = buildExcelRequest.rowHeight;
+                        row.font = {
+                            name: 'Lucida Sans',
+                            family: 4,
+                            size: 10,
+                            color: {
+                                argb: '000000'
+                            }
+                        };
+                        row.alignment = {
+                            horizontal: this.alingRow
+                        }
+                        row.eachCell((cell: Cell, numberCell: number) => {
+                            if (numberCell > 1) {
+                                cell.border = {
+                                    top:    { style: 'thin', color: { argb: 'D9D9D9' } },
+                                    left:   { style: 'thin', color: { argb: 'D9D9D9' } },
+                                    bottom: { style: 'thin', color: { argb: 'D9D9D9' } },
+                                    right:  { style: 'thin', color: { argb: 'D9D9D9' } },
+                                };
+                                if (colorText && numberCell === 4) {
+                                    cell.font = {
+                                        name: 'Lucida Sans',
+                                        family: 4,
+                                        size: 10,
+                                        color: { argb: '606469' }
+                                    };
+                                }
+                            }
+                        })
+                    });
+
+                    const lenghtDataValues = this.getLenghtDataValues(buildExcelRequest.dataExcel);
+                    for (let index = 0; index < buildExcelRequest.headerColumns.length + 1; index++) {
+                        const row = worksheet.getColumn(index + 1);
+                        if (index > 0) {
+                            row.width = lenghtDataValues[index - 1] > 17
+                                    ? lenghtDataValues[index - 1] + 5
+                                    : 24;
+                        } else {
+                            row.width = 5;
+                        }
                     }
-                    const worksheet = XLSX.utils.json_to_sheet(buildExcelRequest.dataExcel, { origin: start, skipHeader: isSkipHeader });
-                    worksheet['!cols'] = [{ wch: 4 }].concat(buildExcelRequest.headersWidth);
-                    if (buildExcelRequest.headers?.length > 0) {
-                        XLSX.utils.sheet_add_aoa(worksheet, buildExcelRequest.headers, { origin: 'B2' });
-                    }
-                    XLSX.utils.book_append_sheet(workbook, worksheet, buildExcelRequest.filename);
-                    const fileContent = XLSX.write(workbook, { bookType: 'xlsx', type: 'buffer' });
-                    resolve(fileContent);
+                    worksheet.addRow([]);
+                    resolve(workbook.xlsx.writeBuffer())
                 } catch (error) {
                     reject("Ocurrió un problema al construir el excel");
                 }
@@ -157,7 +249,7 @@ export class ExcelExportService {
         });
     }
 
-    downloadExcel(buffer: any, fileName: string): Promise<any> {
+    downloadExcel(buffer: Buffer, fileName: string): Promise<any> {
         return new Promise((resolve, reject) => {
             setTimeout(() => {
                 try {
@@ -171,19 +263,38 @@ export class ExcelExportService {
                     FileSaver.saveAs(data, fullFileName);
                     resolve('Excel has been download succesfull');
                 } catch (error) {
+                    console.log('error: ', error);
                     reject('Ocurrió un problema al descargar el excel');
                 }
             }, 200);
         });
     }
 
-}
+    getLenghtDataValues<E>(data: E[]) {
+        const dataValueLenght: number[] = [];
+        if (data.length > 0) {
+            Object.keys(data[0]).forEach((key) => {
+                const values = data.map((element) => element[key]);
+                const valuesLenght: number[] = [];
+                for (const value of values) {
+                    let valueLength = value ? value.toString().length : 24;
+                    valuesLenght.push(valueLength);
+                }
+                const maxValueLength = Math.max(...valuesLenght);
+                dataValueLenght.push(maxValueLength); 
+            });
+        }
+        return dataValueLenght;
+    }
 
+}
 export interface BuildExcelRequest<T> {
     dataExcel: T[],
     filename: string,
-    headers: string[][],
-    headersWidth: { wch: number }[]
+    headerColumns: string[],
+    headerHeight: number,
+    rowHeight: number,
+    tableColor: string,
 }
 
 export interface LoadDataRequest<T, E> {
@@ -192,8 +303,10 @@ export interface LoadDataRequest<T, E> {
     filterParams: string[],
     rowsPerPage: number,
     filename: string,
-    headers: string[][],
-    headersWidth: { wch: number }[],
-    optionalValue?: any,
-    isNotBlocking: boolean
+    headerColumns: string[]
+    headerHeight: number,
+    rowHeight: number,
+    alingRow: 'left' | 'right' | 'center' | 'justify',
+    tableColor: string,
+    optionalValue?: any
 }

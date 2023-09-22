@@ -8,9 +8,6 @@ export class User {
     username?: string;
     active?: boolean;
     accessProfile?: AccessProfile;
-    name?: string;
-    lastName?: string;
-    email?: string;
     person?: Person ={};
     sucursals?: Sucursal[];
 
@@ -20,9 +17,6 @@ export class User {
             username: undefined,
             active: undefined,
             accessProfile: {},
-            name: undefined,
-            lastName: undefined,
-            email: undefined,
             person: {},
             sucursals: []
         }

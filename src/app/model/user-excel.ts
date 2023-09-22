@@ -9,11 +9,8 @@ export class UserExcel extends FormatExcel implements GeneralExcel<User, UserExc
 
     id?: number;
     username?: string;
-    active?: boolean;
+    active?: string;
     perfil?: string;
-    name?: string;
-    lastName?: string;
-    email?: string;
     documentNumber?: string;
     personName?: string;
     personLastname?: string;
@@ -22,11 +19,8 @@ export class UserExcel extends FormatExcel implements GeneralExcel<User, UserExc
         super(user);
         this.id = user.id;
         this.username = user.username;
-        this.active = user.active;
+        this.active = user.active ? 'ACTIVO' : "INACTIVO";
         this.perfil = user.accessProfile.name;
-        this.name = user.name;
-        this.email = user.email;
-        this.lastName = user.lastName;
         this.documentNumber = user.person.documentNumber;
         this.personName = user.person.name;
         this.personLastname = user.person.fatherLastName;
@@ -38,5 +32,17 @@ export class UserExcel extends FormatExcel implements GeneralExcel<User, UserExc
 
     toExcelList(users: User[]): UserExcel[] {
         return users.map(user => new UserExcel(user));
+    }
+
+    static initialize() {
+        let user: User = {
+            id: undefined,
+            username: undefined,
+            active: undefined,
+            accessProfile: {},
+            person: {},
+            sucursals: []
+        }
+        return user;
     }
 }

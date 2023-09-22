@@ -207,13 +207,16 @@ export class UserComponent implements OnInit {
     exportExcel() {
         const LoadDataRequest: LoadDataRequest<User, UserExcel> = {
             service: this.userService,
-            generalExcel: new UserExcel(User.initialize()),
-            rowsPerPage: 3,
+            generalExcel: new UserExcel(UserExcel.initialize()),
             filterParams: this.filterParams,
+            rowsPerPage: 500,
             filename: 'User',
-            headers: this.headersName,
-            headersWidth: this.headersWidth,
-            isNotBlocking: true
+            headerColumns: this.headersName,
+            headerHeight: 22,
+            rowHeight: 18,
+            tableColor: "DDDDDD",
+            alingRow: 'center'
+            
         }
         this.excelExportService.loadData(LoadDataRequest);
     }
