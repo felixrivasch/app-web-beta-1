@@ -25,10 +25,15 @@ export class ExcelExportService {
     private readonly MODIFIED = new Date();
     private readonly LAST_PRINTED = new Date();
 
-    private alingRow: 'left' | 'right' | 'center' | 'justify';
+    private tableColor: string = 'D9D9D9';
+    private headerHeight: number = 18;
+    private rowHeight: number = 18;
+    private horizontalRowAlign: 'left' | 'right' | 'center' | 'justify' = 'center';
+    private verticalRowAlign: 'top' | 'middle' | 'bottom' | 'justify' | 'distributed' = 'middle';
+    private headerColor: string = '0000FD';
+    private tabColor: string = 'tabColor';
 
-    constructor(private readonly messageService: MessageService,
-                private readonly loaderService: LoaderRequestService) { }
+    constructor(private readonly messageService: MessageService) { }
 
     loadData<T, E>({
         service,
@@ -40,10 +45,18 @@ export class ExcelExportService {
         headerHeight,
         rowHeight,
         tableColor,
-        alingRow,
+        headerColor,
+        verticalRowAlign,
+        horizontalRowAlign,
         optionalValue
     }: LoadDataRequest<T, E>) {
-        this.alingRow = alingRow;
+        this.tableColor = tableColor ? tableColor : this.tableColor;
+        this.headerHeight = headerHeight ? headerHeight : this.headerHeight;
+        this.rowHeight = rowHeight ? rowHeight : this.rowHeight;
+        this.verticalRowAlign = verticalRowAlign ? verticalRowAlign : this.verticalRowAlign;
+        this.horizontalRowAlign = horizontalRowAlign ? horizontalRowAlign : this.horizontalRowAlign;
+        this.headerColor = headerColor ? headerColor : this.headerColor;
+
         let pageParams: string[] = [];
         let fullParams: string[] = [];
         let fullParamsString: string = '';
@@ -74,7 +87,6 @@ export class ExcelExportService {
                     concat(...arrayLoadResponse$.map(
                         loadResponse$ => loadResponse$.pipe(
                             tap(loadResponse => {
-                                console.log('loadResponse: ', loadResponse);
                                 percent = getLoadPercentaje(numberLoadPages + numberLoadPagesAlready, loadResponse.totalPages);
                                 this.messageProcess.setLoadPercentaje(percent);
                                 numberLoadPages++;
@@ -87,7 +99,7 @@ export class ExcelExportService {
                                     dataResponse = dataResponse.concat(loadResponse.content);
                                 });
                                 this.messageProcess.activeExcelGenerate();
-                                this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns, headerHeight, rowHeight, tableColor);
+                                this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns);
                             },
                             error: (error: HttpErrorResponse) => {
                                 this.messageProcess.reset();
@@ -97,7 +109,7 @@ export class ExcelExportService {
                 } else {
                     this.messageProcess.setLoadPercentaje(100);
                     this.messageProcess.activeExcelGenerate();
-                    this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns, headerHeight, rowHeight, tableColor);
+                    this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns);
                 }
             },
             error: (error: HttpErrorResponse) => {
@@ -107,16 +119,13 @@ export class ExcelExportService {
         })
     }
 
-    exportExcel<E>(dataExcel: E[], filename: string, headerColumns: string[], headerHeight: number, rowHeight: number, tableColor: string) {
+    exportExcel<E>(dataExcel: E[], filename: string, headerColumns: string[]) {
         this.messageProcess.activeModal(true);
         this.messageProcess.activeExcelGenerate();
         const excelRequest: BuildExcelRequest<E> = {
             dataExcel: dataExcel,
             filename: filename,
-            headerColumns: headerColumns,
-            headerHeight: headerHeight,
-            rowHeight: rowHeight,
-            tableColor: tableColor
+            headerColumns: headerColumns
         };
 
         this.buildExcel(excelRequest)
@@ -125,9 +134,7 @@ export class ExcelExportService {
                 this.downloadExcel(fileContent, filename)
                     .then(resolve => {
                         this.messageProcess.okExcelDownload(true);
-                        setTimeout(() => {
-                            this.messageProcess.reset();
-                        }, 200);
+                        this.messageProcess.reset();
                     })
                     .catch(error => {
                         this.messageProcess.reset();
@@ -140,133 +147,127 @@ export class ExcelExportService {
             })
     }
 
-    showMessage(type: 'warn' | 'error' | 'success', title: string, message: string) {
+    showMessage(type: 'warn' | 'error' | 'success' | 'info', title: string, message: string) {
         this.messageService.add({ key: 'excelExportTst', severity: type, summary: title, detail: message });
     }
 
     buildExcel<E>(buildExcelRequest: BuildExcelRequest<E>): Promise<any> {
         const colorText = false;
         return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                try {
-                    const workbook = new Workbook();
-                    workbook.creator = this.CREATOR;
-                    workbook.lastModifiedBy = this.LAST_MODIFIED_BY;
-                    workbook.created = this.CREATED;
-                    workbook.modified = this.MODIFIED;
-                    workbook.lastPrinted = this.LAST_PRINTED;
+            try {
+                const workbook = new Workbook();
+                workbook.creator = this.CREATOR;
+                workbook.lastModifiedBy = this.LAST_MODIFIED_BY;
+                workbook.created = this.CREATED;
+                workbook.modified = this.MODIFIED;
+                workbook.lastPrinted = this.LAST_PRINTED;
 
-                    const worksheet = workbook.addWorksheet(buildExcelRequest.filename, {
-                        properties: {
-                            tabColor: { argb: "DDDDDD" }
-                        },
-                        views: [
-                            { showGridLines: false }
-                        ]
-                    });
-                    worksheet.addRow([]);
+                const worksheet = workbook.addWorksheet(buildExcelRequest.filename, {
+                    properties: {
+                        tabColor: { argb: this.tabColor }
+                    },
+                    views: [
+                        { showGridLines: false }
+                    ]
+                });
+                worksheet.addRow([]).height = 20;
 
-                    const headerRow = worksheet.addRow(['', ...buildExcelRequest.headerColumns]);
-                    headerRow.alignment = {
-                        horizontal: 'center',
-                        wrapText: true,
-                        vertical: 'distributed'
-                    };
-                    headerRow.height = buildExcelRequest.headerHeight ? buildExcelRequest.headerHeight : 18;
-                    headerRow.eachCell((cell: Cell, numberCell: number) => {
-                        if (numberCell > 1) {
-                            cell.fill = {
-                                type: 'pattern',
-                                pattern: 'solid',
-                                fgColor: {
-                                    argb: buildExcelRequest.tableColor ? buildExcelRequest.tableColor : "606469"
-                                }
-                            };
-                            cell.font = {
-                                name: 'Lucida Sans',
-                                family: 4,
-                                size: 10,
-                                bold: true,
-                                color: {
-                                    argb: "0000FD"
-                                }
-                            };
-                        }
-                    });
-
-                    buildExcelRequest.dataExcel.forEach((data) => {
-                        const onlyValues: any[] = Object.values(data);
-                        const row = worksheet.addRow(['', ...onlyValues]);
-                        row.height = buildExcelRequest.rowHeight;
-                        row.font = {
+                const headerRow = worksheet.addRow(['', ...buildExcelRequest.headerColumns]);
+                headerRow.alignment = {
+                    horizontal: this.horizontalRowAlign,
+                    vertical: this.verticalRowAlign,
+                    wrapText: true
+                };
+                headerRow.height = this.headerHeight;
+                headerRow.eachCell((cell: Cell, numberCell: number) => {
+                    if (numberCell > 1) {
+                        cell.fill = {
+                            type: 'pattern',
+                            pattern: 'solid',
+                            fgColor: {
+                                argb: this.tableColor
+                            },
+                            
+                        };
+                        cell.font = {
                             name: 'Lucida Sans',
                             family: 4,
                             size: 10,
+                            bold: true,
                             color: {
-                                argb: '000000'
+                                argb: this.headerColor
                             }
                         };
-                        row.alignment = {
-                            horizontal: this.alingRow
-                        }
-                        row.eachCell((cell: Cell, numberCell: number) => {
-                            if (numberCell > 1) {
-                                cell.border = {
-                                    top:    { style: 'thin', color: { argb: 'D9D9D9' } },
-                                    left:   { style: 'thin', color: { argb: 'D9D9D9' } },
-                                    bottom: { style: 'thin', color: { argb: 'D9D9D9' } },
-                                    right:  { style: 'thin', color: { argb: 'D9D9D9' } },
-                                };
-                                if (colorText && numberCell === 4) {
-                                    cell.font = {
-                                        name: 'Lucida Sans',
-                                        family: 4,
-                                        size: 10,
-                                        color: { argb: '606469' }
-                                    };
-                                }
-                            }
-                        })
-                    });
-
-                    const lenghtDataValues = this.getLenghtDataValues(buildExcelRequest.dataExcel);
-                    for (let index = 0; index < buildExcelRequest.headerColumns.length + 1; index++) {
-                        const row = worksheet.getColumn(index + 1);
-                        if (index > 0) {
-                            row.width = lenghtDataValues[index - 1] > 17
-                                    ? lenghtDataValues[index - 1] + 5
-                                    : 24;
-                        } else {
-                            row.width = 5;
-                        }
                     }
-                    worksheet.addRow([]);
-                    resolve(workbook.xlsx.writeBuffer())
-                } catch (error) {
-                    reject("Ocurrió un problema al construir el excel");
+                });
+
+                buildExcelRequest.dataExcel.forEach((data) => {
+                    const onlyValues: any[] = Object.values(data);
+                    const row = worksheet.addRow(['', ...onlyValues]);
+                    row.height = this.rowHeight;
+                    row.font = {
+                        name: 'Lucida Sans',
+                        family: 4,
+                        size: 10,
+                        color: { argb: '000000' }
+                    };
+                    row.alignment = {
+                        horizontal: this.horizontalRowAlign,
+                        vertical: this.verticalRowAlign
+                    }
+                    row.eachCell((cell: Cell, numberCell: number) => {
+                        if (numberCell > 1) {
+                            cell.border = {
+                                top:    { style: 'thin', color: { argb: 'D9D9D9' } },
+                                left:   { style: 'thin', color: { argb: 'D9D9D9' } },
+                                bottom: { style: 'thin', color: { argb: 'D9D9D9' } },
+                                right:  { style: 'thin', color: { argb: 'D9D9D9' } },
+                            };
+                            if (colorText && numberCell === 4) {
+                                cell.font = {
+                                    name: 'Lucida Sans',
+                                    family: 4,
+                                    size: 10,
+                                    color: { argb: '606469' }
+                                };
+                            }
+                        }
+                    })
+                });
+
+                const lenghtDataValues = this.getLenghtDataValues(buildExcelRequest.dataExcel);
+                for (let index = 0; index < buildExcelRequest.headerColumns.length + 1; index++) {
+                    const column = worksheet.getColumn(index + 1);
+                    if (index > 0) {
+                        column.width = lenghtDataValues[index - 1] > 17
+                                ? lenghtDataValues[index - 1] + 5
+                                : 24;
+                    } else {
+                        column.width = 5;
+                    }
                 }
-            }, 200);
+                resolve(workbook.xlsx.writeBuffer())
+            } catch (error) {
+                reject("Ocurrió un problema al construir el excel");
+            }
         });
     }
 
     downloadExcel(buffer: Buffer, fileName: string): Promise<any> {
         return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                try {
-                    const FileSaver = require('file-saver');
-                    let EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-                    let EXCEL_EXTENSION = '.xlsx';
-                    const data: Blob = new Blob([buffer], {
-                        type: EXCEL_TYPE
-                    });
-                    const fullFileName = `${fileName}_${dateTimeFormatCurrent()}${EXCEL_EXTENSION}`;
-                    FileSaver.saveAs(data, fullFileName);
-                    resolve('Excel has been download succesfull');
-                } catch (error) {
-                    console.log('error: ', error);
-                    reject('Ocurrió un problema al descargar el excel');
-                }
-            }, 200);
+            try {
+                const FileSaver = require('file-saver');
+                let EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+                let EXCEL_EXTENSION = '.xlsx';
+                const data: Blob = new Blob([buffer], {
+                    type: EXCEL_TYPE
+                });
+                const fullFileName = `${fileName}_${dateTimeFormatCurrent()}${EXCEL_EXTENSION}`;
+                FileSaver.saveAs(data, fullFileName);
+                resolve('Excel has been download succesfull');
+            } catch (error) {
+                reject('Ocurrió un problema al descargar el excel');
+            }
         });
     }
 
@@ -286,15 +287,12 @@ export class ExcelExportService {
         }
         return dataValueLenght;
     }
-
 }
+
 export interface BuildExcelRequest<T> {
     dataExcel: T[],
     filename: string,
-    headerColumns: string[],
-    headerHeight: number,
-    rowHeight: number,
-    tableColor: string,
+    headerColumns: string[]
 }
 
 export interface LoadDataRequest<T, E> {
@@ -304,9 +302,11 @@ export interface LoadDataRequest<T, E> {
     rowsPerPage: number,
     filename: string,
     headerColumns: string[]
-    headerHeight: number,
-    rowHeight: number,
-    alingRow: 'left' | 'right' | 'center' | 'justify',
-    tableColor: string,
+    headerHeight?: number,
+    rowHeight?: number,
+    verticalRowAlign?: 'top' | 'middle' | 'bottom' | 'justify' | 'distributed';
+    horizontalRowAlign?: 'left' | 'right' | 'center' | 'justify',
+    tableColor?: string,
+    headerColor?: string,
     optionalValue?: any
 }

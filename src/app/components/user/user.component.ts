@@ -212,11 +212,12 @@ export class UserComponent implements OnInit {
             rowsPerPage: 500,
             filename: 'User',
             headerColumns: this.headersName,
-            headerHeight: 22,
+            headerHeight: 21,
             rowHeight: 18,
-            tableColor: "DDDDDD",
-            alingRow: 'center'
-            
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
         }
         this.excelExportService.loadData(LoadDataRequest);
     }
