@@ -71,7 +71,7 @@
                                             (click)="open()">
                                     </button>
                                     <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" 
-                                            class="p-button-rounded p-button-outlined p-button-rounded"
+                                            class="p-button-primary p-button-outlined p-button-rounded"
                                             (click)="refreshTable()">
                                     </button>
                                 </div>
@@ -107,10 +107,13 @@
                                     <span [class]="'company-badge status-' + company.active">{{company.active?'ACTIVO':'INACTIVO'}}</span>
                                 </td>
                                 <td>
-                                    <div class="flex">
-                                        <button pButton pRipple icon="pi pi-user-plus" class="p-button-rounded p-button-info mr-2" (click)="showUserRegister(company)"></button>
-                                        <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(company)"></button>
-                                        <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(company)"></button>
+                                    <div style="display: flex; gap: .5rem;">
+                                        <button pButton pRipple icon="pi pi-user-plus" pTooltip="Agregar usuario" tooltipPosition="left"
+                                                class="p-button-info p-button-outlined p-button-rounded" (click)="showUserRegister(company)"></button>
+                                        <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar empresa" tooltipPosition="left"
+                                                class="p-button-success p-button-outlined p-button-rounded" (click)="edit(company)"></button>
+                                        <button pButton pRipple icon="pi pi-trash" pTooltip="Eliminar empresa" tooltipPosition="left"
+                                            class="p-button-danger p-button-outlined p-button-rounded" (click)="delete(company)"></button>
                                     </div>
                                 </td>
                             </tr>

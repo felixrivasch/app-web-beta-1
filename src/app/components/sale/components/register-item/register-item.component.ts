@@ -379,6 +379,10 @@ export class RegisterItemComponent implements OnInit {
         this.dialog = true;
     }
 
+    exportExcel() {
+        
+    }
+
     hideDialog() {
         this.destroySubscriptions();
         this.dialog = false;
@@ -487,6 +491,7 @@ export class RegisterItemComponent implements OnInit {
         return this.dialogType == 'add' ? 'Agregar Producto' : 'Editar Producto'
     }
     getPriceIgv(saleDetail: SaleDetail, index: number): number {
+        
         this.indexSaleDetail = index;
         if (saleDetail?.product?.igv) {
             return (saleDetail.price * saleDetail.quantity) / (1 + this.igvValue);
@@ -494,9 +499,14 @@ export class RegisterItemComponent implements OnInit {
         return saleDetail.price * saleDetail.quantity;
     }
     getTotal(saleDetail: SaleDetail): number {
+        console.log('saleDetail: ', saleDetail);
+        console.log('saleDetail.price: ', saleDetail.price);
+        
         return (saleDetail.quantity * saleDetail.price) - (saleDetail.discount || 0);
     }
     getTotals(saleDetails: SaleDetail[]): number {
+        console.log('saleDetails: ', saleDetails);
+        
         let totals = 0;
         saleDetails.map(saleDetail => {
             totals = totals + this.getTotal(saleDetail);

@@ -256,6 +256,10 @@ export class VoucherConfigurationComponent implements OnInit {
        this.buildFormSearch();
     }
 
+    exportExcel() {
+        
+    }
+
     showMsg(type: string, msg: string, title: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
     }

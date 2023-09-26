@@ -79,18 +79,31 @@
                     </div>
                 </div>
                 <div class="grid-container-detail">
-                    <div class="grid-item-actions">
+                    <!-- <div class="grid-item-actions">
                         <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-primary"
                             (click)="open()">
                         </button>
-                    </div>
+                    </div> -->
                     <div class="grid-item-table">
                         <p-table #dt1 [columns]="cols" [value]="purchaseDetails" dataKey="id" [rows]="perPage"
                             [rowHover]="true" responsiveLayout="scroll"
                             styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
                             dataKey="id" [totalRecords]="totalRecords">
-                            <ng-template pTemplate=""></ng-template>
-
+                            <ng-template pTemplate="caption">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                    <div style="display: flex; justify-content: left; gap: 1rem;">
+                                        <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                            (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                        </button>
+                                    </div>
+                                    <div style="display: flex; justify-content: right; gap: 1rem;">
+                                        <button pButton pRipple pTooltip="Agregar" label="Agregar" icon="pi pi-plus"
+                                                class="p-button-primary p-button-outlined p-button-rounded"
+                                                (click)="open()">
+                                        </button>
+                                    </div>
+                                </div>
+                            </ng-template>
                             <ng-template pTemplate="colgroup" let-columns>
                                 <colgroup>
                                     <col *ngFor="let col of columns"

@@ -378,6 +378,10 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.dialog = true;
     }
 
+    exportExcel() {
+
+    }
+
     hideDialog() {
         this.destroySubscriptions();
         this.dialog = false;

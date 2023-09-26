@@ -193,6 +193,14 @@ export class CashRegisterComponent implements OnInit {
         }
     }
 
+    open() {
+
+    }
+
+    exportExcel() {
+
+    }
+    
     searchDetail(movementConcept: string, methodPayment: string) {
         this.methodPaymentSelected = methodPayment;
         this.movementConceptSelected = movementConcept;

@@ -78,13 +78,13 @@ export class InventoryComponent implements OnInit {
     }
     buildColsTable() {
         this.cols = [
-            { field: 'actions', header: '', width: '5rem', minWidth: '5rem' },
+            { field: 'actions', header: '', width: '3rem', minWidth: '2rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'product', header: 'Producto', width: '7rem', minWidth: '15rem' },
             { field: 'stock', header: 'Stock actual', width: '11rem', minWidth: '10rem' },
             { field: 'stock', header: 'Stock anterior', width: '11rem', minWidth: '10rem' },
-            { field: 'sucursal', header: 'Sucursal', width: '28rem', minWidth: '13rem' },
-            { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
+            { field: 'sucursal', header: 'Sucursal', width: '28rem', minWidth: '11rem' },
+            { field: 'actions', header: '', width: '7rem', minWidth: '7rem' }
         ];
     }
     builderForm() {
@@ -324,6 +324,9 @@ export class InventoryComponent implements OnInit {
             this.loadLazyDetail(this.lazyLoadEventRecords);
         }
     }
+    exportExcelDetail() {
+        
+    }
     search() {
         this.pTable.reset();
     }
@@ -337,7 +340,9 @@ export class InventoryComponent implements OnInit {
     clearFilterDetail() {
         this.formSearchDetail.reset();
     }
-
+    exportExcel() {
+        
+    }
     showMsg(type: string, msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Inventario', detail: msg });
     }

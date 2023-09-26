@@ -10,6 +10,7 @@
 
 .grid-container-form-filter {
     margin-top: 1rem;
+    margin-bottom: 1rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     justify-content: space-around;
@@ -22,7 +23,7 @@
 
         .buttons {
             display: grid;
-            gap: 2rem;
+            gap: 1rem;
             grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
         }
     }

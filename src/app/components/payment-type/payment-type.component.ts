@@ -238,6 +238,10 @@ export class PaymentTypeComponent implements OnInit {
         })
     }
 
+    exportExcel() {
+
+    }
+
     showMsg(type: 'success' | 'info' | 'warn' | 'error', msg: string) {
         this.messageService.add({ key: 'tstPaymentType', severity: type, summary: 'Tipos de Pago', detail: msg });
     }

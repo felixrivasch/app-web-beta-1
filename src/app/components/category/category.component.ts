@@ -238,6 +238,10 @@ export class CategoryComponent implements OnInit {
         this.buildFormSearch();
     }
 
+    exportExcel() {
+        
+    }
+
     showMsg(type: string, msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Categoría', detail: msg });
     }

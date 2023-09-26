@@ -24,14 +24,16 @@
                     <label for="">Saldo inicial:</label>
                 </span>
                 <div class="cash__field">
-                    <button pButton pRipple label="Aperturar caja" class="p-button-warning" icon="pi pi-lock-open"
-                    [style]="{'width':'100%'}"
-                            (click)="apertura()"></button>
+                    <button pButton pRipple label="Aperturar caja" icon="pi pi-lock-open" [style]="{'width':'100%'}"
+                            class="p-button-warning p-button-outlined p-button-rounded"
+                            (click)="apertura()">
+                    </button>
                 </div>
                 <div class="cash__field">
-                    <button pButton pRipple label="Buscar" class="p-button-info" icon="pi pi-search"
-                    [style]="{'width':'100%'}"
-                            (click)="search()"></button>
+                    <button pButton pRipple label="Buscar" icon="pi pi-search" [style]="{'width':'100%'}"
+                            class="p-button-info p-button-outlined p-button-rounded"
+                            (click)="search()">
+                    </button>
                 </div>
             </div>
             <div class="cash__table">
@@ -39,6 +41,20 @@
                         [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                         [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
                         [showCurrentPageReport]="true">
+                        <ng-template pTemplate="caption">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                </div>
+                                <div style="display: flex; justify-content: right; gap: 1rem;">
+                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync"
+                                            class="p-button-rounded p-button-outlined p-button-rounded" (click)="refreshTable()">
+                                    </button>
+                                </div>
+                            </div>
+                        </ng-template>
                     <ng-template pTemplate="colgroup" let-columns>
                         <colgroup>
                             <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
