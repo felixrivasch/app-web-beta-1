@@ -212,6 +212,7 @@ export class UserComponent implements OnInit {
             rowsPerPage: 500,
             filename: 'User',
             headerColumns: this.headersName,
+            columnsWidth: this.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',

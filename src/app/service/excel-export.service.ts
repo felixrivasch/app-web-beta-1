@@ -42,6 +42,7 @@ export class ExcelExportService {
         rowsPerPage,
         filename,
         headerColumns,
+        columnsWidth,
         headerHeight,
         rowHeight,
         tableColor,
@@ -99,7 +100,7 @@ export class ExcelExportService {
                                     dataResponse = dataResponse.concat(loadResponse.content);
                                 });
                                 this.messageProcess.activeExcelGenerate();
-                                this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns);
+                                this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns, columnsWidth);
                             },
                             error: (error: HttpErrorResponse) => {
                                 this.messageProcess.reset();
@@ -109,7 +110,7 @@ export class ExcelExportService {
                 } else {
                     this.messageProcess.setLoadPercentaje(100);
                     this.messageProcess.activeExcelGenerate();
-                    this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns);
+                    this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns, columnsWidth);
                 }
             },
             error: (error: HttpErrorResponse) => {
@@ -119,13 +120,14 @@ export class ExcelExportService {
         })
     }
 
-    exportExcel<E>(dataExcel: E[], filename: string, headerColumns: string[]) {
+    exportExcel<E>(dataExcel: E[], filename: string, headerColumns: string[], columnsWidth: number[]) {
         this.messageProcess.activeModal(true);
         this.messageProcess.activeExcelGenerate();
         const excelRequest: BuildExcelRequest<E> = {
             dataExcel: dataExcel,
             filename: filename,
-            headerColumns: headerColumns
+            headerColumns: headerColumns,
+            columnsWidth: columnsWidth
         };
 
         this.buildExcel(excelRequest)
@@ -235,18 +237,30 @@ export class ExcelExportService {
                     })
                 });
 
-                const lenghtDataValues = this.getLenghtDataValues(buildExcelRequest.dataExcel);
-                for (let index = 0; index < buildExcelRequest.headerColumns.length + 1; index++) {
-                    const column = worksheet.getColumn(index + 1);
-                    if (index > 0) {
-                        column.width = lenghtDataValues[index - 1] > 17
-                                ? lenghtDataValues[index - 1] + 5
-                                : 24;
-                    } else {
-                        column.width = 5;
+                if (buildExcelRequest.columnsWidth) {
+                    for (let index = 0; index < buildExcelRequest.headerColumns.length + 1; index++) {
+                        const column = worksheet.getColumn(index + 1);
+                        if (index > 0) {
+                            column.width = buildExcelRequest.columnsWidth[index - 1] + 5;
+                        } else {
+                            column.width = 5;
+                        }
+                    }
+                } else {
+                    const lenghtDataValues = this.getLenghtDataValues(buildExcelRequest.dataExcel);
+                    for (let index = 0; index < buildExcelRequest.headerColumns.length + 1; index++) {
+                        const column = worksheet.getColumn(index + 1);
+                        if (index > 0) {
+                            column.width = lenghtDataValues[index - 1] > 17
+                                    ? lenghtDataValues[index - 1] + 5
+                                    : 24;
+                        } else {
+                            column.width = 5;
+                        }
                     }
                 }
-                resolve(workbook.xlsx.writeBuffer())
+                
+                resolve(workbook.xlsx.writeBuffer());
             } catch (error) {
                 reject("Ocurrió un problema al construir el excel");
             }
@@ -292,7 +306,8 @@ export class ExcelExportService {
 export interface BuildExcelRequest<T> {
     dataExcel: T[],
     filename: string,
-    headerColumns: string[]
+    headerColumns: string[],
+    columnsWidth: number[]
 }
 
 export interface LoadDataRequest<T, E> {
@@ -301,7 +316,8 @@ export interface LoadDataRequest<T, E> {
     filterParams: string[],
     rowsPerPage: number,
     filename: string,
-    headerColumns: string[]
+    headerColumns: string[],
+    columnsWidth?: number[],
     headerHeight?: number,
     rowHeight?: number,
     verticalRowAlign?: 'top' | 'middle' | 'bottom' | 'justify' | 'distributed';
