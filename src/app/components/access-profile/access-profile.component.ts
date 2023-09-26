@@ -97,7 +97,7 @@ export class AccessProfileComponent implements OnInit {
                     error.message !== undefined
                         ? error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
     }
 
@@ -111,7 +111,7 @@ export class AccessProfileComponent implements OnInit {
                 error.message !== undefined
                     ? error.message
                     : Constants.ERROR_MESSAGE;
-            console.log(errorMessage);
+            this.showMsg('error', errorMessage);
         });
     }
 
@@ -260,7 +260,6 @@ export class AccessProfileComponent implements OnInit {
 
 
         if (this.user.profile === 'SUPER ADMINISTRADOR') {
-            console.log(this.companySelected);
             if (this.companySelected) {
                 params.push(`companyId=${this.companySelected.id}`);
             }
@@ -277,7 +276,7 @@ export class AccessProfileComponent implements OnInit {
                     error.message !== undefined
                         ? error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
     }
 

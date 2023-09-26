@@ -468,7 +468,7 @@ export class RegisterItemComponent implements OnInit {
         this.modelDetailForm.patchValue({
             product: modelDetail.product,
             igv: modelDetail.igv,
-            amount: modelDetail.quantity,
+            quantity: modelDetail.quantity,
             price: modelDetail.price,
             factor: modelDetail.product.factor,
             discount: modelDetail.discount,

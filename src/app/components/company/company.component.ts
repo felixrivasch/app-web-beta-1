@@ -225,7 +225,7 @@ export class CompanyComponent implements OnInit {
                     error.message !== undefined
                         ? error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
     }
 
@@ -262,7 +262,7 @@ export class CompanyComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
     }
 

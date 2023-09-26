@@ -122,7 +122,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
     buildCols() {
         this.cols = [
-            { field: 'actions', header: '', width: '20px', minWidth: '4rem' },
+            { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
             { field: 'name', header: 'Producto', width: '200px', minWidth: '20rem' },
             // { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
             // { field: 'description', header: 'Descripcion', width: '300px', minWidth: '18rem' },

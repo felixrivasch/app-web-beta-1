@@ -127,7 +127,7 @@ export class ProductComponent implements OnInit {
                 error.error.message !== undefined
                     ? error.error.message
                     : Constants.ERROR_MESSAGE;
-            console.log(errorMessage);
+            this.showMsg('error', errorMessage);
         });
     }
 
@@ -142,7 +142,7 @@ export class ProductComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+            this.showMsg('error', errorMessage);
             }
         })
     }
@@ -418,7 +418,7 @@ export class ProductComponent implements OnInit {
                 error.error.message !== undefined
                     ? error.error.message
                     : Constants.ERROR_MESSAGE;
-            console.log(errorMessage);
+                this.showMsg('error', errorMessage);
         });
     }
 
@@ -447,7 +447,7 @@ export class ProductComponent implements OnInit {
                 error.error.message !== undefined
                     ? error.error.message
                     : Constants.ERROR_MESSAGE;
-            console.log(errorMessage);
+            this.showMsg('error', errorMessage);
         });
     }
 
@@ -574,12 +574,10 @@ export class ProductComponent implements OnInit {
     }
 
     save() {
-        console.log(this.modelForm);
         if(this.isInvalidForm) return;
         if(this.isPristineForm) return;
         this.formToModel();
         const productId = this.product.id;
-        console.log(this.product);
         this.productService.save(this.product).subscribe((data: Product) => {
             if (productId) {
                 this.products[findIndexById(data.id, this.products)] = data;
@@ -616,7 +614,7 @@ export class ProductComponent implements OnInit {
         this.buildFormSearch();
     }
 
-    showMsg(type: string, msg: string) {
+    showMsg(type: 'error' | 'warn' | 'info' | 'success', msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Producto', detail: msg });
     }
 

@@ -128,7 +128,7 @@
                                                     <th pSortableColumn="id">Fecha <p-sortIcon field="price"></p-sortIcon></th>
                                                     <th pSortableColumn="id">Tipo Mopvimiento <p-sortIcon field="price"></p-sortIcon></th>
                                                     <th pSortableColumn="customer">Concepto <p-sortIcon field="customer"></p-sortIcon></th>
-                                                    <th pSortableColumn="date">Cantidad <p-sortIcon field="date"></p-sortIcon></th>
+                                                    <th pSortableColumn="quantity">Cantidad <p-sortIcon field="quantity"></p-sortIcon></th>
                                                     <th pSortableColumn="amount">Observación <p-sortIcon field="amount"></p-sortIcon></th>
                                                     <!-- <th style="width: 4rem"></th> -->
                                                 </tr>
@@ -140,7 +140,7 @@
                                                         <span [class]="'inventory status-' + record.inventoryMovementType">{{record.inventoryMovementType}}</span>
                                                     </td>
                                                     <td>{{record.inventoryMovementConcept}}</td>
-                                                    <td>{{record.amount}}</td>
+                                                    <td>{{record.quantity}}</td>
                                                     <td>{{record.observation}}</td>
                                                     <!-- <td><p-button type="button" icon="pi pi-search"></p-button></td> -->
                                                 </tr>

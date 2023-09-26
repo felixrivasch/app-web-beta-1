@@ -2,7 +2,7 @@ import {InventoryMovementConcept, InventoryMovementType} from "../enum/inventory
 
 export class InventoryRecord {
     id?: number;
-    amount?: number;
+    quantity?: number;
     inventoryMovementType: InventoryMovementType;
     inventoryMovementConcept: InventoryMovementConcept ;
     observation: string;

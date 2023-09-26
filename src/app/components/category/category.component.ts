@@ -121,7 +121,7 @@ export class CategoryComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
     }
 
@@ -239,7 +239,7 @@ export class CategoryComponent implements OnInit {
     }
 
     showMsg(type: string, msg: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: 'Categoria', detail: msg });
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Categoría', detail: msg });
     }
 
 
