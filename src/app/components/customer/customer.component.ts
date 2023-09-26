@@ -164,7 +164,7 @@ export class CustomerComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
     }
 
@@ -205,14 +205,14 @@ export class CustomerComponent implements OnInit {
     get isInvalidForm(): boolean {
         if (this.modelForm.invalid) {
             this.modelForm.markAllAsTouched();
-            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.', 'Cliente');
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.');
         }
         return this.modelForm.invalid;
     }
 
     get isPristineForm(): boolean {
         if (this.modelForm.pristine) {
-            this.showMsg('info', 'Por favor, edite al menos un campo.', 'Cliente');
+            this.showMsg('info', 'Por favor, edite al menos un campo.');
         }
         return this.modelForm.pristine;
     }
@@ -238,10 +238,10 @@ export class CustomerComponent implements OnInit {
             this.customerService.save(this.customer).subscribe( data => {
                 if (customerId) {
                     this.customers[findIndexById(data.id, this.customers)] = data;
-                    this.showMsg('success', 'Registro actualizado', 'Cliente');
+                    this.showMsg('success', 'Registro actualizado');
                 } else {
                     this.customers.push(data);
-                    this.showMsg('success', 'Registro creado', 'Cliente');
+                    this.showMsg('success', 'Registro creado');
                 }
                 this.dialog = false;
             }, error => {
@@ -249,8 +249,7 @@ export class CustomerComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage, 'Cliente');
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
 
             this.customers = [...this.customers];
@@ -268,14 +267,13 @@ export class CustomerComponent implements OnInit {
                 this.customers = this.customers.filter(val => val.id !== model.id);
                 this.customer = {};
                 this.customerService.delete(model.id).subscribe(() => {
-                    this.showMsg('success', 'Se eliminó correctamente', 'Cliente');
+                    this.showMsg('success', 'Se eliminó correctamente');
                 }, error => {
                     const errorMessage =
                         error.message !== undefined
                             ? error.message
                             : Constants.ERROR_MESSAGE;
-                    this.showMsg('error', errorMessage, 'Cliente');
-
+                    this.showMsg('error', errorMessage);
                 });
 
             }
@@ -300,8 +298,8 @@ export class CustomerComponent implements OnInit {
         this.buildFormSearch();
     }
 
-    showMsg(type: string, msg: string, title: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
+    showMsg(type: 'error'|'warn'|'info'|'success', msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Cliente', detail: msg });
     }
 
     isInvalidField(field: string | number) {

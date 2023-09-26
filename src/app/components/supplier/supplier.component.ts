@@ -204,7 +204,7 @@ export class SupplierComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage)
             });
     }
 
@@ -248,14 +248,14 @@ export class SupplierComponent implements OnInit {
     get isInvalidForm(): boolean {
         if (this.modelForm.invalid) {
             this.modelForm.markAllAsTouched();
-            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.', 'Proveedor');
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.');
         }
         return this.modelForm.invalid;
     }
 
     get isPristineForm(): boolean {
         if (this.modelForm.pristine) {
-            this.showMsg('info', 'Por favor, edite al menos un campo.', 'Proveedor');
+            this.showMsg('info', 'Por favor, edite al menos un campo.');
         }
         return this.modelForm.pristine;
     }
@@ -269,10 +269,10 @@ export class SupplierComponent implements OnInit {
             this.supplierService.save(this.supplier).subscribe( data => {
                 if (supplierId) {
                     this.suppliers[findIndexById(data.id, this.suppliers)] = data;
-                    this.showMsg('success', 'Registro actualizado', 'Proveedor');
+                    this.showMsg('success', 'Registro actualizado');
                 } else {
                     this.suppliers.push(data);
-                    this.showMsg('success', 'Registro creado', 'Proveedor');
+                    this.showMsg('success', 'Registro creado');
                 }
                 this.dialog = false;
             }, error => {
@@ -280,8 +280,7 @@ export class SupplierComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage, 'Proveedor');
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
             this.suppliers = [...this.suppliers];
             this.supplier = {};
@@ -298,13 +297,13 @@ export class SupplierComponent implements OnInit {
                 this.suppliers = this.suppliers.filter(val => val.id !== model.id);
                 this.supplier = {};
                 this.supplierService.delete(model.id).subscribe(data => {
-                    this.showMsg('success', 'Se eliminó correctamente', 'Proveedor');
+                    this.showMsg('success', 'Se eliminó correctamente');
                 }, error => {
                     const errorMessage =
                         error.message !== undefined
                             ? error.message
                             : Constants.ERROR_MESSAGE;
-                    this.showMsg('error', errorMessage, 'Proveedor');
+                    this.showMsg('error', errorMessage);
 
                 });
 
@@ -330,8 +329,8 @@ export class SupplierComponent implements OnInit {
         this.buildFormSearch();
     }
 
-    showMsg(type: string, msg: string, title: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
+    showMsg(type: 'error'|'warn'|'info'|'success', msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Proveedor', detail: msg });
     }
 
     isInvalidField(field: string | number) {

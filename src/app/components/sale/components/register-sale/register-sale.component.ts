@@ -246,7 +246,7 @@ export class RegisterSaleComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage)
             }
         });
     }
@@ -304,7 +304,6 @@ export class RegisterSaleComponent implements OnInit {
     }
 
     edit(sale: Sale) {
-        console.log(sale);
         this.sale = { ...sale };
         this.customer = sale.customer;
         this.modelToForm(sale);
@@ -440,10 +439,7 @@ export class RegisterSaleComponent implements OnInit {
     print(sale: Sale) {
         this.reportService.exportVoucherPdf(sale.id).subscribe({
             next: (dataPdf) => {
-                console.log('dataPdf: ', dataPdf);
-                // const blob = new Blob([dataPdf], { type: 'application/pdf' });
-                // const url = window.URL.createObjectURL(blob);
-                // window.open(url); // Abre el PDF en una nueva ventana
+
             },
             error: (error: HttpErrorResponse) => {
 

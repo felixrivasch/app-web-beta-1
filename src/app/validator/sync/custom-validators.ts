@@ -190,7 +190,8 @@ export class CustomValidators {
             }
             installementsTotal = installementsTotal + Number(group.get('amount').value);
         }
-        if (totalPayment != installementsTotal) {
+        const substract = Math.abs(totalPayment - installementsTotal);
+        if (substract >= 0.000001) {
             let errors = () => {
                 return {
                     installement: {

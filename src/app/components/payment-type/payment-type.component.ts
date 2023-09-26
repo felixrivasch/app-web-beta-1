@@ -237,7 +237,7 @@ export class PaymentTypeComponent implements OnInit {
             }
         })
     }
-
+    
     exportExcel() {
 
     }

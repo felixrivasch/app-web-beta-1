@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {LazyLoadEvent, MenuItem} from "primeng/api";
+import {LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {InventoryAdjusment} from "../../model/inventory-adjusment";
 import {InventoryAdjusmentService} from "../../service/inventory-adjusment.service";
 import {Constants} from "../utilities/shared/constants";
@@ -30,7 +30,7 @@ export class InventoryAdjusmentComponent implements OnInit {
     movements = Object.keys(InventoryMovementType).map(key => ({ value: key, label: InventoryMovementType[key] }));
     @ViewChild('dt1') pTable: Table;
   constructor(private readonly inventoryAdjusmentService: InventoryAdjusmentService, private readonly productService: ProductService,
-              public fb: FormBuilder) { }
+              public fb: FormBuilder, private readonly messageService: MessageService) { }
 
   ngOnInit(): void {
       this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
@@ -122,11 +122,15 @@ export class InventoryAdjusmentComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
     }
 
     save() {
 
+    }
+
+    showMsg(type: string, msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Ajuste de Inventario', detail: msg });
     }
 }

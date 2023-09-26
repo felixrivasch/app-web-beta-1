@@ -246,7 +246,7 @@ export class RegisterPurchaseComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
     }
 
@@ -285,7 +285,6 @@ export class RegisterPurchaseComponent implements OnInit {
         }
         params.push(`id_sale_station=${this.saleStation.id}`);
         this.cashRegisterService.findActive(params.join('&')).subscribe( (data) => {
-            console.log(data)
             this.router.navigateByUrl("/main/purchase/register-item")
 
         }, error => {
@@ -302,7 +301,6 @@ export class RegisterPurchaseComponent implements OnInit {
     }
 
     edit(purchase: Purchase) {
-        console.log(purchase);
         this.purchase = {...purchase};
         this.supplier = purchase.supplier;
         this.modelToForm(purchase);
@@ -402,7 +400,7 @@ export class RegisterPurchaseComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log('');
+                this.showMsg('error', errorMessage)
             });
     }
 

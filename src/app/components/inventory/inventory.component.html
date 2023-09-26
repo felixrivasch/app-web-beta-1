@@ -4,15 +4,16 @@
         <div class="card">
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
-            <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
+            <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.5rem;">
                 <form [formGroup]="formSearch">
                     <div class="grid-container-form-filter">
                         <span class="grid-item-form-filter p-float-label">
                             <p-calendar inputId="calendar" formControlName="date" dateFormat="dd-mm-yy"
-                                        selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
+                                        selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true">
+                            </p-calendar>
                             <label for="calendar">Fecha</label>
                         </span>
-                        <div class="grid-item-form-filter">
+                        <div class="grid-item-form-filter p-float-label">
                             <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true" filterBy="name"
                                 [showClear]="true" placeholder="Seleccione un producto" [style]="{'width':'100%'}">
                                 <ng-template pTemplate="selectedItem">
@@ -26,6 +27,7 @@
                                     </div>
                                 </ng-template>
                             </p-dropdown>
+                            <label for="product">Producto</label>
                         </div>
                         <div class="grid-item-form-filter">
                             <div class="buttons">
@@ -109,7 +111,7 @@
                                         <form [formGroup]="formSearchDetail">
                                             <div class="grid-container-form-filter">
                                                 <span class="grid-item-form-filter p-float-label">
-                                                    <p-calendar inputId="calendar" formControlName="date" dateFormat="dd-mm-yy"
+                                                    <p-calendar inputId="calendar" formControlName="date" dateFormat="dd-mm-yy" class="p-inputtext-sm"
                                                                 selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
                                                     <label for="calendar">Fecha</label>
                                                     <span class="from_company__invalid" *ngIf="isValidField('date')">
@@ -119,22 +121,23 @@
                                                 <span class="grid-item-form-filter p-float-label">
                                                     <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="movements"
                                                                 formControlName="movement" optionLabel="value" [showClear]="true"
-                                                                [style]="{'width':'100%'}">
+                                                                [style]="{'width':'100%'}" class="p-inputtext-sm">
                                                     </p-dropdown>
                                                     <label for="dropdown">Tipo movimiento</label>
                                                 </span>
-                                                <span class="grid-item-form-filter p-float-label p-input-icon-left">
-                                                    <p-dropdown id="supliers" [options]="concepts" [style]="{'width':'100%'}"
+                                                <span class="grid-item-form-filter p-float-label">
+                                                    <p-dropdown id="supliers" [options]="concepts" 
                                                             formControlName="concept" placeholder="Seleccione proveedor" optionLabel="value"
-                                                            [showClear]="true"></p-dropdown>
+                                                            [showClear]="true" [style]="{'width':'100%'}" class="p-inputtext-sm">
+                                                    </p-dropdown>
                                                     <label for="inputtext-left">Concepto</label>
                                                 </span>
                                                 <div class="grid-item-form-filter">
                                                     <div class="buttons">
                                                         <button pButton pRipple label="Buscar" icon="pi pi-search" style="width: 47%;"
-                                                                class="p-button-primary p-button-outlined p-button-rounded" (click)="searchDetail()"></button>
+                                                                class="p-button-primary p-button-outlined p-button-rounded p-button-sm" (click)="searchDetail()"></button>
                                                         <button pButton pRipple label="limpiar" icon="pi pi-filter-slash" style="width: 47%;"
-                                                                class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilterDetail()"></button>
+                                                                class="p-button-warning p-button-outlined p-button-rounded p-button-sm" (click)="clearFilterDetail()"></button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -145,14 +148,13 @@
                                             <ng-template pTemplate="caption">
                                                 <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                                     <div style="display: flex; justify-content: left; gap: 1rem;">
-                                                        <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
-                                                            (click)="exportExcelDetail()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                                        <button pButton class="p-button-success p-button-outlined p-button-rounded"
+                                                                (click)="exportExcelDetail()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
                                                         </button>
                                                     </div>
                                                     <div style="display: flex; justify-content: right; gap: 1rem;">
-                                                        <button pButton pRipple type="button" icon="pi pi-sync"
-                                                                class="p-button-rounded p-button-outlined p-button-rounded"
-                                                                (click)="refreshTableDetail()">
+                                                        <button pButton class="p-button-rounded p-button-outlined p-button-rounded"
+                                                                (click)="refreshTableDetail()" pTooltip="Actualizar" icon="pi pi-sync">
                                                         </button>
                                                     </div>
                                                 </div>

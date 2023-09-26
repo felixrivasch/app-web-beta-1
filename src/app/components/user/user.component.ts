@@ -96,7 +96,7 @@ export class UserComponent implements OnInit {
                     error.message !== undefined
                         ? error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage)
             });
     }
 
@@ -127,25 +127,25 @@ export class UserComponent implements OnInit {
             next: (user) => {
                 if (userId) {
                     this.users[findIndexById(user.id, this.users)] = user;
-                    this.showMsg('success', 'Registro actualizado', 'Usuario');
+                    this.showMsg('success', 'Registro actualizado');
                 } else {
                     this.users.push(user);
-                    this.showMsg('success', 'Registro creado', 'Usuario');
+                    this.showMsg('success', 'Registro creado');
                 }
                 this.users = [...this.users];
                 this.userDialog = outputUser.show;
             },
             error: (error) => {
                 if (userId) {
-                    this.showMsg('error', 'Registro no actualizado', 'Usuario');
+                    this.showMsg('error', 'Registro no actualizado');
                 } else {
-                    this.showMsg('error', 'Registro no creado', 'Usuario');
+                    this.showMsg('error', 'Registro no creado');
                 }
                 const errorMessage =
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage, 'Usuario');
+                this.showMsg('error', errorMessage);
             }
         })
     }
@@ -180,13 +180,13 @@ export class UserComponent implements OnInit {
                 this.users = this.users.filter(val => val.id !== model.id);
                 this.user = {};
                 this.userService.delete(model.id).subscribe(() => {
-                    this.showMsg('success', 'Se eliminó correctamente', 'Usuario');
+                    this.showMsg('success', 'Se eliminó correctamente');
                 }, error => {
                     const errorMessage =
                         error.message !== undefined
                             ? error.message
                             : Constants.ERROR_MESSAGE;
-                    this.showMsg('error', errorMessage, 'Usuario');
+                    this.showMsg('error', errorMessage);
 
                 });
 
@@ -223,8 +223,8 @@ export class UserComponent implements OnInit {
         this.excelExportService.loadData(LoadDataRequest);
     }
 
-    showMsg(type: string, msg: string, title: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
+    showMsg(type: string, msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Usuario', detail: msg });
     }
 
 }

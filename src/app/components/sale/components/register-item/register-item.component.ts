@@ -380,7 +380,7 @@ export class RegisterItemComponent implements OnInit {
     }
 
     exportExcel() {
-        
+
     }
 
     hideDialog() {
@@ -499,14 +499,9 @@ export class RegisterItemComponent implements OnInit {
         return saleDetail.price * saleDetail.quantity;
     }
     getTotal(saleDetail: SaleDetail): number {
-        console.log('saleDetail: ', saleDetail);
-        console.log('saleDetail.price: ', saleDetail.price);
-        
         return (saleDetail.quantity * saleDetail.price) - (saleDetail.discount || 0);
     }
     getTotals(saleDetails: SaleDetail[]): number {
-        console.log('saleDetails: ', saleDetails);
-        
         let totals = 0;
         saleDetails.map(saleDetail => {
             totals = totals + this.getTotal(saleDetail);

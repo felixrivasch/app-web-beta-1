@@ -141,7 +141,7 @@ export class VoucherConfigurationComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage)
             });
     }
 
@@ -178,14 +178,14 @@ export class VoucherConfigurationComponent implements OnInit {
     get isInvalidForm(): boolean {
         if (this.modelForm.invalid) {
             this.modelForm.markAllAsTouched();
-            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.', 'Proveedor');
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.');
         }
         return this.modelForm.invalid;
     }
 
     get isPristineForm(): boolean {
         if (this.modelForm.pristine) {
-            this.showMsg('info', 'Por favor, edite al menos un campo.', 'Proveedor');
+            this.showMsg('info', 'Por favor, edite al menos un campo.');
         }
         return this.modelForm.pristine;
     }
@@ -199,10 +199,10 @@ export class VoucherConfigurationComponent implements OnInit {
             this.voucherConfigurationService.save(this.voucher).subscribe( data => {
                 if (voucherId) {
                     this.vouchers[findIndexById(data.id, this.vouchers)] = data;
-                    this.showMsg('success', 'Registro actualizado', 'Comprobante');
+                    this.showMsg('success', 'Registro actualizado');
                 } else {
                     this.vouchers.push(data);
-                    this.showMsg('success', 'Registro creado', 'Comprobante');
+                    this.showMsg('success', 'Registro creado');
                 }
                 this.dialog = false;
             }, error => {
@@ -210,8 +210,7 @@ export class VoucherConfigurationComponent implements OnInit {
                     error.error.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage, 'Comprobante');
-                console.log(errorMessage);
+                this.showMsg('error', errorMessage);
             });
             this.vouchers = [...this.vouchers];
             this.voucher = {};
@@ -228,13 +227,13 @@ export class VoucherConfigurationComponent implements OnInit {
                 this.vouchers = this.vouchers.filter(val => val.id !== model.id);
                 this.voucher = {};
                 this.voucherConfigurationService.delete(model.id).subscribe(data => {
-                    this.showMsg('success', 'Se eliminó correctamente', 'Comprobante');
+                    this.showMsg('success', 'Se eliminó correctamente');
                 }, error => {
                     const errorMessage =
                         error.message !== undefined
                             ? error.message
                             : Constants.ERROR_MESSAGE;
-                    this.showMsg('error', errorMessage, 'Comprobante');
+                    this.showMsg('error', errorMessage);
 
                 });
 
@@ -260,8 +259,8 @@ export class VoucherConfigurationComponent implements OnInit {
         
     }
 
-    showMsg(type: string, msg: string, title: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
+    showMsg(type: string, msg: string) {
+        this.messageService.add({ key: 'tst', severity: type, summary: 'Configuración de Comprobante', detail: msg });
     }
 
     isInvalidField(field: string | number) {
