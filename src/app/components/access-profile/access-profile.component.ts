@@ -387,6 +387,10 @@ export class AccessProfileComponent implements OnInit {
         }
     }
 
+    exportExcel(){
+
+    }
+
     search() {
         if (this.lazyLoadEvent) {
             this.lazyLoadEvent.first = 0;

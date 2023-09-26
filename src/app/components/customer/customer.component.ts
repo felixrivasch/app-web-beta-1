@@ -288,6 +288,10 @@ export class CustomerComponent implements OnInit {
         }
     }
 
+    exportExcel() {
+
+    }
+
     search() {
         this.pTable.reset();
     }

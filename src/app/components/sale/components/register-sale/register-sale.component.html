@@ -18,7 +18,7 @@
                         <div class="grid-item-purchase">
                             <span class="p-float-label">
                                 <p-autoComplete field="nameComplete" formControlName="customer" name="customer"
-                                    [inputStyle]="{'width':'100%'}" placeholder="Buscar cliente" 
+                                    [inputStyle]="{'width':'100%'}" placeholder="Buscar cliente"
                                     [minLength]="1" [showClear]="true" [style]="{'width':'100%'}"
                                     [suggestions]="customers" (completeMethod)="filterCustomerByName($event)">
                                     <ng-template let-d pTemplate="item">
@@ -42,44 +42,36 @@
                         </span>
                         <div class="grid-item-form-filter">
                             <div class="buttons">
-                                <button pButton pRipple pTooltip="Buscar" icon="pi pi-search" class="p-button-primary"
-                                    (click)="search()" style="width: 5rem;"></button>
-                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning"
-                                        (click)="clearFilter()" style="width: 5rem;"></button>
+                                <button style="width: 100%;" pButton label="buscar" icon="pi pi-search" class="p-button-primary p-button-outlined p-button-rounded" (click)="search()"></button>
+                                <button style="width: 100%;" pButton label="limpiar" icon="pi pi-filter-slash" class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilter()"></button>
                             </div>
                         </div>
                     </div>
                 </form>
-                <div style="display: flex; justify-content: right; gap: 1rem; margin-top: 1rem;">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
-                        (click)="open()"></button>
-                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded"
-                        (click)="refreshTable()"></button>
-                </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
                     <p-table #dt1 [columns]="cols" [value]="sales" dataKey="id" [rows]="perPage" [rowHover]="true"
                         styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm table_" [paginator]="true"
                         responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                         [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" rowExpandMode="single"
                         currentPageReportTemplate="Total {{totalRecords}}" [showCurrentPageReport]="true">
-                        <!-- <ng-template pTemplate="caption">
-                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
-                                <div style="display: flex; justify-content: left; gap: 1rem;">
-                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
-                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
-                                    </button>
-                                </div>
-                                <div style="display: flex; justify-content: right; gap: 1rem;">
-                                    <button pButton pRipple pTooltip="Nuevo" icon="pi pi-user-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
-                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-rounded p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
-                                </div>
-                            </div>
-                        </ng-template> -->
                         <ng-template pTemplate="colgroup" let-columns>
                             <colgroup>
                                 <col *ngFor="let col of columns"
                                     [ngStyle]="{'width': col.width, 'min-width': col.minWidth, color: 'red'}">
                             </colgroup>
+                        </ng-template>
+                        <ng-template pTemplate="caption">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                            (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                </div>
+                                <div style="display: flex; justify-content: right; gap: 1rem;">
+                                    <button pButton pRipple pTooltip="Nuevo" icon="pi pi-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-rounded p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
+                                </div>
+                            </div>
                         </ng-template>
                         <ng-template pTemplate="header" let-columns>
                             <tr>

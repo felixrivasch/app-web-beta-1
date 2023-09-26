@@ -7,13 +7,11 @@
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
                 <form [formGroup]="formSearch">
                     <div class="grid-container-form-filter">
-                        <span class="grid-item-form-filter p-float-label p-input-icon-left">
-                            <i class="pi pi-search"></i>
+                        <span class="grid-item-form-filter p-float-label">
                             <input type="text" pInputText id="code" formControlName="code" />
                             <label for="inputtext-left">Código</label>
                         </span>
-                        <span class="grid-item-form-filter p-float-label p-input-icon-left">
-                            <i class="pi pi-search"></i>
+                        <span class="grid-item-form-filter p-float-label">
                             <input type="text" pInputText id="name" formControlName="name" />
                             <label for="inputtext-left">Nombre</label>
                         </span>
@@ -33,17 +31,13 @@
                         </span>
                         <div class="grid-item-form-filter">
                             <div class="buttons">
-                                <button pButton pRipple pTooltip="buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
-                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                                <button style="width: 100%;" pButton label="buscar" icon="pi pi-search" class="p-button-primary p-button-outlined p-button-rounded" (click)="search()"></button>
+                                <button style="width: 100%;" pButton label="limpiar" icon="pi pi-filter-slash" class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilter()"></button>
                             </div>
                         </div>
                     </div>
                 </form>
 
-                <div style="display: flex; justify-content: right; gap: 1rem;">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary" (click)="open()"></button>
-                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
-                </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
                     <p-table #dt1 [columns]="cols" [value]="products" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                             [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
@@ -53,6 +47,19 @@
                             <colgroup>
                                 <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
                             </colgroup>
+                        </ng-template>
+                        <ng-template pTemplate="caption">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                            (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                </div>
+                                <div style="display: flex; justify-content: right; gap: 1rem;">
+                                    <button pButton pRipple pTooltip="Nuevo" icon="pi pi-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-p-button-primary p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
+                                </div>
+                            </div>
                         </ng-template>
                         <ng-template pTemplate="header" let-columns>
                             <tr>
@@ -84,8 +91,8 @@
                                 <td *ngIf="product.isService"> <i class="pi pi-check-circle" style="font-size: 1.5rem"></i></td>
                                 <td *ngIf="!product.isService"> <i class="pi pi-times-circle" style="font-size: 1.5rem"></i></td>
                                 <td class="flex justify-content-around">
-                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2" (click)="edit(product)"></button>
-                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(product)"></button>
+                                    <button pButton pTooltip="editar" icon="pi pi-pencil" class="p-button-rounded p-button-outlined p-button-success" (click)="edit(product)"></button>
+                                    <button pButton pTooltip="eliminar" tooltipPosition="left" icon="pi pi-trash" class="p-button-rounded p-button-outlined p-button-danger" (click)="delete(product)"></button>
                                 </td>
                             </tr>
                         </ng-template>

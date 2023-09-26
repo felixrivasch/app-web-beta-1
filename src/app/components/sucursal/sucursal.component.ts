@@ -287,6 +287,10 @@ export class SucursalComponent implements OnInit {
         });
     }
 
+    exportExcel() {
+
+    }
+
     showMsg(type: 'info'|'warn'|'error'|'success', msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Sucursal', detail: msg });
     }

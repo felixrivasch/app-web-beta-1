@@ -326,6 +326,10 @@ export class RegisterPurchaseComponent implements OnInit {
         }
     }
 
+    exportExcel(){
+
+    }
+
     search() {
         this.pTable.reset();
     }

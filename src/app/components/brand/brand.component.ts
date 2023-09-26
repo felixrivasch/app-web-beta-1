@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {Category} from "../../model/category";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
@@ -9,6 +9,7 @@ import {MessageValidators} from "../../validator/message-validators";
 import {findIndexById} from "../utilities/shared/function";
 import {BrandService} from "../../service/brand.service";
 import {Brand} from "../../model/brand";
+import {Table} from "primeng/table";
 
 @Component({
   selector: 'app-brand',
@@ -27,7 +28,7 @@ export class BrandComponent implements OnInit {
     brand: Brand;
     modelForm: FormGroup;
     items: MenuItem[];
-
+    @ViewChild("dt") pTable: Table;
     constructor(private readonly brandService: BrandService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
 
@@ -194,9 +195,16 @@ export class BrandComponent implements OnInit {
 
     refreshTable() {
         if (this.lazyLoadEvent) {
-            this.lazyLoadEvent.first = 0;
             this.loadLazy(this.lazyLoadEvent);
         }
+    }
+
+    exportExcel() {
+
+    }
+
+    search() {
+        this.pTable.reset();
     }
 
     showMsg(type: string, msg: string) {

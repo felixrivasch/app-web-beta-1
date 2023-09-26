@@ -216,6 +216,10 @@ export class SaleStationComponent implements OnInit {
         }
     }
 
+    exportExcel() {
+
+    }
+
     search() {
         this.pTable.reset();
     }

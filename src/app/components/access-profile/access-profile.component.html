@@ -5,14 +5,24 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
-                <div style="display: flex; justify-content: right; gap: 1rem;">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary" (click)="open()"></button>
-                </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
                     <p-table #dt1 [value]="listProfile" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                                 [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                                 [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
                                 [showCurrentPageReport]="true">
+                        <ng-template pTemplate="caption">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                            (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                </div>
+                                <div style="display: flex; justify-content: right; gap: 1rem;">
+                                    <button pButton pRipple pTooltip="Nuevo" icon="pi pi-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-p-button-primary p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
+                                </div>
+                            </div>
+                        </ng-template>
 
                         <ng-template pTemplate="header">
                             <tr>
@@ -40,10 +50,10 @@
                                 </td>
                                 <td class="text-center" style="min-width: 8rem;">
                                     <div class="flex">
-                                        <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(profile)"
-                                        ></button>
-                                        <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(profile)"
-                                        ></button>
+                                        <button pButton pTooltip="editar" icon="pi pi-pencil"  class="p-button-rounded p-button-outlined p-button-success mr-2"
+                                                (click)="edit(profile)"></button>
+                                        <button pButton pTooltip="eliminar" tooltipPosition="left" icon="pi pi-trash" class="p-button-rounded p-button-outlined p-button-danger"
+                                                (click)="delete(profile)"></button>
                                     </div>
                                 </td>
 

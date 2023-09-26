@@ -5,12 +5,6 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
-                <div style="display: flex; justify-content: right; gap: 1rem;">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
-                            (click)="open()"></button>
-                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded"
-                            (click)="refreshTable()"></button>
-                </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
                     <p-table #dt1 [columns]="cols" [value]="unitCodes" dataKey="id" [rows]="perPage" [rowHover]="true"
                                 styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
@@ -22,6 +16,19 @@
                             <colgroup>
                                 <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
                             </colgroup>
+                        </ng-template>
+                        <ng-template pTemplate="caption">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                            (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                </div>
+                                <div style="display: flex; justify-content: right; gap: 1rem;">
+                                    <button pButton pRipple pTooltip="Nuevo" icon="pi pi-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-p-button-primary p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
+                                </div>
+                            </div>
                         </ng-template>
                         <ng-template pTemplate="header" let-columns>
                             <tr>
@@ -42,10 +49,10 @@
                                 <td>{{unitcode.code}}</td>
                                 <td>{{unitcode.description}}</td>
                                 <td style="display: flex; align-content: center; justify-content: space-around;">
-                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"
+                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-outlined p-button-warning"
                                             (click)="edit(unitcode)" pTooltip="editar"></button>
-                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
-                                            (click)="delete(unitcode)" pTooltip="eliminar"></button>
+                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-outlined p-button-danger"
+                                            (click)="delete(unitcode)" pTooltip="eliminar" tooltipPosition="left"></button>
                                 </td>
                             </tr>
                         </ng-template>
@@ -59,7 +66,7 @@
                                 <td colspan="5">Cargando unidades de medida. Por favor esperar.</td>
                             </tr>
                         </ng-template>
-                    </p-table> 
+                    </p-table>
                 </div>
 
             </div>

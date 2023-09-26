@@ -318,6 +318,10 @@ export class SupplierComponent implements OnInit {
         }
     }
 
+    exportExcel() {
+
+    }
+
     search() {
         this.pTable.reset();
     }

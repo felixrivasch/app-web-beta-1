@@ -328,6 +328,10 @@ export class RegisterSaleComponent implements OnInit {
         }
     }
 
+    exportExcel() {
+
+    }
+
     search() {
         this.pTable.reset();
     }
@@ -382,7 +386,7 @@ export class RegisterSaleComponent implements OnInit {
             }
         })
     }
-    
+
     loadLazyDetail(event: LazyLoadEvent) {
         const params = [];
         this.lazyLoadEvent = event;

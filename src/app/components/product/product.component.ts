@@ -606,6 +606,10 @@ export class ProductComponent implements OnInit {
         }
     }
 
+    exportExcel() {
+
+    }
+
     search() {
         this.pTable.reset();
     }

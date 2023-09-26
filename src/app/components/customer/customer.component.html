@@ -24,21 +24,30 @@
                         </span>
                         <div class="grid-item-form-filter">
                             <div class="buttons">
-                                <button pButton pRipple pTooltip="Buscar" icon="pi pi-search" class="p-button-primary" (click)="search()"></button>
-                                <button pButton pRipple pTooltip="limpiar" icon="pi pi-filter-slash" class="p-button-warning" (click)="clearFilter()"></button>
+                                <button style="width: 100%;" pButton label="buscar" icon="pi pi-search" class="p-button-primary p-button-outlined p-button-rounded" (click)="search()"></button>
+                                <button style="width: 100%;" pButton label="limpiar" icon="pi pi-filter-slash" class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilter()"></button>
                             </div>
                         </div>
                     </div>
                 </form>
-                <div style="display: flex; justify-content: right; gap: 1rem;">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"  (click)="open()"></button>
-                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
-                </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
                     <p-table #dt1 [value]="customers" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                             [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                             [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
                             [showCurrentPageReport]="true">
+                        <ng-template pTemplate="caption">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                            (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                </div>
+                                <div style="display: flex; justify-content: right; gap: 1rem;">
+                                    <button pButton pRipple pTooltip="Nuevo" icon="pi pi-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-rounded p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
+                                </div>
+                            </div>
+                        </ng-template>
 
                         <ng-template pTemplate="header">
                             <tr>
@@ -73,8 +82,10 @@
                                 <td>{{customer.cellphone}}</td>
                                 <td>{{customer.email}}</td>
                                 <td style="display: flex; justify-content: space-around;">
-                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2" (click)="edit(customer)" pTooltip="editar"></button>
-                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(customer)" pTooltip="eliminar"></button>
+                                    <button pButton  icon="pi pi-pencil" class="p-button-rounded p-button-outlined p-button-warning p-mr-2"
+                                            (click)="edit(customer)" pTooltip="editar"></button>
+                                    <button pButton  icon="pi pi-trash" class="p-button-rounded p-button-outlined p-button-danger"
+                                            (click)="delete(customer)" pTooltip="eliminar" tooltipPosition="left"></button>
                                 </td>
                             </tr>
                         </ng-template>
