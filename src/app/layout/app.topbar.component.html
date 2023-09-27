@@ -22,7 +22,8 @@
             </p-dropdown>
         </div>
         <div class="item_sucursal" style="display: flex; align-items: center; gap: .2rem;">
-            <span [ngStyle]="{'color': saleStation ? '#000' : 'red', 'font-weight': saleStation ? '100' : '700'}">E. Venta: </span>
+            <!-- [ngStyle]="{'color': saleStation ? '#000' : 'red', 'font-weight': saleStation ? '100' : '700'}" -->
+            <span >E. Venta: </span>
             <p-dropdown [required]="true" id="saleStation" [options]="saleStations" optionLabel="name" [(ngModel)]="saleStation" placeholder="Seleccione punto de venta"
                         [style]="{'width':'100%'}" (onChange)="changeSaleStation()">
             </p-dropdown>

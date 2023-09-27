@@ -53,7 +53,7 @@
                             {{ getFieldMessageError(modelForm, 'customer') }}
                         </span>
                     </div>
-                    <div class="grid-item-purchase">
+                    <!-- <div class="grid-item-purchase">
                         <span class="p-float-label">
                             <p-dropdown id="purchaseType" [options]="purchasesType" [style]="{'width':'100%'}"
                                 formControlName="purchaseType" placeholder="Seleccione" optionLabel="label"
@@ -64,7 +64,7 @@
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'purchaseType')">
                             {{ getFieldMessageError(modelForm, 'purchaseType') }}
                         </span>
-                    </div>
+                    </div> -->
                     <div class="grid-item-purchase">
                         <span class="p-float-label">
                             <p-dropdown class="item-input" id="voucherType" [options]="vouchersType"
@@ -293,7 +293,7 @@
     </ng-template>
 </p-dialog>
 <p-dialog [(visible)]="dialogPay" [style]="{width: '530px', height: '650px'}" [modal]="true" class="p-fluid"
-    [draggable]="false" (onHide)="hideDialogPayment()" [contentStyle]="{'overflow':'visible'}" [autoZIndex]="true">
+    [draggable]="false" (onHide)="hideDialogPayment()" [autoZIndex]="true">
     <ng-template pTemplate="header">
         <div class="title-dialog">
             <span style="justify-self: start;"></span>

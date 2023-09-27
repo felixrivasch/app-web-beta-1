@@ -46,7 +46,7 @@ import { SaleService } from './service/sale.service';
 @NgModule({
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     declarations: [
-        AppComponent, NotfoundComponent, LoaderComponent,
+        AppComponent, NotfoundComponent, LoaderComponent
     ],
     imports: [
         AppRoutingModule,

@@ -161,7 +161,7 @@ export class RegisterItemComponent implements OnInit {
             customer: [null, [Validators.required]],
             voucherType: [null, [Validators.required]],
             // voucherNumber: [{value: null, disabled: true}, [Validators.required, CustomValidators.number]],
-            purchaseType: [null, [Validators.required]],
+            purchaseType: [null, []],
             serie: [{value: null, disabled: true}, [Validators.required, CustomValidators.alphaNumeric]],
             saleDetails: this.fb.array([], []),
         });
@@ -333,9 +333,9 @@ export class RegisterItemComponent implements OnInit {
         })
     }
 
-    get typePurchaseSale() {
-        return this.modelForm.get('purchaseType');
-    }
+    // get typePurchaseSale() {
+    //     return this.modelForm.get('purchaseType');
+    // }
     get product() {
         return this.modelDetailForm.get('product');
     }
@@ -512,6 +512,7 @@ export class RegisterItemComponent implements OnInit {
         let sale: Sale = {};
         let paymentDetails = {
             methodPayment: this.formPayment.value.methodPayment,
+            typePurchaseSale: this.formPayment.value.formPays,
             cardType: TipoTarjeta.VISA,
             operationNumber: this.formPayment.value.operationNumber,
             feePayments: this.formPayment.get('installments').getRawValue()
@@ -532,7 +533,7 @@ export class RegisterItemComponent implements OnInit {
             saleDetails: this.saleDetails,
             sucursal: this.sucursal,
             saleStation: this.saleStation,
-            typePurchaseSale: this.typePurchaseSale.value.label,
+            // typePurchaseSale: this.typePurchaseSale.value.label,
             paymentDetail: paymentDetails
         }
         return sale;
