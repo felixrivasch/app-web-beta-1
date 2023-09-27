@@ -21,6 +21,8 @@ import {TranslateService} from "@ngx-translate/core";
 import {Table} from "primeng/table";
 import {DatePipe} from "@angular/common";
 import {subtractDaysFromDate} from "../utilities/shared/dateUtil";
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { CompanyExcel } from 'src/app/model/company-excel';
 
 @Component({
   selector: 'app-company',
@@ -61,6 +63,7 @@ export class CompanyComponent implements OnInit {
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
               private readonly ubiggeService: UbigeeService, private moduleAccessService: ModuleAccessService,
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
+                readonly excelExportService: ExcelExportService<Company, CompanyExcel>,
                 private readonly datepipe: DatePipe) { }
 
     ngOnInit(): void {
@@ -532,7 +535,22 @@ export class CompanyComponent implements OnInit {
     }
 
     exportExcel() {
-        
+        const LoadDataRequest: LoadDataRequest<Company, CompanyExcel> = {
+            service: this.companyService,
+            generalExcel: new CompanyExcel(Company.initialize()),
+            filterParams: this.filterParams,
+            rowsPerPage: 500,
+            filename: 'Company',
+            headerColumns: CompanyExcel.headersName,
+            columnsWidth: CompanyExcel.headersWidth,
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(LoadDataRequest);
     }
     
     translate(lang: string) {

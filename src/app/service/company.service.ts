@@ -4,10 +4,12 @@ import {HttpClient} from '@angular/common/http';
 import {Company} from "../model/company";
 import {Observable} from "rxjs";
 import { User } from '../model/user';
+import { DownloadData } from '../model/download-data';
+import { Page } from '../model/page';
 
 
 @Injectable()
-export class CompanyService {
+export class CompanyService implements DownloadData<Company> {
     constructor(private http: HttpClient) {
     }
     baseUrl: string = environment.END_POINT + 'api/v1/company';
@@ -39,5 +41,9 @@ export class CompanyService {
 
     saveUser(user: User) {
         return this.http.post<User>(this.baseUrl + '/save-user', user);
+    }
+
+    load(params: string) {
+        return this.http.get<Page<Company>>(this.baseUrl + '?' + params);
     }
 }

@@ -19,4 +19,25 @@ export class Company {
     serviceEndDate?: Date;
     trialMode?: boolean;
     accessModules?: ModuleAccess[];
+
+    static initialize() {
+        return  {
+            id: undefined,
+            name: undefined,
+            address: undefined,
+            businessName: undefined,
+            cellphone: undefined,
+            email: undefined,
+            ruc: undefined,
+            urlLogo: undefined,
+            commercialItem: {},
+            active: undefined,
+            createdAt: undefined,
+            ubigee: {},
+            serviceStartDate: undefined,
+            serviceEndDate: undefined,
+            trialMode: undefined,
+            accessModules: [],
+        } as Company;
+    }
 }
