@@ -4,7 +4,7 @@ import {InventoryMovementConcept, InventoryMovementType} from "../enum/inventory
 export class InventoryAdjusmentDetail {
     id?: number;
     product?: Product;
-    amount?: number;
+    quantity?: number;
     stock?: number;
     oldStock?: number;
     inventoryMovementType?: InventoryMovementType;

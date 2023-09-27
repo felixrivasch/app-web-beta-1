@@ -54,9 +54,15 @@ export class InventoryAdjusmentComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
-            { field: 'actions', header: '', width: '5rem', minWidth: '5rem' },
+            { field: 'actions', header: '#', width: '5rem', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
-            { field: 'sucursal', header: 'Sucursal', width: '28rem', minWidth: '13rem' },
+            { field: 'product', header: 'Producto', width: '28rem', minWidth: '13rem' },
+            { field: 'inventoryMovementType', header: 'Tipo Movimiento', width: '28rem', minWidth: '13rem' },
+            { field: 'inventoryMovementConcept', header: 'Concepto', width: '28rem', minWidth: '13rem' },
+            { field: 'quantity', header: 'Cantidad', width: '28rem', minWidth: '13rem' },
+            { field: 'stock', header: 'Stock', width: '28rem', minWidth: '13rem' },
+            { field: 'oldStock', header: 'Stock anterior', width: '28rem', minWidth: '13rem' },
+            { field: 'observation', header: 'Observacíon', width: '28rem', minWidth: '13rem' },
             { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];
     }

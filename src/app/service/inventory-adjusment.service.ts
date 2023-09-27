@@ -17,5 +17,13 @@ export class InventoryAdjusmentService {
         return this.http.get<Page<InventoryAdjusment>>(`${this.baseUrl}?${params}`);
     }
 
+    save(model: InventoryAdjusment): Observable<InventoryAdjusment> {
+        if (model.id === undefined) {
+            return this.http.post<InventoryAdjusment>(`${this.baseUrl}`, model);
+        } else {
+            return this.http.put<InventoryAdjusment>(`${this.baseUrl}`, model);
+        }
+    }
+
 
 }
