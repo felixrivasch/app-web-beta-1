@@ -8,7 +8,6 @@ import {findIndexById} from "../utilities/shared/function";
 import {Table} from "primeng/table";
 import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
 import { UserExcel } from 'src/app/model/user-excel';
-import { HEADERS_NAME, HEADERS_WIDTH } from '../const/user-params';
 
 @Component({
   selector: 'app-user',
@@ -28,11 +27,9 @@ export class UserComponent implements OnInit {
     items: MenuItem[];
     formSearch: FormGroup;
     @ViewChild('dt1') pTable: Table;
-    headersName = HEADERS_NAME;
-    headersWidth = HEADERS_WIDTH;
 
     constructor(private readonly userService: UserService, private readonly messageService: MessageService,
-                readonly excelExportService: ExcelExportService,
+                readonly excelExportService: ExcelExportService<User, UserExcel>,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder) { }
 
     ngOnInit(): void {
@@ -108,7 +105,6 @@ export class UserComponent implements OnInit {
     open() {
         this.userDialog = true;
     }
-
 
     clearFilter() {
         this.buildFormSearch();
@@ -211,8 +207,8 @@ export class UserComponent implements OnInit {
             filterParams: this.filterParams,
             rowsPerPage: 500,
             filename: 'User',
-            headerColumns: this.headersName,
-            columnsWidth: this.headersWidth,
+            headerColumns: UserExcel.headersName,
+            columnsWidth: UserExcel.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',
@@ -220,7 +216,7 @@ export class UserComponent implements OnInit {
             horizontalRowAlign: 'center',
             verticalRowAlign: 'middle'
         }
-        this.excelExportService.loadData(LoadDataRequest);
+        this.excelExportService.exportExcel(LoadDataRequest);
     }
 
     showMsg(type: string, msg: string) {

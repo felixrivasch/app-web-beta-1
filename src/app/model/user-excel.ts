@@ -33,4 +33,21 @@ export class UserExcel extends FormatExcel<User> implements GeneralExcel<User, U
         return users.map(user => new UserExcel(user));
     }
 
+    static get headersName() {
+        return HEADERS.map((header) => header.name);
+    }
+    static get headersWidth() {
+        return HEADERS.map((header) => header.width);
+    }
 }
+
+const HEADERS: {name: string, width: number}[] = [
+    { name: 'ID', width: 7 },
+    { name: 'Fecha de creación', width: 20 },
+    { name: 'Usuario', width: 15 },
+    { name: 'Estado', width: 10 },
+    { name: 'Perfil', width: 17 },
+    { name: 'Número de documento', width: 20 },
+    { name: 'Nombres', width: 25 },
+    { name: 'Apellidos', width: 30 },
+];

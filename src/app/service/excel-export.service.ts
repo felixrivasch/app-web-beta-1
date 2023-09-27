@@ -9,13 +9,12 @@ import { dateTimeFormatCurrent } from '../components/utilities/shared/dateUtil';
 import { DownloadData } from '../model/download-data';
 import { GeneralExcel } from '../model/general-excel';
 import { HttpErrorResponse } from '@angular/common/http';
-import { LoaderRequestService } from './loader-request.service';
 import { Workbook, Cell, Worksheet } from "exceljs";
 
 @Injectable({
     providedIn: 'root'
 })
-export class ExcelExportService {
+export class ExcelExportService<T, E> {
 
     messageProcess: ProcessMessage = new ProcessMessage();
     private readonly APPLICATION_NAME = 'Business';
@@ -28,14 +27,19 @@ export class ExcelExportService {
     private tableColor: string = 'D9D9D9';
     private headerHeight: number = 18;
     private rowHeight: number = 18;
-    private horizontalRowAlign: 'left' | 'right' | 'center' | 'justify' = 'center';
-    private verticalRowAlign: 'top' | 'middle' | 'bottom' | 'justify' | 'distributed' = 'middle';
+    private horizontalRowAlign: 'right'|'center'|'left'|'justify'|'distributed' = 'center';
+    private verticalRowAlign: 'top'|'middle'|'bottom'|'justify'|'distributed' = 'middle';
     private headerColor: string = '0000FD';
     private tabColor: string = 'tabColor';
 
+    private generalExcel: GeneralExcel<T, E>;
+    private filename: string;
+    private headerColumns: string[];
+    private columnsWidth: number[];
+
     constructor(private readonly messageService: MessageService) { }
 
-    loadData<T, E>({
+    exportExcel({
         service,
         generalExcel,
         filterParams,
@@ -51,6 +55,9 @@ export class ExcelExportService {
         horizontalRowAlign,
         optionalValue
     }: LoadDataRequest<T, E>) {
+        this.messageProcess.activeModal(true);
+        this.messageProcess.activeDataDownload();
+
         this.tableColor = tableColor ? tableColor : this.tableColor;
         this.headerHeight = headerHeight ? headerHeight : this.headerHeight;
         this.rowHeight = rowHeight ? rowHeight : this.rowHeight;
@@ -58,102 +65,106 @@ export class ExcelExportService {
         this.horizontalRowAlign = horizontalRowAlign ? horizontalRowAlign : this.horizontalRowAlign;
         this.headerColor = headerColor ? headerColor : this.headerColor;
 
-        let pageParams: string[] = [];
-        let fullParams: string[] = [];
-        let fullParamsString: string = '';
-        let arrayLoadResponse$: Observable<Page<T>>[] = [];
-
-        pageParams.push(`pageNumber=${0}`);
-        pageParams.push(`perPage=${rowsPerPage}`);
-        pageParams.push(`sortOrder=${1}`);
-
-        fullParams = pageParams.concat(filterParams);
-        fullParamsString = fullParams.join("&");
-        this.messageProcess.activeModal(true);
-        this.messageProcess.activeDataDownload();
-
-        service.load(fullParamsString, optionalValue).subscribe({
-            next: (loadResponse) => {
-                let dataResponse = loadResponse.content;
-                const numberLoadPagesAlready = 1;
-                let percent = getLoadPercentaje(numberLoadPagesAlready, loadResponse.totalPages);
-                this.messageProcess.setLoadPercentaje(percent);
-                if (loadResponse.totalPages >= 2) {
-                    let fullParamsStringCurrent = fullParamsString;
-                    let numberLoadPages = 1;
-                    for (let page = 1; page < loadResponse.totalPages; page++) {
-                        fullParamsStringCurrent = fullParamsStringCurrent.replace(`pageNumber=${page - 1}`, `pageNumber=${page}`);
-                        arrayLoadResponse$.push(service.load(fullParamsStringCurrent, optionalValue));
-                    }
-                    concat(...arrayLoadResponse$.map(
-                        loadResponse$ => loadResponse$.pipe(
-                            tap(loadResponse => {
-                                percent = getLoadPercentaje(numberLoadPages + numberLoadPagesAlready, loadResponse.totalPages);
-                                this.messageProcess.setLoadPercentaje(percent);
-                                numberLoadPages++;
-                            })
-                        )
-                    ))
-                        .pipe(toArray()).subscribe({
-                            next: (loadResponseList) => {
-                                loadResponseList.forEach(loadResponse => {
-                                    dataResponse = dataResponse.concat(loadResponse.content);
-                                });
-                                this.messageProcess.activeExcelGenerate();
-                                this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns, columnsWidth);
-                            },
-                            error: (error: HttpErrorResponse) => {
-                                this.messageProcess.reset();
-                                this.showMessage('error', 'Error al descargar datos', 'Ocurrió un problema al descargar la información');
-                            }
-                        });
-                } else {
-                    this.messageProcess.setLoadPercentaje(100);
-                    this.messageProcess.activeExcelGenerate();
-                    this.exportExcel(generalExcel.toExcelList(dataResponse), filename, headerColumns, columnsWidth);
-                }
-            },
-            error: (error: HttpErrorResponse) => {
-                this.messageProcess.reset();
-                this.showMessage('error', 'Error al descargar datos', 'Ocurrió un problema al descargar la información');
-            }
-        })
-    }
-
-    exportExcel<E>(dataExcel: E[], filename: string, headerColumns: string[], columnsWidth: number[]) {
-        this.messageProcess.activeModal(true);
-        this.messageProcess.activeExcelGenerate();
-        const excelRequest: BuildExcelRequest<E> = {
-            dataExcel: dataExcel,
-            filename: filename,
-            headerColumns: headerColumns,
-            columnsWidth: columnsWidth
-        };
-
-        this.buildExcel(excelRequest)
+        this.generalExcel = generalExcel;
+        this.filename = filename;
+        this.headerColumns = headerColumns;
+        this.columnsWidth = columnsWidth;
+        
+        this.loadData(service, filterParams, rowsPerPage)
+        .then(dataResponse => {
+            this.messageProcess.activeExcelGenerate();
+            this.buildExcel(dataResponse)
             .then(fileContent => {
                 this.messageProcess.activeExcelDownload();
-                this.downloadExcel(fileContent, filename)
-                    .then(resolve => {
-                        this.messageProcess.okExcelDownload(true);
-                        this.messageProcess.reset();
-                    })
-                    .catch(error => {
-                        this.messageProcess.reset();
-                        this.showMessage('error', 'Error al descargar excel', error);
-                    })
+                this.downloadExcel(fileContent)
+                .then(resolve => {
+                    this.messageProcess.okExcelDownload(true);
+                    this.messageProcess.reset();
+                })
+                .catch(error => {
+                    this.messageProcess.reset();
+                    this.showMessage('error', 'Error al descargar excel', error);
+                })
             })
             .catch(error => {
                 this.messageProcess.reset();
                 this.showMessage('error', 'Error al construir excel', error);
-            })
+            });
+        })
+        .catch(error => {
+            this.messageProcess.reset();
+            this.showMessage('error', 'Error al descargar datos', error);
+        });
     }
 
-    showMessage(type: 'warn' | 'error' | 'success' | 'info', title: string, message: string) {
-        this.messageService.add({ key: 'excelExportTst', severity: type, summary: title, detail: message });
+    loadData(
+        service: DownloadData<T>,
+        filterParams: string[],
+        rowsPerPage: number,
+        optionalValue?: any): Promise<T[]> {
+        return new Promise((resolve, reject) => {
+
+            let pageParams: string[] = [];
+            let fullParams: string[] = [];
+            let fullParamsString: string = '';
+            let arrayLoadResponse$: Observable<Page<T>>[] = [];
+
+            pageParams.push(`pageNumber=${0}`);
+            pageParams.push(`perPage=${rowsPerPage}`);
+            pageParams.push(`sortOrder=${1}`);
+
+            fullParams = pageParams.concat(filterParams);
+            fullParamsString = fullParams.join("&");
+
+            service.load(fullParamsString, optionalValue).subscribe({
+                next: (loadResponse) => {
+                    let dataResponse = loadResponse.content;
+                    const numberLoadPagesAlready = 1;
+                    let percent = getLoadPercentaje(numberLoadPagesAlready, loadResponse.totalPages);
+                    this.messageProcess.setLoadPercentaje(percent);
+                    if (loadResponse.totalPages >= 2) {
+                        let fullParamsStringCurrent = fullParamsString;
+                        let numberLoadPages = 1;
+                        for (let page = 1; page < loadResponse.totalPages; page++) {
+                            fullParamsStringCurrent = fullParamsStringCurrent.replace(`pageNumber=${page - 1}`, `pageNumber=${page}`);
+                            arrayLoadResponse$.push(service.load(fullParamsStringCurrent, optionalValue));
+                        }
+                        concat(...arrayLoadResponse$.map(
+                            loadResponse$ => loadResponse$.pipe(
+                                tap(loadResponse => {
+                                    percent = getLoadPercentaje(numberLoadPages + numberLoadPagesAlready, loadResponse.totalPages);
+                                    this.messageProcess.setLoadPercentaje(percent);
+                                    numberLoadPages++;
+                                })
+                            )
+                        ))
+                            .pipe(toArray()).subscribe({
+                                next: (loadResponseList) => {
+                                    loadResponseList.forEach(loadResponse => {
+                                        dataResponse = dataResponse.concat(loadResponse.content);
+                                    });
+                                    resolve(dataResponse);
+                                },
+                                error: (error: HttpErrorResponse) => {
+                                    this.messageProcess.reset();
+                                    reject(`Ocurrió un problema al descargar la información: ${error}`);
+                                }
+                            });
+                    } else {
+                        this.messageProcess.setLoadPercentaje(100);
+                        resolve(dataResponse);
+                    }
+                },
+                error: (error: HttpErrorResponse) => {
+                    this.messageProcess.reset();
+                    reject(`Ocurrió un problema al descargar la información: ${error}`);
+                }
+            });
+        });
     }
 
-    buildExcel<E>(buildExcelRequest: BuildExcelRequest<E>): Promise<any> {
+    buildExcel(dataResponse: T[]): Promise<any> {
+        const dataExcel = this.generalExcel.toExcelList(dataResponse);
         const colorText = false;
         return new Promise((resolve, reject) => {
             try {
@@ -164,7 +175,7 @@ export class ExcelExportService {
                 workbook.modified = this.MODIFIED;
                 workbook.lastPrinted = this.LAST_PRINTED;
 
-                const worksheet = workbook.addWorksheet(buildExcelRequest.filename, {
+                const worksheet = workbook.addWorksheet(this.filename, {
                     properties: {
                         tabColor: { argb: this.tabColor }
                     },
@@ -174,7 +185,7 @@ export class ExcelExportService {
                 });
                 worksheet.addRow([]).height = 20;
 
-                const headerRow = worksheet.addRow(['', ...buildExcelRequest.headerColumns]);
+                const headerRow = worksheet.addRow(['', ...this.headerColumns]);
                 headerRow.alignment = {
                     horizontal: this.horizontalRowAlign,
                     vertical: this.verticalRowAlign,
@@ -203,7 +214,7 @@ export class ExcelExportService {
                     }
                 });
 
-                buildExcelRequest.dataExcel.forEach((data) => {
+                dataExcel.forEach((data) => {
                     const onlyValues: any[] = Object.values(data);
                     const row = worksheet.addRow(['', ...onlyValues]);
                     row.height = this.rowHeight;
@@ -237,55 +248,49 @@ export class ExcelExportService {
                     })
                 });
 
-                if (buildExcelRequest.columnsWidth) {
-                    for (let index = 0; index < buildExcelRequest.headerColumns.length + 1; index++) {
-                        const column = worksheet.getColumn(index + 1);
-                        if (index > 0) {
-                            column.width = buildExcelRequest.columnsWidth[index - 1] + 5;
-                        } else {
-                            column.width = 5;
-                        }
-                    }
-                } else {
-                    const lenghtDataValues = this.getLenghtDataValues(buildExcelRequest.dataExcel);
-                    for (let index = 0; index < buildExcelRequest.headerColumns.length + 1; index++) {
-                        const column = worksheet.getColumn(index + 1);
-                        if (index > 0) {
-                            column.width = lenghtDataValues[index - 1] > 17
-                                    ? lenghtDataValues[index - 1] + 5
-                                    : 24;
-                        } else {
-                            column.width = 5;
-                        }
+                let columnsWidth = this.columnsWidth ? this.columnsWidth : this.getLenghtDataValues(dataExcel);
+                for (let index = 0; index < this.headerColumns.length + 1; index++) {
+                    const column = worksheet.getColumn(index + 1);
+                    if (index > 0) {
+                        column.width = columnsWidth[index - 1] + 5;
+                    } else {
+                        column.width = 5;
                     }
                 }
                 
-                resolve(workbook.xlsx.writeBuffer());
+                resolve(workbook);
             } catch (error) {
-                reject("Ocurrió un problema al construir el excel");
+                reject(`Ocurrió un problema al construir el excel: ${error}`);
             }
         });
     }
 
-    downloadExcel(buffer: Buffer, fileName: string): Promise<any> {
+    downloadExcel(workbook: Workbook): Promise<string> {
         return new Promise((resolve, reject) => {
             try {
-                const FileSaver = require('file-saver');
-                let EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-                let EXCEL_EXTENSION = '.xlsx';
-                const data: Blob = new Blob([buffer], {
-                    type: EXCEL_TYPE
-                });
-                const fullFileName = `${fileName}_${dateTimeFormatCurrent()}${EXCEL_EXTENSION}`;
-                FileSaver.saveAs(data, fullFileName);
-                resolve('Excel has been download succesfull');
+                workbook.xlsx.writeBuffer()
+                .then(buffer => {
+                    const FileSaver = require('file-saver');
+                    let EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+                    let EXCEL_EXTENSION = '.xlsx';
+                    const data: Blob = new Blob([buffer], {
+                        type: EXCEL_TYPE
+                    });
+                    const fullFileName = `${this.filename}_${dateTimeFormatCurrent()}${EXCEL_EXTENSION}`;
+                    FileSaver.saveAs(data, fullFileName);
+                    resolve('Excel has been download succesfull');
+                })
+                .catch(error => {
+                    reject(`Ocurrió un problema al descargar el excel: ${error}`);
+                })
+                
             } catch (error) {
-                reject('Ocurrió un problema al descargar el excel');
+                reject(`Ocurrió un problema al descargar el excel: ${error}`);
             }
         });
     }
 
-    getLenghtDataValues<E>(data: E[]) {
+    getLenghtDataValues(data: E[]) {
         const dataValueLenght: number[] = [];
         if (data.length > 0) {
             Object.keys(data[0]).forEach((key) => {
@@ -301,13 +306,10 @@ export class ExcelExportService {
         }
         return dataValueLenght;
     }
-}
 
-export interface BuildExcelRequest<T> {
-    dataExcel: T[],
-    filename: string,
-    headerColumns: string[],
-    columnsWidth: number[]
+    showMessage(type: 'warn' | 'error' | 'success' | 'info', title: string, message: string) {
+        this.messageService.add({ key: 'excelExportTst', severity: type, summary: title, detail: message });
+    }
 }
 
 export interface LoadDataRequest<T, E> {
@@ -320,8 +322,8 @@ export interface LoadDataRequest<T, E> {
     columnsWidth?: number[],
     headerHeight?: number,
     rowHeight?: number,
-    verticalRowAlign?: 'top' | 'middle' | 'bottom' | 'justify' | 'distributed';
-    horizontalRowAlign?: 'left' | 'right' | 'center' | 'justify',
+    verticalRowAlign?: 'top' | 'middle' | 'bottom' | 'justify' | 'distributed',
+    horizontalRowAlign?: 'right' | 'center' | 'left' | 'justify' | 'distributed',
     tableColor?: string,
     headerColor?: string,
     optionalValue?: any
