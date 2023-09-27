@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { AccountsReceivableRoutingModule } from './accounts-receivable-routing.module';
 import { AccountsReceivableComponent } from './accounts-receivable.component';
+import {SharedModule} from "../utilities/shared/shared.module";
 
 
 @NgModule({
@@ -11,7 +12,8 @@ import { AccountsReceivableComponent } from './accounts-receivable.component';
   ],
   imports: [
     CommonModule,
-    AccountsReceivableRoutingModule
+    AccountsReceivableRoutingModule,
+      SharedModule
   ]
 })
 export class AccountsReceivableModule { }

@@ -43,7 +43,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], rol: ['SUPER_USUARIO', 'COMPROBANTE_VER'], visible: false, },
                     { label: 'Estacion de venta', icon: 'pi pi-fw pi-desktop', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
                     { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/unit-code'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
-                    { label: 'Metodos de pago', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/payment-type'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
+                    // { label: 'Metodos de pago', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/payment-type'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
                     {
                         label: 'Productos', icon: 'pi pi-fw pi-list',
                         visible: false,
@@ -82,6 +82,7 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: false, },
                     { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false, },
+                    { label: 'Cuentas por cobrar', icon: 'pi pi-fw pi-credit-card', routerLink: ['/main/accounts-receivable'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false, },
                     { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/cash-register'], rol: ['SUPER_USUARIO', 'CAJA_VER'], visible: false, },
                     {
                         label: 'Inventario',

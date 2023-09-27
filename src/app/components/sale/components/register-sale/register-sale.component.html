@@ -95,7 +95,7 @@
                                 <td>{{sale.typePurchaseSale}}</td>
                                 <td>{{sale.voucherType.name}}</td>
                                 <td>{{sale.serie}} - {{sale.voucherNumber}}</td>
-                                <td>{{totalAmount(sale.saleDetails) | currency :'S/ ':true:'1.2-2'}}</td>
+                                <td>{{sale.total | currency :'S/ ':true:'1.2-2'}}</td>
                                 <td>
                                     <span [class]="'purchase status-' + sale.canceled">{{sale.canceled ? 'Anulado' : ''}}</span>
                                 </td>
