@@ -26,8 +26,8 @@ export class ExcelExportService<T, E> {
 
     private tableColor: string = 'D9D9D9';
     private headerHeight: number = 18;
-    private rowHeight: number = 18;
-    private horizontalRowAlign: 'right'|'center'|'left'|'justify'|'distributed' = 'center';
+    private rowHeight: number = null;
+    private horizontalRowAlign: 'right'|'center'|'left'|'justify'|'distributed'|'fill'|'centerContinuous' = 'center';
     private verticalRowAlign: 'top'|'middle'|'bottom'|'justify'|'distributed' = 'middle';
     private headerColor: string = '0000FD';
     private tabColor: string = 'tabColor';
@@ -226,7 +226,8 @@ export class ExcelExportService<T, E> {
                     };
                     row.alignment = {
                         horizontal: this.horizontalRowAlign,
-                        vertical: this.verticalRowAlign
+                        vertical: this.verticalRowAlign,
+                        wrapText: true
                     }
                     row.eachCell((cell: Cell, numberCell: number) => {
                         if (numberCell > 1) {
@@ -323,7 +324,7 @@ export interface LoadDataRequest<T, E> {
     headerHeight?: number,
     rowHeight?: number,
     verticalRowAlign?: 'top' | 'middle' | 'bottom' | 'justify' | 'distributed',
-    horizontalRowAlign?: 'right' | 'center' | 'left' | 'justify' | 'distributed',
+    horizontalRowAlign?: 'right' | 'center' | 'left' | 'justify' | 'distributed' | 'fill' | 'centerContinuous',
     tableColor?: string,
     headerColor?: string,
     optionalValue?: any
