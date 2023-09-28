@@ -12,6 +12,8 @@ import {VoucherConfigurationService} from "../../service/voucher-configuration.s
 import {VoucherTypeService} from "../../service/voucher-type.service";
 import {Sucursal} from "../../model/sucursal";
 import {SucursalService} from "../../service/sucursal.service";
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { VoucherConfigurationExcel } from 'src/app/model/voucher-configuration-excel';
 
 @Component({
   selector: 'app-voucher-configuration',
@@ -37,6 +39,7 @@ export class VoucherConfigurationComponent implements OnInit {
 
     constructor(private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
+                readonly excelExportService: ExcelExportService<VoucherConfiguration, VoucherConfigurationExcel>,
                 private readonly voucherConfigurationService: VoucherConfigurationService, private readonly sucursalService: SucursalService) {
         this.buildColsTable();
     }
@@ -256,7 +259,22 @@ export class VoucherConfigurationComponent implements OnInit {
     }
 
     exportExcel() {
-        
+        const loadDataRequest: LoadDataRequest<VoucherConfiguration, VoucherConfigurationExcel> = {
+            service: this.voucherConfigurationService,
+            generalExcel: new VoucherConfigurationExcel(VoucherConfiguration.initialize()),
+            filterParams: this.filterParams,
+            rowsPerPage: 500,
+            filename: 'Voucher_Configuration',
+            headerColumns: VoucherConfigurationExcel.headersName,
+            columnsWidth: VoucherConfigurationExcel.headersWidth,
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(loadDataRequest);
     }
 
     showMsg(type: string, msg: string) {

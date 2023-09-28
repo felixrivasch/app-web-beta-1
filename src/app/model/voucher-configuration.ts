@@ -10,4 +10,14 @@ export class VoucherConfiguration {
     voucherType?: VoucherType;
     sucursal?: Sucursal;
 
+    static initialize() {
+        return {
+            id: undefined,
+            serialNumber: undefined,
+            voucherCorrelative: undefined,
+            productCorrelative: undefined,
+            voucherType: {},
+            sucursal: {},
+        } as VoucherConfiguration;
+    }
 }

@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { VoucherConfigurationRoutingModule } from './voucher-configuration-routing.module';
 import {VoucherConfigurationComponent} from "./voucher-configuration.component";
 import {SharedModule} from "../utilities/shared/shared.module";
+import { ComponentsModule } from '../shared/components/components.module';
 
 
 @NgModule({
@@ -11,7 +12,8 @@ import {SharedModule} from "../utilities/shared/shared.module";
   imports: [
     CommonModule,
     VoucherConfigurationRoutingModule,
-      SharedModule
+    SharedModule,
+    ComponentsModule
   ]
 })
 export class VoucherConfigurationModule { }

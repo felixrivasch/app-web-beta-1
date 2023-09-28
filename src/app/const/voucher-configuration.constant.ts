@@ -1,0 +1,8 @@
+export const HEADERS: {name: string, width: number}[] = [
+    { name: 'ID', width: 7 },
+    { name: 'Número de serie', width: 30 },
+    { name: 'Correlativo', width: 18 },
+    { name: 'Correlativo de producto', width: 30 },
+    { name: 'Tipo de comprobante', width: 30 },
+    { name: 'Sucursal', width: 50 },
+];

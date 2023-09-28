@@ -3,11 +3,14 @@ import {environment} from 'src/environments/environment';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from "rxjs";
 import {VoucherConfiguration} from "../model/voucher-configuration";
+import { DownloadData } from '../model/download-data';
+import { Page } from '../model/page';
 
 @Injectable()
-export class VoucherConfigurationService {
+export class VoucherConfigurationService implements DownloadData<VoucherConfiguration> {
     constructor(private http: HttpClient) {
     }
+
     baseUrl: string = environment.END_POINT + 'api/v1/voucher-configuration';
 
     findAllPage(params: string): Observable<VoucherConfiguration[]> {
@@ -32,5 +35,9 @@ export class VoucherConfigurationService {
             .set('voucher_type_id', idVoucherType);
 
         return this.http.get<VoucherConfiguration>(`${this.baseUrl}/find-sucursal-type`, {params: param});
+    }
+
+    load(params: string, optionalValue?: any): Observable<Page<VoucherConfiguration>> {
+        return this.http.get<Page<VoucherConfiguration>>(this.baseUrl + '?' + params);
     }
 }
