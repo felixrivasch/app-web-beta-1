@@ -43,7 +43,7 @@
                         <div class="grid-item-form-filter">
                             <div class="buttons">
                                 <button style="width: 100%;" pButton label="Buscar" icon="pi pi-search"
-                                        class="p-button-primary p-button-outlined p-button-rounded" 
+                                        class="p-button-primary p-button-outlined p-button-rounded"
                                         (click)="search()">
                                 </button>
                                 <button style="width: 100%;" pButton label="Limpiar" pTooltip="limpiar" icon="pi pi-filter-slash"
@@ -54,11 +54,6 @@
                         </div>
                     </div>
                 </form>
-                <!-- <div class="company__actions">
-                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"
-                            (click)="open()">
-                    </button>
-                </div> -->
                 <div class="company__table">
                     <p-table #dt1 [columns]="cols" [value]="companies" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                                 [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
@@ -67,16 +62,16 @@
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                 <div style="display: flex; justify-content: left; gap: 1rem;">
-                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                    <button pButton  class="p-button-success p-button-outlined p-button-rounded"
                                         (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
                                     </button>
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">
-                                    <button pButton pRipple pTooltip="Nuevo" tooltipPosition="left" icon="pi pi-plus"
+                                    <button pButton  pTooltip="Nuevo" tooltipPosition="left" icon="pi pi-plus"
                                             class="p-button-primary p-button-outlined p-button-rounded"
                                             (click)="open()">
                                     </button>
-                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" 
+                                    <button pButton  pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync"
                                             class="p-button-primary p-button-outlined p-button-rounded"
                                             (click)="refreshTable()">
                                     </button>

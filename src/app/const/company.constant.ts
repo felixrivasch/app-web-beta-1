@@ -6,7 +6,7 @@ export const HEADERS: {name: string, width: number}[] = [
     { name: 'Celular', width: 9 },
     { name: 'Email', width: 25 },
     { name: 'Ruc', width: 11 },
-    { name: 'commercialItemName', width: 35 },
+    { name: 'Rubro Comercial', width: 35 },
     { name: 'Estado', width: 10 },
     { name: 'Fecha de creación', width: 21 },
     { name: 'Ciudad', width: 22 },

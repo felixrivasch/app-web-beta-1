@@ -90,18 +90,19 @@ export class UnitCodeComponent implements OnInit {
             params.push(`sortField=${event.sortField}`);
         }
 
-        this.unitCodeService.findAllPage(params.join('&')).subscribe(data => {
+        this.unitCodeService.findAllPage(params.join('&')).subscribe( {
+            next: (data) => {
                 this.unitCodes = data['content'];
                 this.totalRecords = data['totalElements'];
-            },
-            error => {
-                this.unitCodes = [];
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage)
-            });
+            }, error: error => {
+            this.unitCodes = [];
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage)
+            }
+        });
     }
 
     open() {

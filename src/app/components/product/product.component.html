@@ -201,9 +201,19 @@
                     <div class="col-3">
                         <div class="field">
                             <label for="unitPurchase">Unidad compra</label>
-                            <p-dropdown [options]="unitCodes"  id="unitPurchase" formControlName="unitPurchase"
-                                        emptyMessage="No existe unidad de medida"
-                                        placeholder="Seleccione unidad" optionLabel="description" (onChange)="changeUnitCode()">
+                            <p-dropdown [options]="unitCodes" formControlName="unitPurchase" optionLabel="nameComplete"
+                                        [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione unidad"
+                                        emptyFilterMessage="No encontrado">
+                                <ng-template pTemplate="selectedItem">
+                                    <div class="country-item country-item-value" *ngIf="unitPurchase" >
+                                        <div>{{unitPurchase.value.nameComplete}}</div>
+                                    </div>
+                                </ng-template>
+                                <ng-template let-country pTemplate="item">
+                                    <div class="country-item">
+                                        <div>{{country.nameComplete}}</div>
+                                    </div>
+                                </ng-template>
                             </p-dropdown>
                             <span class="form_product__invalid" *ngIf="isValidField('unitPurchase')">
                                 {{ getFieldMessageError('unitPurchase') }}
@@ -213,9 +223,20 @@
                     <div class="col-3">
                         <div class="field">
                             <label for="unitSale">Unidad venta</label>
-                            <p-dropdown [options]="unitCodes"  id="unitSale"  formControlName="unitSale"
-                                        emptyMessage="No existe unidad de medida"
-                                        placeholder="Seleccione unidad" optionLabel="description" (onChange)="changeUnitCode()"></p-dropdown>
+                            <p-dropdown [options]="unitCodes" formControlName="unitSale" optionLabel="nameComplete"
+                                        [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione unidad"
+                                        emptyFilterMessage="No encontrado">
+                                <ng-template pTemplate="selectedItem">
+                                    <div class="country-item country-item-value" *ngIf="unitSale" >
+                                        <div>{{unitSale.value.nameComplete}}</div>
+                                    </div>
+                                </ng-template>
+                                <ng-template let-country pTemplate="item">
+                                    <div class="country-item">
+                                        <div>{{country.nameComplete}}</div>
+                                    </div>
+                                </ng-template>
+                            </p-dropdown>
                             <span class="form_product__invalid" *ngIf="isValidField('unitSale')">
                                 {{ getFieldMessageError('unitSale') }}
                             </span>

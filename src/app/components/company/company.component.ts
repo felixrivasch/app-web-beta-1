@@ -11,18 +11,17 @@ import {UbigeeService} from "../../service/ubigee.service";
 import {Ubigee} from "../../model/ubigee";
 import {ModuleAccess} from "../../model/module-access";
 import {ModuleAccessService} from "../../service/module-access.service";
-import { HttpErrorResponse } from '@angular/common/http';
-import { CustomValidators } from 'src/app/validator/sync/custom-validators';
-import { MessageValidators } from 'src/app/validator/message-validators';
-import { AsyncValidators } from 'src/app/validator/async/async-validators';
-import { User } from 'src/app/model/user';
-import { UserRegister } from 'src/app/model/user-register';
+import {HttpErrorResponse} from '@angular/common/http';
+import {CustomValidators} from 'src/app/validator/sync/custom-validators';
+import {MessageValidators} from 'src/app/validator/message-validators';
+import {AsyncValidators} from 'src/app/validator/async/async-validators';
+import {User} from 'src/app/model/user';
+import {UserRegister} from 'src/app/model/user-register';
 import {TranslateService} from "@ngx-translate/core";
 import {Table} from "primeng/table";
 import {DatePipe} from "@angular/common";
-import {subtractDaysFromDate} from "../utilities/shared/dateUtil";
-import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
-import { CompanyExcel } from 'src/app/model/company-excel';
+import {ExcelExportService, LoadDataRequest} from 'src/app/service/excel-export.service';
+import {CompanyExcel} from 'src/app/model/company-excel';
 
 @Component({
   selector: 'app-company',
@@ -155,7 +154,7 @@ export class CompanyComponent implements OnInit {
                 control = this.fb.control({value: null, disabled: true}, [Validators.required]);
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             } else {
-                control = this.fb.control({value: null, disabled: false}, []);;
+                control = this.fb.control({value: null, disabled: false}, []);
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             }
         });
@@ -220,16 +219,18 @@ export class CompanyComponent implements OnInit {
     }
 
     loadModules(){
-        this.moduleAccessService.findAll().subscribe((data: ModuleAccess[]) => {
+        this.moduleAccessService.findAll().subscribe({
+            next: (data: ModuleAccess[]) => {
                 this.modulesAccess = data;
-            }, error => {
-                this.modulesAccess = [];
-                const errorMessage =
-                    error.message !== undefined
-                        ? error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            });
+            }, error: error => {
+            this.modulesAccess = [];
+            const errorMessage =
+                error.message !== undefined
+                    ? error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+            }
+        });
     }
 
     loadCommercialItem() {
@@ -255,18 +256,19 @@ export class CompanyComponent implements OnInit {
         }
 
         params = params.concat(this.filterParams);
-        this.companyService.findAllPage(params.join('&')).subscribe((data: Company[]) => {
+        this.companyService.findAllPage(params.join('&')).subscribe({
+            next: (data: Company[]) => {
                 this.companies = data['content'];
                 this.totalRecords = data['totalElements'];
-            },
-            error => {
-                this.companies = [];
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            });
+            }, error: error => {
+            this.companies = [];
+            const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+            this.showMsg('error', errorMessage);
+            }
+        });
     }
 
     get filterParams(): string[] {
@@ -320,7 +322,6 @@ export class CompanyComponent implements OnInit {
     edit(company: Company) {
         this.company = {...company};
         this.builderForm();
-        // this.modelForm.controls['active'].enable({emitEvent:false});
         this.modelToForm(company);
         this.dialog = true;
     }
@@ -403,16 +404,17 @@ export class CompanyComponent implements OnInit {
             key: 'deleteCompany',
             accept: () => {
                 this.company = {};
-                this.companyService.delete(company.id).subscribe(data => {
-                    this.companies = this.companies.filter(val => val.id !== company.id);
-                    this.showMsg('success', 'Se eliminó correctamente');
-                }, error => {
+                this.companyService.delete(company.id).subscribe({
+                    next: ()=> {
+                        this.companies = this.companies.filter(val => val.id !== company.id);
+                        this.showMsg('success', 'Se eliminó correctamente');
+                    }, error: error => {
                     const errorMessage =
                         error.error.message !== undefined
                             ? error.error.message
                             : Constants.ERROR_MESSAGE;
                     this.showMsg('error', errorMessage);
-
+                    }
                 });
             }
         });
@@ -510,32 +512,21 @@ export class CompanyComponent implements OnInit {
             return;
         }
         this.companyService.saveUser(outputUser.user).subscribe({
-            next: (user) => {
+            next: (data: User) => {
                 this.showMsg('success', 'Usuario registrado correctamente.');
                 this.userDialog = outputUser.show;
-            },
-            error: (error: HttpErrorResponse) => {
-                let errorMessage = error.error.message;
-                if (errorMessage != undefined) {
-                    if (isJson(errorMessage)) {
-                        errorMessage = JSON.parse(errorMessage);
-                        errorMessage.forEach((message: any) => {
-                            let key = Object.keys(message)[0];
-                            this.showMsg('error', `${key} ${message[key]}`);
-                        });
-                        return;
-                    }
-                    this.showMsg('error', `${errorMessage}`);
-                } else {
-                    errorMessage = Constants.ERROR_MESSAGE;
-                    this.showMsg('error', `${errorMessage}`);
-                }
+            }, error: error => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
             }
         })
     }
 
     exportExcel() {
-        const LoadDataRequest: LoadDataRequest<Company, CompanyExcel> = {
+        const loadDataRequest: LoadDataRequest<Company, CompanyExcel> = {
             service: this.companyService,
             generalExcel: new CompanyExcel(Company.initialize()),
             filterParams: this.filterParams,
@@ -550,9 +541,9 @@ export class CompanyComponent implements OnInit {
             horizontalRowAlign: 'center',
             verticalRowAlign: 'middle'
         }
-        this.excelExportService.exportExcel(LoadDataRequest);
+        this.excelExportService.exportExcel(loadDataRequest);
     }
-    
+
     translate(lang: string) {
         this.translateService.use(lang);
         this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
