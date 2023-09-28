@@ -11,6 +11,8 @@ import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { Company } from 'src/app/model/company';
 import { CompanyService } from 'src/app/service/company.service';
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { SucursalExcel } from 'src/app/model/sucursal-excel';
 
 @Component({
   selector: 'app-sucursal',
@@ -35,7 +37,8 @@ export class SucursalComponent implements OnInit {
 
     constructor(private readonly sucursalService: SucursalService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder,
-                private readonly ubiggeService: UbigeeService, private readonly companyService: CompanyService) { }
+                private readonly ubiggeService: UbigeeService, private readonly companyService: CompanyService,
+                readonly excelExportService: ExcelExportService<Sucursal, SucursalExcel>) { }
 
     ngOnInit(): void {
         this.buildCols();
@@ -288,7 +291,22 @@ export class SucursalComponent implements OnInit {
     }
 
     exportExcel() {
-
+        const LoadDataRequest: LoadDataRequest<Sucursal, SucursalExcel> = {
+            service: this.companyService,
+            generalExcel: new SucursalExcel(Sucursal.initialize()),
+            filterParams: [],
+            rowsPerPage: 500,
+            filename: 'Company',
+            headerColumns: SucursalExcel.headersName,
+            columnsWidth: SucursalExcel.headersWidth,
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(LoadDataRequest);
     }
 
     showMsg(type: 'info'|'warn'|'error'|'success', msg: string) {
