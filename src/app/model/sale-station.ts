@@ -5,4 +5,13 @@ export class SaleStation {
     name?: string;
     sucursal?: Sucursal;
     active?: boolean;
+
+    static initialize() {
+        return {
+            id: undefined,
+            name: undefined,
+            sucursal: {},
+            active: undefined
+        } as SaleStation;
+    }
 }

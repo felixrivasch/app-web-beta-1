@@ -11,6 +11,8 @@ import {MessageValidators} from "../../validator/message-validators";
 import {SaleStationService} from "../../service/sale-station.service";
 import {SaleStation} from "../../model/sale-station";
 import {LocalStorageService} from 'src/app/service/local-storage.service';
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { SaleStationExcel } from 'src/app/model/sale-station-excel';
 
 @Component({
   selector: 'app-sale-station',
@@ -33,6 +35,7 @@ export class SaleStationComponent implements OnInit {
     @ViewChild('dt1') pTable: Table;
 
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
+                readonly excelExportService: ExcelExportService<SaleStation, SaleStationExcel>,
                 public fb: FormBuilder, private readonly sucursalService: SucursalService,private readonly saleStationService: SaleStationService) {
 
     }
@@ -92,6 +95,7 @@ export class SaleStationComponent implements OnInit {
 
     loadLazy(event: LazyLoadEvent) {
         const params = [];
+        let fullParams: string[] = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
         const pageNumber = event.first / this.perPage;
@@ -106,12 +110,9 @@ export class SaleStationComponent implements OnInit {
             params.push(`sortField=${event.sortField}`);
         }
 
-        if (this.sucursal !== undefined) {
-            params.push(`sucursal_id=${this.sucursal.id}`);
-        }
+        fullParams = params.concat(this.filterParams);
 
-
-        this.saleStationService.findAllPage(params.join('&')).subscribe(data => {
+        this.saleStationService.findAllPage(fullParams.join('&')).subscribe(data => {
                 this.saleStations = data['content'];
                 this.totalRecords = data['totalElements'];
                 // this.localStorageService.set('saleStations', this.saleStations);
@@ -124,6 +125,15 @@ export class SaleStationComponent implements OnInit {
                         : Constants.ERROR_MESSAGE;
                 this.showMsg('error', errorMessage)
             });
+    }
+
+    get filterParams(): string[] {
+        const params = [];
+        if (this.sucursal !== undefined) {
+            params.push(`sucursal_id=${this.sucursal.id}`);
+        }
+
+        return params;
     }
 
     open() {
@@ -217,7 +227,22 @@ export class SaleStationComponent implements OnInit {
     }
 
     exportExcel() {
-
+        const loadDataRequest: LoadDataRequest<SaleStation, SaleStationExcel> = {
+            service: this.saleStationService,
+            generalExcel: new SaleStationExcel(SaleStation.initialize()),
+            filterParams: this.filterParams,
+            rowsPerPage: 500,
+            filename: 'Sale_station',
+            headerColumns: SaleStationExcel.headersName,
+            columnsWidth: SaleStationExcel.headersWidth,
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(loadDataRequest);
     }
 
     search() {

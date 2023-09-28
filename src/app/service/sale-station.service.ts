@@ -4,13 +4,15 @@ import {environment} from 'src/environments/environment';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {Page} from "../model/page";
 import {SaleStation} from "../model/sale-station";
+import { DownloadData } from '../model/download-data';
 
 @Injectable()
-export class SaleStationService {
+export class SaleStationService implements DownloadData<SaleStation> {
     private saleStation: SaleStation;
     @Output() change: EventEmitter<SaleStation> = new EventEmitter();
     constructor(private http: HttpClient) {
     }
+
     baseUrl: string = environment.END_POINT + 'api/v1/sale-station';
 
     findById(id: number): Observable<SaleStation> {
@@ -52,5 +54,8 @@ export class SaleStationService {
         return this.saleStation;
     }
 
+    load(params: string, optionalValue?: any): Observable<Page<SaleStation>> {
+        return this.http.get<Page<SaleStation>>(`${this.baseUrl}?${params}`);
+    }
 
 }
