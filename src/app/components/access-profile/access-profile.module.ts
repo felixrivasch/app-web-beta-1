@@ -5,6 +5,7 @@ import { AccessProfileRoutingModule } from './access-profile-routing.module';
 import {AccessProfileComponent} from "./access-profile.component";
 import {SharedModule} from "../utilities/shared/shared.module";
 import {PanelModule} from "primeng/panel";
+import { ComponentsModule } from '../shared/components/components.module';
 
 
 @NgModule({
@@ -13,7 +14,8 @@ import {PanelModule} from "primeng/panel";
         CommonModule,
         AccessProfileRoutingModule,
         SharedModule,
-        PanelModule
+        PanelModule,
+        ComponentsModule
     ]
 })
 export class AccessProfileModule { }

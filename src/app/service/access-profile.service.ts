@@ -4,9 +4,10 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {AccessProfile} from "../model/access-profile";
 import {Observable} from "rxjs";
 import {Page} from "../model/page";
+import { DownloadData } from '../model/download-data';
 
 @Injectable()
-export class AccessProfileService {
+export class AccessProfileService implements DownloadData<AccessProfile>{
     constructor(private http: HttpClient) {
     }
     baseUrl: string = environment.END_POINT + 'api/v1/access-profile';
@@ -36,4 +37,7 @@ export class AccessProfileService {
         return this.http.get<AccessProfile[]>(this.baseUrl + '/company', {params: param});
     }
 
+    load(params: string, optionalValue?: any): Observable<Page<AccessProfile>> {
+        return this.http.get<Page<AccessProfile>>(this.baseUrl + '?' + params);
+    }
 }

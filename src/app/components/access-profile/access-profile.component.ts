@@ -13,6 +13,8 @@ import {ModuleAccess} from "../../model/module-access";
 import {ModuleAccessService} from "../../service/module-access.service";
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { MessageValidators } from 'src/app/validator/message-validators';
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { AccessProfileExcel } from 'src/app/model/access-profile-excel';
 
 @Component({
   selector: 'app-access-profile',
@@ -49,7 +51,8 @@ export class AccessProfileComponent implements OnInit {
                 private readonly confirmationService: ConfirmationService, private readonly router: Router,
                // private readonly permissionService: PermissionService,
                 public fb: FormBuilder, private readonly companyService: CompanyService, private readonly localStorageService: LocalStorageService,
-                private readonly moduleAccessService: ModuleAccessService) { }
+                private readonly moduleAccessService: ModuleAccessService,
+                readonly excelExportService: ExcelExportService<AccessProfile, AccessProfileExcel>) { }
 
     ngOnInit(): void {
         // this.token = localStorage.getItem('userLogin');
@@ -389,7 +392,22 @@ export class AccessProfileComponent implements OnInit {
     }
 
     exportExcel(){
-
+        const LoadDataRequest: LoadDataRequest<AccessProfile, AccessProfileExcel> = {
+            service: this.accessProfileService,
+            generalExcel: new AccessProfileExcel(AccessProfile.initialize()),
+            filterParams: [],
+            rowsPerPage: 500,
+            filename: 'Profiles',
+            headerColumns: AccessProfileExcel.headersName,
+            columnsWidth: AccessProfileExcel.headersWidth,
+            headerHeight: 21,
+            rowHeight: 100,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'distributed'
+        }
+        this.excelExportService.exportExcel(LoadDataRequest);
     }
 
     search() {
