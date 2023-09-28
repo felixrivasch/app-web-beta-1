@@ -401,11 +401,11 @@ export class AccessProfileComponent implements OnInit {
             headerColumns: AccessProfileExcel.headersName,
             columnsWidth: AccessProfileExcel.headersWidth,
             headerHeight: 21,
-            rowHeight: 100,
+            // rowHeight: 100,
             tableColor: '4444a3',
             headerColor: 'FFFFFF',
             horizontalRowAlign: 'center',
-            verticalRowAlign: 'distributed'
+            verticalRowAlign: 'middle'
         }
         this.excelExportService.exportExcel(LoadDataRequest);
     }
