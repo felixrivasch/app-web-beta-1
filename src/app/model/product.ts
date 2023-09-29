@@ -26,4 +26,5 @@ export class Product {
     factor?: number;
     isService?: boolean;
     salesPrice?: ProductPrice [];
+    nameComplete?: string;
 }

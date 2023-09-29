@@ -46,7 +46,7 @@ export class ProductService {
     }
 
     getUrlImage(file: any) {
-        return this.http.post(`${this.baseUrl}/upload`, file,{ responseType: 'text'});
+        return this.http.post<{message: string, code: boolean}>(`${this.baseUrl}/upload`, file);
     }
 
 }

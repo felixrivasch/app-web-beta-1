@@ -91,6 +91,7 @@
                                 <td *ngIf="product.isService"> <i class="pi pi-check-circle" style="font-size: 1.5rem"></i></td>
                                 <td *ngIf="!product.isService"> <i class="pi pi-times-circle" style="font-size: 1.5rem"></i></td>
                                 <td class="flex justify-content-around">
+                                    <button pButton pTooltip="Ver más" icon="pi pi-eye" class="p-button-rounded p-button-outlined p-button-info" (click)="viewProduct($event, product)"></button>
                                     <button pButton pTooltip="editar" icon="pi pi-pencil" class="p-button-rounded p-button-outlined p-button-success" (click)="edit(product)"></button>
                                     <button pButton pTooltip="eliminar" tooltipPosition="left" icon="pi pi-trash" class="p-button-rounded p-button-outlined p-button-danger" (click)="delete(product)"></button>
                                 </td>
@@ -108,7 +109,23 @@
                         </ng-template>
                     </p-table>
                 </div>
-
+                <p-overlayPanel #op [dismissable]="true">
+                    <ng-template pTemplate>
+                        <div class="card">
+                            <div style="display: grid; gap: 1rem; grid-template-columns: 1fr 1fr 1fr;">
+                                <span>{{productSelected.barcode}}</span>
+                                <span>{{productSelected.nameComplete}}</span>
+                                <span>{{productSelected.stock}}</span>
+                                <span>{{productSelected.company}}</span>
+                                <span>{{productSelected.category}}</span>
+                                <span>{{productSelected.brand}}</span>
+                                <span>{{productSelected.productType}}</span>
+                                <span>{{productSelected.igv}}</span>
+                                <p-image src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen" width="50"></p-image>
+                            </div>
+                        </div>
+                    </ng-template>
+                </p-overlayPanel>
             </div>
 
         </div>
@@ -337,7 +354,7 @@
                             <div class="grid-item-form-create">
                                 <span class="p-float-label">
                                     <input type="text" pInputText id="photo" formControlName="photo" />
-                                    <label for="photo">Imagen</label>
+                                    <label for="photo">Url imagen</label>
                                 </span>
                             </div>
 

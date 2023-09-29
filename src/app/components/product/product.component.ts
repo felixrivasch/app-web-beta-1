@@ -19,6 +19,7 @@ import { Table } from 'primeng/table';
 import {subtractDaysFromDate} from "../utilities/shared/dateUtil";
 import { ParameterService } from 'src/app/service/parameter.service';
 import { TranslateService } from '@ngx-translate/core';
+import { OverlayPanel } from 'primeng/overlaypanel';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -64,7 +65,8 @@ export class ProductComponent implements OnInit {
     igvValue: number;
     uploadedFiles: any[] = [];
     @ViewChild('dt1') pTable: Table;
-
+    @ViewChild('op') oPanel: OverlayPanel;
+    productSelected: Product;
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly  categoryService: CategoryService,
                 private readonly brandService: BrandService, private readonly datepipe: DatePipe,
@@ -170,7 +172,7 @@ export class ProductComponent implements OnInit {
             unitSalePriceNotIgv: [null, [Validators.required]],
             averageUnitPurchacePriceNotIgv: [0, [Validators.required]],
             averageUnitSalePriceNotIgv: [0, [Validators.required]],
-            photo:[null, []]
+            photo:[{value: null, disabled: true}, []]
         });
     }
 
@@ -189,6 +191,7 @@ export class ProductComponent implements OnInit {
         this.product.igv = this.modelForm.value.igv;
         this.product.purchasePrice = this.modelForm.value.purchasePrice;
         this.product.salesPrice = [];
+        this.product.photo = this.modelForm.getRawValue().photo;
         this.modelFormItemsProductPrices.getRawValue().forEach(pv => this.product.salesPrice.push(pv.productPrice));
 
     }
@@ -217,7 +220,8 @@ export class ProductComponent implements OnInit {
             productType: {label: model.productType, value: model.productType},
             category: model.category,
             purchasePrice: model.purchasePrice,
-            brand: model.brand
+            brand: model.brand,
+            photo: model.photo
         });
 
     }
@@ -620,13 +624,19 @@ export class ProductComponent implements OnInit {
         this.buildFormSearch();
     }
 
+    viewProduct(event: any, product: Product) {
+        this.productSelected = product;
+        this.oPanel.toggle(event);
+    }
+
     onUpload(event: any) {
         for(let file of event.files) {
             const formData: FormData = new FormData();
             formData.append('file', file, file.name);
            this.productService.getUrlImage(formData).subscribe({
-               next: value => {
-                   console.log(value)
+               next: resp => {
+                   console.log(resp)
+                   this.modelForm.get('photo').setValue(resp.message);
                    this.showMsg('info', 'Imagen cargada correctamente');
                }, error: error => {
                    const errorMessage =

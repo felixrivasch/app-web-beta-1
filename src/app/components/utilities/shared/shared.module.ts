@@ -28,6 +28,8 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TabViewModule } from 'primeng/tabview';
 import {FileUploadModule} from "primeng/fileupload";
+import {OverlayPanelModule} from 'primeng/overlaypanel';
+import { ImageModule } from 'primeng/image';
 
 const MODULES = [
     CommonModule,
@@ -59,7 +61,9 @@ const MODULES = [
     BreadcrumbModule,
     ProgressBarModule,
     TabViewModule,
-    FileUploadModule
+    FileUploadModule,
+    OverlayPanelModule,
+    ImageModule
 ]
 @NgModule({
     imports: [
