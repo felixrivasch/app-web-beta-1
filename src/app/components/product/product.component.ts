@@ -622,9 +622,9 @@ export class ProductComponent implements OnInit {
 
     onUpload(event: any) {
         for(let file of event.files) {
-            // const formData: FormData = new FormData();
-            // formData.append('file', file, file.name);
-           this.productService.getUrlImage(file).subscribe({
+            const formData: FormData = new FormData();
+            formData.append('file', file, file.name);
+           this.productService.getUrlImage(formData).subscribe({
                next: value => {
                    console.log(value)
                    this.showMsg('info', 'Imagen cargada correctamente');
