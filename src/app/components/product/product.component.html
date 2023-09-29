@@ -77,19 +77,19 @@
                         <ng-template pTemplate="body" let-product let-rowIndex="rowIndex">
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
-                                <td>{{product.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                <!-- <td>{{product.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td> -->
                                 <td>{{product.code}}</td>
                                 <td>{{product.name}}</td>
                                 <td>{{product.description}}</td>
-                                <td>{{product.productType}}</td>
-                                <td>{{product.category.name}}</td>
-                                <td>{{product.unitPurchase.description}}</td>
-                                <td>{{product.unitSale.description}}</td>
+                                <!-- <td>{{product.productType}}</td> -->
+                                <!-- <td>{{product.category.name}}</td> -->
+                                <!-- <td>{{product.unitPurchase.description}}</td> -->
+                                <!-- <td>{{product.unitSale.description}}</td> -->
                                 <td>{{product.stock ? product.stock : 0}} <i class="pi pi-box" style="color: green"></i></td>
                                 <td>{{product.purchasePrice | currency: 'S/.'}}</td>
                                 <td>{{product.factor}}</td>
-                                <td *ngIf="product.isService"> <i class="pi pi-check-circle" style="font-size: 1.5rem"></i></td>
-                                <td *ngIf="!product.isService"> <i class="pi pi-times-circle" style="font-size: 1.5rem"></i></td>
+                                <!-- <td *ngIf="product.isService"> <i class="pi pi-check-circle" style="font-size: 1.5rem"></i></td>
+                                <td *ngIf="!product.isService"> <i class="pi pi-times-circle" style="font-size: 1.5rem"></i></td> -->
                                 <td class="flex justify-content-around">
                                     <button pButton pTooltip="Ver más" icon="pi pi-eye" class="p-button-rounded p-button-outlined p-button-info" (click)="viewProduct($event, product)"></button>
                                     <button pButton pTooltip="editar" icon="pi pi-pencil" class="p-button-rounded p-button-outlined p-button-success" (click)="edit(product)"></button>
@@ -112,16 +112,62 @@
                 <p-overlayPanel #op [dismissable]="true">
                     <ng-template pTemplate>
                         <div class="card">
-                            <div style="display: grid; gap: 1rem; grid-template-columns: 1fr 1fr 1fr;">
-                                <span>{{productSelected.barcode}}</span>
-                                <span>{{productSelected.nameComplete}}</span>
-                                <span>{{productSelected.stock}}</span>
-                                <span>{{productSelected.company}}</span>
-                                <span>{{productSelected.category}}</span>
-                                <span>{{productSelected.brand}}</span>
-                                <span>{{productSelected.productType}}</span>
-                                <span>{{productSelected.igv}}</span>
-                                <p-image src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen" width="50"></p-image>
+                            <div class="grid-container-detail">
+                                <span>
+                                    <label for=""><strong>Fecha de creación:</strong></label>
+                                    <p>{{productSelected.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Código de barras:</strong></label>
+                                    <p>{{productSelected.barcode}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Descripción:</strong></label>
+                                    <p>{{productSelected.nameComplete}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Unidad de Compra:</strong></label>
+                                    <p>{{productSelected.unitPurchase.description}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Unidad de Venta:</strong></label>
+                                    <p>{{productSelected.unitSale.description}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Stock:</strong></label>
+                                    <p>{{productSelected.stock}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Empresa:</strong></label>
+                                    <p>{{productSelected.company.name}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Categoría:</strong></label>
+                                    <p>{{productSelected.category.name}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Marca:</strong></label>
+                                    <p>{{productSelected.brand.name}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Tipo Producto:</strong></label>
+                                    <p>{{productSelected.productType}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Impuesto:</strong></label>
+                                    <p>{{productSelected.igv ? 'Incluye IGV' : 'No incluye IGV'}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Es servicio:</strong></label>
+                                    <p>{{productSelected.isService ? 'SÍ' : 'NO'}}</p>
+                                </span>
+                                <span>
+                                    <label for=""><strong>Imagen:</strong></label>
+                                    <p class="image">
+                                        <img src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen producto" width="50">
+                                    </p>
+                                    <!-- <p-image src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen" width="50"></p-image> -->
+                                </span>
                             </div>
                         </div>
                     </ng-template>

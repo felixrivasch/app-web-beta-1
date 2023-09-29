@@ -93,20 +93,20 @@ export class ProductComponent implements OnInit {
 
     get cols() {
         return [
-            { field: 'index', header: '#', width: '20px', minWidth: '5rem' },
-            { field: 'createdAt', header: 'Fecha creación', width: '200px', minWidth: '10rem' },
+            { field: 'index', header: '#', width: '5rem', minWidth: '3rem' },
+            // { field: 'createdAt', header: 'Fecha creación', width: '200px', minWidth: '10rem' },
             { field: 'barcode', header: 'Código', width: '200px', minWidth: '8rem' },
             { field: 'name', header: 'Nombre', width: '200px', minWidth: '12rem' },
-            { field: 'description', header: 'Descripcion', width: '300px', minWidth: '18rem' },
-            { field: 'productType', header: 'Tipo', width: '100px', minWidth: '7rem' },
-            { field: 'category', header: 'Categoría', width: '150px', minWidth: '10rem' },
-            { field: 'unitPurchase', header: 'Unidad compra', width: '150px', minWidth: '7rem' },
-            { field: 'unitSale', header: 'Unidad venta', width: '150px', minWidth: '7rem' },
+            { field: 'description', header: 'Descripcion', width: '300px', minWidth: '16rem' },
+            // { field: 'productType', header: 'Tipo', width: '100px', minWidth: '7rem' },
+            // { field: 'category', header: 'Categoría', width: '150px', minWidth: '10rem' },
+            // { field: 'unitPurchase', header: 'Unidad compra', width: '150px', minWidth: '7rem' },
+            // { field: 'unitSale', header: 'Unidad venta', width: '150px', minWidth: '7rem' },
             { field: 'stock', header: 'Stock', width: '100px', minWidth: '7rem' },
             { field: 'purchasePrice', header: 'Precio compra', width: '130px', minWidth: '7rem' },
-            { field: 'factor', header: 'Factor', width: '100px', minWidth: '7rem' },
-            { field: 'isService', header: 'Servicio', width: '100px', minWidth: '7rem' },
-            { field: 'actions', header: '', width: '100px', minWidth: '8rem' }
+            { field: 'factor', header: 'Factor', width: '100px', minWidth: '6rem' },
+            // { field: 'isService', header: 'Servicio', width: '100px', minWidth: '7rem' },
+            { field: 'actions', header: '', width: '100px', minWidth: '10rem' }
         ];
     }
     getItemTitle(){

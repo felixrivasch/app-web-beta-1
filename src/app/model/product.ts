@@ -6,6 +6,7 @@ import { Brand } from "./brand";
 
 export class Product {
     id?: number;
+    createdAt?: Date;
     name?: string;
     barcode?: string;
     code?: string;

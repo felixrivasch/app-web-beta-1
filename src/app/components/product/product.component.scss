@@ -83,3 +83,13 @@
     vertical-align: middle;
     gap: 1rem;
 }
+
+.grid-container-detail {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+
+    .image {
+        padding-top: .3rem;
+    }
+}
