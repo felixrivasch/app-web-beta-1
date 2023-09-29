@@ -4,7 +4,6 @@ import {environment} from 'src/environments/environment';
 import {Product} from "../model/product";
 import {Observable} from "rxjs";
 import {Page} from "../model/page";
-import {Ubigee} from "../model/ubigee";
 
 @Injectable()
 export class ProductService {
@@ -44,5 +43,9 @@ export class ProductService {
 
     findName(name: any): Observable<Product[]> {
         return this.http.get<Product[]>(`${this.baseUrl}/find-by-name?name=${name}`);
+    }
+
+    getUrlImage(file: any) {
+        return this.http.get(`${this.baseUrl}/upload?file=${file}`, { responseType: 'text'});
     }
 }

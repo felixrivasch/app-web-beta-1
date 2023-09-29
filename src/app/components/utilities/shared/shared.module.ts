@@ -27,6 +27,7 @@ import { MessageModule } from 'primeng/message';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TabViewModule } from 'primeng/tabview';
+import {FileUploadModule} from "primeng/fileupload";
 
 const MODULES = [
     CommonModule,
@@ -57,7 +58,8 @@ const MODULES = [
     MessageModule,
     BreadcrumbModule,
     ProgressBarModule,
-    TabViewModule
+    TabViewModule,
+    FileUploadModule
 ]
 @NgModule({
     imports: [

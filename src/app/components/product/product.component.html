@@ -140,7 +140,7 @@
                                     <!-- <i (click)="generateCode()" class="pi pi-hashtag code-generate" style="font-size: 1rem" pTooltip="Generar Código"></i> -->
                                 </span>
                             </div>
-                            
+
                             <div class="grid-item-form-create">
                                 <span class="p-float-label">
                                     <input type="text" pInputText id="name" formControlName="name"  required autofocus />
@@ -334,6 +334,25 @@
                                     </div>
                                 </span>
                             </div>
+                            <div class="grid-item-form-create">
+                                <span class="p-float-label">
+                                    <input type="text" pInputText id="photo" formControlName="photo" />
+                                    <label for="photo">Imagen</label>
+                                </span>
+                            </div>
+
+                        </div>
+                        <div >
+                            <p-fileUpload (uploadHandler)="onUpload($event)"
+                                          [multiple]="false" accept="image/*" [maxFileSize]="5000000" chooseLabel="Buscar"
+                                          uploadLabel="subir" cancelLabel="Cancelar" [customUpload]="true"
+                                          invalidFileSizeMessageDetail="El peso maximo de la imagen debe ser 5 MB">
+                                <ng-template pTemplate="content">
+                                    <ul *ngIf="uploadedFiles.length">
+                                        <li *ngFor="let file of uploadedFiles">{{file.name}} - {{file.size}} bytes</li>
+                                    </ul>
+                                </ng-template>
+                            </p-fileUpload>
                         </div>
                     </p-tabPanel>
                 </p-tabView>

@@ -62,6 +62,7 @@ export class ProductComponent implements OnInit {
     brands: Brand[];
     formSearch: FormGroup;
     igvValue: number;
+    uploadedFiles: any[] = [];
     @ViewChild('dt1') pTable: Table;
 
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
@@ -168,7 +169,8 @@ export class ProductComponent implements OnInit {
             unitPurchasePriceNotIgv: [null, [Validators.required]],
             unitSalePriceNotIgv: [null, [Validators.required]],
             averageUnitPurchacePriceNotIgv: [0, [Validators.required]],
-            averageUnitSalePriceNotIgv: [0, [Validators.required]]
+            averageUnitSalePriceNotIgv: [0, [Validators.required]],
+            photo:[null, []]
         });
     }
 
@@ -616,6 +618,25 @@ export class ProductComponent implements OnInit {
 
     clearFilter(){
         this.buildFormSearch();
+    }
+
+    onUpload(event: any) {
+        for(let file of event.files) {
+            // const formData: FormData = new FormData();
+            // formData.append('file', file, file.name);
+           this.productService.getUrlImage(file).subscribe({
+               next: value => {
+                   console.log(value)
+                   this.showMsg('info', 'Imagen cargada correctamente');
+               }, error: error => {
+                   const errorMessage =
+                       error.error.message !== undefined
+                           ? error.error.message
+                           : Constants.ERROR_MESSAGE;
+                   this.showMsg('error', errorMessage);
+               }
+           })
+        }
     }
 
     showMsg(type: 'error' | 'warn' | 'info' | 'success', msg: string) {
