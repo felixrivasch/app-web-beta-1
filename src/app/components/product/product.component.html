@@ -119,90 +119,93 @@
             <ng-template pTemplate="header">
                 <div class="title-dialog">
                     <span>Producto</span>
+                    <!-- <i (click)="generateCode()" class="pi pi-hashtag code-generate" style="font-size: 1rem; padding-left: 1rem;" pTooltip="Generar Código"></i> -->
+                    <button pButton pTooltip="Generar código" (click)="generateCode()"
+                            class="p-button-primary p-button-outlined p-button-rounded p-button-sm"
+                            style="width: 1rem; height: 1rem; margin-left: 1rem;" icon="pi pi-code"></button>
                 </div>
             </ng-template>
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
-                <div class="grid">
-                    <div class="col-3">
-                        <div class="field">
+                <div class="grid-container-form-create">
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="code" formControlName="code" required />
                             <label for="code">Código</label>
-                            <span (click)="generateCode()" class="code-generate">(Generar code)</span>
-                            <input type="text" pInputText id="code" formControlName="code" required autofocus />
-                            <span class="form_product__invalid" *ngIf="isValidField('code')">
-                                {{ getFieldMessageError('code') }}
-                            </span>
-                        </div>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('code')">
+                            {{ getFieldMessageError('code') }}
+                            <!-- <i (click)="generateCode()" class="pi pi-hashtag code-generate" style="font-size: 1rem" pTooltip="Generar Código"></i> -->
+                        </span>
                     </div>
-                    <div class="col-3">
-                        <div class="field">
-                            <label for="barcode">Código barras</label>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
                             <input type="text" pInputText id="barcode" formControlName="barcode" autofocus />
-                            <span class="form_product__invalid" *ngIf="isValidField('barcode')">
-                                {{ getFieldMessageError('barcode') }}
-                            </span>
-                        </div>
+                            <label for="barcode">Código barras</label>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('barcode')">
+                            {{ getFieldMessageError('barcode') }}
+                        </span>
                     </div>
-                    <div class="col-4">
-                        <div class="field">
-                            <label for="name">Nombre</label>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
                             <input type="text" pInputText id="name" formControlName="name"  required autofocus />
-                            <span class="form_product__invalid" *ngIf="isValidField('name')">
-                                {{ getFieldMessageError('name') }}
-                            </span>
-                        </div>
+                            <label for="name">Nombre</label>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('name')">
+                            {{ getFieldMessageError('name') }}
+                        </span>
                     </div>
-                    <div class="col-2">
-                        <div style="display: grid; justify-content: center; align-items: center;">
-                            <label for="name">Servicio</label>
-                            <p-inputSwitch formControlName="isService" ></p-inputSwitch>
-                        </div>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <div style="display: grid; justify-content: center; align-items: center;">
+                                <p-inputSwitch formControlName="isService" ></p-inputSwitch>
+                                <label for="name">Servicio</label>
+                            </div>
+                        </span>
                     </div>
-                    <div class="col-6">
-                        <div class="field">
-                            <label for="description">Descripcion</label>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
                             <input type="text" pInputText id="description" formControlName="description" />
-                            <span class="form_product__invalid" *ngIf="isValidField('description')">
-                                {{ getFieldMessageError('description') }}
-                            </span>
-                        </div>
+                            <label for="description">Descripcion</label>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('description')">
+                            {{ getFieldMessageError('description') }}
+                        </span>
                     </div>
-                    <div class="col-3">
-                        <div class="field">
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-dropdown [options]="productTypes" id="productType" formControlName="productType"   placeholder="Seleccione" optionLabel="label" [showClear]="true"></p-dropdown>
                             <label for="productType">Tipo</label>
-                            <p-dropdown [options]="productTypes" id="productType" formControlName="productType"   placeholder="Seleccione tipo" optionLabel="label" [showClear]="true"></p-dropdown>
-                            <span class="form_product__invalid" *ngIf="isValidField('productType')">
-                                {{ getFieldMessageError('productType') }}
-                            </span>
-                        </div>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('productType')">
+                            {{ getFieldMessageError('productType') }}
+                        </span>
                     </div>
-                    <div class="col-3">
-                        <div class="field">
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-dropdown [options]="categories"  id="category" formControlName="category"  placeholder="Seleccione" optionLabel="name" [showClear]="true"></p-dropdown>
                             <label for="category">Categoría</label>
-                            <p-dropdown [options]="categories"  id="category" formControlName="category"  placeholder="Seleccione categoria" optionLabel="name" [showClear]="true"></p-dropdown>
-                            <span class="form_product__invalid" *ngIf="isValidField('category')">
-                                {{ getFieldMessageError('category') }}
-                            </span>
-                        </div>
-
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('category')">
+                            {{ getFieldMessageError('category') }}
+                        </span>
                     </div>
-                    <div class="col-4">
-                        <div class="field">
-                            <label for="category">Marca</label>
-                            <p-dropdown [options]="brands"  id="brand" formControlName="brand" placeholder="Seleccione categoria"
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-dropdown [options]="brands"  id="brand" formControlName="brand" placeholder="Seleccione"
                                         emptyMessage="No existe marca"
                                         optionLabel="name" [showClear]="true">
                             </p-dropdown>
-                            <span class="form_product__invalid" *ngIf="isValidField('category')">
-                                {{ getFieldMessageError('category') }}
-                            </span>
-                        </div>
+                            <label for="category">Marca</label>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('category')">
+                            {{ getFieldMessageError('category') }}
+                        </span>
                     </div>
-
-                    <div class="col-3">
-                        <div class="field">
-                            <label for="unitPurchase">Unidad compra</label>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
                             <p-dropdown [options]="unitCodes" formControlName="unitPurchase" optionLabel="nameComplete"
-                                        [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione unidad"
+                                        [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione"
                                         emptyFilterMessage="No encontrado">
                                 <ng-template pTemplate="selectedItem">
                                     <div class="country-item country-item-value" *ngIf="unitPurchase" >
@@ -215,16 +218,16 @@
                                     </div>
                                 </ng-template>
                             </p-dropdown>
-                            <span class="form_product__invalid" *ngIf="isValidField('unitPurchase')">
-                                {{ getFieldMessageError('unitPurchase') }}
-                            </span>
-                        </div>
+                            <label for="unitPurchase">Unidad compra</label>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('unitPurchase')">
+                            {{ getFieldMessageError('unitPurchase') }}
+                        </span>
                     </div>
-                    <div class="col-3">
-                        <div class="field">
-                            <label for="unitSale">Unidad venta</label>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
                             <p-dropdown [options]="unitCodes" formControlName="unitSale" optionLabel="nameComplete"
-                                        [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione unidad"
+                                        [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione"
                                         emptyFilterMessage="No encontrado">
                                 <ng-template pTemplate="selectedItem">
                                     <div class="country-item country-item-value" *ngIf="unitSale" >
@@ -237,99 +240,94 @@
                                     </div>
                                 </ng-template>
                             </p-dropdown>
-                            <span class="form_product__invalid" *ngIf="isValidField('unitSale')">
-                                {{ getFieldMessageError('unitSale') }}
-                            </span>
-                        </div>
+                            <label for="unitSale">Unidad venta</label>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('unitSale')">
+                            {{ getFieldMessageError('unitSale') }}
+                        </span>
                     </div>
-                    <div class="col-2">
-                        <div class="field">
-                            <label for="factor" style="display: block">Factor</label>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
                             <input [readOnly]="equalUnits" pKeyFilter="money"
-                                   style="width: 100%; margin-bottom: 0.2em" formControlName="factor" id="factor"
-                                   type="text" [min]="1" pInputText />
-                            <span class="form_product__invalid" *ngIf="isValidField('factor')">
-                                {{ getFieldMessageError('factor') }}
-                            </span>
-                        </div>
-
-                    </div>
-
-                    <div class="col-12" style="display: flex; justify-content: center;">
-                        <p-panel >
-                            <ng-template pTemplate="header">
-                                <strong>Precios de compra</strong>
-                            </ng-template>
-                            <div class="grid">
-                                <div class="col-4">
-                                    <p-panel header="Impuestos">
-                                        <div class="field" style="display: flex; justify-content: space-around; align-content: center; padding-top: 0.6rem ;">
-                                            <label for="category">IGV</label>
-                                            <p-checkbox formControlName="igv" (onChange)="calculatePriceNotIgv()" [binary]="true" inputId="binary"></p-checkbox>
-                                        </div>
-                                    </p-panel>
-                                </div>
-                                <div class="col-4">
-                                    <div style="display: grid;">
-                                        <div class="field">
-                                            <label for="purchasePrice">Precio compra <strong>x {{getUnitLabelPurchase()}}</strong> </label>
-                                            <input (input)="calculatePriceNotIgv()" id="purchasePrice"  formControlName="purchasePrice" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
-                                            <span class="form_product__invalid" *ngIf="isValidField('purchasePrice')">
-                                                {{ getFieldMessageError('purchasePrice') }}
-                                            </span>
-                                        </div>
-                                        <div class="field">
-                                            <label for="unitSale">Precio compra <strong>x {{getUnitLabelSale()}}</strong> </label>
-                                            <p>{{precioCompraPorPieza}}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div style="display: grid;">
-                                        <div class="field">
-                                            <label for="purchasePrice">Precio compra neto <strong>x {{getUnitLabelPurchase()}}</strong> </label>
-                                            <input (input)="calculatePriceNotIgv()" id="unitPurchasePriceNotIgv"  formControlName="unitPurchasePriceNotIgv"  pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
-                                            <span class="form_product__invalid" *ngIf="isValidField('unitPurchasePriceNotIgv')">
-                                                {{ getFieldMessageError('unitPurchasePriceNotIgv') }}
-                                            </span>
-                                        </div>
-                                        <div class="field">
-                                            <label for="unitSale">Precio compra neto <strong>x {{getUnitLabelSale()}}</strong> </label>
-                                            <p>{{precioCompraPorPiezaNeto}}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </p-panel>
-                    </div>
-
-                    <div class="col-12 sales-price">
-                        <p-panel>
-                            <ng-template pTemplate="header">
-                                <strong>Precios de venta</strong>
-                            </ng-template>
-                            <div class="grid">
-                                <div formArrayName="salesPrice" class="col-4" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
-                                    <div [formGroupName]="i" class="sales-price-item">
-                                        <app-form-price formControlName="productPrice" [index]="i" [precioCompraPorPieza]="precioCompraPorPieza"
-                                                        [igv]="this.igv.value" [valorIgv]="igvValue"
-                                                        (deletePrice)="deleteProductPrice($event)" >
-                                        </app-form-price>
-                                        <span class="form_product__invalid" *ngIf="isValidFieldInArray(modelFormItemsProductPrices, i)">
-                                            *Estos campos son obligatorios
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="field">
-                                        <button (click)="addProductPrice()" pButton class="p-button-success"
-                                                icon="pi pi-plus"></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </p-panel>
+                                    style="width: 100%;" formControlName="factor" id="factor"
+                                    type="text" [min]="1" pInputText />
+                            <label for="factor" style="display: block">Factor</label>
+                        </span>
+                        <span class="form_product__invalid" *ngIf="isValidField('factor')">
+                            {{ getFieldMessageError('factor') }}
+                        </span>
                     </div>
                 </div>
+                <div style="display: grid; row-gap: 1rem;">
+                    <p-panel>
+                        <p-header>
+                            <div class="header__igv">
+                                <div><strong>Precios de Compra</strong></div>
+                                <div style="display: flex; align-content: center; gap: .4rem;">
+                                    <strong for="igv">IGV</strong>
+                                    <p-inputSwitch formControlName="igv" (onChange)="calculatePriceNotIgv()"></p-inputSwitch>
+                                </div>
+                            </div>
+                        </p-header>
+                        <div class="grid-container-form-create">
+                            <div class="grid-item-form-create">
+                                <span class="p-float-label">
+                                    <input (input)="calculatePriceNotIgv()" id="purchasePrice"  formControlName="purchasePrice" pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                                    <label for="purchasePrice">Precio <strong>x {{getUnitLabelPurchase()}}</strong> </label>
+                                </span>
+                                <span class="form_product__invalid" *ngIf="isValidField('purchasePrice')">
+                                    {{ getFieldMessageError('purchasePrice') }}
+                                </span>
+                            </div>
+                            <div class="grid-item-form-create">
+                                <span class="p-float-label">
+                                    <input type="text" pInputText [value]="precioCompraPorPieza" disabled/>
+                                    <label for="unitSale">Precio <strong>x {{getUnitLabelSale()}}</strong> </label>
+                                </span>
+                            </div>
+                            <div class="grid-item-form-create">
+                                <span class="p-float-label">
+                                    <input (input)="calculatePriceNotIgv()" id="unitPurchasePriceNotIgv"  formControlName="unitPurchasePriceNotIgv"  pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText/>
+                                    <label for="purchasePrice">Precio neto <strong>x {{getUnitLabelPurchase()}}</strong> </label>
+                                </span>
+                                <span class="form_product__invalid" *ngIf="isValidField('unitPurchasePriceNotIgv')">
+                                    {{ getFieldMessageError('unitPurchasePriceNotIgv') }}
+                                </span>
+                            </div>
+                            <div class="grid-item-form-create">
+                                <span class="p-float-label">
+                                    <input type="text" pInputText [value]="precioCompraPorPiezaNeto" disabled/>
+                                    <label for="unitSale">Precio neto <strong>x {{getUnitLabelSale()}}</strong> </label>
+                                </span>
+                            </div>
+                        </div>
+                    </p-panel>
+                    <p-panel>
+                        <ng-template pTemplate="header">
+                            <strong>Precios de venta</strong>
+                        </ng-template>
+                        <div class="grid">
+                            <div formArrayName="salesPrice" class="col-4" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
+                                <div [formGroupName]="i" class="sales-price-item">
+                                    <app-form-price formControlName="productPrice" [index]="i" [precioCompraPorPieza]="precioCompraPorPieza"
+                                                    [igv]="this.igv.value" [valorIgv]="igvValue"
+                                                    (deletePrice)="deleteProductPrice($event)" >
+                                    </app-form-price>
+                                    <span class="form_product__invalid" *ngIf="isValidFieldInArray(modelFormItemsProductPrices, i)">
+                                        *Estos campos son obligatorios
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="field">
+                                    <button (click)="addProductPrice()" pButton class="p-button-success"
+                                            icon="pi pi-plus"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </p-panel>
+                </div>
+                
             </form>
 
             <ng-template pTemplate="footer">
