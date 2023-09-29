@@ -9,6 +9,8 @@ import {findIndexById} from "../utilities/shared/function";
 import {MessageValidators} from "../../validator/message-validators";
 import {UnitCode} from "../../model/unit-code";
 import {UnitCodeService} from "../../service/unit-code.service";
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { UnitCodeExcel } from 'src/app/model/unit-code-excel';
 
 @Component({
   selector: 'app-unit-code',
@@ -29,7 +31,8 @@ export class UnitCodeComponent implements OnInit {
 
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
-                public fb: FormBuilder, private readonly unitCodeService: UnitCodeService) {
+                public fb: FormBuilder, private readonly unitCodeService: UnitCodeService,
+                readonly excelExportService: ExcelExportService<UnitCode, UnitCodeExcel>) {
 
     }
 
@@ -196,7 +199,22 @@ export class UnitCodeComponent implements OnInit {
     }
 
     exportExcel() {
-
+        const LoadDataRequest: LoadDataRequest<UnitCode, UnitCodeExcel> = {
+            service: this.unitCodeService,
+            generalExcel: new UnitCodeExcel(UnitCode.initialize()),
+            filterParams: [],
+            rowsPerPage: 500,
+            filename: 'Unit_codes',
+            headerColumns: UnitCodeExcel.headersName,
+            columnsWidth: UnitCodeExcel.headersWidth,
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(LoadDataRequest);
     }
 
     search() {

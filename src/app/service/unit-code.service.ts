@@ -5,11 +5,13 @@ import {Observable} from "rxjs";
 import {UnitCode} from "../model/unit-code";
 import {User} from "../model/user";
 import {Page} from "../model/page";
+import { DownloadData } from '../model/download-data';
 
 @Injectable()
-export class UnitCodeService {
+export class UnitCodeService implements DownloadData<UnitCode>{
     constructor(private http: HttpClient) {
     }
+
     baseUrl: string = environment.END_POINT + 'api/v1/unit-code';
 
     findAll():Observable<UnitCode[]> {
@@ -30,5 +32,9 @@ export class UnitCodeService {
 
     delete(id: number) {
         return this.http.delete(this.baseUrl + '/' + id);
+    }
+
+    load(params: string, optionalValue?: any): Observable<Page<UnitCode>> {
+        return this.http.get<Page<UnitCode>>(`${this.baseUrl}?${params}`);
     }
 }
