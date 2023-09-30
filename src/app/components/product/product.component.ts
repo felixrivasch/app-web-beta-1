@@ -20,6 +20,8 @@ import {subtractDaysFromDate} from "../utilities/shared/dateUtil";
 import { ParameterService } from 'src/app/service/parameter.service';
 import { TranslateService } from '@ngx-translate/core';
 import { OverlayPanel } from 'primeng/overlaypanel';
+import { ProductExcel } from 'src/app/model/product-excel';
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -72,6 +74,7 @@ export class ProductComponent implements OnInit {
                 private readonly brandService: BrandService, private readonly datepipe: DatePipe,
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                 private readonly parameterService: ParameterService,
+                readonly excelExportService: ExcelExportService<Product, ProductExcel>,
                 private readonly unitCodeService: UnitCodeService, private fb: FormBuilder) { }
 
     ngOnInit(): void {
@@ -613,7 +616,22 @@ export class ProductComponent implements OnInit {
     }
 
     exportExcel() {
-
+        const LoadDataRequest: LoadDataRequest<Product, ProductExcel> = {
+            service: this.productService,
+            generalExcel: new ProductExcel(Product.initialize()),
+            filterParams: [],
+            rowsPerPage: 500,
+            filename: 'Product',
+            headerColumns: ProductExcel.headersName,
+            columnsWidth: ProductExcel.headersWidth,
+            headerHeight: 21,
+            // rowHeight: 100,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(LoadDataRequest);
     }
 
     search() {

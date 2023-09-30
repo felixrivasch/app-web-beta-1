@@ -28,4 +28,32 @@ export class Product {
     isService?: boolean;
     salesPrice?: ProductPrice [];
     nameComplete?: string;
+
+    static initialize() {
+        return {
+            id: undefined,
+            createdAt: undefined,
+            name: undefined,
+            barcode: undefined,
+            code: undefined,
+            purchasePrice: undefined,
+            netPurchasePrice: undefined,
+            photo: undefined,
+            weight: undefined,
+            description: undefined,
+            stock: undefined,
+            company: {},
+            category: {},
+            brand: {},
+            salePrice: undefined,
+            productType: undefined,
+            unitPurchase: {},
+            unitSale: {},
+            igv: undefined,
+            factor: undefined,
+            isService: undefined,
+            salesPrice: [],
+            nameComplete: undefined,
+        } as Product;
+    }
 }

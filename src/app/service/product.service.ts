@@ -4,12 +4,15 @@ import {environment} from 'src/environments/environment';
 import {Product} from "../model/product";
 import {Observable} from "rxjs";
 import {Page} from "../model/page";
+import { DownloadData } from '../model/download-data';
+import { ProductExcel } from '../model/product-excel';
 
 @Injectable()
-export class ProductService {
+export class ProductService implements DownloadData<Product> {
 
     constructor(private http: HttpClient) {
     }
+
     baseUrl: string = environment.END_POINT + 'api/v1/product';
 
     findById(id: number): Observable<Product> {
@@ -36,7 +39,6 @@ export class ProductService {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
     }
 
-
     generateCode() {
         return this.http.get(this.baseUrl + '/generate-code-product', { responseType: 'text'});
     }
@@ -47,6 +49,10 @@ export class ProductService {
 
     getUrlImage(file: any) {
         return this.http.post<{message: string, code: boolean}>(`${this.baseUrl}/upload`, file);
+    }
+
+    load(params: string, optionalValue?: any): Observable<Page<Product>> {
+        return this.http.get<Page<Product>>(`${this.baseUrl}?${params}`);
     }
 
 }
