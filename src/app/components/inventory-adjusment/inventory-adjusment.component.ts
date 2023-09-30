@@ -136,6 +136,10 @@ export class InventoryAdjusmentComponent implements OnInit {
 
     }
 
+    exportExcel() {
+
+    }
+
     showMsg(type: string, msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Ajuste de Inventario', detail: msg });
     }

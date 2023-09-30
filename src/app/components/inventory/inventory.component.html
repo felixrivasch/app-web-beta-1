@@ -91,23 +91,17 @@
                                 <td>
                                     {{inventory.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
                                 </td>
-                                <td>{{inventory.product.name}}</td>
+                                <td>{{inventory.product.name}} - {{inventory.product.description}}</td>
                                 <td>{{inventory.stock}}</td>
                                 <td>{{inventory.oldStock}}</td>
                                 <td>{{inventory.sucursal.name}}</td>
-                                <td style="display: flex; justify-content: center; gap: .5rem;">
-                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-warning p-button-outlined p-button-rounded"
-                                            (click)="edit(inventory)" pTooltip="editar" tooltipPosition="left"></button>
-                                    <button pButton pRipple icon="pi pi-trash" class="p-button-danger p-button-outlined p-button-rounded"
-                                            (click)="delete(inventory)" pTooltip="eliminar" tooltipPosition="left"></button>
-                                </td>
                             </tr>
                         </ng-template>
 
                         <ng-template pTemplate="rowexpansion" let-inventory>
                             <tr>
-                                <td colspan="7">
-                                    <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin: .5rem">
+                                <td colspan="6">
+                                    <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin: .5rem; margin-top: .8rem;">
                                         <form [formGroup]="formSearchDetail">
                                             <div class="grid-container-form-filter">
                                                 <span class="grid-item-form-filter p-float-label">

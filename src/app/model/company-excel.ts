@@ -31,7 +31,7 @@ export class CompanyExcel extends FormatExcel<Company> implements GeneralExcel<C
         this.commercialItemName = company.commercialItem.name;
         this.active = company.active ? 'ACTIVO' : 'INACTIVO';
         this.createdAt = this.getDateFormat(company.createdAt);
-        this.ubigee = company.ubigee.description;
+        this.ubigee = company.ubigee.name;
         this.serviceStartDate = this.getDateFormat(company.serviceStartDate);
         this.serviceEndDate = this.getDateFormat(company.serviceEndDate);
         this.trialMode = company.trialMode ? 'Sí' : 'No';

@@ -79,12 +79,11 @@ export class InventoryComponent implements OnInit {
     buildColsTable() {
         this.cols = [
             { field: 'actions', header: '', width: '3rem', minWidth: '2rem' },
-            { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
-            { field: 'product', header: 'Producto', width: '7rem', minWidth: '15rem' },
+            { field: 'createdAt', header: 'Fecha registro', width: '12rem', minWidth: '10rem' },
+            { field: 'product', header: 'Producto', width: '25rem', minWidth: '15rem' },
             { field: 'stock', header: 'Stock actual', width: '11rem', minWidth: '10rem' },
             { field: 'stock', header: 'Stock anterior', width: '11rem', minWidth: '10rem' },
-            { field: 'sucursal', header: 'Sucursal', width: '28rem', minWidth: '11rem' },
-            { field: 'actions', header: '', width: '7rem', minWidth: '7rem' }
+            { field: 'sucursal', header: 'Sucursal', width: '15rem', minWidth: '10rem' }
         ];
     }
     builderForm() {
