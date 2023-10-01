@@ -10,6 +10,8 @@ import {findIndexById} from "../utilities/shared/function";
 import {BrandService} from "../../service/brand.service";
 import {Brand} from "../../model/brand";
 import {Table} from "primeng/table";
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { BrandExcel } from 'src/app/model/brand-excel';
 
 @Component({
   selector: 'app-brand',
@@ -30,6 +32,7 @@ export class BrandComponent implements OnInit {
     items: MenuItem[];
     @ViewChild("dt") pTable: Table;
     constructor(private readonly brandService: BrandService, private readonly messageService: MessageService,
+                readonly excelExportService: ExcelExportService<Brand, BrandExcel>,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
 
     ngOnInit(): void {
@@ -200,7 +203,22 @@ export class BrandComponent implements OnInit {
     }
 
     exportExcel() {
-
+        const loadDataRequest: LoadDataRequest<Brand, BrandExcel> = {
+            service: this.brandService,
+            generalExcel: new BrandExcel(Brand.initialize()),
+            filterParams: [],
+            rowsPerPage: 500,
+            filename: 'Brand',
+            headerColumns: BrandExcel.headersName,
+            columnsWidth: BrandExcel.headersWidth,
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(loadDataRequest);
     }
 
     search() {
