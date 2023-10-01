@@ -8,6 +8,8 @@ import {findIndexById} from "../utilities/shared/function";
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import {Table} from "primeng/table";
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { CategoryExcel } from 'src/app/model/category-excel';
 
 @Component({
   selector: 'app-category',
@@ -29,6 +31,7 @@ export class CategoryComponent implements OnInit {
     formSearch: FormGroup;
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly categoryService: CategoryService, private readonly messageService: MessageService,
+                readonly excelExportService: ExcelExportService<Category, CategoryExcel>,
                 private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
 
     ngOnInit(): void {
@@ -239,12 +242,26 @@ export class CategoryComponent implements OnInit {
     }
 
     exportExcel() {
-        
+        const loadDataRequest: LoadDataRequest<Category, CategoryExcel> = {
+            service: this.categoryService,
+            generalExcel: new CategoryExcel(Category.initialize()),
+            filterParams: this.filterParams,
+            rowsPerPage: 500,
+            filename: 'Category',
+            headerColumns: CategoryExcel.headersName,
+            columnsWidth: CategoryExcel.headersWidth,
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(loadDataRequest);
     }
 
     showMsg(type: string, msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Categoría', detail: msg });
     }
-
 
 }

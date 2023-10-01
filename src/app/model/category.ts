@@ -4,6 +4,14 @@ export class Category {
     id?: number;
     name?: string;
     code?: string;
-    photo?: string;
-    company?: Company
+    createdAt?: Date;
+
+    static initialize() {
+        return {
+            id: undefined,
+            name: undefined,
+            code: undefined,
+            createdAt: undefined,
+        } as Category;
+    }
 }

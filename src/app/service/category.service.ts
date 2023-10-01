@@ -4,12 +4,14 @@ import {environment} from 'src/environments/environment';
 import {HttpClient} from '@angular/common/http';
 import {Category} from "../model/category";
 import {Page} from "../model/page";
+import { DownloadData } from '../model/download-data';
 
 
 @Injectable()
-export class CategoryService {
+export class CategoryService implements DownloadData<Category>{
     constructor(private http: HttpClient) {
     }
+
     baseUrl: string = environment.END_POINT + 'api/v1/category';
 
     findById(id: number): Observable<Category> {
@@ -36,5 +38,7 @@ export class CategoryService {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
     }
 
-
+    load(params: string, optionalValue?: any): Observable<Page<Category>> {
+        return this.http.get<Page<Category>>(`${this.baseUrl}?${params}`);
+    }
 }
