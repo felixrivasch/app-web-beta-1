@@ -28,8 +28,9 @@ export class ProductExcel extends FormatExcel<Product> implements GeneralExcel<P
     salesPrice?: string;
     nameComplete?: string;
 
-    constructor(product: Product) {
+    constructor(product?: Product) {
         super(product);
+        if(product == null) return;
         this.id = product.id;
         this.createdAt = product.createdAt;
         this.name = product.name;
@@ -63,12 +64,11 @@ export class ProductExcel extends FormatExcel<Product> implements GeneralExcel<P
         return products.map(product => new ProductExcel(product));
     }
 
-    static get headersName() {
-        return HEADERS.map((header) => header.name);
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
 
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
     }
-    
 }

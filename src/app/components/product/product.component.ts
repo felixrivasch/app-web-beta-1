@@ -618,12 +618,10 @@ export class ProductComponent implements OnInit {
     exportExcel() {
         const LoadDataRequest: LoadDataRequest<Product, ProductExcel> = {
             service: this.productService,
-            generalExcel: new ProductExcel(Product.initialize()),
+            generalExcel: new ProductExcel(),
             filterParams: [],
             rowsPerPage: 500,
             filename: 'Product',
-            headerColumns: ProductExcel.headersName,
-            columnsWidth: ProductExcel.headersWidth,
             headerHeight: 21,
             // rowHeight: 100,
             tableColor: '4444a3',

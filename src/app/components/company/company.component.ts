@@ -528,12 +528,10 @@ export class CompanyComponent implements OnInit {
     exportExcel() {
         const loadDataRequest: LoadDataRequest<Company, CompanyExcel> = {
             service: this.companyService,
-            generalExcel: new CompanyExcel(Company.initialize()),
+            generalExcel: new CompanyExcel(),
             filterParams: this.filterParams,
             rowsPerPage: 500,
             filename: 'Company',
-            headerColumns: CompanyExcel.headersName,
-            columnsWidth: CompanyExcel.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',

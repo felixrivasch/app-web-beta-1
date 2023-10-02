@@ -205,12 +205,10 @@ export class BrandComponent implements OnInit {
     exportExcel() {
         const loadDataRequest: LoadDataRequest<Brand, BrandExcel> = {
             service: this.brandService,
-            generalExcel: new BrandExcel(Brand.initialize()),
+            generalExcel: new BrandExcel(),
             filterParams: [],
             rowsPerPage: 500,
             filename: 'Brand',
-            headerColumns: BrandExcel.headersName,
-            columnsWidth: BrandExcel.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',

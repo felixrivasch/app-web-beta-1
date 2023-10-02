@@ -12,8 +12,9 @@ export class VoucherConfigurationExcel extends FormatExcel<VoucherConfiguration>
     voucherType?: string;
     sucursal?: string;
 
-    constructor(voucherConfiguration: VoucherConfiguration) {
+    constructor(voucherConfiguration?: VoucherConfiguration) {
         super(voucherConfiguration);
+        if(voucherConfiguration == null) return;
         this.id = voucherConfiguration.id
         this.serialNumber = voucherConfiguration.serialNumber
         this.voucherCorrelative = voucherConfiguration.voucherCorrelative
@@ -30,11 +31,11 @@ export class VoucherConfigurationExcel extends FormatExcel<VoucherConfiguration>
         return voucherConfigurations.map(voucherConfiguration => new VoucherConfigurationExcel(voucherConfiguration));
     }
 
-    static get headersName() {
-        return HEADERS.map((header) => header.name);
-    }
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
 
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
+    }
 }

@@ -394,12 +394,10 @@ export class AccessProfileComponent implements OnInit {
     exportExcel(){
         const LoadDataRequest: LoadDataRequest<AccessProfile, AccessProfileExcel> = {
             service: this.accessProfileService,
-            generalExcel: new AccessProfileExcel(AccessProfile.initialize()),
+            generalExcel: new AccessProfileExcel(),
             filterParams: [],
             rowsPerPage: 500,
             filename: 'Profiles',
-            headerColumns: AccessProfileExcel.headersName,
-            columnsWidth: AccessProfileExcel.headersWidth,
             headerHeight: 21,
             // rowHeight: 100,
             tableColor: '4444a3',

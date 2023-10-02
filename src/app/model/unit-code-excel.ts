@@ -9,8 +9,9 @@ export class UnitCodeExcel extends FormatExcel<UnitCode> implements GeneralExcel
     description?: string;
     nameComplete?: string;
 
-    constructor(unitCode: UnitCode) {
+    constructor(unitCode?: UnitCode) {
         super(unitCode);
+        if(unitCode == null) return;
         this.id = unitCode.id;
         this.code = unitCode.code;
         this.description = unitCode.description;
@@ -25,10 +26,11 @@ export class UnitCodeExcel extends FormatExcel<UnitCode> implements GeneralExcel
         return unitCodes.map(unitCode => new UnitCodeExcel(unitCode));
     }
 
-    static get headersName() {
-        return HEADERS.map((header) => header.name);
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
     }
 }

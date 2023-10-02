@@ -19,8 +19,9 @@ export class CompanyExcel extends FormatExcel<Company> implements GeneralExcel<C
     serviceEndDate?: string;
     trialMode?: string;
 
-    constructor(company: Company) {
+    constructor(company?: Company) {
         super(company);
+        if(company == null) return;
         this.id = company.id;
         this.name = company.name;
         this.address = company.address;
@@ -46,11 +47,11 @@ export class CompanyExcel extends FormatExcel<Company> implements GeneralExcel<C
         return companies.map(company => new CompanyExcel(company));
     }
 
-    static get headersName() {
-        return HEADERS.map((header) => header.name);
-    }
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
 
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
+    }
 }

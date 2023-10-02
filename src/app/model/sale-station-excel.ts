@@ -9,8 +9,9 @@ export class SaleStationExcel extends FormatExcel<SaleStation> implements Genera
     sucursal?: string;
     active?: string;
 
-    constructor(saleStation: SaleStation) {
+    constructor(saleStation?: SaleStation) {
         super(saleStation);
+        if(saleStation == null) return;
         this.id = saleStation.id;
         this.name = saleStation.name;
         this.sucursal = saleStation.sucursal.name;
@@ -24,12 +25,12 @@ export class SaleStationExcel extends FormatExcel<SaleStation> implements Genera
     toExcelList(SaleStations: SaleStation[]): SaleStationExcel[] {
         return SaleStations.map(saleStation => new SaleStationExcel(saleStation));
     }
-    
-    static get headersName() {
-        return HEADERS.map((header) => header.name);
-    }
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
 
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
+    }
 }

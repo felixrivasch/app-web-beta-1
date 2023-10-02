@@ -17,8 +17,9 @@ export class SucursalExcel extends FormatExcel<Sucursal> implements GeneralExcel
     active?: string;
     ubigee?: string;
 
-    constructor(sucursal: Sucursal) {
+    constructor(sucursal?: Sucursal) {
         super(sucursal);
+        if(sucursal == null) return;
         this.id = sucursal.id
         this.cellphone = sucursal.cellphone
         this.phone = sucursal.phone
@@ -41,11 +42,11 @@ export class SucursalExcel extends FormatExcel<Sucursal> implements GeneralExcel
         return sucursals.map(sucursal => new SucursalExcel(sucursal));
     }
 
-    static get headersName() {
-        return HEADERS.map((header) => header.name);
-    }
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
 
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
+    }
 }

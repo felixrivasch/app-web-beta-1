@@ -233,8 +233,6 @@ export class SaleStationComponent implements OnInit {
             filterParams: this.filterParams,
             rowsPerPage: 500,
             filename: 'Sale_station',
-            headerColumns: SaleStationExcel.headersName,
-            columnsWidth: SaleStationExcel.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',

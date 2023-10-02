@@ -261,12 +261,10 @@ export class VoucherConfigurationComponent implements OnInit {
     exportExcel() {
         const loadDataRequest: LoadDataRequest<VoucherConfiguration, VoucherConfigurationExcel> = {
             service: this.voucherConfigurationService,
-            generalExcel: new VoucherConfigurationExcel(VoucherConfiguration.initialize()),
+            generalExcel: new VoucherConfigurationExcel(),
             filterParams: this.filterParams,
             rowsPerPage: 500,
             filename: 'Voucher_Configuration',
-            headerColumns: VoucherConfigurationExcel.headersName,
-            columnsWidth: VoucherConfigurationExcel.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',

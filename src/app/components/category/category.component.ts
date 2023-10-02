@@ -244,12 +244,10 @@ export class CategoryComponent implements OnInit {
     exportExcel() {
         const loadDataRequest: LoadDataRequest<Category, CategoryExcel> = {
             service: this.categoryService,
-            generalExcel: new CategoryExcel(Category.initialize()),
+            generalExcel: new CategoryExcel(),
             filterParams: this.filterParams,
             rowsPerPage: 500,
             filename: 'Category',
-            headerColumns: CategoryExcel.headersName,
-            columnsWidth: CategoryExcel.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',

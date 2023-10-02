@@ -205,8 +205,6 @@ export class UnitCodeComponent implements OnInit {
             filterParams: [],
             rowsPerPage: 500,
             filename: 'Unit_codes',
-            headerColumns: UnitCodeExcel.headersName,
-            columnsWidth: UnitCodeExcel.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',

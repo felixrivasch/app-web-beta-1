@@ -9,8 +9,9 @@ export class BrandExcel extends FormatExcel<Brand> implements GeneralExcel<Brand
     name?: string;
     company?: string
 
-    constructor(brand: Brand) {
+    constructor(brand?: Brand) {
         super(brand);
+        if(brand == null) return;
         this.id = brand.id;
         this.createdAt = this.getDateFormat(brand.createdAt);
         this.name = brand.name;
@@ -25,10 +26,11 @@ export class BrandExcel extends FormatExcel<Brand> implements GeneralExcel<Brand
         return brands.map(brand => new BrandExcel(brand));
     }
 
-    static get headersName() {
-        return HEADERS.map((header) => header.name);
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
     }
 }

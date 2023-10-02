@@ -11,8 +11,9 @@ export class AccessProfileExcel extends FormatExcel<AccessProfile> implements Ge
     company?: string;
     route?: string;
 
-    constructor(accessProfile: AccessProfile) {
+    constructor(accessProfile?: AccessProfile) {
         super(accessProfile);
+        if(accessProfile == null) return;
         this.id = accessProfile.id;
         this.name = accessProfile.name;
         this.active = accessProfile.active;
@@ -29,10 +30,11 @@ export class AccessProfileExcel extends FormatExcel<AccessProfile> implements Ge
         return accessProfiles.map(accessProfile => new AccessProfileExcel(accessProfile));
     }
     
-    static get headersName() {
-        return HEADERS.map((header) => header.name);
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
     }
 }

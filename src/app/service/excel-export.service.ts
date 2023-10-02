@@ -9,7 +9,7 @@ import { dateTimeFormatCurrent } from '../components/utilities/shared/dateUtil';
 import { DownloadData } from '../model/download-data';
 import { GeneralExcel } from '../model/general-excel';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Workbook, Cell, Worksheet } from "exceljs";
+import { Workbook, Cell } from "exceljs";
 
 @Injectable({
     providedIn: 'root'
@@ -34,8 +34,6 @@ export class ExcelExportService<T, E> {
 
     private generalExcel: GeneralExcel<T, E>;
     private filename: string;
-    private headerColumns: string[];
-    private columnsWidth: number[];
 
     constructor(private readonly messageService: MessageService) { }
 
@@ -45,8 +43,6 @@ export class ExcelExportService<T, E> {
         filterParams,
         rowsPerPage,
         filename,
-        headerColumns,
-        columnsWidth,
         headerHeight,
         rowHeight,
         tableColor,
@@ -67,8 +63,6 @@ export class ExcelExportService<T, E> {
 
         this.generalExcel = generalExcel;
         this.filename = filename;
-        this.headerColumns = headerColumns;
-        this.columnsWidth = columnsWidth;
         
         this.loadData(service, filterParams, rowsPerPage)
         .then(dataResponse => {
@@ -185,7 +179,7 @@ export class ExcelExportService<T, E> {
                 });
                 worksheet.addRow([]).height = 20;
 
-                const headerRow = worksheet.addRow(['', ...this.headerColumns]);
+                const headerRow = worksheet.addRow(['', ...this.generalExcel.columnNames]);
                 headerRow.alignment = {
                     horizontal: this.horizontalRowAlign,
                     vertical: this.verticalRowAlign,
@@ -249,8 +243,10 @@ export class ExcelExportService<T, E> {
                     })
                 });
 
-                let columnsWidth = this.columnsWidth ? this.columnsWidth : this.getLenghtDataValues(dataExcel);
-                for (let index = 0; index < this.headerColumns.length + 1; index++) {
+                let columnsWidth = this.generalExcel.columnWidths
+                                    ? this.generalExcel.columnWidths
+                                    : this.getLenghtDataValues(dataExcel);
+                for (let index = 0; index < this.generalExcel.columnNames.length + 1; index++) {
                     const column = worksheet.getColumn(index + 1);
                     if (index > 0) {
                         column.width = columnsWidth[index - 1] + 5;
@@ -319,8 +315,6 @@ export interface LoadDataRequest<T, E> {
     filterParams: string[],
     rowsPerPage: number,
     filename: string,
-    headerColumns: string[],
-    columnsWidth?: number[],
     headerHeight?: number,
     rowHeight?: number,
     verticalRowAlign?: 'top' | 'middle' | 'bottom' | 'justify' | 'distributed',

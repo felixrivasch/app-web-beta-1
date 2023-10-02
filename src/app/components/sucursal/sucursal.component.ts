@@ -297,8 +297,6 @@ export class SucursalComponent implements OnInit {
             filterParams: [],
             rowsPerPage: 500,
             filename: 'Company',
-            headerColumns: SucursalExcel.headersName,
-            columnsWidth: SucursalExcel.headersWidth,
             headerHeight: 21,
             rowHeight: 18,
             tableColor: '4444a3',

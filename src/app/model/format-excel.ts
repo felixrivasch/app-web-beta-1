@@ -27,4 +27,17 @@ export class FormatExcel<T> {
         const timeFormat = `${hoursFormat}:${minFormat}:${secFormat}`;
         return `${dateFormat} ${timeFormat}`;
     }
+
+    headerNames(headers: header[]): string[] {
+        return headers.map(header => header.name);
+    }
+
+    headerWidths(headers: header[]): number[] {
+        return headers.map(header => header.width);
+    }
+}
+
+export interface header {
+    name: string;
+    width?: number;
 }

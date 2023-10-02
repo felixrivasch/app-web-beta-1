@@ -9,8 +9,9 @@ export class CategoryExcel extends FormatExcel<Category> implements GeneralExcel
     name?: string;
     code?: string;
 
-    constructor(category: Category) {
+    constructor(category?: Category) {
         super(category)
+        if(category == null) return;
         this.id = category.id;
         this.createdAt = this.getDateFormat(category.createdAt);
         this.name = category.name;
@@ -25,11 +26,11 @@ export class CategoryExcel extends FormatExcel<Category> implements GeneralExcel
         return categories.map(category => new CategoryExcel(category));
     }
 
-    static get headersName(): string[] {
-        return HEADERS.map((header) => header.name);
-    }
-    static get headersWidth() {
-        return HEADERS.map((header) => header.width);
+    get columnNames(): string[] {
+        return this.headerNames(HEADERS);
     }
 
+    get columnWidths(): number[] | null {
+        return this.headerWidths(HEADERS);
+    }
 }
