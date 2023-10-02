@@ -4,10 +4,11 @@ import {environment} from 'src/environments/environment';
 import {HttpClient} from '@angular/common/http';
 import {Page} from "../model/page";
 import {Supplier} from "../model/supplier";
+import { DownloadData } from '../model/download-data';
 
 
 @Injectable()
-export class SupplierService {
+export class SupplierService implements DownloadData<Supplier> {
     constructor(private http: HttpClient) {
     }
     baseUrl: string = environment.END_POINT + 'api/v1/supplier';
@@ -36,5 +37,7 @@ export class SupplierService {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
     }
 
-
+    load(params: string, optionalValue?: any): Observable<Page<Supplier>> {
+        return this.http.get<Page<Supplier>>(`${this.baseUrl}?${params}`);
+    }
 }

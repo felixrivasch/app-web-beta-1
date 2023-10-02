@@ -11,6 +11,8 @@ import {Constants} from "../utilities/shared/constants";
 import {Table} from "primeng/table";
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { SupplierExcel } from 'src/app/model/supplier-excel';
 
 @Component({
   selector: 'app-supplier',
@@ -35,7 +37,8 @@ export class SupplierComponent implements OnInit {
 
     constructor(private readonly supplierService: SupplierService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
-                private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) {
+                private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService,
+                readonly excelExportService: ExcelExportService<Supplier, SupplierExcel>) {
                     this.buildColsTable();
                 }
 
@@ -318,7 +321,20 @@ export class SupplierComponent implements OnInit {
     }
 
     exportExcel() {
-
+        const LoadDataRequest: LoadDataRequest<Supplier, SupplierExcel> = {
+            service: this.supplierService,
+            generalExcel: new SupplierExcel(),
+            filterParams: [],
+            rowsPerPage: 500,
+            filename: 'Supppliers',
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(LoadDataRequest);
     }
 
     search() {

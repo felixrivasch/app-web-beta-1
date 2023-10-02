@@ -4,6 +4,7 @@ import {Ubigee} from "./ubigee";
 
 export class Supplier {
     id?: number;
+    createdAt?: Date;
     company?: Company;
     name?: string;
     fatherLastName?: string;
