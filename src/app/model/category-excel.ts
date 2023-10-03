@@ -22,7 +22,7 @@ export class CategoryExcel extends FormatExcel implements GeneralExcel<Category,
     }
 
     toExcelList(categories: Category[]): CategoryExcel[] {
-        return categories.map(category => new CategoryExcel(category));
+        return categories.map(category => this.toExcel(category));
     }
 
     get columnNames(): string[] {

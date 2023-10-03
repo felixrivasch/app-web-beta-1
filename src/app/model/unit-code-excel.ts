@@ -25,7 +25,7 @@ export class UnitCodeExcel extends FormatExcel implements GeneralExcel<UnitCode,
     }
 
     toExcelList(unitCodes: UnitCode[]): UnitCodeExcel[] {
-        return unitCodes.map(unitCode => new UnitCodeExcel(unitCode));
+        return unitCodes.map(unitCode => this.toExcel(unitCode));
     }
 
     get columnNames(): string[] {

@@ -25,7 +25,7 @@ export class SaleStationExcel extends FormatExcel implements GeneralExcel<SaleSt
     }
 
     toExcelList(SaleStations: SaleStation[]): SaleStationExcel[] {
-        return SaleStations.map(saleStation => new SaleStationExcel(saleStation));
+        return SaleStations.map(saleStation => this.toExcel(saleStation));
     }
 
     get columnNames(): string[] {

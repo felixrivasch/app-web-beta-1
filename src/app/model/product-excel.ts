@@ -60,7 +60,7 @@ export class ProductExcel extends FormatExcel implements GeneralExcel<Product, P
     }
 
     toExcelList(products: Product[]): ProductExcel[] {
-        return products.map(product => new ProductExcel(product));
+        return products.map(product => this.toExcel(product));
     }
 
     get columnNames(): string[] {

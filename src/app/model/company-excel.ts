@@ -43,7 +43,7 @@ export class CompanyExcel extends FormatExcel implements GeneralExcel<Company, C
     }
 
     toExcelList(companies: Company[]): CompanyExcel[] {
-        return companies.map(company => new CompanyExcel(company));
+        return companies.map(company => this.toExcel(company));
     }
 
     get columnNames(): string[] {

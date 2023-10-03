@@ -42,7 +42,7 @@ export class SupplierExcel extends FormatExcel implements GeneralExcel<Supplier,
     }
 
     toExcelList(suppliers: Supplier[]): SupplierExcel[] {
-        return suppliers.map(supplier => new SupplierExcel(supplier));
+        return suppliers.map(supplier => this.toExcel(supplier));
     }
 
     get columnNames(): string[] {

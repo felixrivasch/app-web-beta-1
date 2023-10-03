@@ -39,7 +39,7 @@ export class SucursalExcel extends FormatExcel implements GeneralExcel<Sucursal,
     }
 
     toExcelList(sucursals: Sucursal[]): SucursalExcel[] {
-        return sucursals.map(sucursal => new SucursalExcel(sucursal));
+        return sucursals.map(sucursal => this.toExcel(sucursal));
     }
 
     get columnNames(): string[] {

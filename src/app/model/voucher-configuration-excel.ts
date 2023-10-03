@@ -29,7 +29,7 @@ export class VoucherConfigurationExcel extends FormatExcel implements GeneralExc
     }
 
     toExcelList(voucherConfigurations: VoucherConfiguration[]): VoucherConfigurationExcel[] {
-        return voucherConfigurations.map(voucherConfiguration => new VoucherConfigurationExcel(voucherConfiguration));
+        return voucherConfigurations.map(voucherConfiguration => this.toExcel(voucherConfiguration));
     }
 
     get columnNames(): string[] {

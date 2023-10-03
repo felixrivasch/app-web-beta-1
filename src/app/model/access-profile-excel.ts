@@ -28,7 +28,7 @@ export class AccessProfileExcel extends FormatExcel implements GeneralExcel<Acce
     }
 
     toExcelList(accessProfiles: AccessProfile[]): AccessProfileExcel[] {
-        return accessProfiles.map(accessProfile => new AccessProfileExcel(accessProfile));
+        return accessProfiles.map(accessProfile => this.toExcel(accessProfile));
     }
     
     get columnNames(): string[] {

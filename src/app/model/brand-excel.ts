@@ -22,7 +22,7 @@ export class BrandExcel extends FormatExcel implements GeneralExcel<Brand, Brand
     }
 
     toExcelList(brands: Brand[]): BrandExcel[] {
-        return brands.map(brand => new BrandExcel(brand));
+        return brands.map(brand => this.toExcel(brand));
     }
 
     get columnNames(): string[] {

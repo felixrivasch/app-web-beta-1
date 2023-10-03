@@ -31,7 +31,7 @@ export class UserExcel extends FormatExcel implements GeneralExcel<User, UserExc
     }
 
     toExcelList(users: User[]): UserExcel[] {
-        return users.map(user => new UserExcel(user));
+        return users.map(user => this.toExcel(user));
     }
 
     get columnNames(): string[] {
