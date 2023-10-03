@@ -3,16 +3,18 @@ import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 import { UnitCode } from "./unit-code";
 
-export class UnitCodeExcel extends FormatExcel<UnitCode> implements GeneralExcel<UnitCode, UnitCodeExcel> {
-    id?: number;
+export class UnitCodeExcel extends FormatExcel implements GeneralExcel<UnitCode, UnitCodeExcel> {
+
     code?: string;
     description?: string;
     nameComplete?: string;
 
     constructor(unitCode?: UnitCode) {
-        super(unitCode);
-        if(unitCode == null) return;
-        this.id = unitCode.id;
+        if(unitCode == null) {
+            super(null, null);
+            return;
+        }
+        super(unitCode.id, unitCode.createdAt);
         this.code = unitCode.code;
         this.description = unitCode.description;
         this.nameComplete = unitCode.nameComplete;

@@ -4,9 +4,8 @@ import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 import { Supplier } from "./supplier";
 
-export class SupplierExcel extends FormatExcel<Supplier> implements GeneralExcel<Supplier, SupplierExcel> {
-    id?: number;
-    createdAt: string;
+export class SupplierExcel extends FormatExcel implements GeneralExcel<Supplier, SupplierExcel> {
+
     name?: string;
     company?: string;
     fatherLastName?: string;
@@ -20,10 +19,11 @@ export class SupplierExcel extends FormatExcel<Supplier> implements GeneralExcel
     ubigee?: string;
 
     constructor(supplier?: Supplier) {
-        super(supplier);
-        if(supplier == null) return;
-        this.id = supplier.id;
-        this.createdAt = this.getDateFormat(supplier.createdAt);
+        if(supplier == null) {
+            super(null, null);
+            return;
+        }
+        super(supplier.id, supplier.createdAt);
         this.company = supplier.company.name;
         this.name = supplier.name;
         this.fatherLastName = supplier.fatherLastName;

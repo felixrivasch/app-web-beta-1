@@ -3,8 +3,7 @@ import { AccessProfile } from "./access-profile";
 import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 
-export class AccessProfileExcel extends FormatExcel<AccessProfile> implements GeneralExcel<AccessProfile, AccessProfileExcel> {
-    id?: number;
+export class AccessProfileExcel extends FormatExcel implements GeneralExcel<AccessProfile, AccessProfileExcel> {
     name?: string;
     active?: boolean;
     permissions?: string;
@@ -12,9 +11,11 @@ export class AccessProfileExcel extends FormatExcel<AccessProfile> implements Ge
     route?: string;
 
     constructor(accessProfile?: AccessProfile) {
-        super(accessProfile);
-        if(accessProfile == null) return;
-        this.id = accessProfile.id;
+        if(accessProfile == null) {
+            super(null, null);
+            return;
+        }
+        super(accessProfile.id, accessProfile.createdAt);
         this.name = accessProfile.name;
         this.active = accessProfile.active;
         this.permissions = accessProfile.permissions.map(permission => permission.code).join();

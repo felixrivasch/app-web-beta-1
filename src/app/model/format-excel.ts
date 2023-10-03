@@ -1,7 +1,14 @@
 import { Data } from "./data";
 
-export class FormatExcel<T> {
-    constructor(data: T) {}
+export class FormatExcel {
+
+    id: number;
+    createdAt: string;
+
+    constructor(id: number, createdAt: Date) {
+        this.id = id;
+        this.createdAt = this.getDateFormat(createdAt);
+    }
 
     getDescErrCode(errCode: number | string) {
         return errCode == 1000  ? 'ERROR'

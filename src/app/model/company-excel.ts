@@ -3,8 +3,7 @@ import { Company } from "./company";
 import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 
-export class CompanyExcel extends FormatExcel<Company> implements GeneralExcel<Company, CompanyExcel>{
-    id?: number;
+export class CompanyExcel extends FormatExcel implements GeneralExcel<Company, CompanyExcel>{
     name?: string;
     address?: string;
     businessName?: string;
@@ -13,16 +12,17 @@ export class CompanyExcel extends FormatExcel<Company> implements GeneralExcel<C
     ruc?: string;
     commercialItemName?: string;
     active?: string;
-    createdAt?: string;
     ubigee?: string;
     serviceStartDate?: string;
     serviceEndDate?: string;
     trialMode?: string;
 
     constructor(company?: Company) {
-        super(company);
-        if(company == null) return;
-        this.id = company.id;
+        if(company == null) {
+            super(null, null);
+            return;
+        }
+        super(company.id, company.createdAt);
         this.name = company.name;
         this.address = company.address;
         this.businessName = company.businessName;
@@ -31,7 +31,6 @@ export class CompanyExcel extends FormatExcel<Company> implements GeneralExcel<C
         this.ruc = company.ruc;
         this.commercialItemName = company.commercialItem.name;
         this.active = company.active ? 'ACTIVO' : 'INACTIVO';
-        this.createdAt = this.getDateFormat(company.createdAt);
         this.ubigee = company.ubigee.name;
         this.serviceStartDate = this.getDateFormat(company.serviceStartDate);
         this.serviceEndDate = this.getDateFormat(company.serviceEndDate);

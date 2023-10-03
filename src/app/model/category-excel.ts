@@ -3,17 +3,16 @@ import { Category } from "./category";
 import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 
-export class CategoryExcel extends FormatExcel<Category> implements GeneralExcel<Category, CategoryExcel> {
-    id?: number;
-    createdAt?: string;
+export class CategoryExcel extends FormatExcel implements GeneralExcel<Category, CategoryExcel> {
     name?: string;
     code?: string;
 
     constructor(category?: Category) {
-        super(category)
-        if(category == null) return;
-        this.id = category.id;
-        this.createdAt = this.getDateFormat(category.createdAt);
+        if(category == null) {
+            super(null, null);
+            return;
+        }
+        super(category.id, category.createdAt);
         this.name = category.name;
         this.code = category.code;
     }

@@ -5,6 +5,7 @@ import {Permission} from "./permission";
 
 export class AccessProfile {
   id?: number;
+  createdAt?: Date;
   name?: string;
   active?: boolean;
   permissions?: Permission[];
@@ -14,6 +15,7 @@ export class AccessProfile {
   static initialize() {
     return {
         id: undefined,
+        createdAt: undefined,
         name: undefined,
         active: undefined,
         permissions: [],

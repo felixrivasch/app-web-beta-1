@@ -30,7 +30,7 @@ export class ExcelExportService<T, E> {
     private horizontalRowAlign: 'right'|'center'|'left'|'justify'|'distributed'|'fill'|'centerContinuous' = 'center';
     private verticalRowAlign: 'top'|'middle'|'bottom'|'justify'|'distributed' = 'middle';
     private headerColor: string = '0000FD';
-    private tabColor: string = 'tabColor';
+    private tabColor: string = 'DDDDDD';
 
     private generalExcel: GeneralExcel<T, E>;
     private filename: string;
@@ -54,12 +54,12 @@ export class ExcelExportService<T, E> {
         this.messageProcess.activeModal(true);
         this.messageProcess.activeDataDownload();
 
-        this.tableColor = tableColor ? tableColor : this.tableColor;
-        this.headerHeight = headerHeight ? headerHeight : this.headerHeight;
-        this.rowHeight = rowHeight ? rowHeight : this.rowHeight;
-        this.verticalRowAlign = verticalRowAlign ? verticalRowAlign : this.verticalRowAlign;
-        this.horizontalRowAlign = horizontalRowAlign ? horizontalRowAlign : this.horizontalRowAlign;
-        this.headerColor = headerColor ? headerColor : this.headerColor;
+        this.tableColor = tableColor ? tableColor : 'D9D9D9';
+        this.headerHeight = headerHeight ? headerHeight : 18;
+        this.rowHeight = rowHeight ? rowHeight : null;
+        this.verticalRowAlign = verticalRowAlign ? verticalRowAlign : 'middle';
+        this.horizontalRowAlign = horizontalRowAlign ? horizontalRowAlign : 'center';
+        this.headerColor = headerColor ? headerColor : '0000FD';
 
         this.generalExcel = generalExcel;
         this.filename = filename;

@@ -3,10 +3,8 @@ import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 import { User } from "./user";
 
-export class UserExcel extends FormatExcel<User> implements GeneralExcel<User, UserExcel> {
+export class UserExcel extends FormatExcel implements GeneralExcel<User, UserExcel> {
 
-    id?: number;
-    createdAt: string;
     username?: string;
     active?: string;
     perfil?: string;
@@ -15,10 +13,11 @@ export class UserExcel extends FormatExcel<User> implements GeneralExcel<User, U
     personLastname?: string;
 
     constructor(user?: User) {
-        super(user);
-        if(user == null) return;
-        this.id = user.id;
-        this.createdAt = this.getDateFormat(user.createdAt);
+        if(user == null) {
+            super(null, null);
+            return;
+        }
+        super(user.id, user.createdAt);
         this.username = user.username;
         this.active = user.active ? 'ACTIVO' : "INACTIVO";
         this.perfil = user.accessProfile.name;

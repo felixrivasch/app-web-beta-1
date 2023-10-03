@@ -4,6 +4,7 @@ import {Sucursal} from "./sucursal";
 export class VoucherConfiguration {
 
     id?: number;
+    createdAt?: Date;
     serialNumber?: string;
     voucherCorrelative?: number;
     productCorrelative?: number;

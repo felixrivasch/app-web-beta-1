@@ -3,17 +3,16 @@ import { Brand } from "./brand";
 import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 
-export class BrandExcel extends FormatExcel<Brand> implements GeneralExcel<Brand, BrandExcel> {
-    id?: number;
-    createdAt?: string;
+export class BrandExcel extends FormatExcel implements GeneralExcel<Brand, BrandExcel> {
     name?: string;
     company?: string
 
     constructor(brand?: Brand) {
-        super(brand);
-        if(brand == null) return;
-        this.id = brand.id;
-        this.createdAt = this.getDateFormat(brand.createdAt);
+        if(brand == null) {
+            super(null, null);
+            return;
+        }
+        super(brand.id, brand.createdAt);
         this.name = brand.name;
         this.company = brand.company.name;
     }

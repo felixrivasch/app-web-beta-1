@@ -3,16 +3,18 @@ import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 import { SaleStation } from "./sale-station";
 
-export class SaleStationExcel extends FormatExcel<SaleStation> implements GeneralExcel<SaleStation, SaleStationExcel>{
-    id?: number;
+export class SaleStationExcel extends FormatExcel implements GeneralExcel<SaleStation, SaleStationExcel>{
+
     name?: string;
     sucursal?: string;
     active?: string;
 
     constructor(saleStation?: SaleStation) {
-        super(saleStation);
-        if(saleStation == null) return;
-        this.id = saleStation.id;
+        if(saleStation == null) {
+            super(null, null);
+            return;
+        }
+        super(saleStation.id, saleStation.createdAt);
         this.name = saleStation.name;
         this.sucursal = saleStation.sucursal.name;
         this.active = saleStation.active ? 'ACTIVA' : 'INACTIVA';

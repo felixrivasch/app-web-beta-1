@@ -3,9 +3,8 @@ import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 import { VoucherConfiguration } from "./voucher-configuration";
 
-export class VoucherConfigurationExcel extends FormatExcel<VoucherConfiguration> implements GeneralExcel<VoucherConfiguration, VoucherConfigurationExcel> {
+export class VoucherConfigurationExcel extends FormatExcel implements GeneralExcel<VoucherConfiguration, VoucherConfigurationExcel> {
 
-    id?: number;
     serialNumber?: string;
     voucherCorrelative?: number;
     productCorrelative?: number;
@@ -13,9 +12,11 @@ export class VoucherConfigurationExcel extends FormatExcel<VoucherConfiguration>
     sucursal?: string;
 
     constructor(voucherConfiguration?: VoucherConfiguration) {
-        super(voucherConfiguration);
-        if(voucherConfiguration == null) return;
-        this.id = voucherConfiguration.id
+        if(voucherConfiguration == null) {
+            super(null, null);
+            return;
+        }
+        super(voucherConfiguration.id, voucherConfiguration.createdAt);
         this.serialNumber = voucherConfiguration.serialNumber
         this.voucherCorrelative = voucherConfiguration.voucherCorrelative
         this.productCorrelative = voucherConfiguration.productCorrelative

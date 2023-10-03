@@ -3,9 +3,7 @@ import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 import { Product } from "./product";
 
-export class ProductExcel extends FormatExcel<Product> implements GeneralExcel<Product, ProductExcel> {
-    id?: number;
-    createdAt?: Date;
+export class ProductExcel extends FormatExcel implements GeneralExcel<Product, ProductExcel> {
     name?: string;
     barcode?: string;
     code?: string;
@@ -29,10 +27,11 @@ export class ProductExcel extends FormatExcel<Product> implements GeneralExcel<P
     nameComplete?: string;
 
     constructor(product?: Product) {
-        super(product);
-        if(product == null) return;
-        this.id = product.id;
-        this.createdAt = product.createdAt;
+        if(product == null) {
+            super(null, null);
+            return;
+        }
+        super(product.id, product.createdAt);
         this.name = product.name;
         this.barcode = product.barcode;
         this.code = product.code;

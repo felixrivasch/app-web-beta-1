@@ -1,5 +1,6 @@
 export const HEADERS: {name: string, width: number}[] = [
     { name: 'ID', width: 7 },
+    { name: 'Fecha de creación', width: 21 },
     { name: 'Nombre', width: 30 },
     { name: 'Dirección', width: 35 },
     { name: 'Nombre Comercial', width: 30 },
@@ -8,7 +9,6 @@ export const HEADERS: {name: string, width: number}[] = [
     { name: 'Ruc', width: 11 },
     { name: 'Rubro Comercial', width: 35 },
     { name: 'Estado', width: 10 },
-    { name: 'Fecha de creación', width: 21 },
     { name: 'Ciudad', width: 22 },
     { name: 'Fecha Inicio Servicio', width: 21 },
     { name: 'Fecha Fin Servicio', width: 21 },

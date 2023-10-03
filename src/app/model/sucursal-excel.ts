@@ -3,8 +3,8 @@ import { FormatExcel } from "./format-excel";
 import { GeneralExcel } from "./general-excel";
 import { Sucursal } from "./sucursal";
 
-export class SucursalExcel extends FormatExcel<Sucursal> implements GeneralExcel<Sucursal, SucursalExcel> {
-    id?: number;
+export class SucursalExcel extends FormatExcel implements GeneralExcel<Sucursal, SucursalExcel> {
+
     cellphone?: number;
     phone?: string;
     address?: string;
@@ -13,14 +13,15 @@ export class SucursalExcel extends FormatExcel<Sucursal> implements GeneralExcel
     nameVia?: string;
     number?: string;
     businessName?: string;
-    createdAt?: string;
     active?: string;
     ubigee?: string;
 
     constructor(sucursal?: Sucursal) {
-        super(sucursal);
-        if(sucursal == null) return;
-        this.id = sucursal.id
+        if(sucursal == null) {
+            super(null, null);
+            return;
+        }
+        super(sucursal.id, sucursal.createdAt);
         this.cellphone = sucursal.cellphone
         this.phone = sucursal.phone
         this.address = sucursal.address
@@ -29,9 +30,8 @@ export class SucursalExcel extends FormatExcel<Sucursal> implements GeneralExcel
         this.nameVia = sucursal.nameVia
         this.number = sucursal.number
         this.businessName = sucursal.company?.businessName;
-        this.createdAt = this.getDateFormat(sucursal.createdAt);
         this.active = sucursal.active ? 'ACTIVO' : 'INACTIVO';
-        this.ubigee = sucursal.ubigee.description;
+        this.ubigee = sucursal.ubigee.name;
     }
 
     toExcel(sucursal: Sucursal): SucursalExcel {
