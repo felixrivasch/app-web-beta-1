@@ -97,13 +97,13 @@ export class AppMenuComponent implements OnInit {
                                 rol: ['SUPER_USUARIO', 'INVENTARIO_VER'],
                                 visible: false,
                             },
-                            {
-                                label: 'Lotes y series',
-                                icon: 'pi pi-fw pi-box',
-                                routerLink: ['/inventario/lotes'],
-                                rol: ['SUPER_USUARIO', 'INVENTARIO_VER'],
-                                visible: false,
-                            },
+                            // {
+                            //     label: 'Lotes y series',
+                            //     icon: 'pi pi-fw pi-box',
+                            //     routerLink: ['/inventario/lotes'],
+                            //     rol: ['SUPER_USUARIO', 'INVENTARIO_VER'],
+                            //     visible: false,
+                            // },
                             {
                                 label: 'Ajustes de inventario',
                                 icon: 'pi pi-fw pi-cog',
@@ -111,13 +111,13 @@ export class AppMenuComponent implements OnInit {
                                 rol: ['SUPER_USUARIO', 'AJUSTE_INVENTARIO_VER'],
                                 visible: false,
                             },
-                            {
-                                label: 'Traslados de inventario',
-                                icon: 'pi pi-fw pi-arrows-h',
-                                routerLink: ['/main/inventory-transfer'],
-                                rol: ['SUPER_USUARIO', 'TRANSFERENCIA_INVENTARIO_VER'],
-                                visible: false,
-                            }
+                            // {
+                            //     label: 'Traslados de inventario',
+                            //     icon: 'pi pi-fw pi-arrows-h',
+                            //     routerLink: ['/main/inventory-transfer'],
+                            //     rol: ['SUPER_USUARIO', 'TRANSFERENCIA_INVENTARIO_VER'],
+                            //     visible: false,
+                            // }
                         ],
                     },
                 ]

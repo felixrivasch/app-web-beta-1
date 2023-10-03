@@ -1,0 +1,27 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import { DashboardResponse } from '../model/dashboard-response';
+
+@Injectable({
+    providedIn: 'root'
+})
+export class DashboardService {
+
+    private readonly baseUrl: string = `${environment.END_POINT}api/v1/dashboard`;
+
+    constructor(private readonly http: HttpClient) { }
+
+    findSummary(sucursalId: number) {
+        const param = new HttpParams()
+                        .set('sucursal_id', sucursalId);
+
+        return this.http.get<DashboardResponse>(`${this.baseUrl}/summary`, {params: param});
+    }
+
+    findBestSale(sucursalId: number) {
+        const param = new HttpParams()
+                        .set('sucursal_id', sucursalId);
+        return this.http.get<DashboardResponse[]>(`${this.baseUrl}/best-sale`, {params: param});
+    }
+}
