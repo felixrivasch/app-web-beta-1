@@ -33,6 +33,7 @@ import { DatePipe } from '@angular/common';
 import { group } from 'console';
 import { convertStringToDate } from 'src/app/components/utilities/shared/dateUtil';
 import { TranslateService } from '@ngx-translate/core';
+import { PaymentDetail } from 'src/app/model/payment-detail';
 
 @Component({
   selector: 'app-register-item',
@@ -148,7 +149,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             supplier: [ null, [Validators.required]],
             voucherType: [ null, [Validators.required]],
             voucherNumber: [ null, [Validators.required, CustomValidators.number]],
-            purchaseType: [null, [Validators.required]],
+            purchaseType: [null, []],
             serie: [null, [Validators.required, CustomValidators.alphaNumeric]],
             purchaseDetails: this.fb.array([], []),
         });
@@ -326,9 +327,9 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         })
     }
 
-    get typePurchaseSale() {
-        return this.modelForm.get('purchaseType');
-    }
+    // get typePurchaseSale() {
+    //     return this.modelForm.get('purchaseType');
+    // }
 
     get product() {
         return this.modelDetailForm.get('product');
@@ -524,6 +525,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         let purchase: Purchase = {};
         let paymentDetails = {
             methodPayment: this.formPayment.value.methodPayment,
+            typePurchaseSale: this.formPayment.value.formPays,
             cardType: TipoTarjeta.VISA,
             operationNumber: this.formPayment.value.operationNumber,
             feePayments: this.formPayment.get('installments').getRawValue()
@@ -544,7 +546,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             purchaseDetails: this.purchaseDetails,
             sucursal: this.sucursal,
             saleStation: this.saleStation,
-            typePurchaseSale: this.typePurchaseSale.value.label,
+            // typePurchaseSale: this.typePurchaseSale.value.label,
             paymentDetail: paymentDetails
         }
         return purchase
