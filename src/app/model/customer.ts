@@ -1,8 +1,10 @@
 import {Company} from "./company";
+import { DocumentType } from "./document-type";
 import {Ubigee} from "./ubigee";
 
 export class Customer {
     id?: number;
+    createdAt?: Date;
     company?: Company;
     name?: string;
     fatherLastName?: string;
@@ -10,7 +12,7 @@ export class Customer {
     email?: string;
     cellphone?: number;
     address?: string;
-    documentType?: any;
+    documentType?: DocumentType;
     documentNumber?: string;
     ubigee?: Ubigee;
 }

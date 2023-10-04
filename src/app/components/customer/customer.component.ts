@@ -11,6 +11,8 @@ import {findIndexById} from "../utilities/shared/function";
 import {MessageValidators} from "../../validator/message-validators";
 import {CustomerService} from "../../service/customer.service";
 import {Customer} from "../../model/customer";
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { CustomerExcel } from 'src/app/model/customer-excel';
 
 @Component({
   selector: 'app-customer',
@@ -35,6 +37,7 @@ export class CustomerComponent implements OnInit {
 
     constructor(private readonly customerService: CustomerService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
+                readonly excelExportService: ExcelExportService<Customer, CustomerExcel>,
                 private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) { }
 
     ngOnInit(): void {
@@ -287,7 +290,20 @@ export class CustomerComponent implements OnInit {
     }
 
     exportExcel() {
-
+        const loadDataRequest: LoadDataRequest<Customer, CustomerExcel> = {
+            service: this.customerService,
+            generalExcel: new CustomerExcel(),
+            filterParams: this.filterParams,
+            rowsPerPage: 500,
+            filename: 'Customer',
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(loadDataRequest);
     }
 
     search() {

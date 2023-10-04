@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { CustomerRoutingModule } from './customer-routing.module';
 import {CustomerComponent} from "./customer.component";
 import {SharedModule} from "../utilities/shared/shared.module";
+import { ComponentsModule } from '../shared/components/components.module';
 
 
 @NgModule({
@@ -11,7 +12,8 @@ import {SharedModule} from "../utilities/shared/shared.module";
   imports: [
     CommonModule,
     CustomerRoutingModule,
-      SharedModule
+    SharedModule,
+    ComponentsModule,
   ]
 })
 export class CustomerModule { }
