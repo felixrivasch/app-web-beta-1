@@ -5,7 +5,8 @@ export interface DashboardResponse {
     totalSupplier: number;
     name: string;
     quantity: number;
-
+    percent: string;
+    category: string;
     // static init() {
     //     return {
     //         totalSale: undefined,

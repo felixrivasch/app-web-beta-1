@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { ProductService } from '../../service/product.service';
-import { Subscription } from 'rxjs';
+import { Subscription, tap } from 'rxjs';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
 import { DashboardService } from 'src/app/service/dashboard.service';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
@@ -23,6 +23,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     dashboardSummary: DashboardResponse;
     dashboardBestSellers: DashboardResponse[];
+    bestSellerQuantity: number;
 
     constructor(private productService: ProductService, public layoutService: LayoutService,
                 private readonly dashboardService: DashboardService,
@@ -41,7 +42,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         ];
 
         this.getSummary();
-        // this.getBestSale();
+        this.getBestSale();
     }
 
     initChart() {
@@ -116,13 +117,25 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     getBestSale() {
         const sucursal = this.localStorageService.get('sucursal') as Sucursal;
-        console.log(sucursal);
-        
-        this.dashboardService.findBestSale(sucursal.id).subscribe({
+        this.dashboardService.findBestSale(sucursal.id)
+        .pipe(
+            tap(bestSales => {
+                const quantities = bestSales.map(bestSale => bestSale.quantity);
+                this.bestSellerQuantity = Math.max(...quantities);
+            })
+        )
+        .subscribe({
             next: bestSales => {
-                this.dashboardBestSellers = bestSales;
+                this.dashboardBestSellers = bestSales.map(bestSale => {
+                    bestSale.percent = ((bestSale.quantity/this.bestSellerQuantity)*100).toFixed(2).concat('%');
+                    return bestSale;
+                });
             }
         })
+    }
+
+    getPurchaseSale() {
+
     }
 
     ngOnDestroy() {
