@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { MenuItem, PrimeNGConfig } from 'primeng/api';
 import { ProductService } from '../../service/product.service';
 import { Subscription, tap } from 'rxjs';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
@@ -8,6 +8,9 @@ import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { Sucursal } from 'src/app/model/sucursal';
 import { DashboardResponse } from 'src/app/model/dashboard-response';
 import { ReportSalePurchase } from 'src/app/model/purchase-sale';
+import { getMonth } from '../utilities/shared/dateUtil';
+import { Purchase } from 'src/app/model/purchase';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
     templateUrl: './dashboard.component.html',
@@ -20,6 +23,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     chartOptions: any;
 
+    stackedData: any;
+    stackedOptions: any;
+
     subscription!: Subscription;
 
     dashboardSummary: DashboardResponse;
@@ -29,13 +35,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
     reportSalePurchase: ReportSalePurchase;
     bestRecurringCustomers: DashboardResponse[];
     bestRecurringCustomerQuantity: number;
+    yearMonth: Date = new Date();
+    reportSalePurchaseMonth: ReportSalePurchase;
     
     constructor(private productService: ProductService, public layoutService: LayoutService,
                 private readonly dashboardService: DashboardService,
-                private readonly localStorageService: LocalStorageService) {
-        this.subscription = this.layoutService.configUpdate$.subscribe(() => {
-            this.initChart();
-        });
+                private readonly localStorageService: LocalStorageService,
+                private readonly translateService: TranslateService, private readonly config: PrimeNGConfig) {
     }
 
     ngOnInit() {
@@ -43,11 +49,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
             { label: 'Add New', icon: 'pi pi-fw pi-plus' },
             { label: 'Remove', icon: 'pi pi-fw pi-minus' }
         ];
-
+        this.translate('es');
         this.getSummary();
         this.getBestSale();
         this.getRecurringCustomers();
         this.getPurchaseSale();
+        this.getPurchaseSaleMonth();
     }
 
     initChart() {
@@ -110,6 +117,57 @@ export class DashboardComponent implements OnInit, OnDestroy {
         };
     }
 
+    initBarChat() {
+        this.stackedData = {
+            labels: this.reportSalePurchaseMonth.purchases.map(purchase => purchase.day),
+            datasets: [{
+                type: 'bar',
+                label: 'Compras',
+                backgroundColor: '#42A5F5',
+                data: this.reportSalePurchaseMonth.purchases.map(purchase => purchase.amount)
+            }, {
+                type: 'bar',
+                label: 'Ventas',
+                backgroundColor: '#66BB6A',
+                data: this.reportSalePurchaseMonth.sales.map(sale => sale.amount)
+            }]
+        };
+
+        this.stackedOptions = {
+            plugins: {
+                tooltips: {
+                    mode: 'index',
+                    intersect: false
+                },
+                legend: {
+                    labels: {
+                        color: '#495057'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    ticks: {
+                        color: '#495057'
+                    },
+                    grid: {
+                        color: '#ebedef'
+                    }
+                },
+                y: {
+                    stacked: true,
+                    ticks: {
+                        color: '#495057'
+                    },
+                    grid: {
+                        color: '#ebedef'
+                    }
+                }
+            }
+        };
+    }
+
     getSummary() {
         const sucursal = this.localStorageService.get('sucursal') as Sucursal;
         this.dashboardService.findSummary(sucursal.id).subscribe({
@@ -149,6 +207,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
         })
     }
 
+    getPurchaseSaleMonth() {
+        const sucursal = this.localStorageService.get('sucursal') as Sucursal;
+        this.dashboardService.findPurchaseSaleMonth(sucursal.id, this.yearMonth.getFullYear(), getMonth(this.yearMonth)).subscribe({
+            next: reportSalePurchaseMonth => {
+                this.reportSalePurchaseMonth = reportSalePurchaseMonth;
+                this.initBarChat();
+            }
+        })
+    }
+
     getRecurringCustomers() {
         this.dashboardService.findRecurringCustomers()
         .pipe(
@@ -166,6 +234,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
                 });
             }
         })
+    }
+
+    translate(lang: string) {
+        this.translateService.use(lang);
+        this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
     }
 
     ngOnDestroy() {

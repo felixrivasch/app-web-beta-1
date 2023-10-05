@@ -5,5 +5,6 @@ export interface ReportSalePurchase {
 
 interface SalePurchase {
     month: string,
-    amount: number
+    amount: number,
+    day: string,
 }

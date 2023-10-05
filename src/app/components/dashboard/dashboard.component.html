@@ -126,8 +126,22 @@
                 </div>
                 <p-chart type="line" [data]="chartData" [options]="chartOptions"></p-chart>
             </div>
-
             <div class="card">
+                <div style="display: flex; justify-content: space-between;">
+                    <h5>Compras y Ventas del Último Mes</h5>
+                    <span class="grid-item-form-filter p-float-label">
+                        <p-calendar [(ngModel)]="yearMonth" (ngModelChange)="getPurchaseSaleMonth()"
+                                    view="month" dateFormat="mm/yy" name="yearMonth"
+                                class="p-inputtext-sm">
+                        </p-calendar>
+                        <label for="calendar">Fecha</label>
+                    </span>
+                </div>
+                <!-- <p-chart type="line" [data]="chartData" [options]="chartOptions"></p-chart> -->
+                <p-chart type="bar" [data]="stackedData" [options]="stackedOptions"></p-chart>
+            </div>
+
+            <!-- <div class="card">
                 <div class="flex align-items-center justify-content-between mb-4">
                     <h5>Notifications</h5>
                     <div>
@@ -171,7 +185,7 @@
                         <span class="text-900 line-height-3">Jane Davis<span class="text-700"> has posted a new questions about your product.</span></span>
                     </li>
                 </ul>
-            </div>
+            </div> -->
     </div>
 </div>
 

@@ -33,6 +33,14 @@ export class DashboardService {
         return this.http.get<ReportSalePurchase>(`${this.baseUrl}/sale-purchase`, {params: param});
     }
 
+    findPurchaseSaleMonth(sucursalId: number, year: number, month: number) {
+        const param = new HttpParams()
+                        .set('sucursal_id', sucursalId)
+                        .set('year', year)
+                        .set('month', month);
+        return this.http.get<ReportSalePurchase>(`${this.baseUrl}/sale-purchase-month`, {params: param});
+    }
+
     findRecurringCustomers() {
         return this.http.get<DashboardResponse[]>(`${this.baseUrl}/best-customer`);
     }

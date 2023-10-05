@@ -33,6 +33,13 @@ export function convertStringToDate(string: string) {
     const secFormat = sec < 10 ? `0${sec}` : sec;
     return `${year}_${monthFormat}_${dayFormat}_${hoursFormat}_${minFormat}_${secFormat}`;
 }
+
+export function getMonth(date: Date) {
+    const month = date.getMonth();
+    const monthFormat = month < 10 ? `0${month + 1}` : month + 1;
+    return Number(monthFormat);
+}
+
 export function dateTimeFormatCurrent() {
     return getDateTimeFormat(new Date());
 }
