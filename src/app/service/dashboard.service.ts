@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { DashboardResponse } from '../model/dashboard-response';
+import { ReportSalePurchase } from '../model/purchase-sale';
 
 @Injectable({
     providedIn: 'root'
@@ -23,5 +24,12 @@ export class DashboardService {
         const param = new HttpParams()
                         .set('sucursal_id', sucursalId);
         return this.http.get<DashboardResponse[]>(`${this.baseUrl}/best-sale`, {params: param});
+    }
+
+    findPurchaseSale(sucursalId: number, year: number) {
+        const param = new HttpParams()
+                        .set('sucursal_id', sucursalId)
+                        .set('year', year);
+        return this.http.get<ReportSalePurchase>(`${this.baseUrl}/sale-purchase`, {params: param});
     }
 }

@@ -7,6 +7,7 @@ import { DashboardService } from 'src/app/service/dashboard.service';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { Sucursal } from 'src/app/model/sucursal';
 import { DashboardResponse } from 'src/app/model/dashboard-response';
+import { ReportSalePurchase } from 'src/app/model/purchase-sale';
 
 @Component({
     templateUrl: './dashboard.component.html',
@@ -24,7 +25,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     dashboardSummary: DashboardResponse;
     dashboardBestSellers: DashboardResponse[];
     bestSellerQuantity: number;
-
+    year: Date = new Date();
+    reportSalePurchase: ReportSalePurchase;
+    
     constructor(private productService: ProductService, public layoutService: LayoutService,
                 private readonly dashboardService: DashboardService,
                 private readonly localStorageService: LocalStorageService) {
@@ -34,8 +37,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-        this.initChart();
-
         this.items = [
             { label: 'Add New', icon: 'pi pi-fw pi-plus' },
             { label: 'Remove', icon: 'pi pi-fw pi-minus' }
@@ -43,6 +44,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
         this.getSummary();
         this.getBestSale();
+        this.getPurchaseSale();
     }
 
     initChart() {
@@ -52,11 +54,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
         const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
 
         this.chartData = {
-            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+            labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
+                    'Agosto', 'Septiembre', 'Obtubre', 'Noviembre', 'Diciembre'],
             datasets: [
                 {
                     label: 'Compras',
-                    data: [65, 59, 80, 81, 56, 55, 40],
+                    data: this.reportSalePurchase.purchases.map(purchase => purchase.amount),
                     fill: false,
                     backgroundColor: documentStyle.getPropertyValue('--bluegray-700'),
                     borderColor: documentStyle.getPropertyValue('--bluegray-700'),
@@ -64,7 +67,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
                 },
                 {
                     label: 'Ventas',
-                    data: [28, 48, 40, 19, 86, 27, 90],
+                    data: this.reportSalePurchase.sales.map(sale => sale.amount),
                     fill: false,
                     backgroundColor: documentStyle.getPropertyValue('--green-600'),
                     borderColor: documentStyle.getPropertyValue('--green-600'),
@@ -106,8 +109,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     getSummary() {
         const sucursal = this.localStorageService.get('sucursal') as Sucursal;
-        console.log(sucursal);
-        
         this.dashboardService.findSummary(sucursal.id).subscribe({
             next: dashboardSummary => {
                 this.dashboardSummary = dashboardSummary;
@@ -135,7 +136,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     getPurchaseSale() {
-
+        const sucursal = this.localStorageService.get('sucursal') as Sucursal;
+        this.dashboardService.findPurchaseSale(sucursal.id, this.year.getFullYear()).subscribe({
+            next: reportSalePurchase => {
+                this.reportSalePurchase = reportSalePurchase;
+                this.initChart();
+            }
+        })
     }
 
     ngOnDestroy() {
