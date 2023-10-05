@@ -27,6 +27,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     bestSellerQuantity: number;
     year: Date = new Date();
     reportSalePurchase: ReportSalePurchase;
+    bestRecurringCustomers: DashboardResponse[];
+    bestRecurringCustomerQuantity: number;
     
     constructor(private productService: ProductService, public layoutService: LayoutService,
                 private readonly dashboardService: DashboardService,
@@ -44,6 +46,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
         this.getSummary();
         this.getBestSale();
+        this.getRecurringCustomers();
         this.getPurchaseSale();
     }
 
@@ -120,15 +123,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
         const sucursal = this.localStorageService.get('sucursal') as Sucursal;
         this.dashboardService.findBestSale(sucursal.id)
         .pipe(
-            tap(bestSales => {
-                const quantities = bestSales.map(bestSale => bestSale.quantity);
+            tap(bestRecurringCustomers => {
+                const quantities = bestRecurringCustomers.map(bestRecurringCustomer => bestRecurringCustomer.quantity);
                 this.bestSellerQuantity = Math.max(...quantities);
             })
         )
         .subscribe({
             next: bestSales => {
                 this.dashboardBestSellers = bestSales.map(bestSale => {
-                    bestSale.percent = ((bestSale.quantity/this.bestSellerQuantity)*100).toFixed(2).concat('%');
+                    let percent = (bestSale.quantity/this.bestSellerQuantity)*100;
+                    bestSale.percent = percent.toFixed(2).concat('%');
                     return bestSale;
                 });
             }
@@ -141,6 +145,25 @@ export class DashboardComponent implements OnInit, OnDestroy {
             next: reportSalePurchase => {
                 this.reportSalePurchase = reportSalePurchase;
                 this.initChart();
+            }
+        })
+    }
+
+    getRecurringCustomers() {
+        this.dashboardService.findRecurringCustomers()
+        .pipe(
+            tap(dashboardBestSellers => {
+                const quantities = dashboardBestSellers.map(dashboardBestSeller => dashboardBestSeller.quantity);
+                this.bestRecurringCustomerQuantity = Math.max(...quantities);
+            })
+        )
+        .subscribe({
+            next: dashboardBestSellers => {
+                this.bestRecurringCustomers = dashboardBestSellers.map(dashboardBestSeller => {
+                    let percent = (dashboardBestSeller.quantity/this.bestRecurringCustomerQuantity)*100;
+                    dashboardBestSeller.percent = percent.toFixed(2).concat('%');
+                    return dashboardBestSeller;
+                });
             }
         })
     }

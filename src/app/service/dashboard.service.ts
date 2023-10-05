@@ -32,4 +32,8 @@ export class DashboardService {
                         .set('year', year);
         return this.http.get<ReportSalePurchase>(`${this.baseUrl}/sale-purchase`, {params: param});
     }
+
+    findRecurringCustomers() {
+        return this.http.get<DashboardResponse[]>(`${this.baseUrl}/best-customer`);
+    }
 }
