@@ -23,6 +23,8 @@ import {Router} from "@angular/router";
 import {CashRegisterService} from "../../../../service/cash-register.service";
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { error } from 'console';
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { PurchaseExcel } from 'src/app/model/purchase-excel';
 
 @Component({
   selector: 'app-register-purchase',
@@ -61,6 +63,7 @@ export class RegisterPurchaseComponent implements OnInit {
                  private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
                  private readonly supplierService: SupplierService, private readonly productService: ProductService,
                  private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe,
+                 readonly excelExportService: ExcelExportService<Purchase, PurchaseExcel>,
                  private router: Router, private readonly cashRegisterService: CashRegisterService) { }
 
     ngOnInit(): void {
@@ -197,9 +200,11 @@ export class RegisterPurchaseComponent implements OnInit {
         if (this.voucherTypeSearch.value){
             params.push(`voucher_type_id=${this.voucherTypeSearch.value.id}`);
         }
-
         if (this.voucherNumberSearch.value){
             params.push(`voucher_number=${this.voucherNumberSearch.value}`);
+        }
+        if (this.sucursal) {
+            params.push(`sucursal_id=${this.sucursal.id}`);
         }
         return params;
     }
@@ -325,7 +330,20 @@ export class RegisterPurchaseComponent implements OnInit {
     }
 
     exportExcel(){
-
+        const LoadDataRequest: LoadDataRequest<Purchase, PurchaseExcel> = {
+            service: this.purchaseService,
+            generalExcel: new PurchaseExcel(),
+            filterParams: this.filterParams,
+            rowsPerPage: 500,
+            filename: 'Purchase',
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(LoadDataRequest);
     }
 
     search() {

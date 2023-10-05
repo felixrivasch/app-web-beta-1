@@ -5,11 +5,15 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {Purchase} from "../model/purchase";
 import {Page} from "../model/page";
 import {PurchaseDetail} from "../model/purchase-detail";
+import { GeneralExcel } from '../model/general-excel';
+import { PurchaseExcel } from '../model/purchase-excel';
+import { DownloadData } from '../model/download-data';
 
 @Injectable()
-export class PurchaseService {
+export class PurchaseService implements DownloadData<Purchase>{
     constructor(private http: HttpClient) {
     }
+
     baseUrl: string = environment.END_POINT + 'api/v1/purchase';
 
     findById(id: number): Observable<Purchase> {
@@ -47,4 +51,7 @@ export class PurchaseService {
         return this.http.delete(`${this.baseUrl}/cancel/${id}?observation=${observation}`);
     }
 
+    load(params: string, optionalValue?: any): Observable<Page<Purchase>> {
+        return this.http.get<Page<Purchase>>(`${this.baseUrl}?${params}`);
+    }
 }

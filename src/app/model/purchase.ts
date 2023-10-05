@@ -6,9 +6,11 @@ import {PurchaseDetail} from "./purchase-detail";
 import { SaleStation } from "./sale-station";
 import { CashRegisterDetail } from "./cash-register-detail";
 import { FormaPagoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
+import { PaymentDetail } from "./payment-detail";
 
 export class Purchase {
     id?: number;
+    createdAt?: Date;
     company?: Company;
     supplier?: Supplier;
     sucursal?: Sucursal;
@@ -20,7 +22,7 @@ export class Purchase {
     typePurchaseSale?: string;
     total?: number;
     cashRegisterDetail?: CashRegisterDetail;
-    paymentDetail?: {methodPayment: FormaPagoMovimientoCaja, cardType: TipoTarjeta};
+    paymentDetail?: PaymentDetail;
     canceled?: boolean;
     serie?: string;
     observation?: string;

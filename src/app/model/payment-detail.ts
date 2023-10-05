@@ -8,4 +8,5 @@ import { PaymentType } from "./payment-type";
         name?: string;
         operationNumber?: string;
         amount?: number;
+        typePurchaseSale?: string;
     }
