@@ -1,4 +1,4 @@
-<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '600px'}" header="Usuario" [modal]="true" class="p-fluid"
+<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '400px'}" header="Usuario" [modal]="true" class="p-fluid"
             (onHide)="hideDialog()">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -6,93 +6,90 @@
         </div>
     </ng-template>
     <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
-        <div class="grid">
+        <div class="grid mt-1">
             <div class="col-6">
-                <div class="field">
-                    <label for="accessProfile">Perfil</label>
-                    <p-dropdown id="accessProfile" [options]="listProfile" optionLabel="name" formControlName="accessProfile"  placeholder="Seleccione perfil">
+                <span class="p-float-label">
+                    <p-dropdown id="accessProfile" [options]="listProfile" optionLabel="name" [style]="{'width':'100%'}"
+                                formControlName="accessProfile"  placeholder="Seleccione perfil">
                     </p-dropdown>
-                </div>
+                    <label for="accessProfile">Perfil</label>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('accessProfile')">
                     {{ getFieldMessageError('accessProfile') }}
                 </span>
             </div>
             <div class="col-6">
-                <div class="field">
+                <span class="p-float-label">
+                    <p-multiSelect id="sucursales" [options]="listSucursal" formControlName="sucursals"
+                                    defaultLabel="Seleccione sucursal" optionLabel="name"
+                                   selectedItemsLabel="{0} sucursales seleccionadas" scrollHeight="100px">
+                    </p-multiSelect>
                     <label for="sucursales">Sucursales</label>
-                    <p-multiSelect id="sucursales" [options]="listSucursal" formControlName="sucursals" defaultLabel="Seleccione sucursal" optionLabel="name"
-                                   selectedItemsLabel="{0} sucursales seleccionadas" scrollHeight="100px"></p-multiSelect>
-                </div>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('sucursals')">
                     {{ getFieldMessageError('sucursals') }}
                 </span>
             </div>
             <div class="col-4">
-                <div class="field">
-                    <label for="name">Nombres</label>
+                <span class="p-float-label">
                     <input type="text" pInputText id="name" formControlName="name" required />
-                </div>
+                    <label for="name">Nombres</label>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('name')">
                     {{ getFieldMessageError('name') }}
                 </span>
             </div>
             <div class="col-4">
-                <div class="field">
-                    <label for="fatherLastName">Apellido paterno</label>
+                <span class="p-float-label">
                     <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName" required />
-                </div>
+                    <label for="fatherLastName">Apellido paterno</label>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('fatherLastName')">
                     {{ getFieldMessageError('fatherLastName') }}
                 </span>
             </div>
             <div class="col-4">
-                <div class="field">
-                    <label for="motherLastName">Apellido materno</label>
+                <span class="p-float-label">
                     <input type="text" pInputText id="motherLastName" formControlName="motherLastName" required />
-                </div>
+                    <label for="motherLastName">Apellido materno</label>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('motherLastName')">
                     {{ getFieldMessageError('motherLastName') }}
                 </span>
             </div>
             <div class="col-6">
-                <div class="field">
-                    <label for="profile">Tipo documento</label>
+                <span class="p-float-label">
                     <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"  placeholder="Seleccione tipo documento">
                     </p-dropdown>
-                </div>
+                    <label for="profile">Tipo documento</label>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('documentType')">
                     {{ getFieldMessageError('documentType') }}
                 </span>
             </div>
             <div class="col-6">
-                <div class="field">
-                    <label for="documentNumber">Documento</label>
+                <span class="p-float-label">
                     <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required />
-                </div>
+                    <label for="documentNumber">Documento</label>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('documentNumber')">
                     {{ getFieldMessageError('documentNumber') }}
                 </span>
             </div>
             <div class="col-6">
-                <div class="field">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required />
                     <label for="email">Email</label>
-                    <span class="p-input-icon-left">
-                    <i class="pi pi-inbox"></i>
-                        <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required />
-                    </span>
-                </div>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('email')">
                     {{ getFieldMessageError('email') }}
                 </span>
             </div>
             <div class="col-6">
-                <div class="field">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="cellphone" formControlName="cellphone"  />
                     <label for="cellphone">Celular</label>
-                    <span class="p-input-icon-left">
-                    <i class="pi pi-phone"></i>
-                        <input type="text" pInputText id="cellphone" formControlName="cellphone"  />
-                    </span>
-                </div>
+                </span>
                 <span class="from_company__invalid" *ngIf="isValidField('cellphone')">
                     {{ getFieldMessageError('cellphone') }}
                 </span>

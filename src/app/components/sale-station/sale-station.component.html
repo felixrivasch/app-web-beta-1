@@ -80,7 +80,7 @@
 
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '250px'}" header="Estación de Venta" [modal]="true"
+        <p-dialog [(visible)]="dialog" [style]="{width: '350px', height: '250px'}" header="Estación de Venta" [modal]="true"
                   class="p-fluid">
             <ng-template pTemplate="header">
                 <div class="title-dialog">
@@ -89,7 +89,7 @@
             </ng-template>
             <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>
                 <div class="grid">
-                    <div class="col-12">
+                    <div class="col-9">
                         <div class="field">
                             <label for="name">Nombre</label>
                             <input type="text" pInputText id="name" formControlName="name" required autofocus />
@@ -98,7 +98,7 @@
                         </span>
                         </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-3">
                         <label class="mb-3">Estado</label>
                         <div class="formgrid grid">
                             <div class="field-radiobutton col-6">

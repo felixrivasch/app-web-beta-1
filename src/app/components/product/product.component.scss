@@ -23,14 +23,26 @@
     .grid-item-form-filter {
         display: grid;
         grid-template-columns: 1fr;
-        .buttons {
-            display: grid;
-            gap: 2rem;
-            grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
-        }
+       
     }
 }
 
+.grid-container-form-button {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    grid-template-rows: 3rem 3rem;
+    gap: 1rem;
+    row-gap: 1.9rem;
+    align-items: center;
+    align-self: flex-start;
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+        align-items: start;
+    }
+}
 .grid-container-form-create {
     margin-top: 1.5rem;
     margin-bottom: 1rem;
@@ -87,7 +99,8 @@
 .grid-container-detail {
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 12rem 12rem;
+    
 
     .image {
         padding-top: .3rem;

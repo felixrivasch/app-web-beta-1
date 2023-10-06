@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
-import {ConfirmationService, MessageService, PrimeNGConfig} from 'primeng/api';
+import {ConfirmationService, MenuItem, MessageService, PrimeNGConfig} from 'primeng/api';
 import {PuchaseType} from 'src/app/enum/purchase.emun';
 import {ValidateProducPrice} from 'src/app/components/product/product.component';
 import {Constants} from 'src/app/components/utilities/shared/constants';
@@ -86,6 +86,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     showOperationNumber = false;
     showInstallements = false;
     regExpDate = /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(\d{4})$/;
+    items: MenuItem[];
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -108,7 +109,16 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.changeSaleStation();
         this.setPurchasesType();
         this.getIgvValue(Constants.IGV);
+        this.getItems();
     }
+
+    getItems() {
+        this.items = [
+            {label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: '/main/purchase'},
+            {label: 'Registrar Compra', icon: 'pi pi-angle-right'}
+        ]
+    }
+
     getMessage(message: string) {
         return [
             {severity:'warn', summary:'Advertencia', detail: message},

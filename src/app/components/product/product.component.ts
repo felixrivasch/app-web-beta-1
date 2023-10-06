@@ -81,9 +81,9 @@ export class ProductComponent implements OnInit {
         this.productTypes = [
             {label: 'ARTICULO', value: 'ARTICULO'},
             {label: 'PAQUETE', value: 'PAQUETE'},
-            {label: 'PLATILLO', value: 'PLATILLO'},
-            {label: 'INSUMO', value: 'INSUMO'},
-            {label: 'COMBO', value: 'COMBO'},
+            // {label: 'PLATILLO', value: 'PLATILLO'},
+            // {label: 'INSUMO', value: 'INSUMO'},
+            // {label: 'COMBO', value: 'COMBO'},
         ];
         this.getItemTitle();
         this.translate('es');

@@ -11,38 +11,44 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
-                <form [formGroup]="formSearch">
-                    <div class="grid-container-form-filter">
-                        <span class="grid-item-form-filter p-float-label">
-                            <input type="text" pInputText id="code" formControlName="code" />
-                            <label for="inputtext-left">Código</label>
-                        </span>
-                        <span class="grid-item-form-filter p-float-label">
-                            <input type="text" pInputText id="name" formControlName="name" />
-                            <label for="inputtext-left">Nombre</label>
-                        </span>
-                        <span class="grid-item-form-filter p-float-label">
-                            <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="categories"
-                                        formControlName="category" optionLabel="name" [style]="{'width':'100%'}"
-                                        [showClear]="true" >
-                            </p-dropdown>
-                            <label for="dropdown">Categoría</label>
-                        </span>
-                        <span class="grid-item-form-filter p-float-label">
-                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
-                                        selectionMode="range" [style]="{'width':'100%'}" [showIcon]="true"
-                                        [readonlyInput]="true">
-                            </p-calendar>
-                            <label for="calendar">Fecha</label>
-                        </span>
-                        <div class="grid-item-form-filter">
-                            <div class="buttons">
-                                <button style="width: 100%;" pButton label="buscar" icon="pi pi-search" class="p-button-primary p-button-outlined p-button-rounded" (click)="search()"></button>
-                                <button style="width: 100%;" pButton label="limpiar" icon="pi pi-filter-slash" class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilter()"></button>
-                            </div>
+                <div style="display: grid; grid-template-columns: 9fr 3fr; gap: 1rem;">
+                    <form [formGroup]="formSearch">
+                        <div class="grid-container-form-filter">
+                            <span class="grid-item-form-filter p-float-label">
+                                <input type="text" pInputText id="code" formControlName="code" />
+                                <label for="inputtext-left">Código</label>
+                            </span>
+                            <span class="grid-item-form-filter p-float-label">
+                                <input type="text" pInputText id="name" formControlName="name" />
+                                <label for="inputtext-left">Nombre</label>
+                            </span>
+                            <span class="grid-item-form-filter p-float-label">
+                                <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="categories"
+                                            formControlName="category" optionLabel="name" [style]="{'width':'100%'}"
+                                            [showClear]="true" >
+                                </p-dropdown>
+                                <label for="dropdown">Categoría</label>
+                            </span>
+                            <span class="grid-item-form-filter p-float-label">
+                                <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
+                                            selectionMode="range" [style]="{'width':'100%'}" [showIcon]="true"
+                                            [readonlyInput]="true">
+                                </p-calendar>
+                                <label for="calendar">Fecha</label>
+                            </span>
+                            
+                        </div>
+                    </form>
+                    <div class="grid-container-form-button">
+                        <div class="buttons">
+                            <button style="width: 100%;" pButton label="buscar" icon="pi pi-search" class="p-button-primary p-button-outlined p-button-rounded" (click)="search()"></button>
+                        </div>
+                        <div class="buttons">
+                            <button style="width: 100%;" pButton label="limpiar" icon="pi pi-filter-slash" class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilter()"></button>
                         </div>
                     </div>
-                </form>
+                </div>
+                
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
                     <p-table #dt1 [columns]="cols" [value]="products" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
@@ -179,11 +185,10 @@
                     </ng-template>
                 </p-overlayPanel>
             </div>
-
         </div>
 
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '700px'}" header="Producto" [modal]="true"
+        <p-dialog [(visible)]="dialog" [style]="{width: '900px', height: '700px'}" header="Producto" [modal]="true"
                   class="p-fluid" (onHide)="clearProductPrice()">
             <ng-template pTemplate="header">
                 <div class="title-dialog">
@@ -230,7 +235,20 @@
                             </div>
                             <div class="grid-item-form-create">
                                 <span class="p-float-label">
-                                    <p-dropdown [options]="categories"  id="category" formControlName="category"  placeholder="Seleccione" optionLabel="name" [showClear]="true"></p-dropdown>
+                                    <p-dropdown [options]="categories" formControlName="category" optionLabel="name"
+                                                [filter]="true" filterBy="name" [showClear]="true" placeholder="Seleccione"
+                                                emptyFilterMessage="No encontrado" id="category">
+                                        <ng-template pTemplate="selectedItem">
+                                            <div class="country-item country-item-value" *ngIf="category" >
+                                                <div>{{category.value.name}}</div>
+                                            </div>
+                                        </ng-template>
+                                        <ng-template let-country pTemplate="item">
+                                            <div class="country-item">
+                                                <div>{{country.name}}</div>
+                                            </div>
+                                        </ng-template>
+                                    </p-dropdown>
                                     <label for="category">Categoría</label>
                                 </span>
                                 <span class="form_product__invalid" *ngIf="isValidField('category')">
@@ -341,8 +359,8 @@
                                 <ng-template pTemplate="header">
                                     <strong>Precios de venta</strong>
                                 </ng-template>
-                                <div class="grid">
-                                    <div formArrayName="salesPrice" class="col-4" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
+                                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); column-gap: 2rem; row-gap: 1.5rem;">
+                                    <div formArrayName="salesPrice" *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
                                         <div [formGroupName]="i" class="sales-price-item">
                                             <app-form-price formControlName="productPrice" [index]="i" [precioCompraPorPieza]="precioCompraPorPieza"
                                                             [igv]="this.igv.value" [valorIgv]="igvValue"
@@ -353,11 +371,11 @@
                                             </span>
                                         </div>
                                     </div>
-                                    <div class="col-4">
-                                        <div class="field">
-                                            <button (click)="addProductPrice()" pButton class="p-button-success"
-                                                    icon="pi pi-plus"></button>
-                                        </div>
+                                </div>
+                                <div>
+                                    <div class="field">
+                                        <button (click)="addProductPrice()" pButton class="p-button-success"
+                                                icon="pi pi-plus"></button>
                                     </div>
                                 </div>
                             </p-panel>

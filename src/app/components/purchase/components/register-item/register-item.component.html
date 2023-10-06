@@ -2,11 +2,8 @@
 <div class="grid">
     <div class="col-12">
         <div class="card">
-            <button pButton pRipple label="Regresar" icon="pi pi-angle-left" class="p-button-text"
-                routerLink="/main/purchase/register-purchase"></button>
-            <!-- <button pButton pRipple label="Agregar" icon="pi pi-check" class="p-button-text"
-                    (click)="addItem()">
-            </button> -->
+            <p-tabMenu [model]="items" [activeItem]="items[1]">
+            </p-tabMenu>
             <form [formGroup]="modelForm" novalidate>
                 <div class="grid-container-purchase">
                     <div class="grid-item-purchase">
@@ -139,10 +136,10 @@
                                     <td>{{getTotal(purchaseDetail) | currency:'S/ ':true:'1.2-2'}}</td>
                                     <td class="flex justify-content-around">
                                         <button pButton pRipple icon="pi pi-pencil"
-                                            class="p-button-rounded p-button-success p-mr-2"
+                                            class="p-button-success p-button-outlined p-button-rounded"
                                             (click)="edit(purchaseDetail)"></button>
                                         <button pButton pRipple icon="pi pi-trash"
-                                            class="p-button-rounded p-button-danger"
+                                            class="p-button-danger p-button-outlined p-button-rounded"
                                             (click)="removeItemByIndex(rowIndex)"></button>
                                     </td>
                                 </tr>
@@ -177,7 +174,7 @@
     </div>
 </div>
 
-<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '600px'}" [modal]="true" class="p-fluid"
+<p-dialog [(visible)]="dialog" [style]="{width: '900px', height: '600px'}" [modal]="true" class="p-fluid"
     [draggable]="false">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -186,32 +183,22 @@
     </ng-template>
     <form *ngIf="modelDetailForm" [formGroup]="modelDetailForm" novalidate>
         <div style="display: grid; gap: 1rem;">
-            <p-panel [hidden]="dialogType === 'edit'" header="Producto" class="purchase-detail">
-                <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
-                                placeholder="Bucar producto" [minLength]="1"
+            <p-panel header="Producto" class="purchase-detail">
+                <div class="info-product-container" *ngIf="dialogType !== 'edit'">
+                    <div class="product__search">
+                        <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
+                                placeholder="Bucar producto" [minLength]="1" [style]="{'width':'100%'}"
                                 (completeMethod)="filterProductByName($event)">
-                    <ng-template let-d pTemplate="item">
-                        {{d.name}} {{d.description}}
-                    </ng-template>
-                </p-autoComplete>
-<!--                <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true"-->
-<!--                    filterBy="name" [showClear]="true" placeholder="Seleccione un producto">-->
-<!--                    <ng-template pTemplate="selectedItem">-->
-<!--                        <div *ngIf="product?.value">-->
-<!--                            <div>{{product?.value.name}}</div>-->
-<!--                        </div>-->
-<!--                    </ng-template>-->
-<!--                    <ng-template let-product pTemplate="item">-->
-<!--                        <div class="product-item">-->
-<!--                            <div>{{product?.name}}</div>-->
-<!--                        </div>-->
-<!--                    </ng-template>-->
-<!--                </p-dropdown>-->
-                <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'product')">
-                    {{ getFieldMessageError(modelDetailForm, 'product') }}
-                </span>
-            </p-panel>
-            <p-panel header="Información del producto" class="purchase-detail">
+                            <ng-template let-d pTemplate="item">
+                                {{d.name}} {{d.description}}
+                            </ng-template>
+                        </p-autoComplete>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'product')">
+                            {{ getFieldMessageError(modelDetailForm, 'product') }}
+                        </span>
+                    </div>
+                    
+                </div>
                 <div class="info-product-container">
                     <div class="field" class="product__field">
                         <strong>Código:</strong>
@@ -246,48 +233,21 @@
                         <strong>Último precio de compra:</strong>
                         <span>{{product?.value?.purchasePrice}}</span>
                     </div>
+                    <div class="field" class="product__field">
+                        <strong>Precios sin IGV:</strong>
+                        <span>
+                            <strong>{{purchasePriceNet}}</strong>
+                            <strong>x</strong>
+                            <span>{{product?.value?.unitPurchase?.description}}</span>
+                        </span>
+                        <span>
+                            <strong>{{purchasePriceNetPerUnit}}</strong>
+                            <strong>x</strong>
+                            <span>{{product?.value?.unitSale?.description}}</span>
+                        </span>
+                    </div>
                 </div>
             </p-panel>
-            <!-- <p-panel header="Precios" class="purchase-detail">
-                <div class="purchase-prices-container">
-                    <div class="field" class="product__field">
-                        <strong>Último precio de compra:</strong>
-                        <span>{{product?.value?.purchasePrice}}</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Último precio sin impuestos:</strong>
-                        <span>{{product?.value?.netPurchasePrice}}</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Precio compra promedio:</strong>
-                        <span>1</span>
-                    </div>
-                    <div class="field" class="product__field">
-                        <strong>Precio promedio sin impuestos:</strong>
-                        <span>1</span>
-                    </div>
-                    <div style="display: flex; gap: 1rem; align-items: center;">
-                        <div class="field" class="product__field">
-                            <strong>Márgenes de utilidad:</strong>
-                        </div>
-                        <div *ngFor="let priceU of product?.value?.salesPrice">
-                            <div class="field" class="product__field">
-                                <span>{{priceU.utility}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="display: flex; gap: 1rem; align-items: center;">
-                        <div class="field" class="product__field">
-                            <strong>Precios de venta</strong>
-                        </div>
-                        <div *ngFor="let price of product?.value?.salesPrice">
-                            <div class="field" class="product__field">
-                                <span>{{price.salePrice}}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </p-panel> -->
             <p-panel header="Detalle de la compra">
                 <div class="purchase_detail">
                     <div style="grid-row: 1 / span 3;">
@@ -367,22 +327,7 @@
                     </div>
                 </div>
 
-                <div style="display: grid; justify-items: center; gap: 0.5rem; padding-top: 1.5rem;">
-                    <strong>Precios de compra sin impuestos</strong>
-                    <div
-                        style="display: grid; grid-template-columns: 1fr 1fr; justify-content: center;  column-gap: 2rem;">
-                        <div style="display: flex; justify-content: center; gap: .3rem;">
-                            <strong>{{purchasePriceNet}}</strong>
-                            <strong>x</strong>
-                            <span>{{product?.value?.unitPurchase?.description}}</span>
-                        </div>
-                        <div style="display: flex; justify-content: center; gap: .3rem;">
-                            <strong>{{purchasePriceNetPerUnit}}</strong>
-                            <strong>x</strong>
-                            <span>{{product?.value?.unitSale?.description}}</span>
-                        </div>
-                    </div>
-                </div>
+                
             </p-panel>
             <p-panel header="Precios de venta">
                 <div class="sales-prices-container">
