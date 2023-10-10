@@ -37,7 +37,7 @@
                 </div>
             </div>
             <div class="cash__table">
-                <p-table #dt1 [columns]="cols" [value]="cashRegisters" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+                <p-table id="my-table" #dt1 [columns]="cols" [value]="cashRegisters" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                         [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                         [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
                         [showCurrentPageReport]="true">
@@ -46,6 +46,9 @@
                                 <div style="display: flex; justify-content: left; gap: 1rem;">
                                     <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
                                         (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                        (click)="exportPdf()" pTooltip="Exportar Pdf" icon="pi pi-file-excel">
                                     </button>
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">

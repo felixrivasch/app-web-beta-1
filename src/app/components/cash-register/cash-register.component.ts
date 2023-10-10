@@ -16,6 +16,8 @@ import {CashRegisterCurrentAmount} from 'src/app/model/CashRegisterCurrentAmount
 import {findIndexById} from "../utilities/shared/function";
 import {Table} from "primeng/table";
 import { TranslateService } from '@ngx-translate/core';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 @Component({
     selector: 'app-cash-register',
@@ -35,7 +37,7 @@ export class CashRegisterComponent implements OnInit {
     totalRecords: number = 0;
     dataUser: any;
     dialog: boolean= false;
-    paymentMethodsIncome: any[] = [];
+    paymentMethodsIncome: {concept: string, amount: number}[] = [];
     paymentMethodsExpense: any[] = [];
     totalMovements: TotalMovements;
     incomesExpenses: CashRegisterDetail[] = [];
@@ -238,7 +240,89 @@ export class CashRegisterComponent implements OnInit {
     }
 
     print(cashRegister: any) {
+        const doc = new jsPDF();
 
+        autoTable(doc, {
+            styles:{ halign: 'center'},
+            margin: { left: 60, right: 60 },
+            head: [
+                [
+                    {  
+                        content: `Reporte de Caja (${this.cashRegisterSelected.starDate})`,
+                        colSpan: 2,
+                        styles: { 
+                           fillColor:'ffffff', fontStyle: 'bold', textColor: '000000',
+                           cellPadding: {bottom: 7}
+                        },
+                    }
+                ],
+                [
+                    {  
+                        content: 'Ingresos',
+                        colSpan: 2,
+                        styles: { 
+                           fillColor:'4444a3', fontStyle: 'bold', textColor: 'ffffff'
+                        }
+                    }
+                ],
+                [
+                    {
+                        content: ['Concepto'],
+                        styles: {
+                            fillColor:'D9D9D9', fontStyle: 'bold', textColor: '000000'
+                        }
+                    },
+                    {
+                        content: ['Monto'],
+                        styles:{
+                            fillColor:'D9D9D9', fontStyle: 'bold', textColor: '000000'
+                        }
+                    }
+                ]
+            ],
+            body: [
+                ...this.paymentMethodsIncome.map(
+                    paymentMethodsIncome => [paymentMethodsIncome.concept, paymentMethodsIncome.amount]
+                )
+            ],
+        });
+
+        autoTable(doc, {
+            styles:{ halign: 'center'},
+            margin: { left: 60, right: 60 },
+            head: [
+                [
+                    {  
+                        content: 'Egresos',
+                        colSpan: 2,
+                        styles: { 
+                           fillColor:'4444a3', fontStyle: 'bold', textColor: 'ffffff'
+                        }
+                    }
+                ],
+                [
+                    {
+                        content: ['Concepto'],
+                        styles: {
+                            fillColor:'D9D9D9', fontStyle: 'bold', textColor: '000000'
+                        }
+                    },
+                    {
+                        content: ['Monto'],
+                        styles:{
+                            fillColor:'D9D9D9', fontStyle: 'bold', textColor: '000000'
+                        }
+                    }
+                ]
+            ],
+            body: [
+                ...this.paymentMethodsExpense.map(
+                    paymentMethodsIncome => [paymentMethodsIncome.concept, paymentMethodsIncome.amount]
+                )
+            ],
+        });
+        doc.save('table.pdf')
+       
     }
 
     changeSaleStation(){
@@ -394,6 +478,81 @@ export class CashRegisterComponent implements OnInit {
                 this.cashRegisterSelected.cashStatement = 'CERRADA';
             }
         });
+    }
+
+    exportPdf() {
+        const doc = new jsPDF()
+
+        // autoTable(doc, { html: '#my-table' })
+        autoTable(doc, {
+            styles:{ halign: 'center'},
+            head: [
+                [
+                    {  
+                        content: 'Ingresos',
+                        colSpan: 2,
+                        styles: { 
+                           fillColor:'4444a3', fontStyle: 'bold', textColor: 'ffffff'
+                        }
+                    }
+                ],
+                [
+                    {
+                        content: ['Concepto'],
+                        styles: {
+                            fillColor:'D9D9D9', fontStyle: 'bold', textColor: '000000'
+                        }
+                    },
+                    {
+                        content: ['Monto'],
+                        styles:{
+                            fillColor:'D9D9D9', fontStyle: 'bold', textColor: '000000'
+                        }
+                    }
+                ]
+            ],
+            body: [
+                ...this.paymentMethodsIncome.map(
+                    paymentMethodsIncome => [paymentMethodsIncome.concept, paymentMethodsIncome.amount]
+                )
+            ],
+        });
+
+        autoTable(doc, {
+            styles:{ halign: 'center'},
+            head: [
+                [
+                    {  
+                        content: 'Egresos',
+                        colSpan: 2,
+                        styles: { 
+                           fillColor:'4444a3', fontStyle: 'bold', textColor: 'ffffff'
+                        }
+                    }
+                ],
+                [
+                    {
+                        content: ['Concepto'],
+                        styles: {
+                            fillColor:'D9D9D9', fontStyle: 'bold', textColor: '000000'
+                        }
+                    },
+                    {
+                        content: ['Monto'],
+                        styles:{
+                            fillColor:'D9D9D9', fontStyle: 'bold', textColor: '000000'
+                        }
+                    }
+                ]
+            ],
+            body: [
+                ...this.paymentMethodsExpense.map(
+                    paymentMethodsIncome => [paymentMethodsIncome.concept, paymentMethodsIncome.amount]
+                )
+            ],
+        });
+        doc.save('table.pdf')
+       
     }
 
     translate(lang: string) {

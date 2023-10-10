@@ -183,7 +183,7 @@
     </ng-template>
     <form *ngIf="modelDetailForm" [formGroup]="modelDetailForm" novalidate>
         <div style="display: grid; gap: 1rem;">
-            <p-panel header="Producto" class="purchase-detail">
+            <p-panel header="Producto">
                 <div class="info-product-container" *ngIf="dialogType !== 'edit'">
                     <div class="product__search">
                         <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
