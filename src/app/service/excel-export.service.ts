@@ -1,15 +1,16 @@
 import { Injectable } from '@angular/core';
-import { Observable, concat } from 'rxjs';
-import { ProcessMessage } from '../model/process-message';
-import { tap, toArray } from 'rxjs/operators';
-import { getLoadPercentaje } from '../components/utilities/shared/function';
-import { MessageService } from 'primeng/api';
-import { Page } from '../model/page';
-import { dateTimeFormatCurrent } from '../components/utilities/shared/dateUtil';
-import { DownloadData } from '../model/download-data';
-import { GeneralExcel } from '../model/general-excel';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Observable, concat } from 'rxjs';
+import { tap, toArray } from 'rxjs/operators';
+import { MessageService } from 'primeng/api';
 import { Workbook, Cell } from "exceljs";
+
+import { ProcessMessage } from '../pojo/process-message';
+import { Page } from '../model/page';
+import { GeneralExcel } from '../interface/general-excel';
+import { DownloadData } from '../model/download-data';
+import { dateTimeFormatCurrent } from '../utilities/dateUtil';
+import { getLoadPercentaje } from '../utilities/function';
 
 @Injectable({
     providedIn: 'root'
@@ -291,7 +292,7 @@ export class ExcelExportService<T, E> {
         const dataValueLenght: number[] = [];
         if (data.length > 0) {
             Object.keys(data[0]).forEach((key) => {
-                const values = data.map((element) => element[key]);
+                const values = data.map((element: any) => element[key]);
                 const valuesLenght: number[] = [];
                 for (const value of values) {
                     let valueLength = value ? value.toString().length : 24;

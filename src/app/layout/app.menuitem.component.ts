@@ -1,45 +1,68 @@
-import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostBinding, Input, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { animate, state, style, transition, trigger } from '@angular/animations';
+import { animate, state, style, transition, trigger,AnimationEvent } from '@angular/animations';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { MenuService } from './app.menu.service';
 import { LayoutService } from './service/app.layout.service';
+import { AppSidebarComponent } from './app.sidebar.component';
+import {DomHandler} from 'primeng/dom';
 
 @Component({
-    /* tslint:disable:component-selector */
+    // eslint-disable-next-line @angular-eslint/component-selector
     selector: '[app-menuitem]',
-    /* tslint:enable:component-selector */
     template: `
-		<ng-container>
-            <div *ngIf="root && item.visible !== false" class="layout-menuitem-root-text">{{item.label}}</div>
-			<a *ngIf="(!item.routerLink || item.items) && item.visible !== false" [attr.href]="item.url" (click)="itemClick($event)"
-			   [ngClass]="item.class" [attr.target]="item.target" tabindex="0" pRipple>
-				<i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
-				<span class="layout-menuitem-text">{{item.label}}</span>
-				<i class="pi pi-fw pi-angle-down layout-submenu-toggler" *ngIf="item.items"></i>
-			</a>
-			<a *ngIf="(item.routerLink && !item.items) && item.visible !== false" (click)="itemClick($event)" [ngClass]="item.class" 
-			   [routerLink]="item.routerLink" routerLinkActive="active-route" [routerLinkActiveOptions]="item.routerLinkOptions||{exact: true}"
-               [fragment]="item.fragment" [queryParamsHandling]="item.queryParamsHandling" [preserveFragment]="item.preserveFragment" 
-               [skipLocationChange]="item.skipLocationChange" [replaceUrl]="item.replaceUrl" [state]="item.state" [queryParams]="item.queryParams"
-               [attr.target]="item.target" tabindex="0" pRipple>
-				<i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
-				<span class="layout-menuitem-text">{{item.label}}</span>
-				<i class="pi pi-fw pi-angle-down layout-submenu-toggler" *ngIf="item.items"></i>
-			</a>
+    <ng-container>
+    <div *ngIf="root && item.visible !== false" class="layout-menuitem-root-text">{{ item.label }}</div>
+    <a
+        *ngIf="(!item.routerLink || item.items) && item.visible !== false"
+        [attr.href]="item.url"
+        (click)="itemClick($event)"
+        (mouseenter)="onMouseEnter()"
+        [ngClass]="item.class"
+        [attr.target]="item.target"
+        tabindex="0"
+        pRipple
+        [pTooltip]="item.label"
+        [tooltipDisabled]="!(isSlim && root && !active)"
+    >
+        <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
+        <span class="layout-menuitem-text">{{ item.label }}</span>
+        <i class="pi pi-fw pi-angle-down layout-submenu-toggler" *ngIf="item.items"></i>
+    </a>
+    <a
+        *ngIf="item.routerLink && !item.items && item.visible !== false"
+        (click)="itemClick($event)"
+        (mouseenter)="onMouseEnter()"
+        [ngClass]="item.class"
+        [routerLink]="item.routerLink"
+        routerLinkActive="active-route"
+        [routerLinkActiveOptions]="item.routerLinkActiveOptions || { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }"
+        [fragment]="item.fragment"
+        [queryParamsHandling]="item.queryParamsHandling"
+        [preserveFragment]="item.preserveFragment"
+        [skipLocationChange]="item.skipLocationChange"
+        [replaceUrl]="item.replaceUrl"
+        [state]="item.state"
+        [queryParams]="item.queryParams"
+        [attr.target]="item.target"
+        tabindex="0"
+        pRipple
+        [pTooltip]="item.label"
+        [tooltipDisabled]="!(isSlim && root)"
+    >
+        <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
+        <span class="layout-menuitem-text">{{ item.label }}</span>
+        <i class="pi pi-fw pi-angle-down layout-submenu-toggler" *ngIf="item.items"></i>
+    </a>
 
-			<ul *ngIf="item.items && item.visible !== false" [@children]="submenuAnimation">
-				<ng-template ngFor let-child let-i="index" [ngForOf]="item.items">
-					<li app-menuitem [item]="child" [index]="i" [parentKey]="key" [class]="child.badgeClass"></li>
-				</ng-template>
-			</ul>
-		</ng-container>
+    <ul #submenu *ngIf="item.items && item.visible !== false" [@children]="submenuAnimation" (@children.done)="onSubmenuAnimated($event)">
+    <ng-template ngFor let-child let-i="index" [ngForOf]="item.items">
+        <li app-menuitem [item]="child" [index]="i" [parentKey]="key" [class]="child.badgeClass"></li>
+    </ng-template>
+</ul>
+</ng-container>
     `,
-    host: {
-        '[class.layout-root-menuitem]': 'root',
-        '[class.active-menuitem]': 'active'
-    },
     animations: [
         trigger('children', [
             state('collapsed', style({
@@ -64,9 +87,11 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
 
     @Input() index!: number;
 
-    @Input() root!: boolean;
+    @Input() @HostBinding('class.layout-root-menuitem') root!: boolean;
 
     @Input() parentKey!: string;
+
+    @ViewChild('submenu') submenu!: ElementRef;
 
     active = false;
 
@@ -76,7 +101,7 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
 
     key: string = "";
 
-    constructor(public layoutService: LayoutService, private cd: ChangeDetectorRef, public router: Router, private menuService: MenuService) {
+    constructor(public layoutService: LayoutService, private cd: ChangeDetectorRef, public router: Router,private appSidebar: AppSidebarComponent, private menuService: MenuService) {
         this.menuSourceSubscription = this.menuService.menuSource$.subscribe(value => {
             Promise.resolve(null).then(() => {
                 if (value.routeEvent) {
@@ -96,8 +121,13 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
 
         this.router.events.pipe(filter(event => event instanceof NavigationEnd))
             .subscribe(params => {
-                if (this.item.routerLink) {
-                    this.updateActiveStateFromRoute();
+                if (this.isSlimPlus || this.isSlim || this.isHorizontal) {
+                    this.active = false;
+                }
+                else {
+                    if (this.item.routerLink) {
+                        this.updateActiveStateFromRoute();
+                    }
                 }
             });
     }
@@ -105,8 +135,14 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
     ngOnInit() {
         this.key = this.parentKey ? this.parentKey + '-' + this.index : String(this.index);
 
-        if (this.item.routerLink) {
+        if (!(this.isSlimPlus || this.isSlim || this.isHorizontal) && this.item.routerLink) {
             this.updateActiveStateFromRoute();
+        }
+    }
+
+    ngAfterViewChecked() {
+        if (this.root && this.active && this.layoutService.isDesktop() && (this.layoutService.isHorizontal() || this.layoutService.isSlim()|| this.layoutService.isSlimPlus())) {
+            this.calculatePosition(this.submenu?.nativeElement, this.submenu?.nativeElement.parentElement);
         }
     }
 
@@ -114,15 +150,48 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
         let activeRoute = this.router.isActive(this.item.routerLink[0], { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' });
 
         if (activeRoute) {
-            this.menuService.onMenuStateChange({ key: this.key, routeEvent: true });
+            this.menuService.onMenuStateChange({key: this.key, routeEvent: true});
+        }
+    }
+    
+    onSubmenuAnimated(event: AnimationEvent) {
+        if (event.toState === 'visible' && this.layoutService.isDesktop() && (this.layoutService.isHorizontal() || this.layoutService.isSlim()|| this.layoutService.isSlimPlus())) {
+            const el = <HTMLUListElement> event.element;
+            const elParent = <HTMLUListElement> el.parentElement;
+            this.calculatePosition(el, elParent);
         }
     }
 
+    calculatePosition(overlay: HTMLElement, target: HTMLElement) {
+        if (overlay) {
+            const { left, top } = target.getBoundingClientRect();
+            const [vWidth, vHeight] = [window.innerWidth, window.innerHeight];
+            const [oWidth, oHeight] = [overlay.offsetWidth, overlay.offsetHeight];
+            const scrollbarWidth = DomHandler.calculateScrollbarWidth();
+            // reset
+            overlay.style.top = '';
+            overlay.style.left = '';
+      
+            if (this.layoutService.isHorizontal()) {
+                const width = left + oWidth + scrollbarWidth;
+                overlay.style.left = vWidth < width ? `${left - (width - vWidth)}px` : `${left}px`;
+            } else if ( this.layoutService.isSlim() || this.layoutService.isSlimPlus()) {
+                const height = top + oHeight;
+                overlay.style.top = vHeight < height ? `${top - (height - vHeight)}px` : `${top}px`;
+            }
+        }
+      }
+    
     itemClick(event: Event) {
         // avoid processing disabled items
         if (this.item.disabled) {
             event.preventDefault();
             return;
+        }
+
+        // navigate with hover
+        if (this.root && this.isSlim || this.isHorizontal || this.isSlimPlus) {
+            this.layoutService.state.menuHoverActive = !this.layoutService.state.menuHoverActive;
         }
 
         // execute command
@@ -134,7 +203,7 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
         if (this.item.items) {
             this.active = !this.active;
 
-            if (this.root && this.active) {
+            if (this.root && this.active && (this.isSlim || this.isHorizontal || this.isSlimPlus)) {
                 this.layoutService.onOverlaySubmenuOpen();
             }
         }
@@ -142,16 +211,50 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
             if (this.layoutService.isMobile()) {
                 this.layoutService.state.staticMenuMobileActive = false;
             }
+
+            if (this.isSlim || this.isHorizontal || this.isSlimPlus) {
+                this.menuService.reset();
+                this.layoutService.state.menuHoverActive = false;
+            }
         }
 
-        this.menuService.onMenuStateChange({ key: this.key });
+        this.menuService.onMenuStateChange({key: this.key});
+    }
+
+    onMouseEnter() {
+        // activate item on hover
+        if (this.root && (this.isSlim || this.isHorizontal || this.isSlimPlus) && this.layoutService.isDesktop()) {
+            if (this.layoutService.state.menuHoverActive) {
+                this.active = true;
+                this.menuService.onMenuStateChange({key: this.key});
+            }
+        }
     }
 
     get submenuAnimation() {
-        if (this.layoutService.isDesktop() && this.layoutService.isSlim())
+        if (this.layoutService.isDesktop() && (this.layoutService.isHorizontal() || this.layoutService.isSlim() || this.layoutService.isSlimPlus())){
             return this.active ? 'visible' : 'hidden';
+        }
+          
         else
             return this.root ? 'expanded' : (this.active ? 'expanded' : 'collapsed');
+    }
+
+    get isHorizontal() {
+        return this.layoutService.isHorizontal();
+    }
+
+    get isSlim() {
+        return this.layoutService.isSlim();
+    }
+
+    get isSlimPlus() {
+        return this.layoutService.isSlimPlus();
+    }
+
+    @HostBinding('class.active-menuitem') 
+    get activeClass() {
+        return this.active && !this.root;
     }
 
     ngOnDestroy() {

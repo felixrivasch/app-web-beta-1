@@ -1,28 +1,28 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
-import {Category} from "../../model/category";
-import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {CategoryService} from "../../service/category.service";
-import {CustomValidators} from "../../validator/sync/custom-validators";
-import {Constants} from "../utilities/shared/constants";
-import {MessageValidators} from "../../validator/message-validators";
-import {findIndexById} from "../utilities/shared/function";
-import {BrandService} from "../../service/brand.service";
-import {Brand} from "../../model/brand";
-import {Table} from "primeng/table";
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ConfirmationService, LazyLoadEvent, MenuItem, MessageService } from "primeng/api";
+
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { CustomValidators } from "../../validator/sync/custom-validators";
+import { MessageValidators } from "../../validator/message-validators";
+import { BrandService } from "../../service/brand.service";
+import { Brand } from "../../model/brand";
+import { Table, TableLazyLoadEvent } from "primeng/table";
 import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
 import { BrandExcel } from 'src/app/model/brand-excel';
+import { Constants } from 'src/app/utilities/constants';
+import { findIndexById } from 'src/app/utilities/function';
 
 @Component({
-  selector: 'app-brand',
-  templateUrl: './brand.component.html',
-  styleUrls: ['./brand.component.scss']
+    selector: 'app-brand',
+    templateUrl: './brand.component.html',
+    styleUrls: ['./brand.component.scss']
 })
 export class BrandComponent implements OnInit {
 
     totalRecords: number;
     perPage = 10;
-    lazyLoadEvent: LazyLoadEvent;
+    // lazyLoadEvent: LazyLoadEvent;
+    lazyLoadEvent: TableLazyLoadEvent;
     cols: any[];
     dialog: boolean;
     submitted: boolean;
@@ -32,8 +32,8 @@ export class BrandComponent implements OnInit {
     items: MenuItem[];
     @ViewChild("dt") pTable: Table;
     constructor(private readonly brandService: BrandService, private readonly messageService: MessageService,
-                readonly excelExportService: ExcelExportService<Brand, BrandExcel>,
-                private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
+        readonly excelExportService: ExcelExportService<Brand, BrandExcel>,
+        private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }
 
     ngOnInit(): void {
         this.cols = [
@@ -45,15 +45,15 @@ export class BrandComponent implements OnInit {
         this.getItemTitle();
     }
 
-    getItemTitle(){
+    getItemTitle() {
         this.items = [
-            {label: 'Marcas', icon: 'pi pi-fw pi-tags'},
+            { label: 'Marcas', icon: 'pi pi-fw pi-tags' },
         ];
     }
 
     builderForm() {
         this.modelForm = this.fb.group({
-            name: [ '', [Validators.required, CustomValidators.whiteSpaces]]
+            name: ['', [Validators.required, CustomValidators.whiteSpaces]]
         });
     }
 
@@ -75,7 +75,7 @@ export class BrandComponent implements OnInit {
 
 
 
-    loadLazy(event: LazyLoadEvent) {
+    loadLazy(event: TableLazyLoadEvent) {
         const params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
@@ -92,13 +92,13 @@ export class BrandComponent implements OnInit {
         }
 
         this.brandService.findAllPage(params.join('&')).subscribe(data => {
-                this.brands = data['content'];
-                this.totalRecords = data['totalElements'];
-            },
+            this.brands = data['content'];
+            this.totalRecords = data['totalElements'];
+        },
             error => {
                 this.brands = [];
                 const errorMessage =
-                    error.error.message !== undefined
+                    error?.error?.message !== undefined
                         ? error.error.message
                         : Constants.ERROR_MESSAGE;
                 this.showMsg('error', errorMessage);
@@ -111,7 +111,7 @@ export class BrandComponent implements OnInit {
     }
 
     isValidField(field: string | number) {
-        return  MessageValidators.show(this.modelForm, field);
+        return MessageValidators.show(this.modelForm, field);
     }
 
     getFieldMessageError(field: string | number): string | null {
@@ -125,7 +125,7 @@ export class BrandComponent implements OnInit {
     }
 
     edit(brand: Brand) {
-        this.brand = {...brand};
+        this.brand = { ...brand };
         this.builderForm();
         this.modelToForm(brand);
         this.dialog = true;
