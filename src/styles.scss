@@ -1,6 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
-
 $gutter: 1rem; //for primeflex grid system
+
+/* Layout */
 @import "assets/layout/styles/layout/layout.scss";
 
 /* PrimeNG */
@@ -8,31 +9,11 @@ $gutter: 1rem; //for primeflex grid system
 @import "../node_modules/primeflex/primeflex.scss";
 @import "../node_modules/primeicons/primeicons.css";
 
-/* Code Highlight */
-@import "../node_modules/prismjs/themes/prism-coy.css";
+/* Quill Text Editor for p-editor */
+@import "../node_modules/quill/dist/quill.core.css";
+@import "../node_modules/quill/dist/quill.snow.css";
 
 /* Demos */
 @import "assets/demo/styles/flags/flags.css";
 @import "assets/demo/styles/badges.scss";
-
-.title-dialog {
-    color: #6366F1;
-    font-weight: bold; 
-    font-size: 1.25rem;
-    width: 100%;
-    position: relative;
-    padding-bottom: 10px; /* Espacio para la línea */
-    text-align: center;
-  }
-
-.title-dialog::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: #6366F1;
-    // border: 2px solid #4338CA;
-    /* Cambia el color de la línea */
-}
+@import "assets/demo/styles/code.scss";

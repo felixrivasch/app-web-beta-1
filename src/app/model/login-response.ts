@@ -1,7 +1,7 @@
 import {UserSummary} from "./userSummary";
 
 
-export class LoginResponse {
+export interface LoginResponse {
     accessToken?: string;
     tokenType?: string;
     user?: UserSummary;

@@ -1,11 +1,10 @@
-import {Observable} from 'rxjs';
-import {Injectable} from '@angular/core';
-import {environment} from 'src/environments/environment';
-import {HttpClient} from '@angular/common/http';
-import {Page} from "../model/page";
-import {Brand} from "../model/brand";
+import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { Page } from "../model/page";
 import { DownloadData } from '../model/download-data';
-
+import { Brand } from '../model/brand';
 
 @Injectable()
 export class BrandService implements DownloadData<Brand>{
@@ -17,7 +16,7 @@ export class BrandService implements DownloadData<Brand>{
         return this.http.get<Brand>(`${this.baseUrl}/${id}`);
     }
 
-    findAllPage(params: any): Observable<Page<Brand>>  {
+    findAllPage(params: any): Observable<Page<Brand>> {
         return this.http.get<Page<Brand>>(`${this.baseUrl}?${params}`);
     }
 

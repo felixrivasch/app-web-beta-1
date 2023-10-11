@@ -20,7 +20,7 @@ export class AuthService {
     }
 
     public getToken(): string {
-        this.loginResponse = new LoginResponse();
+        this.loginResponse = {};
         this.loginResponse = this.localStorageService.get('user');
         if (this.loginResponse) {
             return this.loginResponse.tokenType + ' ' + this.loginResponse.accessToken;

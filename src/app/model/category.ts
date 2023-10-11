@@ -1,5 +1,3 @@
-import {Company} from "./company";
-
 export class Category {
     id?: number;
     name?: string;

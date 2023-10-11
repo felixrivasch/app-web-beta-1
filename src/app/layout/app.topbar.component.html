@@ -1,44 +1,28 @@
-<div class="layout-topbar" style="display: flex; justify-content: space-between;">
-   <div  style="display: flex; justify-content: start; gap: 1rem">
-        <a class="layout-topbar-logo" routerLink="">
-            <img src="assets/layout/images/{{layoutService.config.colorScheme === 'light' ? 'logo-dark' : 'logo-white'}}.svg" alt="logo">
-            <span>{{nameCompany}}</span>
-        </a>
-
-        <button class="p-link layout-menu-button layout-topbar-button p-trigger" (click)="layoutService.onMenuToggle()">
+<div class="layout-topbar">
+    <div class="topbar-start">
+        <button #menubutton type="button" class="topbar-menubutton p-link p-trigger" (click)="onMenuButtonClick()">
             <i class="pi pi-bars"></i>
         </button>
 
-        <button class="p-link layout-topbar-menu-button layout-topbar-button p-trigger" (click)="layoutService.showProfileSidebar()">
-            <i class="pi pi-ellipsis-v"></i>
-        </button>
-   </div>
-
-    <div  style="display: flex; justify-content: center; gap: 1rem">
-        <div class="item_sucursal" style="display: flex; align-items: center; gap: .2rem;">
-            <span>Sede: </span>
-            <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}" (onChange)="changeSucursal()"
-                        >
-            </p-dropdown>
-        </div>
-        <div class="item_sucursal" style="display: flex; align-items: center; gap: .2rem;">
-            <!-- [ngStyle]="{'color': saleStation ? '#000' : 'red', 'font-weight': saleStation ? '100' : '700'}" -->
-            <span >E. Venta: </span>
-            <p-dropdown [required]="true" id="saleStation" [options]="saleStations" optionLabel="name" [(ngModel)]="saleStation" placeholder="Seleccione punto de venta"
-                        [style]="{'width':'100%'}" (onChange)="changeSaleStation()">
-            </p-dropdown>
-        </div>
+        <app-breadcrumb class="topbar-breadcrumb"></app-breadcrumb>
     </div>
-    <div style="display: flex; justify-content: end">
-        <div class="layout-topbar-menu" [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
-            <button class="p-link layout-topbar-button">
-                <i class="pi pi-user"></i>
-                <span>Profile</span>
-            </button>
-            <button class="p-link layout-topbar-button" (click)="exit()">
-                <em class="pi pi-sign-out"></em>
-                <span>Salir</span>
-            </button>
-        </div>
+
+    <div class="topbar-end">
+        <ul class="topbar-menu">
+            <li class="topbar-search">
+                <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input type="text" pInputText placeholder="Search" class="w-12rem sm:w-full">
+                </span>
+            </li>
+            <li class="ml-3">
+                <button pButton type="button" icon="pi pi-cog" class="p-button-text p-button-secondary p-button-rounded flex-shrink-0" (click)="onConfigButtonClick()"></button>
+            </li>
+            <li class="topbar-profile">
+                <button type="button" class="p-link" (click)="onProfileButtonClick()">
+                    <img src="assets/layout/images/avatar.png" alt="Profile" />
+                </button>
+            </li>
+        </ul>
     </div>
 </div>
