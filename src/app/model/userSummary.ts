@@ -2,7 +2,7 @@ import {Autority} from "./authority";
 import {Sucursal} from "./sucursal";
 
 
-export interface UserSummary {
+export class UserSummary {
     id?: number;
     username?: string;
     profile?: string;

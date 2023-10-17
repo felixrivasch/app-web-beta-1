@@ -1,7 +1,7 @@
 import {Company} from "./company";
 import {Ubigee} from "./ubigee";
 
-export interface Sucursal {
+export class Sucursal {
     id?: number;
     cellphone?: number;
     phone?: string;
@@ -14,4 +14,21 @@ export interface Sucursal {
     createdAt?: Date;
     active?: boolean;
     ubigee?: Ubigee;
+
+    static initialize() {
+        return {
+            id: undefined,
+            cellphone: undefined,
+            phone: undefined,
+            address: undefined,
+            name: undefined,
+            typeVia: undefined,
+            nameVia: undefined,
+            number: undefined,
+            company: {},
+            createdAt: undefined,
+            active: undefined,
+            ubigee: {}, 
+        } as Sucursal;
+    }
 }

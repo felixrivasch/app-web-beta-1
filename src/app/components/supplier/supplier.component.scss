@@ -1,0 +1,30 @@
+.form_supplier__invalid {
+    color: rgb(255, 3, 3);
+}
+
+.legal-representative{
+    display: flex;
+    gap: 1rem;
+    justify-content: space-around;
+}
+
+.grid-container-form-filter {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    justify-content: space-around;
+    row-gap: 1.9rem;
+    column-gap: 2rem;
+
+    .grid-item-form-filter {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        .buttons {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+        }
+    }
+}

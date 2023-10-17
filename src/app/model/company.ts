@@ -1,6 +1,6 @@
 import {CommercialItem} from "./commercial-item";
-import { ModuleAccess } from "./module-access";
 import {Ubigee} from "./ubigee";
+import {ModuleAccess} from "./module-access";
 
 export class Company {
     id?: number;

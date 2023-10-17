@@ -1,0 +1,104 @@
+<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '400px'}" header="Usuario" [modal]="true" class="p-fluid"
+            (onHide)="hideDialog()">
+    <ng-template pTemplate="header">
+        <div class="title-dialog">
+            <span>Usuario</span>
+        </div>
+    </ng-template>
+    <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
+        <div class="grid mt-1">
+            <div class="col-6">
+                <span class="p-float-label">
+                    <p-dropdown id="accessProfile" [options]="listProfile" optionLabel="name" [style]="{'width':'100%'}"
+                                formControlName="accessProfile"  placeholder="Seleccione perfil">
+                    </p-dropdown>
+                    <label for="accessProfile">Perfil</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('accessProfile')">
+                    {{ getFieldMessageError('accessProfile') }}
+                </span>
+            </div>
+            <div class="col-6">
+                <span class="p-float-label">
+                    <p-multiSelect id="sucursales" [options]="listSucursal" formControlName="sucursals"
+                                    defaultLabel="Seleccione sucursal" optionLabel="name"
+                                   selectedItemsLabel="{0} sucursales seleccionadas" scrollHeight="100px">
+                    </p-multiSelect>
+                    <label for="sucursales">Sucursales</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('sucursals')">
+                    {{ getFieldMessageError('sucursals') }}
+                </span>
+            </div>
+            <div class="col-4">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="name" formControlName="name" required />
+                    <label for="name">Nombres</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('name')">
+                    {{ getFieldMessageError('name') }}
+                </span>
+            </div>
+            <div class="col-4">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName" required />
+                    <label for="fatherLastName">Apellido paterno</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('fatherLastName')">
+                    {{ getFieldMessageError('fatherLastName') }}
+                </span>
+            </div>
+            <div class="col-4">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="motherLastName" formControlName="motherLastName" required />
+                    <label for="motherLastName">Apellido materno</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('motherLastName')">
+                    {{ getFieldMessageError('motherLastName') }}
+                </span>
+            </div>
+            <div class="col-6">
+                <span class="p-float-label">
+                    <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"  placeholder="Seleccione tipo documento">
+                    </p-dropdown>
+                    <label for="profile">Tipo documento</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('documentType')">
+                    {{ getFieldMessageError('documentType') }}
+                </span>
+            </div>
+            <div class="col-6">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required />
+                    <label for="documentNumber">Documento</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('documentNumber')">
+                    {{ getFieldMessageError('documentNumber') }}
+                </span>
+            </div>
+            <div class="col-6">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required />
+                    <label for="email">Email</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('email')">
+                    {{ getFieldMessageError('email') }}
+                </span>
+            </div>
+            <div class="col-6">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="cellphone" formControlName="cellphone"  />
+                    <label for="cellphone">Celular</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('cellphone')">
+                    {{ getFieldMessageError('cellphone') }}
+                </span>
+            </div>
+        </div>
+    </form>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
+        <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="userOutput()"></button>
+    </ng-template>
+</p-dialog>

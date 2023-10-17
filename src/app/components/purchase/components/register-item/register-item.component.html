@@ -1,0 +1,505 @@
+<p-toast key="tst-register-item" [baseZIndex]="99999"></p-toast>
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <p-tabMenu [model]="items" [activeItem]="items[1]">
+            </p-tabMenu>
+            <form [formGroup]="modelForm" novalidate>
+                <div class="grid-container-purchase">
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <p-calendar id="purchaseDate" formControlName="purchaseDate" inputId="date"
+                                [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" dateFormat="dd-mm-yy"
+                                [readonlyInput]="true" [showIcon]="true">
+                            </p-calendar>
+                            <label for="purchaseDate">Fecha</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'purchaseDate')">
+                            {{ getFieldMessageError(modelForm, 'purchaseDate') }}
+                        </span>
+                    </div>
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <p-dropdown id="supliers" [options]="supliers" [style]="{'width':'100%'}"
+                                formControlName="supplier" placeholder="Seleccione proveedor" optionLabel="businessName"
+                                [showClear]="true">
+                            </p-dropdown>
+                            <label for="supliers">Proveedor</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'supplier')">
+                            {{ getFieldMessageError(modelForm, 'supplier') }}
+                        </span>
+                    </div>
+                    <!-- <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <p-dropdown id="purchaseType" [options]="purchasesType" [style]="{'width':'100%'}"
+                                formControlName="purchaseType" placeholder="Seleccione" optionLabel="label"
+                                [showClear]="true">
+                            </p-dropdown>
+                            <label for="purchaseType">Tipo de Compra</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'purchaseType')">
+                            {{ getFieldMessageError(modelForm, 'purchaseType') }}
+                        </span>
+                    </div> -->
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <p-dropdown class="item-input" id="voucherType" [options]="vouchersType"
+                                [style]="{'width':'100%'}" formControlName="voucherType" placeholder="Seleccione tipo"
+                                optionLabel="name" [showClear]="true">
+                            </p-dropdown>
+                            <label class="item-label" for="voucherType">Tipo comprobante</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'voucherType')">
+                            {{ getFieldMessageError(modelForm, 'voucherType') }}
+                        </span>
+                    </div>
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <input id="serie" type="text" formControlName="serie" pInputText
+                                [style]="{'width':'100%'}">
+                            <label for="serie">Serie</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'serie')">
+                            {{ getFieldMessageError(modelForm, 'serie') }}
+                        </span>
+                    </div>
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText
+                                [style]="{'width':'100%'}">
+                            <label for="voucherNumber">Número de comprobante</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'voucherNumber')">
+                            {{ getFieldMessageError(modelForm, 'voucherNumber') }}
+                        </span>
+                    </div>
+                </div>
+                <div class="grid-container-detail">
+                    <!-- <div class="grid-item-actions">
+                        <button pButton pRipple label="Agregar" icon="pi pi-plus" class="p-button-primary"
+                            (click)="open()">
+                        </button>
+                    </div> -->
+                    <div class="grid-item-table">
+                        <p-table #dt1 [columns]="cols" [value]="purchaseDetails" dataKey="id" [rows]="perPage"
+                            [rowHover]="true" responsiveLayout="scroll"
+                            styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
+                            dataKey="id" [totalRecords]="totalRecords">
+                            <ng-template pTemplate="caption">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                    <div style="display: flex; justify-content: left; gap: 1rem;">
+                                        <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                            (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                        </button>
+                                    </div>
+                                    <div style="display: flex; justify-content: right; gap: 1rem;">
+                                        <button pButton pRipple pTooltip="Agregar" label="Agregar" icon="pi pi-plus"
+                                                class="p-button-primary p-button-outlined p-button-rounded"
+                                                (click)="open()">
+                                        </button>
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="colgroup" let-columns>
+                                <colgroup>
+                                    <col *ngFor="let col of columns"
+                                        [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                                </colgroup>
+                            </ng-template>
+                            <ng-template pTemplate="header" let-columns>
+                                <tr>
+                                    <th colspan="10">DETALLE DE LA COMPRA</th>
+                                </tr>
+                                <tr>
+                                    <th *ngFor="let col of columns" [pSortableColumn]="col.field"
+                                        [pSortableColumnDisabled]="col.field === 'actions'">
+                                        {{col.header}}
+                                        <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                                        <div *ngIf="col.field == 'actions'"
+                                            class="flex justify-content-between align-items-center">
+                                        </div>
+                                    </th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-purchaseDetail let-rowIndex="rowIndex">
+                                <tr>
+                                    <td>{{rowIndex + 1}}</td>
+                                    <td>{{purchaseDetail.product.name}} - {{purchaseDetail.product.description}}</td>
+                                    <!-- <td>{{purchaseDetail.product.name}}</td>
+                                    <td>{{purchaseDetail.product.description}}</td> -->
+                                    <td>{{purchaseDetail.quantity}}</td>
+                                    <td>{{purchaseDetail.product.unitPurchase?.description}}</td>
+                                    <td>{{purchaseDetail.price | currency:'S/ ':true:'1.2-2'}} </td>
+                                    <td>{{getPriceIgv(purchaseDetail, rowIndex) | currency:'S/ ':true:'1.2-2' }}</td>
+                                    <td>{{purchaseDetail.discount | currency:'S/ ':true:'1.2-2' }}</td>
+                                    <td>{{getTotal(purchaseDetail) | currency:'S/ ':true:'1.2-2'}}</td>
+                                    <td class="flex justify-content-around">
+                                        <button pButton pRipple icon="pi pi-pencil"
+                                            class="p-button-success p-button-outlined p-button-rounded"
+                                            (click)="edit(purchaseDetail)"></button>
+                                        <button pButton pRipple icon="pi pi-trash"
+                                            class="p-button-danger p-button-outlined p-button-rounded"
+                                            (click)="removeItemByIndex(rowIndex)"></button>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <tr>
+                                    <td colspan="7" class="text-right">Total</td>
+                                    <td>
+                                        <p>{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</p>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <tr>
+                                    <td colspan="9">No se encontraron items.</td>
+                                </tr>
+                            </ng-template>
+
+                        </p-table>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: right; gap: 1rem; padding-top: 1rem;">
+                    <button pButton pRipple label="Candelar" icon="pi pi-times" class="p-button-danger"
+                        (click)="cancelPurchase()">
+                    </button>
+                    <button pButton pRipple label="Pagar" icon="pi pi-money-bill" class="p-button-primary"
+                        (click)="payPurchase()">
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<p-dialog [(visible)]="dialog" [style]="{width: '900px', height: '600px'}" [modal]="true" class="p-fluid"
+    [draggable]="false">
+    <ng-template pTemplate="header">
+        <div class="title-dialog">
+            <span>{{titleHeaderDetail}}</span>
+        </div>
+    </ng-template>
+    <form *ngIf="modelDetailForm" [formGroup]="modelDetailForm" novalidate>
+        <div style="display: grid; gap: 1rem;">
+            <p-panel header="Producto">
+                <div class="info-product-container" *ngIf="dialogType !== 'edit'">
+                    <div class="product__search">
+                        <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
+                                placeholder="Bucar producto" [minLength]="1" [style]="{'width':'100%'}"
+                                (completeMethod)="filterProductByName($event)">
+                            <ng-template let-d pTemplate="item">
+                                {{d.name}} {{d.description}}
+                            </ng-template>
+                        </p-autoComplete>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'product')">
+                            {{ getFieldMessageError(modelDetailForm, 'product') }}
+                        </span>
+                    </div>
+                    
+                </div>
+                <div class="info-product-container">
+                    <div class="field" class="product__field">
+                        <strong>Código:</strong>
+                        <span>{{product?.value?.code}}</span>
+                    </div>
+
+                    <div class="field" class="product__field">
+                        <strong>Nombre:</strong>
+                        <span>{{product?.value?.name}}</span>
+                    </div>
+                    <div class="field" class="product__field">
+                        <strong>Descripcion:</strong>
+                        <span>{{product?.value?.description}}</span>
+                    </div>
+                    <div class="field" class="product__field">
+                        <strong>Unidad compra:</strong>
+                        <span>{{product?.value?.unitPurchase?.description}}</span>
+                    </div>
+                    <div class="field" class="product__field">
+                        <strong>Unidad venta:</strong>
+                        <span>{{product?.value?.unitSale?.description}}</span>
+                    </div>
+                    <div class="field" class="product__field">
+                        <strong>Factor:</strong>
+                        <span>{{product?.value?.factor}}</span>
+                    </div>
+                    <div class="field" class="product__field">
+                        <strong>Stock:</strong>
+                        <span>{{product?.value?.stock}}</span>
+                    </div>
+                    <div class="field" class="product__field">
+                        <strong>Último precio de compra:</strong>
+                        <span>{{product?.value?.purchasePrice}}</span>
+                    </div>
+                    <div class="field" class="product__field">
+                        <strong>Precios sin IGV:</strong>
+                        <span>
+                            <strong>{{purchasePriceNet}}</strong>
+                            <strong>x</strong>
+                            <span>{{product?.value?.unitPurchase?.description}}</span>
+                        </span>
+                        <span>
+                            <strong>{{purchasePriceNetPerUnit}}</strong>
+                            <strong>x</strong>
+                            <span>{{product?.value?.unitSale?.description}}</span>
+                        </span>
+                    </div>
+                </div>
+            </p-panel>
+            <p-panel header="Detalle de la compra">
+                <div class="purchase_detail">
+                    <div style="grid-row: 1 / span 3;">
+                        <p-panel header="Impuestos">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; align-content: center;
+                                    padding: 1rem 0.5rem;">
+                                <strong>IGV:</strong>
+                                <p-checkbox inputId="binary" formControlName="igv" [binary]="true">
+                                </p-checkbox>
+                                <!-- (onChange)="calculatePriceNotIgv()" -->
+                            </div>
+                        </p-panel>
+                    </div>
+
+                    <div class="purchase_detail__field">
+                        <div class="field">
+                            <label>
+                                <strong>Cantidad </strong>({{product?.value?.unitPurchase?.description}}):
+                            </label>
+                            <input id="amount" formControlName="amount" pKeyFilter="money" type="text" pInputText />
+                            <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'amount')">
+                                {{ getFieldMessageError(modelDetailForm, 'amount') }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="purchase_detail__field">
+                        <div class="field">
+                            <label for="factor">
+                                <strong>Factor:</strong>
+                            </label>
+                            <input id="factor" formControlName="factor" pKeyFilter="money"
+                                style="width: 100%; margin-bottom: 0.2em" type="text" pInputText />
+                            <!-- <span class="form_product__invalid" *ngIf="isValidField('factor')">
+                                {{ getFieldMessageError('purchasePrice') }}
+                            </span> -->
+                        </div>
+                    </div>
+                    <div class="purchase_detail__field">
+                        <div class="field">
+                            <label>
+                                <strong>Precio compra x </strong>{{product?.value?.unitPurchase?.description}}:
+                            </label>
+                            <input (input)="calculatePriceNotIgv()" id="price" formControlName="price"
+                                pKeyFilter="money" style="width: 100%; margin-bottom: 0.2em" type="text" pInputText />
+                            <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'price')">
+                                {{ getFieldMessageError(modelDetailForm, 'price') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="purchase_detail__field">
+                        <div class="field">
+                            <label>
+                                <strong>Precio compra x </strong>{{product?.value?.unitSale?.description}}:
+                            </label>
+                            <input id="purchasePrice" formControlName="purchasePrice" pKeyFilter="money"
+                                style="width: 100%; margin-bottom: 0.2em" type="text" pInputText />
+                        </div>
+
+                    </div>
+                    <div class="purchase_detail__field">
+                        <div class="field">
+                            <label><strong>Desc x </strong>{{product?.value?.unitPurchase?.description}}:</label>
+                            <input id="discount" formControlName="discount" style="width: 100%; margin-bottom: 0.2em"
+                                type="text" pInputText />
+                        </div>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'discount')">
+                            {{ getFieldMessageError(modelDetailForm, 'discount') }}
+                        </span>
+                    </div>
+                    <div class="purchase_detail__field">
+                        <div class="field">
+                            <label><strong>%Desc x </strong>{{product?.value?.unitPurchase?.description}}:</label>
+                            <input id="discountPercent" formControlName="discountPercent"
+                                style="width: 100%; margin-bottom: 0.2em" type="text" pInputText />
+                        </div>
+                    </div>
+                </div>
+
+                
+            </p-panel>
+            <p-panel header="Precios de venta">
+                <div class="sales-prices-container">
+                    <div class="sales-prices-item" formArrayName="salesPrice"
+                        *ngFor="let item of modelFormItemsProductPrices.controls; let i = index;">
+                        <div [formGroupName]="i" class="sales-price-item">
+                            <app-form-price formControlName="productPrice" [index]="i"
+                                [precioCompraPorPieza]="precioCompraPorPieza" [igv]="this.igv.value"
+                                [valorIgv]="igvValue" [typeForm]="'purchase'"
+                                (deletePrice)="deleteProductPrice($event)">
+                            </app-form-price>
+                            <!-- <span class="form_product__invalid" *ngIf="isValidFieldInArray(modelFormItemsProductPrices, i)">
+                                *Estos campos son obligatorios
+                            </span> -->
+                        </div>
+                    </div>
+                </div>
+            </p-panel>
+        </div>
+    </form>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Cerrar" icon="pi pi-times" class="p-button-text p-button-danger"
+            (click)="hideDialog()">
+        </button>
+        <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text" (click)="addItem()">
+        </button>
+    </ng-template>
+</p-dialog>
+<p-dialog [(visible)]="dialogPay" [style]="{width: '530px', height: '650px'}" [modal]="true" class="p-fluid"
+    [draggable]="false" (onHide)="hideDialogPayment()" [contentStyle]="{'overflow':'visible'}" [autoZIndex]="true">
+    <ng-template pTemplate="header">
+        <div class="title-dialog">
+            <span style="justify-self: start;"></span>
+            <span>Pagar Compra</span>
+        </div>
+    </ng-template>
+    <form *ngIf="formPayment" [formGroup]="formPayment" novalidate>
+        <div class="grid-container-pay">
+            <div class="grid-item-pay__title">
+                <div class="label">Total a pagar</div>
+                <div class="amount">{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</div>
+                <div class="amount-letters">{{ totalPayLetters }}</div>
+            </div>
+            <div class="grid-item-pay__logo">
+                <div class="logo">
+                    <img src="./assets/layout/images/cash_min.jpg" alt="" width="50px" height="30">
+                </div>
+                <div class="logo">
+                    <img src="./assets/layout/images/visa_min.jpg" alt="" width="50px" height="30">
+                </div>
+                <div class="logo">
+                    <img src="./assets/layout/images/yape_min.jpg" alt="" width="50px" height="30">
+                </div>
+                <div class="logo">
+                    <img src="./assets/layout/images/plin_min.jpg" alt="" width="50px" height="30">
+                </div>
+            </div>
+            <div class="grid-item-pay__body">
+                <div>
+                    <span class="p-float-label">
+                        <p-dropdown id="methodPay" [options]="methodPayments" [style]="{'width':'100%'}"
+                            formControlName="methodPayment" placeholder="Seleccione un método de pago"
+                            optionLabel="label" [showClear]="true" optionValue="value">
+                        </p-dropdown>
+                        <label for="supliers">Método de Pago</label>
+                    </span>
+                    <span class="from_purchase__invalid" *ngIf="isValidField(formPayment, 'methodPayment')">
+                        {{ getFieldMessageError(formPayment, 'methodPayment') }}
+                    </span>
+                </div>
+                <div *ngIf="showCardType">
+                    <span class="p-float-label">
+                        <p-dropdown id="cardType" [options]="cardTypes" [style]="{'width':'100%'}"
+                            formControlName="cardType" placeholder="Seleccione una tipo de tarjeta" optionLabel="label"
+                            [showClear]="true" optionValue="value">
+                        </p-dropdown>
+                        <label for="cardType">Tipo de Tarjeta</label>
+                    </span>
+                    <span class="from_purchase__invalid" *ngIf="isValidField(formPayment, 'cardType')">
+                        {{ getFieldMessageError(formPayment, 'cardType') }}
+                    </span>
+                </div>
+                <div *ngIf="showOperationNumber">
+                    <span class="p-float-label">
+                        <input id="operationNumber" type="text" formControlName="operationNumber" pInputText
+                            [style]="{'width':'100%'}">
+                        <label for="operationNumber">Número de Operación</label>
+                    </span>
+                    <span class="from_purchase__invalid" *ngIf="isValidField(formPayment, 'operationNumber')">
+                        {{ getFieldMessageError(formPayment, 'operationNumber') }}
+                    </span>
+                </div>
+                <div class="form-pays">
+                    <div>
+                        <span class="p-float-label">
+                            <p-dropdown id="formPays" [options]="formPays" [style]="{'width':'100%'}"
+                                formControlName="formPays" placeholder="Seleccione" optionLabel="label"
+                                [showClear]="true" optionValue="label">
+                            </p-dropdown>
+                            <label for="supliers">Forma de Pago</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(formPayment, 'formPays')">
+                            {{ getFieldMessageError(formPayment, 'formPays') }}
+                        </span>
+                    </div>
+                    <div>
+                        <span class="p-float-label">
+                            <input id="installementNumbers" type="text" formControlName="installementNumbers" pInputText
+                                [style]="{'width':'100%'}">
+                            <label for="installementNumbers">Número de cuotas</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(formPayment, 'installementNumbers')">
+                            {{ getFieldMessageError(formPayment, 'installementNumbers') }}
+                        </span>
+                    </div>
+                </div>
+                <div class="installements" formArrayName="installments" *ngIf="showInstallements">
+                    <div class="installement" *ngFor="let installment of installements.controls; let i = index"
+                        [formGroupName]="i">
+                        <div>
+                            <span class="p-float-label">
+                                <input id="name" type="text" formControlName="name" pInputText
+                                    [style]="{'width':'100%'}">
+                                <label for="name">Cuota</label>
+                            </span>
+                            <span class="from_purchase__invalid"
+                                *ngIf="isValidField(installements.controls[i], 'name')">
+                                {{ getFieldMessageError(installements.controls[i], 'name') }}
+                            </span>
+                        </div>
+                        <div>
+                            <span class="p-float-label p-input-icon-right">
+                                <!-- <p-calendar id="paymentFeeDate" formControlName="paymentFeeDate"
+                                    inputId="paymentFeeDate" [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}"
+                                    dateFormat="dd-mm-yy" [readonlyInput]="true" [showIcon]="true">
+                                </p-calendar> -->
+                                <i class="pi pi-calendar" style="color: blue;"></i>
+                                <p-inputMask mask="99/99/9999" formControlName="paymentFeeDate"
+                                    placeholder="dd/mm/yyyy" slotChar="dd/mm/yyyy">
+                                </p-inputMask>
+                                <label for="paymentFeeDate">Fecha de pago</label>
+                            </span>
+                            <span class="from_purchase__invalid"
+                                *ngIf="isValidField(installements.controls[i], 'paymentFeeDate')">
+                                {{ getFieldMessageError(installements.controls[i], 'paymentFeeDate') }}
+                            </span>
+                        </div>
+                        <div>
+                            <span class="p-float-label">
+                                <p-inputNumber formControlName="amount" mode="decimal" [minFractionDigits]="2"
+                                            [maxFractionDigits]="2" prefix="S/ ">
+                                </p-inputNumber>
+                                <label for="operationNumber">Monto</label>
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+                <p-message *ngIf="isValidField(formPayment, 'installments')"
+                    severity="error" [text]="getFieldMessageError(formPayment, 'installments')" styleClass="mr-2">
+                </p-message>
+                <div class="actions">
+                    <button pButton pRipple label="Pagar" (click)="savePurchase()">
+                    </button>
+                    <button pButton pRipple label="Salir" class="p-button-danger" (click)="hideDialogPayment()">
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</p-dialog>
+<p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>

@@ -5,9 +5,11 @@ import { AppComponent } from './app.component';
 import { AppLayoutModule } from './layout/app.layout.module';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { LocalStorageService } from './service/local-storage.service';
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import {HTTP_INTERCEPTORS, HttpClient} from '@angular/common/http';
 import { LoaderInterceptor } from './config/loader-interceptor';
 import { AuthService } from './service/auth.service';
+import {TranslateHttpLoader} from "@ngx-translate/http-loader";
+import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 
 @NgModule({
     declarations: [
@@ -15,7 +17,14 @@ import { AuthService } from './service/auth.service';
     ],
     imports: [
         AppRoutingModule,
-        AppLayoutModule
+        AppLayoutModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: httpTranslateLoader,
+                deps: [HttpClient]
+            }
+        }),
     ],
     providers: [
         { provide: LocationStrategy, useClass: HashLocationStrategy },
@@ -32,3 +41,6 @@ import { AuthService } from './service/auth.service';
     bootstrap: [AppComponent]
 })
 export class AppModule { }
+export function httpTranslateLoader(http: HttpClient): any {
+    return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}

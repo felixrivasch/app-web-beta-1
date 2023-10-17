@@ -1,0 +1,86 @@
+.company-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-true {
+        background: #C8E6C9;
+        color: #256029;
+    }
+
+    &.status-false {
+        background: #FFCDD2;
+        color: #C63737;
+    }
+}
+.text_center {
+    text-align: center !important;
+}
+
+.p-panel-titlebar {
+    background-color: red !important;
+}
+.form_company__modules {
+    border: solid;
+    border-width: 1px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    border-color: #ced4da;
+    padding: 1rem 1rem;
+}
+.from_company__invalid {
+    color: rgb(255, 3, 3);
+}
+
+.form-filter {
+    display: grid;
+    justify-content: space-around; 
+    // flex-wrap: wrap;
+    // flex-basis: 18rem;
+    // flex-grow: 1;
+    // text-emphasis-color: repeat(autofill, minmax(18rem, 1fr));
+    grid-template-columns: repeat(autofill, minmax(18rem, 1fr));
+    gap: 1rem; 
+    margin-top: 1rem;
+}
+
+.grid-container-form-filter {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    justify-content: space-around;
+    row-gap: 1.9rem;
+    column-gap: 2rem;
+
+    .grid-item-form-filter {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between
+        }
+    }
+}
+
+.company {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1rem;
+    margin-top: 1rem;
+    .company__actions {
+        display: flex;
+        justify-content: right;
+        gap: 1rem;
+    }
+    .company__table {
+        padding-top: 1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    }
+}

@@ -1,3 +1,5 @@
+import { Data } from "./data";
+
 export class FormatExcel {
 
     id: number;

@@ -30,7 +30,7 @@ export class BrandComponent implements OnInit {
     brand: Brand;
     modelForm: FormGroup;
     items: MenuItem[];
-    @ViewChild("dt") pTable: Table;
+    @ViewChild("dt1") pTable: Table;
     constructor(private readonly brandService: BrandService, private readonly messageService: MessageService,
         readonly excelExportService: ExcelExportService<Brand, BrandExcel>,
         private readonly confirmationService: ConfirmationService, private readonly fb: FormBuilder) { }

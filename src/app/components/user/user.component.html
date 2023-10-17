@@ -1,0 +1,120 @@
+<app-modal-dialog-excel-generation [dataProcess]="excelExportService.messageProcess"
+                                [blocking]="true">
+</app-modal-dialog-excel-generation>
+
+<p-toast key="excelExportTst"></p-toast>
+
+<div class="grid">
+    <div class="col-12">
+        <p-toast key="tst" [baseZIndex]="99999"></p-toast>
+        <div class="card">
+            <p-tabMenu [model]="items" [activeItem]="items[0]">
+            </p-tabMenu>
+            <div style="display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 1rem;">
+                <form [formGroup]="formSearch">
+                    <div class="grid-container-form-filter">
+                        <span class="grid-item-form-filter p-float-label">
+                            <input type="text" pInputText id="code" formControlName="username" />
+                            <label for="inputtext-left">Usuario</label>
+                        </span>
+                        <span class="grid-item-form-filter p-float-label">
+                            <input type="text" pInputText id="name" formControlName="name" />
+                            <label for="inputtext-left">Nombres</label>
+                        </span>
+                        <div class="grid-item-form-filter">
+                            <div class="buttons">
+                                <button style="width: 100%;" pButton label="buscar" icon="pi pi-search" class="p-button-primary p-button-outlined p-button-rounded" (click)="search()"></button>
+                                <button style="width: 100%;" pButton label="limpiar" icon="pi pi-filter-slash" class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilter()"></button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <!-- <div style="display: flex; justify-content: right; gap: 1rem;">
+                    <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-primary"  (click)="open()"></button>
+                    <button pButton pRipple type="button" icon="pi pi-sync" class="p-button-rounded" (click)="refreshTable()"></button>
+                </div> -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
+                    <p-table #dt1 [columns]="cols" [value]="users" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
+                                [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
+                                [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
+                                [showCurrentPageReport]="true">
+                        <ng-template pTemplate="caption">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                    </button>
+                                </div>
+                                <div style="display: flex; justify-content: right; gap: 1rem;">
+                                    <button pButton pRipple pTooltip="Nuevo" icon="pi pi-user-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-rounded p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
+                                </div>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="colgroup" let-columns>
+                            <colgroup>
+                                <col *ngFor="let col of columns" [ngStyle]="{'width': col.width, 'min-width': col.minWidth}">
+                            </colgroup>
+                        </ng-template>
+                        <ng-template pTemplate="header" let-columns>
+                            <tr>
+                                <th *ngFor="let col of columns"
+                                    [pSortableColumn]="col.field"
+                                    [pSortableColumnDisabled]="col.field === 'actions'">
+                                    {{col.header}}
+                                    <p-sortIcon *ngIf="col.field !== 'actions'" [field]="col.field"></p-sortIcon>
+                                    <div *ngIf="col.field == 'actions'" class="flex justify-content-between align-items-center">
+                                    </div>
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-user let-rowIndex="rowIndex">
+                            <tr>
+                                <td>{{rowIndex + 1}}</td>
+                                <td>{{user.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                <td>{{user.username}}</td>
+                                <td>{{user.person?.name}}</td>
+                                <td>{{user.person?.fatherLastName}} {{user.person?.motherLastName}}</td>
+                                <td>{{user.person?.cellphone}}</td>
+                                <td>{{user.accessProfile.name}}</td>
+                                <td>
+                                    <span [class]="'user-badge status-' + user.active">{{user.active?'ACTIVO':'INACTIVO'}}</span>
+                                </td>
+                                <td>
+                                    <div class="flex">
+                                        <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar" class="p-button-outlined p-button-rounded p-button-success mr-2" (click)="edit(user)"
+                                        ></button>
+                                        <button pButton pRipple icon="pi pi-trash" pTooltip="Eliminar" tooltipPosition="left" class="p-button-outlined p-button-rounded p-button-danger" (click)="delete(user)"
+                                        ></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="7">No se encontraron usuarios.</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="loadingbody">
+                            <tr>
+                                <td colspan="7">Cargando usuarios. Por favor esperar.</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+                
+            </div>
+        </div>
+
+        <app-user-register *ngIf="userDialog"
+                            [dialog]="userDialog"
+                            [user]="user"
+                            (outputUser)="saveUser($event)">
+        </app-user-register>
+
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteUser">
+        </p-confirmDialog>
+
+    </div>
+
+</div>

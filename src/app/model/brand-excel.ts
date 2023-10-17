@@ -1,7 +1,7 @@
 import { HEADERS } from "../const/brand.constant";
-import { GeneralExcel } from "../interface/general-excel";
 import { Brand } from "./brand";
 import { FormatExcel } from "./format-excel";
+import { GeneralExcel } from "./general-excel";
 
 export class BrandExcel extends FormatExcel implements GeneralExcel<Brand, BrandExcel> {
     name?: string;

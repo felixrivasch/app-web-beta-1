@@ -1,0 +1,199 @@
+.cash__container {
+    margin-top: 2.4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    justify-content: space-around;
+    gap: 2rem;
+    .cash__field {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
+.cash-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-aperturada {
+        background: #C8E6C9;
+        color: #256029;
+    }
+
+    &.status-cerrada {
+        background: #FFCDD2;
+        color: #C63737;
+    }
+}
+
+.cash__table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    margin-top: 2rem;
+
+    .actions {
+        display: flex;
+        justify-content: space-around;
+        gap: 0.5rem;
+    }
+    .cash-detail {
+        display: grid; 
+        grid-template-columns: 1fr 1fr;
+        gap: .5rem;
+        .cash-detail__resume {
+            display: grid;
+            gap: .5rem;
+            grid-template-columns: 1fr;
+            .header {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                font-weight: 700;
+                padding-bottom: .4rem;
+                border-bottom: 1px solid;
+            }
+            .payment-method-title {
+                display: grid;
+                grid-template-columns: 1fr;
+                font-weight: 700;
+                padding-top: 1rem;
+                padding-bottom: .3rem;
+            }
+            .payment-method-item {
+                display: grid;
+                grid-template-columns: 1fr;
+                padding: .3rem .2rem;
+                border-bottom: 1px solid;
+            }
+            .payment-method-item :hover{
+                background-color: #cbe7fa;
+                color: #3498db;
+                font-weight: bold;
+            }
+            .payment-method-item-sub {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                padding: .3rem .2rem;
+                cursor: pointer;
+                border-radius: .5rem;
+            }
+        }
+        .cash-detail__content {
+            display: grid;
+            gap: .5rem;
+            grid-template-columns: 1fr;
+            grid-template-rows: 13rem 1fr;
+            .grid-container-summary {
+                display: grid;
+                grid-template-columns: 1fr;
+                background-color: #fff;
+                border-radius: .5rem;
+                align-items: center;
+                padding: 0.5rem 0rem;
+                .grid-item-summary {
+                    align-self: center;
+                    font-size: 1.2rem;
+                }
+                .field-amount {
+                    font-size: 1.2rem;
+                    .field{
+                        font-weight: 700;
+                    }
+                }
+                .actions-detail {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+                    gap: .4rem;
+                    padding: .3rem .7rem;
+                    
+                }
+            }
+        }
+    }
+}
+
+.purchase {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-ACTIVO {
+        background: #C8E6C9;
+        color: #256029;
+    }
+
+    &.status-ANULADO {
+        background: #FFCDD2;
+        color: #C63737;
+    }
+}
+
+.voucher {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    // &.status-FAC {
+    //     background-color: #3498db;
+    //     color: #fff;
+    // }
+    // &.status-BOL {
+    //     background-color: #e74c3c;
+    //     color: #fff;
+    // }
+    // &.status-NC {
+    //     background-color: #27ae60;
+    //     color: #fff;
+    // }
+    // &.status-ND {
+    //     background-color: #f1c40f;
+    //     color: #fff;
+    // }
+    // &.status-NV {
+    //     background-color: #9b59b6;
+    //     color: #fff;
+    // }
+
+    &.status-FAC {
+        background-color: rgba($color: #3498db, $alpha: 0.1);
+        color: #3498db;
+    }
+
+    &.status-BOL {
+        background-color: rgba($color: #e74c3c, $alpha: 0.1);
+        color: #e74c3c;
+    }
+
+    &.status-NC {
+        background-color: rgba($color: #27ae60, $alpha: 0.1);
+        color: #27ae60;
+    }
+
+    &.status-ND {
+        background-color: rgba($color: #c9a413, $alpha: 0.1);
+        color: #c9a413;
+    }
+
+    &.status-NV {
+        background-color: rgba($color: #9b59b6, $alpha: 0.1);
+        color: #9b59b6;
+    }
+
+}
+
+.grid-container-detail {
+    background-color: #fff;
+    border-radius: .5rem;
+    padding: .5rem .5rem;
+    .detail-header {
+        padding: .3rem 0rem;
+    }
+}

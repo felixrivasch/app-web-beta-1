@@ -1,0 +1,27 @@
+.grid-container-form-filter {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    justify-content: space-around;
+    row-gap: 1.9rem;
+    column-gap: 2rem;
+
+    .grid-item-form-filter {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        .buttons {
+            display: flex;
+            // flex-basis: 7rem;
+            // flex-grow: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+    }
+}
+
+.from_company__invalid {
+    color: rgb(255, 3, 3);
+}

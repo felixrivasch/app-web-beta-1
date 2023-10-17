@@ -28,6 +28,104 @@ export class AppMenuComponent implements OnInit {
                 ]
             },
             {
+                label: 'Super Usuario', icon: 'fa fa-unlock-alt',
+                visible: true,
+                items: [
+                    { label: 'Empresas', icon: 'pi pi-building', routerLink: ['/main/company'], rol: ['SUPER_USUARIO','EMPRESA_VER'], visible: true },
+                    { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/unit-code'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: true },
+
+                ],
+                rol: ['SUPER_USUARIO']
+            },
+            {
+                label: 'Administración',
+                visible: true,
+                items: [
+                    { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], rol: ['SUPER_USUARIO', 'SUCURSAL_VER'] ,visible: true,},
+                    { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], rol: ['SUPER_USUARIO', 'USUARIOS_VER'], visible: true, },
+                    { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], rol: ['SUPER_USUARIO', 'PERFIL_ACCESO_VER'], visible: true,},
+                    { label: 'Comprobantes', icon: 'pi pi-fw pi-ticket', routerLink: ['/main/voucher'], rol: ['SUPER_USUARIO', 'COMPROBANTE_VER'], visible: true, },
+                    { label: 'Estacion de venta', icon: 'pi pi-fw pi-desktop', routerLink: ['/main/sale-station'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: true, },
+                    // { label: 'Metodos de pago', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/payment-type'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
+                    {
+                        label: 'Productos', icon: 'pi pi-fw pi-list',
+                        visible: false,
+                        items: [
+                            {
+                                label: 'Articulos',
+                                icon: 'pi pi-fw pi-apple',
+                                routerLink: ['/main/product'],
+                                rol: ['SUPER_USUARIO', 'PRODUCTO_VER'],
+                                visible: false,
+                            },
+                            {
+                                label: 'Categorías',
+                                icon: 'pi pi-fw pi-box',
+                                routerLink: ['/main/category'],
+                                rol: ['SUPER_USUARIO', 'CATEGORIA_VER'],
+                                visible: false,
+                            },
+                            {
+                                label: 'Marcas',
+                                icon: 'pi pi-fw pi-tags',
+                                routerLink: ['/main/brand'],
+                                rol: ['SUPER_USUARIO', 'MARCA_VER'],
+                                visible: false,
+                            }
+                        ],
+                        rol: ['SUPER_USUARIO', 'PRODUCTO_VER', 'CATEGORIA_VER', 'MARCA_VER']
+                    },
+                    { label: 'Proveedores', icon: 'pi pi-fw pi-briefcase', routerLink: ['/main/supplier'], rol: ['SUPER_USUARIO', 'PROVEEDOR_VER'], visible: false, },
+                    { label: 'Clientes', icon: 'pi pi-fw pi-id-card', routerLink: ['/main/customer'], rol: ['SUPER_USUARIO', 'CLIENTE_VER'], visible: false, },
+                ]
+            },
+            {
+                label: 'Operaciones',
+                visible: true,
+                items: [
+                    { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: true, },
+                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: true, },
+                    { label: 'Cuentas por cobrar', icon: 'pi pi-fw pi-credit-card', routerLink: ['/main/accounts-receivable'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: true, },
+                    { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/cash-register'], rol: ['SUPER_USUARIO', 'CAJA_VER'], visible: true, },
+                    {
+                        label: 'Inventario',
+                        icon: 'pi pi-fw pi-list',
+                        rol: ['SUPER_USUARIO', 'INVENTARIO_VER', 'AJUSTE_INVENTARIO_VER', 'TRANSFERENCIA_INVENTARIO_VER'],
+                        visible: true,
+                        items: [
+                            {
+                                label: 'Inventario de productos',
+                                icon: 'pi pi-fw pi-book',
+                                routerLink: ['/main/inventory'],
+                                rol: ['SUPER_USUARIO', 'INVENTARIO_VER'],
+                                visible: true,
+                            },
+                            // {
+                            //     label: 'Lotes y series',
+                            //     icon: 'pi pi-fw pi-box',
+                            //     routerLink: ['/inventario/lotes'],
+                            //     rol: ['SUPER_USUARIO', 'INVENTARIO_VER'],
+                            //     visible: false,
+                            // },
+                            {
+                                label: 'Ajustes de inventario',
+                                icon: 'pi pi-fw pi-cog',
+                                routerLink: ['/main/inventory-adjusment'],
+                                rol: ['SUPER_USUARIO', 'AJUSTE_INVENTARIO_VER'],
+                                visible: true,
+                            },
+                            // {
+                            //     label: 'Traslados de inventario',
+                            //     icon: 'pi pi-fw pi-arrows-h',
+                            //     routerLink: ['/main/inventory-transfer'],
+                            //     rol: ['SUPER_USUARIO', 'TRANSFERENCIA_INVENTARIO_VER'],
+                            //     visible: false,
+                            // }
+                        ],
+                    },
+                ]
+            },
+            {
                 label: 'Apps',
                 icon: 'pi pi-th-large',
                 items: [

@@ -1,0 +1,63 @@
+.table_ {
+    border-radius: 0.5rem !important;
+}
+
+.table-header {
+    background-color: rgb(220, 200, 180);
+    /* Color RGB base para la tabla */
+    background-repeat: repeat;
+    /* Repetir el patrón de animal print en toda la tabla */
+
+}
+
+.sort-icon {
+    color: #FFF !important;
+    filter: opacity(1);
+}
+
+.centered-table .p-datatable-tbody td {
+    text-align: center;
+}
+
+.grid-container-form-filter {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    justify-content: space-around;
+    row-gap: 1rem;
+    column-gap: 1rem;
+
+    .grid-item-form-filter {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        .buttons {
+            display: grid;
+            gap: .5rem;
+            grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+        }
+    }
+}
+
+.from_purchase__invalid {
+    color: rgb(255, 3, 3);
+}
+
+.purchase {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-PENDIENTE {
+        background: #f6f6f6;
+        color: #256029;
+    }
+    &.status-PAGADO {
+        background: #C8E6C9;
+        color: #C63737;
+    }
+}

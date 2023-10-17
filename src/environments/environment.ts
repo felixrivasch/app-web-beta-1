@@ -4,7 +4,7 @@
 
 export const environment = {
     production: false,
-    END_POINT: 'http://localhost:9020/',
+    END_POINT: 'http://localhost:9002/',
 };
 
 /*
