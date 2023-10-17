@@ -5,6 +5,7 @@ import {CashRegisterRoutingModule} from './cash-register-routing.module';
 import {CashRegisterComponent} from './cash-register.component';
 import {CashRegisterService} from "../../service/cash-register.service";
 import {PrimeNgModule} from "../shared/primeng.module";
+import {SaleStationService} from "../../service/sale-station.service";
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import {PrimeNgModule} from "../shared/primeng.module";
   ],
     providers: [
         CashRegisterService,
+        SaleStationService
     ]
 })
 export class CashRegisterModule { }

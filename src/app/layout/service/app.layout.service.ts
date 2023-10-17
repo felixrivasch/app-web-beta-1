@@ -39,7 +39,7 @@ export class LayoutService {
         menuMode: 'static',
         colorScheme: 'light',
         theme: 'indigo',
-        scale: 14,
+        scale: 12,
         menuTheme: 'colorScheme'
     };
 

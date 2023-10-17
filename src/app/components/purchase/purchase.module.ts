@@ -9,6 +9,12 @@ import {RegisterItemComponent} from './components/register-item/register-item.co
 import {PurchaseService} from "../../service/purchase.service";
 import {PrimeNgModule} from "../shared/primeng.module";
 import {ComponentsModule} from "../../shared/components/components.module";
+import {VoucherTypeService} from "../../service/voucher-type.service";
+import {ProductService} from "../../service/product.service";
+import {SupplierService} from "../../service/supplier.service";
+import {SucursalService} from "../../service/sucursal.service";
+import {SaleStationService} from "../../service/sale-station.service";
+import {ParameterService} from "../../service/parameter.service";
 
 
 @NgModule({
@@ -25,6 +31,12 @@ import {ComponentsModule} from "../../shared/components/components.module";
   ],
     providers: [
         PurchaseService,
+        VoucherTypeService,
+        ProductService,
+        SupplierService,
+        SucursalService,
+        SaleStationService,
+        ParameterService
     ]
 })
 export class PurchaseModule { }

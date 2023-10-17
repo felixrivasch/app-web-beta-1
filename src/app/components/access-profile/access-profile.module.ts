@@ -5,9 +5,11 @@ import {AccessProfileRoutingModule} from './access-profile-routing.module';
 import {AccessProfileComponent} from "./access-profile.component";
 
 import {PanelModule} from "primeng/panel";
-import {ProfileService} from "../../service/profile.service";
 import {PrimeNgModule} from "../shared/primeng.module";
 import {ComponentsModule} from "../../shared/components/components.module";
+import {AccessProfileService} from "../../service/access-profile.service";
+import {CompanyService} from "../../service/company.service";
+import {ModuleAccessService} from "../../service/module-access.service";
 
 
 @NgModule({
@@ -20,7 +22,9 @@ import {ComponentsModule} from "../../shared/components/components.module";
         ComponentsModule
     ],
     providers: [
-        ProfileService,
+        AccessProfileService,
+        CompanyService,
+        ModuleAccessService
     ]
 })
 export class AccessProfileModule { }

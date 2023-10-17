@@ -6,6 +6,8 @@ import {VoucherConfigurationComponent} from "./voucher-configuration.component";
 import {VoucherConfigurationService} from "../../service/voucher-configuration.service";
 import {PrimeNgModule} from "../shared/primeng.module";
 import {ComponentsModule} from "../../shared/components/components.module";
+import {VoucherTypeService} from "../../service/voucher-type.service";
+import {SucursalService} from "../../service/sucursal.service";
 
 
 @NgModule({
@@ -18,6 +20,8 @@ import {ComponentsModule} from "../../shared/components/components.module";
   ],
     providers: [
         VoucherConfigurationService,
+        VoucherTypeService,
+        SucursalService
     ]
 })
 export class VoucherConfigurationModule { }

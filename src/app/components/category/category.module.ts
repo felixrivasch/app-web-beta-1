@@ -19,6 +19,7 @@ import {ComponentsModule} from "../../shared/components/components.module";
   ],
     providers: [
         CategoryService,
+
     ]
 })
 export class CategoryModule { }

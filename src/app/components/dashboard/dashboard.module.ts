@@ -11,6 +11,7 @@ import {PanelMenuModule} from 'primeng/panelmenu';
 import {DashboardsRoutingModule} from './dashboard-routing.module';
 import {CalendarModule} from 'primeng/calendar';
 import {DashboardService} from "../../service/dashboard.service";
+import {ProductService} from "../../service/product.service";
 
 @NgModule({
     imports: [
@@ -27,6 +28,7 @@ import {DashboardService} from "../../service/dashboard.service";
     ],
     providers: [
         DashboardService,
+        ProductService
     ],
     declarations: [DashboardComponent]
 })

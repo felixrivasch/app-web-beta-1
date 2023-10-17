@@ -24,7 +24,9 @@ export class AppMenuComponent implements OnInit {
                         label: 'Banking',
                         icon: 'pi pi-fw pi-image',
                         routerLink: ['/dashboard-banking']
-                    }
+                    },
+                    { label: 'Dashboard', icon: 'pi pi-fw pi-chart-pie', routerLink: ['/main/dashboard'],  rol: ['SUPER_USUARIO', 'DASHBOARD_VER'], visible: true,}
+
                 ]
             },
             {
@@ -49,28 +51,28 @@ export class AppMenuComponent implements OnInit {
                     // { label: 'Metodos de pago', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/payment-type'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false, },
                     {
                         label: 'Productos', icon: 'pi pi-fw pi-list',
-                        visible: false,
+                        visible: true,
                         items: [
                             {
                                 label: 'Articulos',
                                 icon: 'pi pi-fw pi-apple',
                                 routerLink: ['/main/product'],
                                 rol: ['SUPER_USUARIO', 'PRODUCTO_VER'],
-                                visible: false,
+                                visible: true,
                             },
                             {
                                 label: 'Categorías',
                                 icon: 'pi pi-fw pi-box',
                                 routerLink: ['/main/category'],
                                 rol: ['SUPER_USUARIO', 'CATEGORIA_VER'],
-                                visible: false,
+                                visible: true,
                             },
                             {
                                 label: 'Marcas',
                                 icon: 'pi pi-fw pi-tags',
                                 routerLink: ['/main/brand'],
                                 rol: ['SUPER_USUARIO', 'MARCA_VER'],
-                                visible: false,
+                                visible: true,
                             }
                         ],
                         rol: ['SUPER_USUARIO', 'PRODUCTO_VER', 'CATEGORIA_VER', 'MARCA_VER']

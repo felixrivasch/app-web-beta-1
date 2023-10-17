@@ -7,6 +7,12 @@ import {RegisterSaleComponent} from './components/register-sale/register-sale.co
 import {RegisterItemComponent} from './components/register-item/register-item.component';
 import {SaleService} from "../../service/sale.service";
 import {PrimeNgModule} from "../shared/primeng.module";
+import {VoucherTypeService} from "../../service/voucher-type.service";
+import {ProductService} from "../../service/product.service";
+import {SucursalService} from "../../service/sucursal.service";
+import {SaleStationService} from "../../service/sale-station.service";
+import {ParameterService} from "../../service/parameter.service";
+import {CustomerService} from "../../service/customer.service";
 
 
 @NgModule({
@@ -22,6 +28,12 @@ import {PrimeNgModule} from "../shared/primeng.module";
     ],
     providers: [
         SaleService,
+        VoucherTypeService,
+        ProductService,
+        CustomerService,
+        SucursalService,
+        SaleStationService,
+        ParameterService
     ]
 })
 export class SaleModule { }

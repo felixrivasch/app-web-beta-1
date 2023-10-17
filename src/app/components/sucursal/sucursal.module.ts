@@ -7,6 +7,8 @@ import {SucursalComponent} from "./sucursal.component";
 import {SucursalService} from "../../service/sucursal.service";
 import {PrimeNgModule} from "../shared/primeng.module";
 import {ComponentsModule} from "../../shared/components/components.module";
+import {UbigeeService} from "../../service/ubigee.service";
+import {CompanyService} from "../../service/company.service";
 
 
 @NgModule({
@@ -19,6 +21,8 @@ import {ComponentsModule} from "../../shared/components/components.module";
   ],
     providers: [
         SucursalService,
+        UbigeeService,
+        CompanyService
     ]
 })
 export class SucursalModule { }
