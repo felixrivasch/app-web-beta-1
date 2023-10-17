@@ -11,6 +11,7 @@ export class AppComponent implements OnInit {
 
     ngOnInit(): void {
         this.primengConfig.ripple = true;
+        document.documentElement.style.fontSize = '12px';
     }
 
 }

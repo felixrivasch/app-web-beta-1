@@ -18,12 +18,12 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'E-Commerce',
                         icon: 'pi pi-fw pi-home',
-                        routerLink: ['/']
+                        routerLink: ['/main']
                     },
                     {
                         label: 'Banking',
                         icon: 'pi pi-fw pi-image',
-                        routerLink: ['/dashboard-banking']
+                        routerLink: ['/main/dashboard-banking']
                     },
                     { label: 'Dashboard', icon: 'pi pi-fw pi-chart-pie', routerLink: ['/main/dashboard'],  rol: ['SUPER_USUARIO', 'DASHBOARD_VER'], visible: true,}
 
@@ -138,39 +138,39 @@ export class AppMenuComponent implements OnInit {
                             {
                                 label: 'List',
                                 icon: 'pi pi-fw pi-image',
-                                routerLink: ['/apps/blog/list']
+                                routerLink: ['/main/apps/blog/list']
                             },
                             {
                                 label: 'Detail',
                                 icon: 'pi pi-fw pi-list',
-                                routerLink: ['/apps/blog/detail']
+                                routerLink: ['/main/apps/blog/detail']
                             },
                             {
                                 label: 'Edit',
                                 icon: 'pi pi-fw pi-pencil',
-                                routerLink: ['/apps/blog/edit']
+                                routerLink: ['/main/apps/blog/edit']
                             }
                         ]
                     },
                     {
                         label: 'Calendar',
                         icon: 'pi pi-fw pi-calendar',
-                        routerLink: ['/apps/calendar']
+                        routerLink: ['/main/apps/calendar']
                     },
                     {
                         label: 'Chat',
                         icon: 'pi pi-fw pi-comments',
-                        routerLink: ['/apps/chat']
+                        routerLink: ['/main/apps/chat']
                     },
                     {
                         label: 'Files',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/apps/files']
+                        routerLink: ['/main/apps/files']
                     },
                     {
                         label: 'Kanban',
                         icon: 'pi pi-fw pi-sliders-v',
-                        routerLink: ['/apps/kanban']
+                        routerLink: ['/main/apps/kanban']
                     },
                     {
                         label: 'Mail',
@@ -179,24 +179,24 @@ export class AppMenuComponent implements OnInit {
                             {
                                 label: 'Inbox',
                                 icon: 'pi pi-fw pi-inbox',
-                                routerLink: ['/apps/mail/inbox']
+                                routerLink: ['/main/apps/mail/inbox']
                             },
                             {
                                 label: 'Compose',
                                 icon: 'pi pi-fw pi-pencil',
-                                routerLink: ['/apps/mail/compose']
+                                routerLink: ['/main/apps/mail/compose']
                             },
                             {
                                 label: 'Detail',
                                 icon: 'pi pi-fw pi-comment',
-                                routerLink: ['/apps/mail/detail/1000']
+                                routerLink: ['/main/apps/mail/detail/1000']
                             }
                         ]
                     },
                     {
                         label: 'Task List',
                         icon: 'pi pi-fw pi-check-square',
-                        routerLink: ['/apps/tasklist']
+                        routerLink: ['/main/apps/tasklist']
                     }
                 ]
             },
@@ -207,83 +207,83 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Form Layout',
                         icon: 'pi pi-fw pi-id-card',
-                        routerLink: ['/uikit/formlayout']
+                        routerLink: ['/main/uikit/formlayout']
                     },
                     {
                         label: 'Input',
                         icon: 'pi pi-fw pi-check-square',
-                        routerLink: ['/uikit/input']
+                        routerLink: ['/main/uikit/input']
                     },
                     {
                         label: 'Float Label',
                         icon: 'pi pi-fw pi-bookmark',
-                        routerLink: ['/uikit/floatlabel']
+                        routerLink: ['/main/uikit/floatlabel']
                     },
                     {
                         label: 'Invalid State',
                         icon: 'pi pi-fw pi-exclamation-circle',
-                        routerLink: ['/uikit/invalidstate']
+                        routerLink: ['/main/uikit/invalidstate']
                     },
                     {
                         label: 'Button',
                         icon: 'pi pi-fw pi-box',
-                        routerLink: ['/main/uikit/button']
+                        routerLink: ['/main/main/uikit/button']
                     },
                     {
                         label: 'Table',
                         icon: 'pi pi-fw pi-table',
-                        routerLink: ['/uikit/table']
+                        routerLink: ['/main/uikit/table']
                     },
                     {
                         label: 'List',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/uikit/list']
+                        routerLink: ['/main/uikit/list']
                     },
                     {
                         label: 'Tree',
                         icon: 'pi pi-fw pi-share-alt',
-                        routerLink: ['/uikit/tree']
+                        routerLink: ['/main/uikit/tree']
                     },
                     {
                         label: 'Panel',
                         icon: 'pi pi-fw pi-tablet',
-                        routerLink: ['/uikit/panel']
+                        routerLink: ['/main/uikit/panel']
                     },
                     {
                         label: 'Overlay',
                         icon: 'pi pi-fw pi-clone',
-                        routerLink: ['/uikit/overlay']
+                        routerLink: ['/main/uikit/overlay']
                     },
                     {
                         label: 'Media',
                         icon: 'pi pi-fw pi-image',
-                        routerLink: ['/uikit/media']
+                        routerLink: ['/main/uikit/media']
                     },
                     {
                         label: 'Menu',
                         icon: 'pi pi-fw pi-bars',
-                        routerLink: ['/uikit/menu'],
+                        routerLink: ['/main/uikit/menu'],
                         routerLinkActiveOptions: { paths: 'subset', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }
                     },
                     {
                         label: 'Message',
                         icon: 'pi pi-fw pi-comment',
-                        routerLink: ['/uikit/message']
+                        routerLink: ['/main/uikit/message']
                     },
                     {
                         label: 'File',
                         icon: 'pi pi-fw pi-file',
-                        routerLink: ['/uikit/file']
+                        routerLink: ['/main/uikit/file']
                     },
                     {
                         label: 'Chart',
                         icon: 'pi pi-fw pi-chart-bar',
-                        routerLink: ['/uikit/charts']
+                        routerLink: ['/main/uikit/charts']
                     },
                     {
                         label: 'Misc',
                         icon: 'pi pi-fw pi-circle-off',
-                        routerLink: ['/uikit/misc']
+                        routerLink: ['/main/uikit/misc']
                     }
                 ]
             },
@@ -294,7 +294,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Free Blocks',
                         icon: 'pi pi-fw pi-eye',
-                        routerLink: ['/blocks']
+                        routerLink: ['/main/blocks']
                     },
                     {
                         label: 'All Blocks',
@@ -311,12 +311,12 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'PrimeIcons',
                         icon: 'pi pi-fw pi-prime',
-                        routerLink: ['utilities/icons']
+                        routerLink: ['/main/utilities/icons']
                     },
                     {
                         label: 'Colors',
                         icon: 'pi pi-fw pi-palette',
-                        routerLink: ['utilities/colors']
+                        routerLink: ['/main/utilities/colors']
                     },
                     {
                         label: 'PrimeFlex',
