@@ -24,6 +24,7 @@ import {DropdownModule} from "primeng/dropdown";
 import {SucursalService} from "../service/sucursal.service";
 import {SaleStationService} from "../service/sale-station.service";
 
+
 @NgModule({
     declarations: [
         AppLayoutComponent,
@@ -54,6 +55,7 @@ import {SaleStationService} from "../service/sale-station.service";
     providers: [
         SucursalService,
         SaleStationService
-    ]
+    ],
+
 })
 export class AppLayoutModule { }

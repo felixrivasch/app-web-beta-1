@@ -45,7 +45,7 @@ const routes: Routes = [
     },
     { path: 'landing', loadChildren: () => import('./demo/components/landing/landing.module').then(m => m.LandingModule) },
     { path: 'notfound', loadChildren: () => import('./demo/components/notfound/notfound.module').then(m => m.NotfoundModule) },
-    { path: '', redirectTo: '/auth', pathMatch: 'full' },
+    { path: '', redirectTo: 'auth', pathMatch: 'full' },
     { path: '**', redirectTo: '/notfound' },
 ];
 

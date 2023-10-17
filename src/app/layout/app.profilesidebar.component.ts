@@ -23,7 +23,6 @@ export class AppProfileSidebarComponent {
 
     logout() {
         console.log('Entró a logout');
-
         this.localStorageService.removeItem('sucursal');
         this.localStorageService.removeItem('saleStation');
         this.localStorageService.removeItem('user');
@@ -31,4 +30,6 @@ export class AppProfileSidebarComponent {
         this.localStorageService.removeItem('purchaseDetails');
         this.router.navigate(['/auth']);
     }
+
 }
+
