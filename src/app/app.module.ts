@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import {DatePipe, HashLocationStrategy, LocationStrategy} from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AppLayoutModule } from './layout/app.layout.module';
@@ -36,7 +36,8 @@ import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
         MessageService,
         ConfirmationService,
         LocalStorageService,
-        AuthService
+        AuthService,
+        DatePipe
     ],
     bootstrap: [AppComponent]
 })
