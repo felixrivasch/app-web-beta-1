@@ -20,6 +20,9 @@ import { AppMenuComponent } from './app.menu.component';
 import { AppMenuitemComponent } from './app.menuitem.component';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import {DropdownModule} from "primeng/dropdown";
+import {SucursalService} from "../service/sucursal.service";
+import {SaleStationService} from "../service/sale-station.service";
 
 @NgModule({
     declarations: [
@@ -45,7 +48,12 @@ import { ButtonModule } from 'primeng/button';
         TooltipModule,
         RippleModule,
         RouterModule,
-        AppConfigModule
+        AppConfigModule,
+        DropdownModule
+    ],
+    providers: [
+        SucursalService,
+        SaleStationService
     ]
 })
 export class AppLayoutModule { }

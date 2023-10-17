@@ -9,12 +9,29 @@
 
     <div class="topbar-end">
         <ul class="topbar-menu">
-            <li class="topbar-search">
+            <li>
+                <div  style="display: flex; justify-content: center; gap: 1rem">
+                    <div class="item_sucursal" style="display: flex; align-items: center; gap: .3rem;">
+                        <span>Sede: </span>
+                        <p-dropdown id="sucursal" [options]="sucursals" optionLabel="name" [(ngModel)]="sucursal" [style]="{'width':'100%'}"
+                                    (onChange)="changeSucursal()" emptyFilterMessage="No se encontraron">
+                        </p-dropdown>
+                    </div>
+                    <div class="item_sucursal" style="display: flex; align-items: center; gap: .3rem;">
+                        <!-- [ngStyle]="{'color': saleStation ? '#000' : 'red', 'font-weight': saleStation ? '100' : '700'}" -->
+                        <span >E. Venta: </span>
+                        <p-dropdown [required]="true" id="saleStation" [options]="saleStations" optionLabel="name" [(ngModel)]="saleStation" placeholder="Seleccione punto de venta"
+                                    [style]="{'width':'100%'}" (onChange)="changeSaleStation()" emptyFilterMessage="No se encontraron">
+                        </p-dropdown>
+                    </div>
+                </div>
+            </li>
+            <!-- <li class="topbar-search">
                 <span class="p-input-icon-left">
                     <i class="pi pi-search"></i>
                     <input type="text" pInputText placeholder="Search" class="w-12rem sm:w-full">
                 </span>
-            </li>
+            </li> -->
             <li class="ml-3">
                 <button pButton type="button" icon="pi pi-cog" class="p-button-text p-button-secondary p-button-rounded flex-shrink-0" (click)="onConfigButtonClick()"></button>
             </li>
