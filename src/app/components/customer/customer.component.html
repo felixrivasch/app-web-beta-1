@@ -78,13 +78,13 @@
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{customer.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                                <td>{{customer.name}}</td>
-                                <td>{{customer.fatherLastName}}</td>
-                                <td>{{customer.motherLastName}}</td>
-                                <td>{{customer.documentType.name}}</td>
-                                <td>{{customer.documentNumber}}</td>
-                                <td>{{customer.ubigee.name}}</td>
-                                <td>{{customer.address}}</td>
+                                <td>{{customer.person.name}}</td>
+                                <td>{{customer.person.fatherLastName}}</td>
+                                <td>{{customer.person.motherLastName}}</td>
+                                <td>{{customer.person.documentType.name}}</td>
+                                <td>{{customer.person.documentNumber}}</td>
+                                <td>{{customer.person.ubigee.name}}</td>
+                                <td>{{customer.person.address}}</td>
                                 <td>{{customer.cellphone}}</td>
                                 <td>{{customer.email}}</td>
                                 <td style="display: flex; justify-content: space-around;">

@@ -13,6 +13,7 @@ import {ParameterService} from "../../service/parameter.service";
 import {CustomerService} from "../../service/customer.service";
 import {RegisterSaleComponent} from "./components/register-sale/register-sale.component";
 import {RegisterItemComponent} from "./components/register-item/register-item.component";
+import {VoucherConfigurationService} from "../../service/voucher-configuration.service";
 
 
 
@@ -35,7 +36,8 @@ import {RegisterItemComponent} from "./components/register-item/register-item.co
         CustomerService,
         SucursalService,
         SaleStationService,
-        ParameterService
+        ParameterService,
+        VoucherConfigurationService
     ]
 })
 export class SaleModule { }

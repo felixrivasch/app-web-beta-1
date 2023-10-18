@@ -85,7 +85,7 @@ export class AccountsReceivableComponent implements OnInit {
             { field: 'voucherType', header: 'Tipo comprobante', width: '180px', minWidth: '12rem' },
             { field: 'voucherNumber', header: 'Comprobante', width: '150px', minWidth: '10rem' },
             { field: 'total', header: 'Total', width: '170px', minWidth: '10rem' },
-            { field: 'paymentStatus', header: 'Estado de pago', width: '85px', minWidth: '9rem' },
+            { field: 'paymentStatus', header: 'Estado de pago', width: '85px', minWidth: '12rem' },
             { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
             { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
         ];

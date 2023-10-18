@@ -1,3 +1,5 @@
+import {Ubigee} from "./ubigee";
+
 export class Person {
     id?: number;
     name?: string;
@@ -7,4 +9,6 @@ export class Person {
     cellphone?: number;
     documentNumber?: string;
     documentType?: any;
+    address?: string;
+    ubigee?: Ubigee;
 }

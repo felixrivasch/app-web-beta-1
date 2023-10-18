@@ -7,6 +7,8 @@ import {UserComponent} from "./user.component";
 import {UserService} from "../../service/user.service";
 import {PrimeNgModule} from "../shared/primeng.module";
 import {ComponentsModule} from "../../shared/components/components.module";
+import {AccessProfileService} from "../../service/access-profile.service";
+import {DocumentTypeService} from "../../service/document-type.service";
 
 
 @NgModule({
@@ -19,6 +21,8 @@ import {ComponentsModule} from "../../shared/components/components.module";
     ],
     providers: [
         UserService,
+        AccessProfileService,
+        DocumentTypeService
     ]
 })
 export class UserModule { }

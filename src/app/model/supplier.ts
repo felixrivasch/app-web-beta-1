@@ -1,5 +1,6 @@
 import {Company} from "./company";
 import {Ubigee} from "./ubigee";
+import {Person} from "./person";
 
 
 export class Supplier {
@@ -16,4 +17,5 @@ export class Supplier {
     documentNumber?: string;
     businessName?: string;
     ubigee?: Ubigee;
+    person?: Person;
 }

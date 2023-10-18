@@ -13,6 +13,7 @@ import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-expor
 import { CustomerExcel } from 'src/app/model/customer-excel';
 import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
+import {Person} from "../../model/person";
 
 @Component({
   selector: 'app-customer',
@@ -85,31 +86,34 @@ export class CustomerComponent implements OnInit {
     }
 
     formToModel(): void {
-        this.customer.name = this.modelForm.value.name;
-        this.customer.fatherLastName = this.modelForm.value.fatherLastName;
-        this.customer.motherLastName = this.modelForm.value.motherLastName;
-        this.customer.documentNumber = this.modelForm.value.documentNumber;
-        this.customer.documentType = this.modelForm.value.documentType;
+        let person: Person = {};
+        person.name = this.modelForm.value.name;
+        person.fatherLastName = this.modelForm.value.fatherLastName;
+        person.motherLastName = this.modelForm.value.motherLastName;
+        person.documentNumber = this.modelForm.value.documentNumber;
+        person.documentType = this.modelForm.value.documentType;
+        person.address = this.modelForm.value.address;
+        person.ubigee = this.modelForm.value.ubigee;
         this.customer.email = this.modelForm.value.email;
         this.customer.cellphone = this.modelForm.value.cellphone;
-        this.customer.address = this.modelForm.value.address;
-        this.customer.ubigee = this.modelForm.value.ubigee;
+        this.customer.person = person;
+
     }
 
     modelToForm(model: Customer): void {
         this.modelForm.patchValue({
-            name: model.name,
-            fatherLastName: model.fatherLastName,
-            motherLastName: model.motherLastName,
-            documentNumber: model.documentNumber,
-            documentType: model.documentType,
+            name: model.person.name,
+            fatherLastName: model.person.fatherLastName,
+            motherLastName: model.person.motherLastName,
+            documentNumber: model.person.documentNumber,
+            documentType: model.person.documentType,
             email: model.email,
             cellphone: model.cellphone,
-            address: model.address,
-            ubigee: model.ubigee
+            address: model.person.address,
+            ubigee: model.person.ubigee
         });
 
-        this.getCity(model.ubigee);
+        this.getCity(model.person.ubigee);
     }
 
 

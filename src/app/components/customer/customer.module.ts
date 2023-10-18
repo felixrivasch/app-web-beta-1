@@ -6,6 +6,8 @@ import {CustomerComponent} from "./customer.component";
 import {CustomerService} from "../../service/customer.service";
 import {PrimeNgModule} from "../shared/primeng.module";
 import {ComponentsModule} from "../../shared/components/components.module";
+import {DocumentTypeService} from "../../service/document-type.service";
+import {UbigeeService} from "../../service/ubigee.service";
 
 
 @NgModule({
@@ -18,6 +20,8 @@ import {ComponentsModule} from "../../shared/components/components.module";
   ],
     providers: [
         CustomerService,
+        DocumentTypeService,
+        UbigeeService
     ]
 })
 export class CustomerModule { }
