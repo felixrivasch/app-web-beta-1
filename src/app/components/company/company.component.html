@@ -11,54 +11,60 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div class="company">
-                <form [formGroup]="formSearch">
-                    <div class="grid-container-form-filter">
-                        <span class="grid-item-form-filter p-float-label">
-                            <input type="text" pInputText id="code" formControlName="ruc" />
-                            <label for="inputtext-left">Ruc</label>
-                        </span>
-                        <span class="grid-item-form-filter p-float-label">
-                            <input type="text" pInputText id="name" formControlName="name" />
-                            <label for="inputtext-left">Razon social</label>
-                        </span>
-                        <span class="grid-item-form-filter p-float-label">
-                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
-                                        selectionMode="range" [style]="{'width':'100%'}">
-                            </p-calendar>
-                            <label for="calendar">Fecha</label>
-                        </span>
-                        <span class="grid-item-form-filter p-float-label">
-                            <p-calendar inputId="calendar" formControlName="serviceEndDate" dateFormat="dd-mm-yy"
-                                        selectionMode="range" [style]="{'width':'100%'}">
-                            </p-calendar>
-                            <label for="calendar">Vigencia</label>
-                        </span>
-                        <span class="grid-item-form-filter p-float-label">
-                            <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="states"
-                                        formControlName="active" optionLabel="label" [showClear]="true"
-                                        [style]="{'width':'100%'}">
-                            </p-dropdown>
-                            <label for="dropdown">Estado</label>
-                        </span>
-                        <div class="grid-item-form-filter">
-                            <div class="buttons">
-                                <button style="width: 100%;" pButton label="Buscar" icon="pi pi-search"
-                                        class="p-button-primary p-button-outlined p-button-rounded"
-                                        (click)="search()">
-                                </button>
-                                <button style="width: 100%;" pButton label="Limpiar" pTooltip="limpiar" icon="pi pi-filter-slash"
-                                        class="p-button-warning p-button-outlined p-button-rounded"
-                                        (click)="clearFilter()">
-                                </button>
-                            </div>
+                <div style="display: grid; grid-template-columns: 9fr 3fr; gap: 1rem;">
+                    <form [formGroup]="formSearch">
+                        <div class="grid-container-form-filter">
+                            <span class="grid-item-form-filter p-float-label">
+                                <input type="text" pInputText id="code" formControlName="ruc"
+                                        [style]="{'width':'100%'}"/>
+                                <label for="inputtext-left">Ruc</label>
+                            </span>
+                            <span class="grid-item-form-filter p-float-label">
+                                <input type="text" pInputText id="name" formControlName="name"
+                                        [style]="{'width':'100%'}"/>
+                                <label for="inputtext-left">Razon social</label>
+                            </span>
+                            <span class="grid-item-form-filter p-float-label">
+                                <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy"
+                                            selectionMode="range" [style]="{'width':'100%'}">
+                                </p-calendar>
+                                <label for="calendar">Fecha</label>
+                            </span>
+                            <span class="grid-item-form-filter p-float-label">
+                                <p-calendar inputId="calendar" formControlName="serviceEndDate" dateFormat="dd-mm-yy"
+                                            selectionMode="range" [style]="{'width':'100%'}">
+                                </p-calendar>
+                                <label for="calendar">Vigencia</label>
+                            </span>
+                            <span class="grid-item-form-filter p-float-label">
+                                <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="states"
+                                            formControlName="active" optionLabel="label" [showClear]="true"
+                                            [style]="{'width':'100%'}">
+                                </p-dropdown>
+                                <label for="dropdown">Estado</label>
+                            </span>
+                        </div>
+                    </form>
+                    <div class="grid-container-form-button">
+                        <div class="buttons">
+                            <button style="width: 100%;" pButton label="Buscar" icon="pi pi-search"
+                                    class="p-button-primary p-button-outlined p-button-rounded"
+                                    (click)="search()">
+                            </button>
+                        </div>
+                        <div class="buttons">
+                            <button style="width: 100%;" pButton label="Limpiar" pTooltip="limpiar" icon="pi pi-filter-slash"
+                                    class="p-button-warning p-button-outlined p-button-rounded"
+                                    (click)="clearFilter()">
+                            </button>
                         </div>
                     </div>
-                </form>
+                </div>
                 <div class="company__table">
                     <p-table #dt1 [columns]="cols" [value]="companies" dataKey="id" [rows]="perPage" [rowHover]="true"  styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
                                 [paginator]="true"  responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                                 [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" currentPageReportTemplate="Total {{totalRecords}}"
-                                [showCurrentPageReport]="true">
+                                [showCurrentPageReport]="true" [scrollable]="true">
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                 <div style="display: flex; justify-content: left; gap: 1rem;">
@@ -103,12 +109,67 @@
                                 <td>{{company.ruc}}</td>
                                 <td>{{company.ubigee!=null?company.ubigee.name:null}}</td>
                                 <td>{{company.address}}</td>
-                                <td>{{company.serviceStartDate | date: 'dd-MM-yyyy'}} - {{company.serviceEndDate | date: 'dd-MM-yyyy'}}</td>
+                                <td style="text-align: center;">{{company.serviceStartDate | date: 'dd-MM-yyyy'}} - {{company.serviceEndDate | date: 'dd-MM-yyyy'}}
+                                    <i class="pi pi-calendar-plus"  style="color: rgb(65, 65, 192); cursor: pointer; font-size: 1.2rem;"
+                                        pTooltip="Extender periodo de vigencia" (click)="openSubscription($event)">
+                                    </i>
+                                    <p-overlayPanel #op>
+                                        <ng-template pTemplate>
+                                            <form [formGroup]="formPeriodRenewal">
+                                                <div class="grid-container-form-filter">
+                                                    <div class="grid-item-form-filter">
+                                                        <span class="p-float-label">
+                                                            <p-calendar inputId="serviceStartDate"
+                                                                        [showTime]="false" [showIcon]="true"
+                                                                        [readonlyInput]="true"
+                                                                        dateFormat="yy-mm-dd"
+                                                                        [maxDate]="formPeriodRenewal.get('serviceEndDate').value"
+                                                                        formControlName="serviceStartDate">
+                                                            </p-calendar>
+                                                            <label for="serviceStartDate">Inicio Servicio</label>
+                                                        </span>
+                                                        <span class="from_company__invalid" *ngIf="isValidField(formPeriodRenewal, 'serviceStartDate')">
+                                                            {{ getFieldMessageError(formPeriodRenewal, 'serviceStartDate') }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="grid-item-form-filter">
+                                                        <span class="p-float-label">
+                                                            <p-calendar inputId="serviceEndDate"
+                                                                        [showTime]="false" [showIcon]="true"
+                                                                        [readonlyInput]="true"
+                                                                        dateFormat="yy-mm-dd"
+                                                                        [minDate]="formPeriodRenewal.get('serviceStartDate').value"
+                                                                        formControlName="serviceEndDate">
+                                                            </p-calendar>
+                                                            <label for="serviceEndDate">Fin Servicio</label>
+                                                        </span>
+                                                        <span class="from_company__invalid" *ngIf="isValidField(formPeriodRenewal, 'serviceEndDate')">
+                                                            {{ getFieldMessageError(formPeriodRenewal, 'serviceEndDate') }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="grid-item-form-filter">
+                                                        <div class="buttons">
+                                                            <button style="width: 100%;" pButton label="Renovar" icon="pi pi-plus-circly"
+                                                                    class="p-button-primary p-button-outlined p-button-rounded"
+                                                                    (click)="renewSubsription(company)">
+                                                            </button>
+                                                            <button style="width: 100%;" pButton label="Cancelar" pTooltip="limpiar" icon="pi pi-times"
+                                                                    class="p-button-warning p-button-outlined p-button-rounded"
+                                                                    (click)="cancelRenew($event)">
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </ng-template>
+                                    </p-overlayPanel>
+                                </td>
                                 <td>
                                     <span [class]="'company-badge status-' + company.active">{{company.active?'ACTIVO':'INACTIVO'}}</span>
                                 </td>
+                                <td>{{company.trialMode ? 'Sí' : 'No'}}</td>
                                 <td>
-                                    <div style="display: flex; gap: .5rem;">
+                                    <div style="display: flex; gap: .2rem;">
                                         <button pButton pRipple icon="pi pi-user-plus" pTooltip="Agregar usuario" tooltipPosition="left"
                                                 class="p-button-info p-button-outlined p-button-rounded" (click)="showUserRegister(company)"></button>
                                         <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar empresa" tooltipPosition="left"
@@ -147,15 +208,15 @@
                     <div class="col-3">
                         <label for="name">Ruc</label>
                         <input type="text" pInputText id="ruc" formControlName="ruc" />
-                        <span class="from_company__invalid" *ngIf="isValidField('ruc')">
-                            {{ getFieldMessageError('ruc') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'ruc')">
+                            {{ getFieldMessageError(modelForm, 'ruc') }}
                         </span>
                     </div>
                     <div class="col-5">
                         <label for="name">Razon Social</label>
                         <input type="text" pInputText id="businessName" formControlName="businessName" />
-                        <span class="from_company__invalid" *ngIf="isValidField('businessName')">
-                            {{ getFieldMessageError('businessName') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'businessName')">
+                            {{ getFieldMessageError(modelForm, 'businessName') }}
                         </span>
                     </div>
                     <div class="col-4">
@@ -163,8 +224,8 @@
                         <p-dropdown id="comercial" [showClear]="true"
                                     [options]="commercialItems" optionLabel="name" formControlName="commercialItem" placeholder="Seleccione">
                         </p-dropdown>
-                        <span class="from_company__invalid" *ngIf="isValidField('commercialItem')">
-                            {{ getFieldMessageError('commercialItem') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'commercialItem')">
+                            {{ getFieldMessageError(modelForm, 'commercialItem') }}
                         </span>
                     </div>
 
@@ -174,8 +235,8 @@
                         <i class="pi pi-inbox"></i>
                             <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" />
                         </span>
-                        <span class="from_company__invalid" *ngIf="isValidField('email')">
-                            {{ getFieldMessageError('email') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'email')">
+                            {{ getFieldMessageError(modelForm, 'email') }}
                         </span>
                     </div>
                     <div class="col-3">
@@ -184,15 +245,15 @@
                         <i class="pi pi-phone"></i>
                             <input type="text" pInputText id="cellphone" formControlName="cellphone" />
                         </span>
-                        <span class="from_company__invalid" *ngIf="isValidField('cellphone')">
-                            {{ getFieldMessageError('cellphone') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'cellphone')">
+                            {{ getFieldMessageError(modelForm, 'cellphone') }}
                         </span>
                     </div>
                     <div class="col-4">
                         <label for="companyName">Nombre Empresa</label>
                         <input type="text" pInputText id="companyName" formControlName="companyName" />
-                        <span class="from_company__invalid" *ngIf="isValidField('companyName')">
-                            {{ getFieldMessageError('companyName') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'companyName')">
+                            {{ getFieldMessageError(modelForm, 'companyName') }}
                         </span>
                     </div>
 
@@ -205,15 +266,15 @@
                                 {{d.description}}
                             </ng-template>
                         </p-autoComplete>
-                        <span class="from_company__invalid" *ngIf="isValidField('ubigee')">
-                            {{ getFieldMessageError('ubigee') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'ubigee')">
+                            {{ getFieldMessageError(modelForm, 'ubigee') }}
                         </span>
                     </div>
                     <div class="col-6">
                         <label for="email">Dirección</label>
                         <input type="text" pInputText id="address" formControlName="address" />
-                        <span class="from_company__invalid" *ngIf="isValidField('address')">
-                            {{ getFieldMessageError('address') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'address')">
+                            {{ getFieldMessageError(modelForm, 'address') }}
                         </span>
                     </div>
 
@@ -226,8 +287,8 @@
                                     [maxDate]="modelForm.get('serviceEndDate').value"
                                     formControlName="serviceStartDate">
                         </p-calendar>
-                        <span class="from_company__invalid" *ngIf="isValidField('serviceStartDate')">
-                            {{ getFieldMessageError('serviceStartDate') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'serviceStartDate')">
+                            {{ getFieldMessageError(modelForm, 'serviceStartDate') }}
                         </span>
                     </div>
                     <div class="col-3">
@@ -239,16 +300,16 @@
                                     [minDate]="modelForm.get('serviceStartDate').value"
                                     formControlName="serviceEndDate">
                         </p-calendar>
-                        <span class="from_company__invalid" *ngIf="isValidField('serviceEndDate')">
-                            {{ getFieldMessageError('serviceEndDate') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'serviceEndDate')">
+                            {{ getFieldMessageError(modelForm, 'serviceEndDate') }}
                         </span>
                     </div>
                     <div class="col-2">
                         <label for="licence">Tipo de plan</label>
                         <p-dropdown id="licence" [options]="licenceOptions" optionLabel="name" formControlName="licenceItem"  placeholder="Seleccione">
                         </p-dropdown>
-                        <span class="from_company__invalid" *ngIf="isValidField('licenceItem')">
-                            {{ getFieldMessageError('licenceItem') }}
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'licenceItem')">
+                            {{ getFieldMessageError(modelForm, 'licenceItem') }}
                         </span>
                     </div>
                     <div class="col-2">

@@ -22,6 +22,7 @@ import {ExcelExportService, LoadDataRequest} from 'src/app/service/excel-export.
 import {CompanyExcel} from 'src/app/model/company-excel';
 import {Constants} from "../../utilities/constants";
 import {findIndexById, isJson} from "../../utilities/function";
+import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Component({
   selector: 'app-company',
@@ -57,6 +58,8 @@ export class CompanyComponent implements OnInit {
     ]
     formSearch: FormGroup;
     @ViewChild('dt1') pTable: Table;
+    @ViewChild('op') pOverlayPanel: OverlayPanel;
+    formPeriodRenewal: FormGroup;
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
@@ -72,6 +75,7 @@ export class CompanyComponent implements OnInit {
         this.translate('es');
         this.getItemTitle();
         this.buildFormSearch();
+        this.buildFormPeriodRenewal();
     }
 
     getItemTitle(){
@@ -82,15 +86,16 @@ export class CompanyComponent implements OnInit {
 
     buildColsTable() {
         this.cols = [
-            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
-            { field: 'createdAt', header: 'Fecha registro', width: '10rem', minWidth: '8rem' },
-            { field: 'name', header: 'Razon social', width: '10rem', minWidth: '8rem' },
+            { field: 'actions', header: '#', width: '3.5rem', minWidth: '3rem' },
+            { field: 'createdAt', header: 'Fecha registro', width: '12rem', minWidth: '12rem' },
+            { field: 'name', header: 'Razon social', width: '12rem', minWidth: '12em' },
             { field: 'ruc', header: 'RUC', width: '8rem', minWidth: '8rem' },
-            { field: 'ubigee', header: 'Ciudad', width: '9rem', minWidth: '7rem' },
-            { field: 'address', header: 'Dirección', width: '13rem', minWidth: '10rem' },
-            { field: 'serviceEndDate', header: 'Periodo de vigencia', width: '14rem', minWidth: '8rem' },
+            { field: 'ubigee', header: 'Ciudad', width: '12rem', minWidth: '10rem' },
+            { field: 'address', header: 'Dirección', width: '16rem', minWidth: '14rem' },
+            { field: 'serviceEndDate', header: 'Periodo de vigencia', width: '16rem', minWidth: '16rem' },
             { field: 'active', header: 'Estado', width: '6rem', minWidth: '5rem' },
-            { field: 'actions', header: '', width: '8rem', minWidth: '6rem' }
+            { field: 'trialMode', header: 'Modo prueba', width: '6rem', minWidth: '7rem' },
+            { field: 'actions', header: '', width: '7rem', minWidth: '6rem' }
         ];
     }
 
@@ -121,6 +126,13 @@ export class CompanyComponent implements OnInit {
             dateFrom: [null, []],
             serviceEndDate: [null, []]
         })
+    }
+
+    buildFormPeriodRenewal() {
+        this.formPeriodRenewal = this.fb.group({
+            serviceStartDate: [new Date(), [Validators.required]],
+            serviceEndDate: [null, [Validators.required]],
+        });
     }
 
     get rucSearch() {
@@ -481,12 +493,13 @@ export class CompanyComponent implements OnInit {
         }
     }
 
-    isValidField(field: string | number) {
-        return  MessageValidators.show(this.modelForm, field);
+    isValidField(form: FormGroup, field: string | number) {
+        // return  MessageValidators.show(this.modelForm, field);
+        return  MessageValidators.show(form, field);
     }
 
-    getFieldMessageError(field: string | number): string | null {
-        return MessageValidators.message(this.modelForm, field);
+    getFieldMessageError(form: FormGroup, field: string | number): string | null {
+        return MessageValidators.message(form, field);
     }
 
     get modulesArray(): FormArray {
@@ -523,6 +536,55 @@ export class CompanyComponent implements OnInit {
                 this.showMsg('error', errorMessage);
             }
         })
+    }
+
+    formPeriodRenewalToModel(form: FormGroup) {
+
+    }
+
+    get isInvalidFormPeriodRenewal(): boolean {
+        if (this.formPeriodRenewal.invalid) {
+            this.formPeriodRenewal.markAllAsTouched();
+        }
+        return this.formPeriodRenewal.invalid;
+    }
+
+    openSubscription(event: any) {
+        this.formPeriodRenewal.reset();
+        this.formPeriodRenewal.get('serviceStartDate').setValue(new Date());
+        this.pOverlayPanel.toggle(event);
+    }
+
+    renewSubsription(companyU: Company) {
+        if (this.isInvalidFormPeriodRenewal) return;
+
+        const serviceStartDate = this.formPeriodRenewal.get('serviceStartDate').value;
+        const serviceEndtDate = this.formPeriodRenewal.get('serviceEndDate').value;
+        const company = {
+            id: companyU.id,
+            serviceStartDate: this.datepipe.transform(serviceStartDate, 'dd-MM-yyyy'),
+            serviceEndDate: this.datepipe.transform(serviceEndtDate, 'dd-MM-yyyy'),
+        }
+
+        this.companyService.renewSubsription(company).subscribe({
+            next: company => {
+                this.showMsg('success', 'Se renovó la subscripción.');
+                this.companies[findIndexById(company.id, this.companies)] = company;
+                this.formPeriodRenewal.reset();
+            },
+            error: error => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
+            }
+        })
+    }
+
+    cancelRenew(event: any) {
+        this.formPeriodRenewal.reset();
+        this.openSubscription(event);
     }
 
     exportExcel() {

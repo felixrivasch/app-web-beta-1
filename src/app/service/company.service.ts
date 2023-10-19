@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Company} from "../model/company";
 import {Observable} from "rxjs";
 import { User } from '../model/user';
@@ -45,5 +45,12 @@ export class CompanyService implements DownloadData<Company> {
 
     load(params: string) {
         return this.http.get<Page<Company>>(this.baseUrl + '?' + params);
+    }
+
+    renewSubsription(company: {id: number, serviceStartDate: string, serviceEndDate: string}) {
+        const param = new HttpParams().set('id_company', company.id)
+                    .set('service_star_date', company.serviceStartDate)
+                    .set('service_end_date', company.serviceEndDate);
+        return this.http.put<Company>(this.baseUrl + '/renew-subscription', null, {params: param});
     }
 }
