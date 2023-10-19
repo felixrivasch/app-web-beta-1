@@ -78,7 +78,7 @@ export class CompanyComponent implements OnInit {
         this.buildFormSearch();
         this.buildFormPeriodRenewal();
         console.log('today', this.today);
-        
+
     }
 
     getItemTitle(){
@@ -553,13 +553,15 @@ export class CompanyComponent implements OnInit {
     }
 
     openSubscription(event: any, company: Company) {
+        console.log('company', company)
+        this.company = company;
         this.formPeriodRenewal.reset();
         // const startDate = new Date(company.serviceStartDate);
-        
+
         // const startDateTime = startDate.getTime();
         // const todayTime = new Date().getTime();
             this.formPeriodRenewal.get('serviceStartDate').setValue(new Date());
-        
+
         // if (startDateTime < todayTime) {
         //     this.formPeriodRenewal.get('serviceStartDate').setValue(startDate);
         // } else {
@@ -574,7 +576,7 @@ export class CompanyComponent implements OnInit {
         const datePipe = this.datepipe.transform(serviceStartDate, 'dd-MM-yyyy');
         const serviceEndtDate = this.formPeriodRenewal.get('serviceEndDate').value;
         const company = {
-            id: companyU.id,
+            id: this.company.id,
             serviceStartDate: this.datepipe.transform(serviceStartDate, 'dd-MM-yyyy'),
             serviceEndDate: this.datepipe.transform(serviceEndtDate, 'dd-MM-yyyy'),
         }
