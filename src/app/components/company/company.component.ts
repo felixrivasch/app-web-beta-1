@@ -60,6 +60,7 @@ export class CompanyComponent implements OnInit {
     @ViewChild('dt1') pTable: Table;
     @ViewChild('op') pOverlayPanel: OverlayPanel;
     formPeriodRenewal: FormGroup;
+    today: Date = new Date();
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
@@ -76,6 +77,8 @@ export class CompanyComponent implements OnInit {
         this.getItemTitle();
         this.buildFormSearch();
         this.buildFormPeriodRenewal();
+        console.log('today', this.today);
+        
     }
 
     getItemTitle(){
@@ -549,16 +552,26 @@ export class CompanyComponent implements OnInit {
         return this.formPeriodRenewal.invalid;
     }
 
-    openSubscription(event: any) {
+    openSubscription(event: any, company: Company) {
         this.formPeriodRenewal.reset();
-        this.formPeriodRenewal.get('serviceStartDate').setValue(new Date());
+        // const startDate = new Date(company.serviceStartDate);
+        
+        // const startDateTime = startDate.getTime();
+        // const todayTime = new Date().getTime();
+            this.formPeriodRenewal.get('serviceStartDate').setValue(new Date());
+        
+        // if (startDateTime < todayTime) {
+        //     this.formPeriodRenewal.get('serviceStartDate').setValue(startDate);
+        // } else {
+        //     this.formPeriodRenewal.get('serviceStartDate').setValue(new Date());
+        // }
         this.pOverlayPanel.toggle(event);
     }
 
     renewSubsription(companyU: Company) {
         if (this.isInvalidFormPeriodRenewal) return;
-
         const serviceStartDate = this.formPeriodRenewal.get('serviceStartDate').value;
+        const datePipe = this.datepipe.transform(serviceStartDate, 'dd-MM-yyyy');
         const serviceEndtDate = this.formPeriodRenewal.get('serviceEndDate').value;
         const company = {
             id: companyU.id,
@@ -582,9 +595,9 @@ export class CompanyComponent implements OnInit {
         })
     }
 
-    cancelRenew(event: any) {
+    cancelRenew(event: any, company: Company) {
         this.formPeriodRenewal.reset();
-        this.openSubscription(event);
+        this.openSubscription(event, company);
     }
 
     exportExcel() {

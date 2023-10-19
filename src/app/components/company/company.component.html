@@ -111,7 +111,7 @@
                                 <td>{{company.address}}</td>
                                 <td style="text-align: center;">{{company.serviceStartDate | date: 'dd-MM-yyyy'}} - {{company.serviceEndDate | date: 'dd-MM-yyyy'}}
                                     <i class="pi pi-calendar-plus"  style="color: rgb(65, 65, 192); cursor: pointer; font-size: 1.2rem;"
-                                        pTooltip="Extender periodo de vigencia" (click)="openSubscription($event)">
+                                        pTooltip="Extender periodo de vigencia" (click)="openSubscription($event, company)">
                                     </i>
                                     <p-overlayPanel #op>
                                         <ng-template pTemplate>
@@ -123,6 +123,7 @@
                                                                         [showTime]="false" [showIcon]="true"
                                                                         [readonlyInput]="true"
                                                                         dateFormat="yy-mm-dd"
+                                                                        [minDate]="today"
                                                                         [maxDate]="formPeriodRenewal.get('serviceEndDate').value"
                                                                         formControlName="serviceStartDate">
                                                             </p-calendar>
@@ -155,7 +156,7 @@
                                                             </button>
                                                             <button style="width: 100%;" pButton label="Cancelar" pTooltip="limpiar" icon="pi pi-times"
                                                                     class="p-button-warning p-button-outlined p-button-rounded"
-                                                                    (click)="cancelRenew($event)">
+                                                                    (click)="cancelRenew($event, company)">
                                                             </button>
                                                         </div>
                                                     </div>
