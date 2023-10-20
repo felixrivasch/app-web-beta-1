@@ -92,20 +92,23 @@
                 </div>
             </ng-template>
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
-                <div class="grid">
-
-                    <div class="col-6">
-                        <label for="name">Nombre</label>
-                        <input type="text" pInputText id="name" formControlName="name" />
+                <div class="grid-container-form-create">
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="name" formControlName="name" />
+                            <label for="name">Nombre</label>
+                        </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('name')">
                             {{ getFieldMessageError('name') }}
                         </span>
                     </div>
-                    <div class="col-6">
-                        <label for="company">Empresa</label>
-                        <p-dropdown field="company" optionLabel="businessName" formControlName="company" name="company" [options]="companies"
-                                        placeholder="Seleccione empresa">
-                        </p-dropdown>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-dropdown field="company" optionLabel="businessName" formControlName="company" name="company" [options]="companies"
+                                            placeholder="Seleccione empresa">
+                            </p-dropdown>
+                            <label for="company">Empresa</label>
+                        </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('company')">
                             {{ getFieldMessageError('company') }}
                         </span>
@@ -123,75 +126,88 @@
                             {{ getFieldMessageError('createdAt') }}
                         </span>
                     </div> -->
-                    <div class="col-4">
-                        <label for="phone">Teléfono</label>
-                        <span class="p-input-icon-left">
-                        <i class="pi pi-phone"></i>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <!-- <span class="p-input-icon-left"> -->
+                            <!-- <i class="pi pi-phone"></i> -->
                             <input type="text" pInputText id="phone" formControlName="phone" />
+                            <label for="phone">Teléfono</label>
+                            <!-- </span> -->
                         </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('phone')">
                             {{ getFieldMessageError('phone') }}
                         </span>
                     </div>
-                    <div class="col-4">
-                        <label for="cellphone">Celular</label>
-                        <span class="p-input-icon-left">
-                        <i class="pi pi-phone"></i>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <!-- <span class="p-input-icon-left"> -->
+                            <!-- <i class="pi pi-phone"></i> -->
                             <input type="text" pInputText id="cellphone" formControlName="cellphone" />
+                            <label for="cellphone">Celular</label>
+                            <!-- </span> -->
                         </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('cellphone')">
                             {{ getFieldMessageError('cellphone') }}
                         </span>
                     </div>
-                    <div class="col-4">
-                        <label class="mb-3">Estado</label>
-                        <div class="formgrid grid">
+                    <div class="grid-item-form-create">
+                        <span style="display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 1.5rem 1.5rem;">
+                            <label class="mb-3">Estado</label>
                             <div class="field-radiobutton col-6">
                                 <p-inputSwitch formControlName="active"></p-inputSwitch>
                             </div>
-                        </div>
+                        </span>
                     </div>
-
-                    <div class="col-6">
-                        <label for="ubigee">Ciudad / Distrito</label>
-                        <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="cities"
-                                        placeholder="Ingrese ubigeo" [minLength]="1"
-                                        (completeMethod)="filterCitiesByName($event)">
-                            <ng-template let-d pTemplate="item">
-                                {{d.description}}
-                            </ng-template>
-                        </p-autoComplete>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="cities"
+                                            placeholder="Ingrese ubigeo" [minLength]="1"
+                                            (completeMethod)="filterCitiesByName($event)">
+                                <ng-template let-d pTemplate="item">
+                                    {{d.description}}
+                                </ng-template>
+                            </p-autoComplete>
+                            <label for="ubigee">Ciudad / Distrito</label>
+                        </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('ubigee')">
                             {{ getFieldMessageError('ubigee') }}
                         </span>
                     </div>
-                    <div class="col-6">
-                        <label for="address">Dirección</label>
-                        <input type="text" pInputText id="address" formControlName="address" />
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="address" formControlName="address" />
+                            <label for="address">Dirección</label>
+                        </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('address')">
                             {{ getFieldMessageError('address') }}
                         </span>
                     </div>
 
-                    <div class="col-3">
-                        <label for="typeVia">Tipo de vía</label>
-                        <p-dropdown id="typeVia" [options]="typeViaOptions" optionValue="code" optionLabel="name" placeholder="Seleccione"
-                                    formControlName="typeVia">
-                        </p-dropdown>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-dropdown id="typeVia" [options]="typeViaOptions" optionValue="code" optionLabel="name" placeholder="Seleccione"
+                                        formControlName="typeVia">
+                            </p-dropdown>
+                            <label for="typeVia">Tipo de vía</label>
+                        </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('typeVia')">
                             {{ getFieldMessageError('typeVia') }}
                         </span>
                     </div>
-                    <div class="col-6">
-                        <label for="nameVia">Nombre vía</label>
-                        <input type="text" pInputText id="nameVia" formControlName="nameVia" />
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="nameVia" formControlName="nameVia" />
+                            <label for="nameVia">Nombre vía</label>
+                        </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('nameVia')">
                             {{ getFieldMessageError('nameVia') }}
                         </span>
                     </div>
-                    <div class="col-3">
-                        <label for="number">Número</label>
-                        <input type="text" pInputText id="number" formControlName="number" />
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="number" formControlName="number" />
+                            <label for="number">Número</label>
+                        </span>
                         <span class="form_sucursal__invalid" *ngIf="isValidField('number')">
                             {{ getFieldMessageError('number') }}
                         </span>

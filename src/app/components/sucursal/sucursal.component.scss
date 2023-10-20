@@ -20,3 +20,18 @@
 .form_sucursal__invalid {
     color: rgb(255, 3, 3);
 }
+
+.grid-container-form-create {
+    margin-top: 1.2rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    justify-content: space-around;
+    row-gap: 2.2rem;
+    column-gap: 2rem;
+
+    .grid-item-form-create {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
