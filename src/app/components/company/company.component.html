@@ -204,137 +204,158 @@
                 </div>
             </ng-template>
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
-                <div class="grid">
-
-                    <div class="col-3">
-                        <label for="name">Ruc</label>
-                        <input type="text" pInputText id="ruc" formControlName="ruc" />
+                <div class="grid-container-form-create">
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="ruc" formControlName="ruc" />
+                            <label for="name">Ruc</label>
+                        </span>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'ruc')">
                             {{ getFieldMessageError(modelForm, 'ruc') }}
                         </span>
                     </div>
-                    <div class="col-5">
-                        <label for="name">Razon Social</label>
-                        <input type="text" pInputText id="businessName" formControlName="businessName" />
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="businessName" formControlName="businessName" />
+                            <label for="name">Razon Social</label>
+                        </span>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'businessName')">
                             {{ getFieldMessageError(modelForm, 'businessName') }}
                         </span>
                     </div>
-                    <div class="col-4">
-                        <label for="comercial">Rubro</label>
-                        <p-dropdown id="comercial" [showClear]="true"
-                                    [options]="commercialItems" optionLabel="name" formControlName="commercialItem" placeholder="Seleccione">
-                        </p-dropdown>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-dropdown id="comercial" [showClear]="true"
+                                [options]="commercialItems" optionLabel="name" formControlName="commercialItem" placeholder="Seleccione">
+                            </p-dropdown>
+                            <label for="comercial">Rubro</label>
+                        </span>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'commercialItem')">
                             {{ getFieldMessageError(modelForm, 'commercialItem') }}
                         </span>
                     </div>
 
-                    <div class="col-5">
-                        <label for="email">Email</label>
-                        <span class="p-input-icon-left">
-                        <i class="pi pi-inbox"></i>
-                            <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" />
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <!-- <span class="p-input-icon-left"> -->
+                                <!-- <i class="pi pi-inbox"></i> -->
+                                <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" />
+                            <!-- </span> -->
+                            <label for="email">Email</label>
                         </span>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'email')">
                             {{ getFieldMessageError(modelForm, 'email') }}
                         </span>
                     </div>
-                    <div class="col-3">
-                        <label for="cellphone">Celular</label>
-                        <span class="p-input-icon-left">
-                        <i class="pi pi-phone"></i>
-                            <input type="text" pInputText id="cellphone" formControlName="cellphone" />
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <!-- <span class="p-input-icon-left"> -->
+                                <!-- <i class="pi pi-phone"></i> -->
+                            <input type="text" pInputText id="cellphone" formControlName="cellphone" class="p-input-icon-right" icon="pi pi-phone"/>
+                            <!-- </span> -->
+                            <label for="cellphone">Celular</label>
                         </span>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'cellphone')">
                             {{ getFieldMessageError(modelForm, 'cellphone') }}
                         </span>
                     </div>
-                    <div class="col-4">
-                        <label for="companyName">Nombre Empresa</label>
-                        <input type="text" pInputText id="companyName" formControlName="companyName" />
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="companyName" formControlName="companyName" />
+                            <label for="companyName">Nombre Empresa</label>
+                        </span>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'companyName')">
                             {{ getFieldMessageError(modelForm, 'companyName') }}
                         </span>
                     </div>
 
-                    <div class="col-6">
-                        <label for="email">Ciudad / Distrito</label>
-                        <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
-                                        placeholder="Ingrese ubigeo" [minLength]="1"
-                                        (completeMethod)="filterCitiesByNombre($event)">
-                            <ng-template let-d pTemplate="item">
-                                {{d.description}}
-                            </ng-template>
-                        </p-autoComplete>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
+                                            placeholder="Ingrese ubigeo" [minLength]="1"
+                                            (completeMethod)="filterCitiesByNombre($event)">
+                                <ng-template let-d pTemplate="item">
+                                    {{d.description}}
+                                </ng-template>
+                            </p-autoComplete>
+                            <label for="email">Ciudad / Distrito</label>
+                        </span>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'ubigee')">
                             {{ getFieldMessageError(modelForm, 'ubigee') }}
                         </span>
                     </div>
-                    <div class="col-6">
-                        <label for="email">Dirección</label>
-                        <input type="text" pInputText id="address" formControlName="address" />
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="address" formControlName="address" />
+                            <label for="email">Dirección</label>
+                        </span>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'address')">
                             {{ getFieldMessageError(modelForm, 'address') }}
                         </span>
                     </div>
-
-                    <div class="col-3">
-                        <label for="calendarStart">Inicio Servicio</label>
-                        <p-calendar inputId="calendarStart"
-                                    [showTime]="false" [showIcon]="true"
-                                    [readonlyInput]="true"
-                                    dateFormat="yy-mm-dd"
-                                    [maxDate]="modelForm.get('serviceEndDate').value"
-                                    formControlName="serviceStartDate">
-                        </p-calendar>
-                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'serviceStartDate')">
-                            {{ getFieldMessageError(modelForm, 'serviceStartDate') }}
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-dropdown id="licence" [options]="licenceOptions" optionLabel="name" formControlName="licenceItem"  placeholder="Seleccione">
+                            </p-dropdown>
+                            <label for="licence">Tipo de plan</label>
                         </span>
-                    </div>
-                    <div class="col-3">
-                        <label for="calendarEnd">Fin Servicio</label>
-                        <p-calendar inputId="calendarEnd"
-                                    [showTime]="false" [showIcon]="true"
-                                    [readonlyInput]="true"
-                                    dateFormat="yy-mm-dd"
-                                    [minDate]="modelForm.get('serviceStartDate').value"
-                                    formControlName="serviceEndDate">
-                        </p-calendar>
-                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'serviceEndDate')">
-                            {{ getFieldMessageError(modelForm, 'serviceEndDate') }}
-                        </span>
-                    </div>
-                    <div class="col-2">
-                        <label for="licence">Tipo de plan</label>
-                        <p-dropdown id="licence" [options]="licenceOptions" optionLabel="name" formControlName="licenceItem"  placeholder="Seleccione">
-                        </p-dropdown>
                         <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'licenceItem')">
                             {{ getFieldMessageError(modelForm, 'licenceItem') }}
                         </span>
                     </div>
-                    <div class="col-2">
-                        <label class="mb-3">Modo trial</label>
-                        <div class="formgrid grid">
-                            <div class="field-radiobutton col-6">
-                                <p-inputSwitch formControlName="trialMode"></p-inputSwitch>
-                            </div>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-calendar inputId="calendarStart"
+                                        [showTime]="false" [showIcon]="true"
+                                        [readonlyInput]="true"
+                                        dateFormat="yy-mm-dd"
+                                        [maxDate]="modelForm.get('serviceEndDate').value"
+                                        formControlName="serviceStartDate">
+                            </p-calendar>
+                            <label for="calendarStart">Inicio Servicio</label>
+                        </span>
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'serviceStartDate')">
+                            {{ getFieldMessageError(modelForm, 'serviceStartDate') }}
+                        </span>
+                    </div>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <p-calendar inputId="calendarEnd"
+                                        [showTime]="false" [showIcon]="true"
+                                        [readonlyInput]="true"
+                                        dateFormat="yy-mm-dd"
+                                        [minDate]="modelForm.get('serviceStartDate').value"
+                                        formControlName="serviceEndDate">
+                            </p-calendar>
+                            <label for="calendarEnd">Fin Servicio</label>
+                        </span>
+                        <span class="from_company__invalid" *ngIf="isValidField(modelForm, 'serviceEndDate')">
+                            {{ getFieldMessageError(modelForm, 'serviceEndDate') }}
+                        </span>
+                    </div>
+                    <div class="grid-item-form-create">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="display: grid; grid-template-columns: 1fr; grid-template-rows: 1.5rem 1.5rem;">
+                                <label class="mb-3">Modo trial</label>
+                                <div class="field-radiobutton col-6">
+                                    <p-inputSwitch formControlName="trialMode"></p-inputSwitch>
+                                </div>
+                            </span>
+                            <span style="display: grid; grid-template-columns: 1fr; grid-template-rows: 1.5rem 1.5rem;">
+                                <label class="mb-3">Estado</label>
+                                <div class="field-radiobutton col-6">
+                                    <p-inputSwitch formControlName="active"></p-inputSwitch>
+                                </div>
+                            </span>
                         </div>
                     </div>
-                    <div class="col-2">
-                        <label class="mb-3">Estado</label>
-                        <div class="formgrid grid">
-                            <div class="field-radiobutton col-6">
-                                <p-inputSwitch formControlName="active"></p-inputSwitch>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12">
+                </div>
+                <div class="grid-container-form-create">
+                    <div class="grid-item-form-create">
                         <label for="modules">Módulos</label>
                         <div id="modules" class="form_company__modules">
-                            <div class="grid" formArrayName="accessModules">
-                                <div *ngFor="let module of modulesArray.controls; let index = index" class="col-3 sm:col-4 md:col-3 lg:col-2 xl:col-2" >
+                            <div class="permissions" formArrayName="accessModules">
+                                <div *ngFor="let module of modulesArray.controls; let index = index"  >
                                     <!-- <label class="label-form" for="module">{{module[index].value.name}}</label> -->
                                     <label class="label-form" for="module">{{modulesAccess[index].name}}</label>
                                     <div>
@@ -349,7 +370,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </form>
 
