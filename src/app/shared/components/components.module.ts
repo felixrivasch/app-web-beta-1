@@ -4,6 +4,8 @@ import { ModalDialogExcelGenerationComponent } from './modal-dialog-excel-genera
 import { PrimeNgModule } from 'src/app/components/shared/primeng.module';
 import {UserRegisterComponent} from "./user-register/user-register.component";
 import {ProductPriceComponent} from "./product-price/product-price.component";
+import { AccessProfileService } from 'src/app/service/access-profile.service';
+import { DocumentTypeService } from 'src/app/service/document-type.service';
 
 const COMPONENTS = [
     ModalDialogExcelGenerationComponent,
@@ -14,6 +16,10 @@ const COMPONENTS = [
 @NgModule({
     declarations: [
         ...COMPONENTS
+    ],
+    providers: [
+        AccessProfileService,
+        DocumentTypeService,
     ],
     imports: [
         CommonModule,

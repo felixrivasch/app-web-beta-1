@@ -98,6 +98,7 @@ export class CompanyComponent implements OnInit {
             { field: 'serviceEndDate', header: 'Periodo de vigencia', width: '16rem', minWidth: '16rem' },
             { field: 'active', header: 'Estado', width: '6rem', minWidth: '5rem' },
             { field: 'trialMode', header: 'Modo prueba', width: '6rem', minWidth: '7rem' },
+            { field: 'subscriptionStatus', header: 'Estado de cuenta', width: '7rem', minWidth: '7rem' },
             { field: 'actions', header: '', width: '7rem', minWidth: '6rem' }
         ];
     }

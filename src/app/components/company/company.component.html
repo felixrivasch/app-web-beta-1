@@ -170,6 +170,9 @@
                                 </td>
                                 <td>{{company.trialMode ? 'Sí' : 'No'}}</td>
                                 <td>
+                                    <span [class]="'company-badge ' + company.subscriptionStatus">{{company.subscriptionStatus}}</span>
+                                </td>
+                                <td>
                                     <div style="display: flex; gap: .2rem;">
                                         <button pButton pRipple icon="pi pi-user-plus" pTooltip="Agregar usuario" tooltipPosition="left"
                                                 class="p-button-info p-button-outlined p-button-rounded" (click)="showUserRegister(company)"></button>

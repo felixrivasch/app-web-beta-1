@@ -5,8 +5,6 @@ export class Person {
     name?: string;
     fatherLastName?: string;
     motherLastName?: string;
-    email?: string;
-    cellphone?: number;
     documentNumber?: string;
     documentType?: any;
     address?: string;

@@ -1,6 +1,7 @@
 import {CommercialItem} from "./commercial-item";
 import {Ubigee} from "./ubigee";
 import {ModuleAccess} from "./module-access";
+import { SubscriptionStatus } from "../enum/subscription-status";
 
 export class Company {
     id?: number;
@@ -19,6 +20,7 @@ export class Company {
     serviceEndDate?: Date;
     trialMode?: boolean;
     accessModules?: ModuleAccess[];
+    subscriptionStatus?: SubscriptionStatus;
 
     static initialize() {
         return  {

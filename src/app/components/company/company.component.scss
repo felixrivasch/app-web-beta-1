@@ -15,6 +15,39 @@
         background: #FFCDD2;
         color: #C63737;
     }
+
+    &.ACTIVA {
+        background: #C8E6C9;
+        color: #256029;
+    }
+    &.PENDIENTE_PAGO {
+        background: rgba(70, 190, 226, .5);
+        color: rgb(70, 190, 226);
+    }
+    &.SUSPENDIDA {
+        background: rgba(196, 201, 74, .2);
+        color: rgb(196, 201, 74);
+    }
+    &.CANCELADA {
+        background: rgba(198, 55, 55, .2);
+        color: rgb(198, 55, 55);
+    }
+    &.EN_ESPERA {
+        background: rgba(210, 228, 46, .2);
+        color: rgb(210, 228, 46);
+    }
+    &.VENCIDA {
+        background: rgba(56, 88, 58, .2);
+        color: rgb(56, 88, 58);
+    }
+    &.RENOVADA {
+        background: rgba(19, 145, 50, .2);
+        color: rgb(19, 145, 50);
+    }
+    &.PRUEBA_GRATIUTA {
+        background: rgba(233, 250, 134, .2);
+        color: rgb(233, 250, 134);
+    }
 }
 .text_center {
     text-align: center !important;

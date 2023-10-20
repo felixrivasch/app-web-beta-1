@@ -5,12 +5,15 @@ import { MessageService } from 'primeng/api';
 import { AccessProfile } from 'src/app/model/access-profile';
 import { Company } from 'src/app/model/company';
 import { DocumentType } from 'src/app/model/document-type';
+import { Person } from 'src/app/model/person';
 import { Sucursal } from 'src/app/model/sucursal';
+import { Ubigee } from 'src/app/model/ubigee';
 import { User } from 'src/app/model/user';
 import { UserRegister } from 'src/app/model/user-register';
 import { AccessProfileService } from 'src/app/service/access-profile.service';
 import { DocumentTypeService } from 'src/app/service/document-type.service';
 import { SucursalService } from 'src/app/service/sucursal.service';
+import { UbigeeService } from 'src/app/service/ubigee.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 
@@ -29,11 +32,14 @@ export class UserRegisterComponent implements OnInit {
   @Input() dialog: boolean = false;
   @Input() company: Company;
   @Output() outputUser: EventEmitter<{user: User | UserRegister, show: boolean}> = new EventEmitter();
+  ubigees: Ubigee[] = [];
 
   constructor(private readonly fb: FormBuilder, private readonly messageService: MessageService,
               private readonly profileService: AccessProfileService,
               private readonly sucursalService: SucursalService,
-              private readonly documentTypeService: DocumentTypeService) {
+              private readonly documentTypeService: DocumentTypeService,
+              private readonly ubiggeService: UbigeeService,
+        ) {
     this.builderForm();
   }
 
@@ -55,6 +61,8 @@ export class UserRegisterComponent implements OnInit {
         documentNumber: [null, [Validators.required, CustomValidators.number, CustomValidators.dni]],
         active: [false, [Validators.required]],
         sucursals: [[], [Validators.required]],
+        ubigee: [[], [Validators.required]],
+        address: [[], []],
     }, {
         validators: [
             CustomValidators.documentNumber,
@@ -80,15 +88,20 @@ export class UserRegisterComponent implements OnInit {
   }
 
   formToModel(): void {
-    this.user.person.name = this.modelForm.value.name;
-    this.user.person.fatherLastName = this.modelForm.value.fatherLastName;
-    this.user.person.motherLastName = this.modelForm.value.motherLastName;
-    this.user.person.email = this.modelForm.value.email;
-    this.user.person.documentType = this.modelForm.value.documentType;
-    this.user.person.cellphone = this.modelForm.value.cellphone;
+    const person: Person = {
+        name: this.modelForm.value.name,
+        fatherLastName: this.modelForm.value.fatherLastName,
+        motherLastName: this.modelForm.value.motherLastName,
+        documentType: this.modelForm.value.documentType,
+        documentNumber: this.modelForm.value.documentNumber,
+        ubigee: this.modelForm.value.ubigee,
+        address: this.modelForm.value.address,
+    };
+    this.user.person = person;    
     this.user.accessProfile = this.modelForm.value.accessProfile;
-    this.user.person.documentNumber = this.modelForm.value.documentNumber;
     this.user.sucursals= this.modelForm.value.sucursals;
+    this.user.email = this.modelForm.value.email;
+    this.user.cellphone = this.modelForm.value.cellphone;
   }
 
   
@@ -98,9 +111,7 @@ export class UserRegisterComponent implements OnInit {
         fatherLastName: model.person.fatherLastName,
         motherLastName: model.person.motherLastName,
         accessProfile: model.accessProfile,
-        email: model.person.email,
         documentType: model.person.documentType,
-        cellphone: model.person.cellphone,
         documentNumber: model.person.documentNumber,
         sucursals: model.sucursals
     });
@@ -166,6 +177,13 @@ export class UserRegisterComponent implements OnInit {
   hideDialog() {
     this.outputUser.emit({user: null, show: false});
   }
+
+    filterCitiesByNombre(event: any) {
+        const query = event.query;
+        this.ubiggeService.findCity(query).subscribe(data => {
+            this.ubigees = data;
+        });
+    }
 
   showMsg(type: 'info'|'warn'|'error'|'success', msg: string) {
     this.messageService.add({ key: 'tst', severity: type, summary: 'Empresa', detail: msg });

@@ -10,6 +10,8 @@ export class User {
     accessProfile?: AccessProfile;
     person?: Person ={};
     sucursals?: Sucursal[];
+    email?: string;
+    cellphone?: number;
 
     static initialize() {
         let user: User = {
