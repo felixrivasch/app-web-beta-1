@@ -53,4 +53,8 @@ export class CompanyService implements DownloadData<Company> {
                     .set('service_end_date', company.serviceEndDate);
         return this.http.put<Company>(this.baseUrl + '/renew-subscription', null, {params: param});
     }
+
+    getUrlImage(file: FormData) {
+        return this.http.post<{message: string, code: boolean}>(`${this.baseUrl}/upload`, file);
+    }
 }

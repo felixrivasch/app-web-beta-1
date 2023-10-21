@@ -1,4 +1,4 @@
-<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '460px'}" header="Usuario" [modal]="true" class="p-fluid"
+<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '460px'}" [modal]="true" class="p-fluid"
             (onHide)="hideDialog()">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -122,7 +122,7 @@
     </form>
 
     <ng-template pTemplate="footer">
-        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
-        <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="userOutput()"></button>
+        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded" (click)="hideDialog()" ></button>
+        <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded" (click)="userOutput()"></button>
     </ng-template>
 </p-dialog>

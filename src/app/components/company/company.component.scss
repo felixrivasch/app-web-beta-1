@@ -45,8 +45,8 @@
         color: rgb(19, 145, 50);
     }
     &.PRUEBA_GRATIUTA {
-        background: rgba(233, 250, 134, .2);
-        color: rgb(233, 250, 134);
+        background: rgba(145, 148, 2, .2);
+        color: rgb(119, 121, 3);
     }
 }
 .text_center {
@@ -146,7 +146,8 @@
 }
 
 .grid-container-form-create {
-    margin-top: 1.1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     justify-content: space-around;
@@ -163,4 +164,25 @@
             justify-content: space-between
         }
     }
+}
+
+.grid-container-form-action {
+    padding-right: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: right;
+    gap: 1rem;
+}
+
+.title-dialog {
+    display: flex;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+.p-icon-danger{
+    color: #C63737;
+}
+
+.ui-confirmdialog .pi-exclamation-triangle {
+    color: red!important;
 }

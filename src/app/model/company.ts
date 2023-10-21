@@ -9,6 +9,7 @@ export class Company {
     address?: string;
     businessName?: string;
     cellphone?: number;
+    phone?: number;
     email?: string;
     ruc?: string;
     urlLogo?: string;

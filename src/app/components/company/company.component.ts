@@ -61,6 +61,8 @@ export class CompanyComponent implements OnInit {
     @ViewChild('op') pOverlayPanel: OverlayPanel;
     formPeriodRenewal: FormGroup;
     today: Date = new Date();
+    uploadedFiles: any[] = [];
+
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
@@ -111,11 +113,13 @@ export class CompanyComponent implements OnInit {
             trialMode:      [ {value: false, disabled: false}, [] ],
             businessName:   [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
             companyName:    [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
-            email:          [ '', [ Validators.required, Validators.email, CustomValidators.email, Validators.maxLength(150) ] ],
+            email:          [ '', [ Validators.email, CustomValidators.email, Validators.maxLength(150) ] ],
             ubigee:         [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
             licenceItem:    [ {value: null, disabled: true}, [] ],
             address:        [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            urlLogo:        [ {value: '', disabled: true}, [ CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
             cellphone:      [ '', [ Validators.required, CustomValidators.number, CustomValidators.phone ] ],
+            phone:      [ '', [ CustomValidators.number, Validators.maxLength(9) ] ],
             serviceStartDate:   [ new Date(), [ Validators.required ] ],
             serviceEndDate:     [ new Date(), [ Validators.required ] ],
             accessModules: this.fb.array( [], [ Validators.required ] ),
@@ -177,6 +181,7 @@ export class CompanyComponent implements OnInit {
     }
 
     formToModel(): void {
+        this.modelForm.getRawValue
         this.company.commercialItem = this.modelForm.value.commercialItem;
         this.company.ruc = this.modelForm.value.ruc;
         this.company.businessName = this.modelForm.value.businessName;
@@ -185,11 +190,13 @@ export class CompanyComponent implements OnInit {
         this.company.ubigee = this.modelForm.value.ubigee;
         this.company.address = this.modelForm.value.address;
         this.company.cellphone = this.modelForm.value.cellphone;
+        this.company.phone = this.modelForm.value.phone;
         this.company.accessModules = this.modelForm.value.accessModules.filter((modules:ModuleAccess) => modules != null);
         this.company.serviceStartDate = this.modelForm.value.serviceStartDate;
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
         this.company.active = this.modelForm.get('active').value; //for disable field use get('')
         this.company.trialMode = this.modelForm.value.trialMode; //for enable field use can use value
+        this.company.urlLogo = this.modelForm.getRawValue().urlLogo;
     }
 
     modelToForm(model: Company): void {
@@ -204,8 +211,10 @@ export class CompanyComponent implements OnInit {
             ubigee: model.ubigee,
             address: model.address,
             cellphone: model.cellphone,
+            phone: model.phone,
             serviceStartDate: new Date(model.serviceStartDate),
-            serviceEndDate: new Date(model.serviceEndDate)
+            serviceEndDate: new Date(model.serviceEndDate),
+            urlLogo: model.urlLogo,
         });
 
         const accessModulesNamesRequired: string[] = ['Usuarios', 'Perfiles', 'Sucursal'];
@@ -414,10 +423,14 @@ export class CompanyComponent implements OnInit {
 
     delete(company: Company) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar la Empresa '.concat(company.name).concat(' ?'),
+            message: `¿Esta seguro de eliminar la Empresa <strong>${company.name}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-exclamation-triangle p-icon-danger',
             key: 'deleteCompany',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.company = {};
                 this.companyService.delete(company.id).subscribe({
@@ -596,6 +609,26 @@ export class CompanyComponent implements OnInit {
                 this.showMsg('error', errorMessage);
             }
         })
+    }
+
+    onUpload(event: any) {
+        for(let file of event.files) {
+            const formData = new FormData();
+            formData.append('file', file, file.name);
+           this.companyService.getUrlImage(formData).subscribe({
+               next: resp => {
+                    this.modelForm.get('urlLogo').setValue(resp.message);
+                   this.modelForm.get('photo').setValue(resp.message);
+                   this.showMsg('info', 'Imagen cargada correctamente');
+               }, error: error => {
+                   const errorMessage =
+                       error.error.message !== undefined
+                           ? error.error.message
+                           : Constants.ERROR_MESSAGE;
+                   this.showMsg('error', errorMessage);
+               }
+           })
+        }
     }
 
     cancelRenew(event: any, company: Company) {

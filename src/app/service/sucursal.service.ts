@@ -4,13 +4,16 @@ import {environment} from 'src/environments/environment';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {Sucursal} from "../model/sucursal";
 import {Page} from "../model/page";
+import { DownloadData } from '../model/download-data';
+import { SucursalExcel } from '../model/sucursal-excel';
 
 @Injectable()
-export class SucursalService {
+export class SucursalService implements DownloadData<Sucursal>{
     private sucursal: Sucursal;
     @Output() change: EventEmitter<Sucursal> = new EventEmitter();
     constructor(private http: HttpClient) {
     }
+
     baseUrl: string = environment.END_POINT + 'api/v1/sucursal';
 
     findById(id: number): Observable<Sucursal> {
@@ -56,5 +59,7 @@ export class SucursalService {
         return this.sucursal;
     }
 
-
+    load(params: string, optionalValue?: any): Observable<Page<Sucursal>> {
+        throw new Error('Method not implemented.');
+    }
 }
