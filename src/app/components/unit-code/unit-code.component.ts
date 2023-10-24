@@ -171,10 +171,14 @@ export class UnitCodeComponent implements OnInit {
 
     delete(model: UnitCode) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar a '.concat(model.description.concat(' ?')),
+            message: `¿Está seguro de eliminar a <strong>${model.description}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'delete',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.unitCodes = this.unitCodes.filter(val => val.id !== model.id);
                 this.unitCode = {};

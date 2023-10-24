@@ -55,6 +55,7 @@
         grid-template-columns: 1fr;
         .buttons {
             display: grid;
+            justify-content: right;
             gap: 2rem;
             grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
         }

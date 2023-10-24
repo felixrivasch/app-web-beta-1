@@ -123,7 +123,7 @@ export class AccessProfileComponent implements OnInit {
         this.modelForm = this.fb.group({
             name: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
             route: [null, [Validators.required]],
-            permissions: this.fb.array([], [Validators.required]),
+            permissions: this.fb.array([], []),
         });
         this.initializeForm();
     }
@@ -131,7 +131,7 @@ export class AccessProfileComponent implements OnInit {
     initializeForm() {
         this.modulesAccess.forEach(m => {
             m.permissions.forEach(per => {
-                this.modelForm.addControl(`${per.id}`, this.fb.control(false, undefined));
+                this.modelForm.addControl(`${per.id}`, this.fb.control(false, []));
             });
         });
     }
@@ -155,7 +155,7 @@ export class AccessProfileComponent implements OnInit {
         const module = this.modulesAccess.filter(p=> p.route === model.route)[0];
         this.modelForm.patchValue({
             name: model.name,
-            route: module
+            route: module,
         });
         model.permissions.forEach(per => {
             const permiso = {};
@@ -309,9 +309,13 @@ export class AccessProfileComponent implements OnInit {
 
     delete(profile: AccessProfile) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar el perfil '.concat(profile.name).concat(' ?'),
+            message: `¿Está seguro de eliminar el perfil <strong>${profile.name}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.profile = {};
                 this.accessProfileService.delete(profile.id).subscribe(() => {
@@ -374,6 +378,8 @@ export class AccessProfileComponent implements OnInit {
         this.accessProfileService.save(this.profile).subscribe(() => {
             this.showMsg('success', 'Se guardo correctamente');
             this.refreshTable();
+            this.modulesAccessOptions = [];
+            this.modelForm.reset();
             this.dialog = false;
         }, error => {
             const errorMessage =

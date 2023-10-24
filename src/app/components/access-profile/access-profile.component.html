@@ -81,7 +81,8 @@
             </div>
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '720px'}" header="Perfil de acceso" [modal]="true" class="p-fluid">
+        <p-dialog [(visible)]="dialog" [style]="{width: '720px', height: '750px'}" [modal]="true" class="p-fluid"
+                [draggable]="false">
             <ng-template pTemplate="header">
                 <div class="title-dialog">
                     <span>Perfil de acceso</span>
@@ -132,8 +133,10 @@
             </form>
 
             <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
-                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+                <div class="grid-container-form-action">
+                    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded" (click)="hideDialog()" ></button>
+                    <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded" (click)="save()"></button>
+                </div>
             </ng-template>
         </p-dialog>
 

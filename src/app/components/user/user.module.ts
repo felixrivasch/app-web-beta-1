@@ -9,6 +9,7 @@ import {PrimeNgModule} from "../shared/primeng.module";
 import {ComponentsModule} from "../../shared/components/components.module";
 import {AccessProfileService} from "../../service/access-profile.service";
 import {DocumentTypeService} from "../../service/document-type.service";
+import { UbigeeService } from 'src/app/service/ubigee.service';
 
 
 @NgModule({
@@ -22,7 +23,8 @@ import {DocumentTypeService} from "../../service/document-type.service";
     providers: [
         UserService,
         AccessProfileService,
-        DocumentTypeService
+        DocumentTypeService,
+        UbigeeService,
     ]
 })
 export class UserModule { }

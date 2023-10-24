@@ -84,7 +84,7 @@
             </div>
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '650px', height: '550px'}" header="Sucursal" [modal]="true" class="p-fluid"
+        <p-dialog [(visible)]="dialog" [style]="{width: '550px', height: '480px'}" header="Sucursal" [modal]="true" class="p-fluid"
                 [draggable]="false">
             <ng-template pTemplate="header">
                 <div class="title-dialog">
@@ -102,7 +102,7 @@
                             {{ getFieldMessageError('name') }}
                         </span>
                     </div>
-                    <div class="grid-item-form-create">
+                    <!-- <div class="grid-item-form-create">
                         <span class="p-float-label">
                             <p-dropdown field="company" optionLabel="businessName" formControlName="company" name="company" [options]="companies"
                                             placeholder="Seleccione empresa">
@@ -112,7 +112,7 @@
                         <span class="form_sucursal__invalid" *ngIf="isValidField('company')">
                             {{ getFieldMessageError('company') }}
                         </span>
-                    </div>
+                    </div> -->
 
                     <!-- <div class="col-4">
                         <label for="createdAt">Fecha de apertura</label>
@@ -126,38 +126,6 @@
                             {{ getFieldMessageError('createdAt') }}
                         </span>
                     </div> -->
-                    <div class="grid-item-form-create">
-                        <span class="p-float-label">
-                            <!-- <span class="p-input-icon-left"> -->
-                            <!-- <i class="pi pi-phone"></i> -->
-                            <input type="text" pInputText id="phone" formControlName="phone" />
-                            <label for="phone">Teléfono</label>
-                            <!-- </span> -->
-                        </span>
-                        <span class="form_sucursal__invalid" *ngIf="isValidField('phone')">
-                            {{ getFieldMessageError('phone') }}
-                        </span>
-                    </div>
-                    <div class="grid-item-form-create">
-                        <span class="p-float-label">
-                            <!-- <span class="p-input-icon-left"> -->
-                            <!-- <i class="pi pi-phone"></i> -->
-                            <input type="text" pInputText id="cellphone" formControlName="cellphone" />
-                            <label for="cellphone">Celular</label>
-                            <!-- </span> -->
-                        </span>
-                        <span class="form_sucursal__invalid" *ngIf="isValidField('cellphone')">
-                            {{ getFieldMessageError('cellphone') }}
-                        </span>
-                    </div>
-                    <div class="grid-item-form-create">
-                        <span style="display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 1.5rem 1.5rem;">
-                            <label class="mb-3">Estado</label>
-                            <div class="field-radiobutton col-6">
-                                <p-inputSwitch formControlName="active"></p-inputSwitch>
-                            </div>
-                        </span>
-                    </div>
                     <div class="grid-item-form-create">
                         <span class="p-float-label">
                             <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="cities"
@@ -182,6 +150,32 @@
                             {{ getFieldMessageError('address') }}
                         </span>
                     </div>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <!-- <span class="p-input-icon-left"> -->
+                            <!-- <i class="pi pi-phone"></i> -->
+                            <input type="text" pInputText id="phone" formControlName="phone" />
+                            <label for="phone">Teléfono</label>
+                            <!-- </span> -->
+                        </span>
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('phone')">
+                            {{ getFieldMessageError('phone') }}
+                        </span>
+                    </div>
+                    <div class="grid-item-form-create">
+                        <span class="p-float-label">
+                            <!-- <span class="p-input-icon-left"> -->
+                            <!-- <i class="pi pi-phone"></i> -->
+                            <input type="text" pInputText id="cellphone" formControlName="cellphone" />
+                            <label for="cellphone">Celular</label>
+                            <!-- </span> -->
+                        </span>
+                        <span class="form_sucursal__invalid" *ngIf="isValidField('cellphone')">
+                            {{ getFieldMessageError('cellphone') }}
+                        </span>
+                    </div>
+                    
+                    
 
                     <div class="grid-item-form-create">
                         <span class="p-float-label">
@@ -212,7 +206,14 @@
                             {{ getFieldMessageError('number') }}
                         </span>
                     </div>
-
+                    <div class="grid-item-form-create">
+                        <span style="display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 1.5rem 1.5rem;">
+                            <label class="mb-3">Estado</label>
+                            <div class="field-radiobutton col-6">
+                                <p-inputSwitch formControlName="active"></p-inputSwitch>
+                            </div>
+                        </span>
+                    </div>
                     <!-- <div class="col-12">
                         <label class="mb-3">Estado</label>
                         <div class="formgrid grid">
@@ -226,10 +227,12 @@
             </form>
 
             <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideDialog()" ></button>
-                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"
-                        (click)="save()">
-                </button>
+                <div class="grid-container-form-action">
+                    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded"
+                            (click)="hideDialog()" ></button>
+                    <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
+                            (click)="save()"></button>
+                </div>
             </ng-template>
         </p-dialog>
 

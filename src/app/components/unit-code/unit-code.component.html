@@ -81,33 +81,36 @@
                 </div>
             </ng-template>
             <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>
-                <div class="grid">
-                    <div class="col-12">
-                        <div class="field">
-                            <label for="code">Código</label>
+                <div class="grid-container-form-create">
+                    <div class="grid-item-form-create">
+                        <div class="p-float-label">
                             <input type="text" pInputText id="code" formControlName="code" required autofocus />
-                            <span class="from_company__invalid" *ngIf="isValidField('code')">
+                            <label for="code">Código</label>
+                        </div>
+                        <span class="from_company__invalid" *ngIf="isValidField('code')">
                             {{ getFieldMessageError('code') }}
                         </span>
-                        </div>
                     </div>
-                    <div class="col-12">
-                        <div class="field">
-                            <label for="description">Descripción</label>
+                    <div class="grid-item-form-create">
+                        <div class="p-float-label">
                             <input type="text" pInputText id="description" formControlName="description" required autofocus />
-                            <span class="from_company__invalid" *ngIf="isValidField('description')">
+                            <label for="description">Descripción</label>
+                        </div>
+                        <span class="from_company__invalid" *ngIf="isValidField('description')">
                             {{ getFieldMessageError('description') }}
                         </span>
-                        </div>
                     </div>
                 </div>
             </form>
 
             <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger"
-                        (click)="hideDialog()"></button>
-                <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"
-                        (click)="save()"></button>
+                <div class="grid-container-form-action">
+                    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded"
+                            (click)="hideDialog()"></button>
+                    <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
+                            (click)="save()"></button>
+                </div>
+                
             </ng-template>
         </p-dialog>
 

@@ -33,6 +33,7 @@ export class CustomValidators {
     }
 
     static phone(control: AbstractControl): ValidationErrors | null {
+        if(control.value == null) return null;
         const valueString = String(control.value);
         if (!valueString.startsWith('9')) {
             return {
@@ -70,6 +71,7 @@ export class CustomValidators {
     }
 
     static number(control: AbstractControl): ValidationErrors | null {
+        if(control.value == null) return null;
         const number: string = String(control.value);
         const regExp: RegExp = /^[0-9]\d*$/;
         if (number != number.replace(' ', '')) {

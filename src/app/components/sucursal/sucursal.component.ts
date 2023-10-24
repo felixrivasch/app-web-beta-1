@@ -111,10 +111,10 @@ export class SucursalComponent implements OnInit {
         this.modelForm = this.fb.group({
             name:       [ '', [ Validators.required, Validators.maxLength(150) ] ],
             company:    [ {value: '', disabled: true}, [ Validators.required ] ],
-            phone:      [ '', [ Validators.required, CustomValidators.number, Validators.maxLength(15) ] ],
+            phone:      [ null, [ CustomValidators.number, Validators.maxLength(15) ] ],
             // createdAt:  [ new Date(), [ Validators.required ] ],
             active:     [ {value: false, disabled: false}, [Validators.required] ],
-            cellphone:  [ '', [ Validators.required, CustomValidators.number, CustomValidators.phone ] ],
+            cellphone:  [ null, [ CustomValidators.number, CustomValidators.phone ] ],
             address:    [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
             ubigee:     [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
             typeVia:    [ '', [ ] ],
@@ -270,10 +270,14 @@ export class SucursalComponent implements OnInit {
 
     delete(sucursal: Sucursal) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar la sucursal '.concat(sucursal.name).concat(' ?'),
+            message: `¿Está seguro de eliminar la sucursal <strong>${sucursal.name}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'deleteSucursal',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.sucursal = {};
                 this.sucursalService.delete(sucursal.id).subscribe(() => {

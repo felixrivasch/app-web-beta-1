@@ -168,10 +168,14 @@ export class UserComponent implements OnInit {
 
     delete(model: User) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar al usuario \n'.concat(model.username).concat(' ?'),
+            message: `¿Esta seguro de eliminar al usuario <strong>${model.username}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'deleteUser',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.users = this.users.filter(val => val.id !== model.id);
                 this.user = {};
