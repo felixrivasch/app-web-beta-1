@@ -296,10 +296,14 @@ export class SupplierComponent implements OnInit {
 
     delete(model: Supplier) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar a '.concat(model.businessName).concat(' ?'),
+            message: `¿Está seguro de eliminar el proveedor <strong>${model.businessName}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'delete',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.suppliers = this.suppliers.filter(val => val.id !== model.id);
                 this.supplier = {};
