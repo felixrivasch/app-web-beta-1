@@ -23,6 +23,7 @@ import {CompanyExcel} from 'src/app/model/company-excel';
 import {Constants} from "../../utilities/constants";
 import {findIndexById, isJson} from "../../utilities/function";
 import { OverlayPanel } from 'primeng/overlaypanel';
+import * as moment from 'moment-timezone';
 
 @Component({
   selector: 'app-company',
@@ -200,6 +201,9 @@ export class CompanyComponent implements OnInit {
     }
 
     modelToForm(model: Company): void {
+        const startDateLocal = moment(model.serviceStartDate).tz('America/Lima').format();
+        const endDateLocal = moment(model.serviceEndDate).tz('America/Lima').format();
+
         this.modelForm.patchValue({
             commercialItem: model.commercialItem,
             ruc: model.ruc,
@@ -212,8 +216,8 @@ export class CompanyComponent implements OnInit {
             address: model.address,
             cellphone: model.cellphone,
             phone: model.phone,
-            serviceStartDate: new Date(model.serviceStartDate),
-            serviceEndDate: new Date(model.serviceEndDate),
+            serviceStartDate: new Date(startDateLocal),
+            serviceEndDate: new Date(endDateLocal),
             urlLogo: model.urlLogo,
         });
 
