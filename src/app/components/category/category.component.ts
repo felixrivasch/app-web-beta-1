@@ -206,10 +206,14 @@ export class CategoryComponent implements OnInit {
 
     delete(category: Category) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar la categoría '.concat(category.name).concat(' ?'),
+            message: `¿Está seguro de eliminar la categoría <strong>${category.name}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'deleteCategory',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.category = {};
                 this.categoryService.delete(category.id).subscribe(data => {

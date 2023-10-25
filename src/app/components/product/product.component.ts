@@ -484,10 +484,14 @@ export class ProductComponent implements OnInit {
 
     delete(product: Product) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar el producto '.concat(product.name).concat(' ?'),
+            message: `¿Está seguro de eliminar el producto <strong>${product.name}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'delete',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.product = {};
                 this.productService.delete(product.id).subscribe(() => {

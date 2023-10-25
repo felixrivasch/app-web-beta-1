@@ -17,3 +17,15 @@ $gutter: 1rem; //for primeflex grid system
 @import "assets/demo/styles/flags/flags.css";
 @import "assets/demo/styles/badges.scss";
 @import "assets/demo/styles/code.scss";
+
+.title-dialog {
+    display: flex;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+.grid-container-form-action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: right;
+    gap: 1rem;
+}

@@ -199,10 +199,14 @@ export class SaleStationComponent implements OnInit {
 
     delete(model: SaleStation) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar a '.concat(model.name.concat(' ?')),
+            message: `¿Está seguro de eliminar la estación de venta <strong>${model.name}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'delete',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.saleStations = this.saleStations.filter(val => val.id !== model.id);
                 this.saleStation = {};

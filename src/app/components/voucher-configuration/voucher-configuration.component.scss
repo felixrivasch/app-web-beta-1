@@ -25,3 +25,11 @@
 .from_company__invalid {
     color: rgb(255, 3, 3);
 }
+
+.grid-container-form-action {
+    padding-right: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: right;
+    gap: 1rem;
+}

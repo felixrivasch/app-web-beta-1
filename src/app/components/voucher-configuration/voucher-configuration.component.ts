@@ -222,10 +222,14 @@ export class VoucherConfigurationComponent implements OnInit {
 
     delete(model: VoucherConfiguration) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar a '.concat(model.voucherType.name.concat(' ?')),
+            message: `¿Está seguro de eliminar el tipo de comprobante <strong>${model.voucherType.name}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'delete',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.vouchers = this.vouchers.filter(val => val.id !== model.id);
                 this.voucher = {};

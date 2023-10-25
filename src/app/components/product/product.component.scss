@@ -106,3 +106,11 @@
         padding-top: .3rem;
     }
 }
+
+.grid-container-form-action {
+    padding-right: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: right;
+    gap: 1rem;
+}
