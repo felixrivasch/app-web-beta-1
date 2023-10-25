@@ -174,10 +174,14 @@ export class BrandComponent implements OnInit {
 
     delete(brand: Brand) {
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar la categoría '.concat(brand.name).concat(' ?'),
+            message: `¿Está seguro de eliminar la categoría <strong>${brand.name}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'delete',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.brand = {};
                 this.brandService.delete(brand.id).subscribe(() => {

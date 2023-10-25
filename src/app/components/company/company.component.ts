@@ -194,7 +194,9 @@ export class CompanyComponent implements OnInit {
         this.company.phone = this.modelForm.value.phone;
         this.company.accessModules = this.modelForm.value.accessModules.filter((modules:ModuleAccess) => modules != null);
         this.company.serviceStartDate = this.modelForm.value.serviceStartDate;
+
         this.company.serviceEndDate = this.modelForm.value.serviceEndDate;
+
         this.company.active = this.modelForm.get('active').value; //for disable field use get('')
         this.company.trialMode = this.modelForm.value.trialMode; //for enable field use can use value
         this.company.urlLogo = this.modelForm.getRawValue().urlLogo;
@@ -386,6 +388,9 @@ export class CompanyComponent implements OnInit {
     }
 
     save() {
+        console.log('this.modelForm.value.serviceStartDate: ', this.modelForm.value.serviceStartDate);
+        console.log('this.modelForm.value.serviceEndDate: ', this.modelForm.value.serviceEndDate);
+        
         if(this.isInvalidForm) return;
         if(this.isPristineForm) return;
         this.formToModel();
