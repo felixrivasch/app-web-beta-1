@@ -265,11 +265,17 @@ export class CustomerComponent implements OnInit {
     }
 
     delete(model: Customer) {
+        console.log('model', model);
+        
         this.confirmationService.confirm({
-            message: 'Esta seguro de eliminar a '.concat(model.name + ' ' + model.fatherLastName).concat(' ?'),
+            message: `¿Esta seguro de eliminar al cliente <strong>${model.person.name} ${model.person.fatherLastName}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             key: 'deleteCustomer',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.customers = this.customers.filter(val => val.id !== model.id);
                 this.customer = {};

@@ -430,10 +430,21 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.localStorageService.set('purchaseDetails', this.purchaseDetails);
     }
 
-    removeItemByIndex (index: number) {
-         // Utiliza 'splice' para eliminar el objeto de la lista por su posición
-        this.purchaseDetails.splice(index, 1);
-        this.localStorageService.set('purchaseDetails', this.purchaseDetails);
+    removeItemByIndex (index: number, item: PurchaseDetail) {
+        this.confirmationService.confirm({
+            message: `¿Está seguro de quitar el producto <strong>${item.product.name}</strong>?`,
+            header: 'Confirmar',
+            icon: 'pi pi-exclamation-triangle',
+            key: 'removePurchaseItem',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
+            accept: () => {
+                this.purchaseDetails.splice(index, 1);
+                this.localStorageService.set('purchaseDetails', this.purchaseDetails);
+            },
+        });
     }
 
     calculatePriceNotIgv() {

@@ -35,6 +35,7 @@ import {Constants} from "../../../../utilities/constants";
 import {NumerosALetras} from "../../../../utilities/numberToWords";
 import {convertStringToDate} from "../../../../utilities/dateUtil";
 import {findIndexById} from "../../../../utilities/function";
+import { PurchaseDetail } from 'src/app/model/purchase-detail';
 
 @Component({
     selector: 'app-register-item',
@@ -422,10 +423,23 @@ export class RegisterItemComponent implements OnInit {
         this.localStorageService.set('saleDetails', this.saleDetails);
     }
 
-    removeItemByIndex(index: number) {
+    removeItemByIndex(index: number, item: PurchaseDetail) {
         // Utiliza 'splice' para eliminar el objeto de la lista por su posición
-        this.saleDetails.splice(index, 1);
-        this.localStorageService.set('saleDetails', this.saleDetails);
+        this.confirmationService.confirm({
+            message: `¿Está seguro de quitar el producto <strong>${item.product.name}</strong>?`,
+            header: 'Confirmar',
+            icon: 'pi pi-trash',
+            key: 'removeSaleItem',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
+            accept: () => {
+                this.saleDetails.splice(index, 1);
+                this.localStorageService.set('saleDetails', this.saleDetails);
+            },
+        });
+        
     }
 
     calcultePriceSale() {

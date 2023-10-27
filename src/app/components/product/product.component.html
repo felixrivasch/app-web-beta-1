@@ -105,7 +105,7 @@
                                 <!-- <td *ngIf="product.isService"> <i class="pi pi-check-circle" style="font-size: 1.5rem"></i></td>
                                 <td *ngIf="!product.isService"> <i class="pi pi-times-circle" style="font-size: 1.5rem"></i></td> -->
                                 <td class="flex justify-content-around">
-                                    <button pButton pTooltip="Ver más" icon="pi pi-eye" class="p-button-rounded p-button-outlined p-button-info" (click)="viewProduct($event, product)"></button>
+                                    <button pButton pTooltip="Ver más" icon="pi pi-book" class="p-button-rounded p-button-outlined p-button-info" (click)="viewProduct($event, product)"></button>
                                     <button pButton pTooltip="editar" icon="pi pi-pencil" class="p-button-rounded p-button-outlined p-button-success" (click)="edit(product)"></button>
                                     <button pButton pTooltip="eliminar" tooltipPosition="left" icon="pi pi-trash" class="p-button-rounded p-button-outlined p-button-danger" (click)="delete(product)"></button>
                                 </td>
@@ -190,7 +190,7 @@
         </div>
 
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '900px', height: '700px'}" header="Producto" [modal]="true"
+        <p-dialog [(visible)]="dialog" header="Producto" [modal]="true" [style]="{width: '800px'}"
                   class="p-fluid" (onHide)="clearProductPrice()">
             <ng-template pTemplate="header">
                 <div class="title-dialog">

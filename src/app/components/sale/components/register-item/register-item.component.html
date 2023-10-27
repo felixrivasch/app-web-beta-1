@@ -157,11 +157,11 @@
                                     <td>{{getTotal(purchaseDetail) | currency:'S/ ':true:'1.2-2'}}</td>
                                     <td class="flex justify-content-around">
                                         <button pButton pRipple icon="pi pi-pencil"
-                                            class="p-button-rounded p-button-success p-mr-2"
+                                            class="p-button-success p-button-outlined p-button-rounded"
                                             (click)="edit(purchaseDetail)"></button>
                                         <button pButton pRipple icon="pi pi-trash"
-                                            class="p-button-rounded p-button-danger"
-                                            (click)="removeItemByIndex(rowIndex)"></button>
+                                            class="p-button-danger p-button-outlined p-button-rounded"
+                                            (click)="removeItemByIndex(rowIndex, purchaseDetail)"></button>
                                     </td>
                                 </tr>
                             </ng-template>
@@ -195,7 +195,9 @@
     </div>
 </div>
 
-<p-dialog [(visible)]="dialog" [style]="{width: '550px', height: '500px'}" [modal]="true" class="p-fluid"
+<p-confirmDialog [style]="{width: '450px'}" key="removeSaleItem"></p-confirmDialog>
+
+<p-dialog [(visible)]="dialog" [style]="{width: '550px'}" [modal]="true" class="p-fluid"
     [draggable]="false">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -285,11 +287,14 @@
     </form>
 
     <ng-template pTemplate="footer">
-        <button pButton pRipple label="Cerrar" icon="pi pi-times" class="p-button-text p-button-danger"
-            (click)="hideDialog()">
-        </button>
-        <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text" (click)="addItem()">
-        </button>
+        <div class="grid-container-form-action">
+            <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded"
+                    (click)="hideDialog()">
+            </button>
+            <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
+                    (click)="addItem()">
+            </button>
+        </div>
     </ng-template>
 </p-dialog>
 <p-dialog [(visible)]="dialogPay" [style]="{width: '530px', height: '650px'}" [modal]="true" class="p-fluid"

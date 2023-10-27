@@ -7,9 +7,6 @@ export class Customer {
     id?: number;
     createdAt?: Date;
     company?: Company;
-    name?: string;
-    fatherLastName?: string;
-    motherLastName?: string;
     email?: string;
     cellphone?: number;
     address?: string;

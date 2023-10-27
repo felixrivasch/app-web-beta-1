@@ -23,9 +23,9 @@ export class CustomerExcel extends FormatExcel implements GeneralExcel<Customer,
         }
         super(customer.id, customer.createdAt);
         this.company = customer.company.name;
-        this.name = customer.name;
-        this.fatherLastName = customer.fatherLastName;
-        this.motherLastName = customer.motherLastName;
+        this.name = customer.person.name;
+        this.fatherLastName = customer.person.fatherLastName;
+        this.motherLastName = customer.person.motherLastName;
         this.email = customer.email;
         this.cellphone = customer.cellphone;
         this.address = customer.address;

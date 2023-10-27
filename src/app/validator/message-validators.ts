@@ -13,7 +13,7 @@ export class MessageValidators {
         for (const key of Object.keys(errors)) {
             switch(key) {
                 case 'required':
-                    return message || '*Este campo es requerido';
+                    return message || '*Campo requerido';
                 case 'startWhiteSpace':
                     return message || `*El campo no puede iniciar con espacios`;
                 case 'endWhiteSpace':

@@ -99,7 +99,7 @@
 
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '450px', height: '210px'}" header="Categoría" [modal]="true" class="p-fluid"
+        <p-dialog [(visible)]="dialog" [style]="{width: '450px'}" header="Categoría" [modal]="true" class="p-fluid"
                   [draggable]="false">
             <ng-template pTemplate="header">
                 <div class="title-dialog">
@@ -107,23 +107,25 @@
                 </div>
             </ng-template>
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
-                <div class="grid">
-
+                <div class="grid mt-1">
                     <div class="col-6">
-                        <label for="name">Nombre</label>
-                        <input type="text" pInputText id="name" formControlName="name" />
+                        <div class="p-float-label">
+                            <input type="text" pInputText id="name" formControlName="name" />
+                            <label for="name">Nombre</label>
+                        </div>
                         <span class="form_category__invalid" *ngIf="isValidField('name')">
                             {{ getFieldMessageError('name') }}
                         </span>
                     </div>
                     <div class="col-6">
-                        <label for="code">Código</label>
-                        <input type="text" pInputText id="code" formControlName="code" />
+                        <div class="p-float-label">
+                            <input type="text" pInputText id="code" formControlName="code" />
+                            <label for="code">Código</label>
+                        </div>
                         <span class="form_category__invalid" *ngIf="isValidField('code')">
                             {{ getFieldMessageError('code') }}
                         </span>
                     </div>
-
                 </div>
             </form>
 

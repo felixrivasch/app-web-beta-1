@@ -94,9 +94,10 @@
                                         </button>
                                     </div>
                                     <div style="display: flex; justify-content: right; gap: 1rem;">
-                                        <button pButton pRipple pTooltip="Agregar" label="Agregar" icon="pi pi-plus"
+                                        <button pButton pRipple label="Agregar"
                                                 class="p-button-primary p-button-outlined p-button-rounded"
                                                 (click)="open()">
+                                                <i class="pi pi-cart-plus" style="font-size: 1.3rem; padding-right: .3rem;"></i>
                                         </button>
                                     </div>
                                 </div>
@@ -135,12 +136,12 @@
                                     <td>{{purchaseDetail.discount | currency:'S/ ':true:'1.2-2' }}</td>
                                     <td>{{getTotal(purchaseDetail) | currency:'S/ ':true:'1.2-2'}}</td>
                                     <td class="flex justify-content-around">
-                                        <button pButton pRipple icon="pi pi-pencil"
+                                        <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar" tooltipPosition="left"
                                             class="p-button-success p-button-outlined p-button-rounded"
                                             (click)="edit(purchaseDetail)"></button>
-                                        <button pButton pRipple icon="pi pi-trash"
+                                        <button pButton pRipple icon="pi pi-trash" pTooltip="Eliminar" tooltipPosition="left"
                                             class="p-button-danger p-button-outlined p-button-rounded"
-                                            (click)="removeItemByIndex(rowIndex)"></button>
+                                            (click)="removeItemByIndex(rowIndex, purchaseDetail)"></button>
                                     </td>
                                 </tr>
                             </ng-template>
@@ -174,7 +175,9 @@
     </div>
 </div>
 
-<p-dialog [(visible)]="dialog" [style]="{width: '900px', height: '600px'}" [modal]="true" class="p-fluid"
+<p-confirmDialog [style]="{width: '450px'}" key="removePurchaseItem"></p-confirmDialog>
+
+<p-dialog [(visible)]="dialog" [style]="{width: '900px'}" [modal]="true" class="p-fluid"
     [draggable]="false">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -350,11 +353,14 @@
     </form>
 
     <ng-template pTemplate="footer">
-        <button pButton pRipple label="Cerrar" icon="pi pi-times" class="p-button-text p-button-danger"
-            (click)="hideDialog()">
-        </button>
-        <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text" (click)="addItem()">
-        </button>
+        <div class="grid-container-form-action">
+            <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded"
+                    (click)="hideDialog()">
+            </button>
+            <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
+                    (click)="addItem()">
+            </button>
+        </div>
     </ng-template>
 </p-dialog>
 <p-dialog [(visible)]="dialogPay" [style]="{width: '530px', height: '650px'}" [modal]="true" class="p-fluid"
@@ -374,16 +380,16 @@
             </div>
             <div class="grid-item-pay__logo">
                 <div class="logo">
-                    <img src="./assets/layout/images/cash_min.jpg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/util/cash_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/visa_min.jpg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/util/visa_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/yape_min.jpg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/util/yape_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/plin_min.jpg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/util/plin_min.jpg" alt="" width="50px" height="30">
                 </div>
             </div>
             <div class="grid-item-pay__body">
@@ -492,7 +498,9 @@
                     severity="error" [text]="getFieldMessageError(formPayment, 'installments')" styleClass="mr-2">
                 </p-message>
                 <div class="actions">
-                    <button pButton pRipple label="Pagar" (click)="savePurchase()">
+                    <button pButton pRipple label="Pagar"
+                            (click)="savePurchase()">
+                            <i class="pi pi-money-bill" style="font-size: 1.5rem;"></i>
                     </button>
                     <button pButton pRipple label="Salir" class="p-button-danger" (click)="hideDialogPayment()">
                     </button>
