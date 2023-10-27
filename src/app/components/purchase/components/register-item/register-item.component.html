@@ -166,8 +166,10 @@
                     <button pButton pRipple label="Candelar" icon="pi pi-times" class="p-button-danger"
                         (click)="cancelPurchase()">
                     </button>
-                    <button pButton pRipple label="Pagar" icon="pi pi-money-bill" class="p-button-primary"
+                    <button pButton pRipple class="p-button-primary" style="display: flex; justify-content: center; gap: 1rem;"
                         (click)="payPurchase()">
+                        <img alt="Pagar" src="./assets/layout/images/util/icon_pay_v4_down.svg" style="width: 1.4rem;" />
+                        <span>Pagar</span>
                     </button>
                 </div>
             </form>
@@ -363,7 +365,7 @@
         </div>
     </ng-template>
 </p-dialog>
-<p-dialog [(visible)]="dialogPay" [style]="{width: '530px', height: '650px'}" [modal]="true" class="p-fluid"
+<p-dialog [(visible)]="dialogPay" [style]="{width: '530px'}" [modal]="true" class="p-fluid"
     [draggable]="false" (onHide)="hideDialogPayment()" [contentStyle]="{'overflow':'visible'}" [autoZIndex]="true">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -498,11 +500,15 @@
                     severity="error" [text]="getFieldMessageError(formPayment, 'installments')" styleClass="mr-2">
                 </p-message>
                 <div class="actions">
-                    <button pButton pRipple label="Pagar"
+                    <button pButton pRipple style="display: flex; justify-content: center; gap: 1rem;"
                             (click)="savePurchase()">
-                            <i class="pi pi-money-bill" style="font-size: 1.5rem;"></i>
+                        <img alt="Pagar" src="./assets/layout/images/util/icon_pay_v4_down.svg" style="width: 1.4rem;" />
+                        <span>Pagar</span>
                     </button>
-                    <button pButton pRipple label="Salir" class="p-button-danger" (click)="hideDialogPayment()">
+                    <button pButton pRipple style="display: flex; justify-content: center; gap: 1rem;"
+                            class="p-button-danger" (click)="hideDialogPayment()">
+                        <img alt="Salir" src="./assets/layout/images/util/icon_out_v3_left.svg" style="width: 1.4rem;" />
+                        <span>Salir</span>
                     </button>
                 </div>
             </div>

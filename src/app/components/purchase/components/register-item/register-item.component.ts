@@ -434,7 +434,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         this.confirmationService.confirm({
             message: `¿Está seguro de quitar el producto <strong>${item.product.name}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             key: 'removePurchaseItem',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

@@ -16,11 +16,11 @@
                     <label for="name">Fecha:</label>
                 </span>
                 <span class="cash__field p-float-label">
-                    <input type="text" pInputText [value]="turno" disabled/>
+                    <input type="text" pInputText [value]="turno" disabled [style]="{'width':'100%'}"/>
                     <label for="">Turno:</label>
                 </span>
                 <span class="cash__field p-float-label">
-                    <input type="text" pInputText [(ngModel)]="initialBalance"/>
+                    <input type="text" pInputText [(ngModel)]="initialBalance" [style]="{'width':'100%'}"/>
                     <label for="">Saldo inicial:</label>
                 </span>
                 <div class="cash__field">
@@ -43,13 +43,22 @@
                         [showCurrentPageReport]="true">
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
-                                <div style="display: flex; justify-content: left; gap: 1rem;">
+                                <div style="display: flex; justify-content: left; align-items: center; gap: 1rem;">
                                     <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
-                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
+                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel" sty>
                                     </button>
-                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
-                                        (click)="exportPdf()" pTooltip="Exportar Pdf" icon="pi pi-file-excel">
-                                    </button>
+                                    <!-- <button pButton pRipple class="p-button-info p-button-outlined p-button-rounded"
+                                        (click)="exportPdf()" pTooltip="Exportar Pdf">
+                                        <i class="pi pi-file-pdf" style="font-size: 1.4rem;"></i>
+                                    </button> -->
+                                    <span class="pi pi-file-pdf" severity="info" pTooltip="Exportar Pdf" style="font-size: 2rem; cursor: pointer;"
+                                        (click)="exportPdf()">
+                                    </span>
+                                    <!-- <button pButton pRipple icon="pi pi-file-pdf" [text]="true"></button> -->
+                                    <!-- <i class="pi pi-file-pdf" pTooltip="Exportar Pdf" style="font-size: 1.4rem;"
+                                        (click)="exportPdf()">
+                                    </i> -->
+
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">
                                     <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync"

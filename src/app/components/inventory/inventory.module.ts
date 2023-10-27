@@ -6,6 +6,7 @@ import {InventoryComponent} from "./inventory.component";
 
 import {InventoryService} from "../../service/inventory.service";
 import {PrimeNgModule} from "../shared/primeng.module";
+import { ProductService } from 'src/app/service/product.service';
 
 
 @NgModule({
@@ -17,6 +18,7 @@ import {PrimeNgModule} from "../shared/primeng.module";
   ],
     providers: [
         InventoryService,
+        ProductService,
     ]
 })
 export class InventoryModule { }

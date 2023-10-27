@@ -183,11 +183,13 @@
                     </div>
                 </div>
                 <div style="display: flex; justify-content: right; gap: 1rem; padding-top: 1rem;">
-                    <button pButton pRipple label="Candelar" icon="pi pi-times" class="p-button-danger"
+                    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger"
                         (click)="cancelSale()">
                     </button>
-                    <button pButton pRipple label="Pagar" icon="pi pi-money-bill" class="p-button-primary"
-                        (click)="paySale()">
+                    <button pButton pRipple style="display: flex; justify-content: center; gap: 1rem;"
+                            class="p-button-primary" (click)="paySale()">
+                        <img alt="Pagar" src="./assets/layout/images/util/icon_pay_v4_down.svg" style="width: 1.4rem;" />
+                        <span>Pagar</span>
                     </button>
                 </div>
             </form>
@@ -297,7 +299,7 @@
         </div>
     </ng-template>
 </p-dialog>
-<p-dialog [(visible)]="dialogPay" [style]="{width: '530px', height: '650px'}" [modal]="true" class="p-fluid"
+<p-dialog [(visible)]="dialogPay" [style]="{width: '530px'}" [modal]="true" class="p-fluid"
     [draggable]="false" (onHide)="hideDialogPayment()" [autoZIndex]="true">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -314,16 +316,16 @@
             </div>
             <div class="grid-item-pay__logo">
                 <div class="logo">
-                    <img src="./assets/layout/images/cash_min.jpg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/util/cash_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/visa_min.jpg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/util/visa_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/yape_min.jpg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/util/yape_min.jpg" alt="" width="50px" height="30">
                 </div>
                 <div class="logo">
-                    <img src="./assets/layout/images/plin_min.jpg" alt="" width="50px" height="30">
+                    <img src="./assets/layout/images/util/plin_min.jpg" alt="" width="50px" height="30">
                 </div>
             </div>
             <div class="grid-item-pay__body">
@@ -432,9 +434,15 @@
                     [text]="getFieldMessageError(formPayment, 'installments')" styleClass="mr-2">
                 </p-message>
                 <div class="actions">
-                    <button pButton pRipple label="Pagar" (click)="saveSale()">
+                    <button pButton pRipple style="display: flex; justify-content: center; gap: 1rem;"
+                            (click)="saveSale()">
+                        <img alt="Pagar" src="./assets/layout/images/util/icon_pay_v4_down.svg" style="width: 1.4rem;" />
+                        <span>Pagar</span>
                     </button>
-                    <button pButton pRipple label="Salir" class="p-button-danger" (click)="hideDialogPayment()">
+                    <button pButton pRipple style="display: flex; justify-content: center; gap: 1rem;"
+                            class="p-button-danger" (click)="hideDialogPayment()">
+                        <img alt="Salir" src="./assets/layout/images/util/icon_out_v3_left.svg" style="width: 1.4rem;" />
+                        <span>Salir</span>
                     </button>
                 </div>
             </div>

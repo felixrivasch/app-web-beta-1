@@ -6,6 +6,7 @@ import {InventoryAdjusmentRoutingModule} from './inventory-adjusment-routing.mod
 import {InventoryAdjusmentComponent} from "./inventory-adjusment.component";
 import {InventoryAdjusmentService} from "../../service/inventory-adjusment.service";
 import {PrimeNgModule} from "../shared/primeng.module";
+import { ProductService } from 'src/app/service/product.service';
 
 
 @NgModule({
@@ -17,6 +18,7 @@ import {PrimeNgModule} from "../shared/primeng.module";
   ],
     providers: [
         InventoryAdjusmentService,
+        ProductService,
     ]
 })
 export class InventoryAdjusmentModule { }
