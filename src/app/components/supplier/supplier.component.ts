@@ -361,7 +361,7 @@ export class SupplierComponent implements OnInit {
         return  MessageValidators.show(this.modelForm, field);
     }
 
-    getFieldMessageError(field: string | number): string | null {
-        return MessageValidators.message(this.modelForm, field);
+    getFieldMessageError(field: string | number, message?: string): string | null {
+        return MessageValidators.message(this.modelForm, field, message);
     }
 }

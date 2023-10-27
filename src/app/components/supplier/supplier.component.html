@@ -139,7 +139,7 @@
                                     <label for="documentType">Tipo documento</label>
                                 </span>
                                 <span class="form_supplier__invalid" *ngIf="isInvalidField('documentType')">
-                                    {{ getFieldMessageError('documentType') }}
+                                    {{ getFieldMessageError('documentType', '*Campo requerido') }}
                                 </span>
                             </div>
                             <div class="grid-subitem-form-create">
@@ -149,7 +149,7 @@
                                     <label for="documentNumber">Documento</label>
                                 </span>
                                 <span class="form_supplier__invalid" *ngIf="isInvalidField('documentNumber')">
-                                    {{ getFieldMessageError('documentNumber') }}
+                                    {{ getFieldMessageError('documentNumber', '*Campo requerido') }}
                                 </span>
                             </div>
                         </div>
