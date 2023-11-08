@@ -14,6 +14,7 @@ export class Sucursal {
     createdAt?: Date;
     active?: boolean;
     ubigee?: Ubigee;
+    image?: string;
 
     static initialize() {
         return {

@@ -41,6 +41,7 @@ const routes: Routes = [
             { path: 'inventory', loadChildren: () => import('./components/inventory/inventory.module').then(m => m.InventoryModule) },
             { path: 'inventory-adjusment', loadChildren: () => import('./components/inventory-adjusment/inventory-adjusment.module').then(m => m.InventoryAdjusmentModule) },
             { path: 'inventory-transfer', loadChildren: () => import('./components/inventory-transfer/inventory-transfer.module').then(m => m.InventoryTransferModule) },
+            { path: 'setting', loadChildren: () => import('./components/setting/setting.module').then(m => m.SettingModule) },
         ]
     },
     { path: 'landing', loadChildren: () => import('./demo/components/landing/landing.module').then(m => m.LandingModule) },

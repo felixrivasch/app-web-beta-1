@@ -44,6 +44,7 @@ export class AppMenuComponent implements OnInit {
                 visible: true,
                 icon: 'pi pi-home',
                 items: [
+                    { label: 'Configuración', icon: 'pi pi-fw pi-cog', routerLink: ['/main/setting'], rol: ['SUPER_USUARIO', 'SUCURSAL_VER'] ,visible: true,},
                     { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], rol: ['SUPER_USUARIO', 'SUCURSAL_VER'] ,visible: true,},
                     { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], rol: ['SUPER_USUARIO', 'USUARIOS_VER'], visible: true, },
                     { label: 'Perfil de acceso', icon: 'pi pi-fw pi-unlock', routerLink: ['/main/access-profile'], rol: ['SUPER_USUARIO', 'PERFIL_ACCESO_VER'], visible: true,},
