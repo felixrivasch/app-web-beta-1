@@ -434,7 +434,7 @@ export class CompanyComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Esta seguro de eliminar la Empresa <strong>${company.name}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle p-icon-danger',
+            icon: 'pi pi-trash',
             key: 'deleteCompany',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

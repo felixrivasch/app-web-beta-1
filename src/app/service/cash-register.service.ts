@@ -32,4 +32,11 @@ export class CashRegisterService {
                             .set('cash_register_id', cash_register_id);
          return this.http.patch<CashRegister>(`${this.baseUrl}/close`, body, {params: httpParams})
     }
+
+    findBySucursalAndCashRegister(sucursalId: number, cashRegisterId: number, status: boolean) {
+        const httpParams = new HttpParams()
+            .set('id_sucursal', sucursalId)
+            .set('id_sale_station', cashRegisterId);
+        return this.http.get<CashRegister>(`${this.baseUrl}/cash-register-open`, {params: httpParams});
+    }
 }

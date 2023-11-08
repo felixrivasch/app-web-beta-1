@@ -23,6 +23,7 @@ import { VoucherTypeService } from 'src/app/service/voucher-type.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import {Constants} from "../../../../utilities/constants";
 import {subtractDaysFromDate} from "../../../../utilities/dateUtil";
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
     selector: 'app-register-sale',
@@ -62,7 +63,9 @@ export class RegisterSaleComponent implements OnInit {
         private readonly customerService: CustomerService, private readonly productService: ProductService,
         private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe,
         private readonly reportService: ReportService,
-        private router: Router, private readonly cashRegisterService: CashRegisterService) { }
+        private router: Router, private readonly cashRegisterService: CashRegisterService,
+        private readonly configService: ConfigService,
+        ) { }
 
     ngOnInit(): void {
         this.translate('es');
@@ -315,8 +318,14 @@ export class RegisterSaleComponent implements OnInit {
         this.cancelSaleDialog = false;
     }
 
-    changeSaleStation() {
-        this.saleStationService.change.subscribe(data => {
+    changeSucursal() {
+        this.configService.change.subscribe(data => {
+            this.sucursal = data;
+        });
+    }
+
+    changeSaleStation(){
+        this.configService.changeSaleStation.subscribe(data => {
             this.saleStation = data;
         });
     }

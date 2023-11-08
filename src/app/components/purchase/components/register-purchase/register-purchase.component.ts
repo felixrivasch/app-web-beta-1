@@ -23,6 +23,7 @@ import {ExcelExportService, LoadDataRequest} from 'src/app/service/excel-export.
 import {PurchaseExcel} from 'src/app/model/purchase-excel';
 import {Constants} from "../../../../utilities/constants";
 import {subtractDaysFromDate} from "../../../../utilities/dateUtil";
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
   selector: 'app-register-purchase',
@@ -62,7 +63,9 @@ export class RegisterPurchaseComponent implements OnInit {
                  private readonly supplierService: SupplierService, private readonly productService: ProductService,
                  private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe,
                  readonly excelExportService: ExcelExportService<Purchase, PurchaseExcel>,
-                 private router: Router, private readonly cashRegisterService: CashRegisterService) { }
+                 private router: Router, private readonly cashRegisterService: CashRegisterService,
+                 private readonly configService: ConfigService,
+                 ) { }
 
     ngOnInit(): void {
         this.translate('es');
@@ -71,6 +74,7 @@ export class RegisterPurchaseComponent implements OnInit {
         this.buildColums();
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.saleStation = JSON.parse(localStorage.getItem('saleStation'));
+        this.changeSucursal();
         this.changeSaleStation();
         this.getItemTitle();
         this.buildFormSearch();
@@ -315,8 +319,14 @@ export class RegisterPurchaseComponent implements OnInit {
         this.cancelPurchaseDialog = false;
     }
 
+    changeSucursal() {
+        this.configService.change.subscribe(data => {
+            this.sucursal = data;
+        });
+    }
+
     changeSaleStation(){
-        this.saleStationService.change.subscribe(data => {
+        this.configService.changeSaleStation.subscribe(data => {
             this.saleStation = data;
         });
     }

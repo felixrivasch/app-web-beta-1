@@ -1,6 +1,6 @@
 import {DatePipe} from '@angular/common';
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig} from 'primeng/api';
+import {ConfirmationService, LazyLoadEvent, MenuItem, Message, MessageService, PrimeNGConfig} from 'primeng/api';
 import {SaleStation} from 'src/app/model/sale-station';
 import {Sucursal} from 'src/app/model/sucursal';
 import {CashRegisterService} from 'src/app/service/cash-register.service';
@@ -20,11 +20,15 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
+import { HttpErrorResponse } from '@angular/common/http';
+import * as moment from 'moment-timezone';
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
     selector: 'app-cash-register',
     templateUrl: './cash-register.component.html',
-    styleUrls: ['./cash-register.component.scss']
+    styleUrls: ['./cash-register.component.scss'],
+    providers: [MessageService]
 })
 export class CashRegisterComponent implements OnInit {
 
@@ -53,11 +57,15 @@ export class CashRegisterComponent implements OnInit {
     cashRegisterSelected: CashRegister;
     cashRegisterCurrentAmounts: CashRegisterCurrentAmount[] =[];
     @ViewChild('dt1') pTable: Table;
+    messages: Message[];
+    cashRegisterOpened: CashRegister;
+    showCashRegisterOpened: boolean;
     constructor(private readonly localStorageService: LocalStorageService, private readonly saleStationService: SaleStationService,
         private readonly cashRegisterService: CashRegisterService, private readonly cashRegisterDetailService: CashRegisterDetailService,
         private readonly confirmationService: ConfirmationService,
         private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
-        private readonly datePipe: DatePipe, private readonly messageService: MessageService) { }
+        private readonly datePipe: DatePipe, private readonly messageService: MessageService,
+        private readonly configService: ConfigService,) { }
 
     ngOnInit(): void {
         this.saleStation = this.localStorageService.get('saleStation');
@@ -68,6 +76,8 @@ export class CashRegisterComponent implements OnInit {
         this.changeSaleStation();
         this.getItemTitle();
         this.translate('es');
+        this.messages = [ { severity: 'info', summary: 'Info', detail: 'Message Content' } ];
+        this.getActiveCashRegister();
     }
 
     buildColsTable() {
@@ -100,6 +110,48 @@ export class CashRegisterComponent implements OnInit {
         this.items = [
             {label: 'Caja', icon: 'pi pi-desktop'},
         ];
+    }
+
+    clearMessages() {
+        this.messages = [];
+    }
+
+    getActiveCashRegister() {
+        if (!this.sucursal) {
+            this.showMsg('warn', 'Seleccione una sucursal');
+            return;
+        }
+        if (!this.saleStation) {
+            this.showMsg('warn', 'Seleccione una estación de venta');
+            return;
+        }
+        
+        this.cashRegisterService.findBySucursalAndCashRegister(this.sucursal.id, this.saleStation.id, true)
+        .subscribe({
+            next: cashRegister => {
+                this.cashRegisterOpened = cashRegister;
+                if (cashRegister) {
+                    const today = moment(new Date()).tz('America/Lima').format('YYYY-MM-DD');
+                    this.showCashRegisterOpened = (this.cashRegisterOpened.starDate != today);
+                }
+            },
+            error: (error: HttpErrorResponse) => {
+                const errorMessage =
+                error.error.message !== undefined
+                    ? error.error.message
+                    : Constants.ERROR_MESSAGE;
+                this.messages[0].detail = errorMessage;
+                this.showMsg('error', errorMessage);
+            }
+        })
+    }
+
+    goCashRegister() {
+        const cashReisterStartDate = moment(this.cashRegisterOpened.starDate).tz('America/Lima').format();
+        this.startDate = new Date(cashReisterStartDate);
+        const today = moment(new Date()).tz('America/Lima').format('YYYY-MM-DD');
+        this.showCashRegisterOpened = (this.cashRegisterOpened.starDate != today);
+        this.search();
     }
 
     setSaleStation() {
@@ -138,6 +190,14 @@ export class CashRegisterComponent implements OnInit {
 
 
     loadLazy(event: TableLazyLoadEvent) {
+        if (!this.sucursal) {
+            this.showMsg('warn', 'Seleccione una sucursal');
+            return;
+        }
+        if (!this.saleStation) {
+            this.showMsg('warn', 'Seleccione una estación de venta');
+            return;
+        }
         const params = [];
         this.lazyLoadEvent = event;
         this.perPage = event.rows;
@@ -188,6 +248,10 @@ export class CashRegisterComponent implements OnInit {
     }
 
     search() {
+        if (!this.saleStation) {
+            this.showMsg('warn', 'Seleccione una estación de venta');
+            return;
+        }
         this.pTable.reset();
     }
 
@@ -459,6 +523,8 @@ export class CashRegisterComponent implements OnInit {
              next: data => {
                  this.cashRegisters[findIndexById(data.id, this.cashRegisters)] = data;
                  this.showMsg('success', 'Cerrada correctamente');
+                 this.getActiveCashRegister();
+
             }, error: error => {
                  const errorMessage =
                      error?.error.message != undefined
@@ -471,9 +537,13 @@ export class CashRegisterComponent implements OnInit {
 
     confirmClose() {
         this.confirmationService.confirm({
-            message: `¿Esta seguro de cerrar la caja?`,
+            message: `¿Esta seguro de cerrar la caja del turno <strong>${this.cashRegisterSelected.workshift}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-lock',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             key: 'cashClose',
             accept: () => {
                 this.closeCashRegister();

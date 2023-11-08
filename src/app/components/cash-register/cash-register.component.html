@@ -1,9 +1,22 @@
 <div class="grid">
+    
     <p-toast key="tstBox" [baseZIndex]="99999"></p-toast>
     <div class="col-12">
         <div class="card">
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
+            <p-messages severity="info" *ngIf="showCashRegisterOpened && cashRegisterOpened">
+                <ng-template pTemplate>
+                    <div style="display: flex; gap: 1rem;">
+                        <!-- <i class="pi pi-desktop"></i> -->
+                        <span>Ya tiene una caja aperturada el día 
+                            <strong>{{cashRegisterOpened.starDate}}</strong>
+                            , por favor, ciérrela para aperturar una nueva caja el día de hoy.</span>
+                        <span class="cash-register" (click)="goCashRegister()">Ver cajas del día {{cashRegisterOpened.starDate}}</span>
+                        <!-- <p-button pButton pRipple severity="info" [link]="true">Ir a la caja 25/09/2023</p-button> -->
+                    </div>
+                </ng-template>
+            </p-messages>
             <div class="cash__container">
                 <span class="cash__field p-float-label">
                     <p-calendar inputId="calendarStart"
@@ -179,13 +192,13 @@
                                     </div>
                                     <div class="cash-detail__content">
                                         <div class="grid-container-summary">
-                                            <span class="grid-item-summary"><strong>RESUMEN DE CAJA : {{cashRegisterSelected.starDate | date: 'dd-MM-yyyy'}}</strong></span>
+                                            <div class="grid-item-summary"><strong>RESUMEN DE CAJA : {{cashRegisterSelected.starDate | date: 'dd-MM-yyyy'}}</strong></div>
                                             <div style="display: grid; grid-template-columns: 2fr 3fr;">
-                                                <div style="justify-content: start;">
-                                                    <div class="grid-item-summary">
+                                                <div style="justify-content: start; text-align: left;">
+                                                    <div class="field-amount">
                                                         <strong>Sucursal: </strong>{{sucursal.name}}
                                                     </div>
-                                                    <div class="grid-item-summary">
+                                                    <div class="field-amount">
                                                         <strong>E. Venta: </strong> {{saleStation.name}}
                                                     </div>
                                                     <div class="field-amount">

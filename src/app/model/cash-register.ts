@@ -9,7 +9,8 @@ export interface CashRegister {
     sucursal: Sucursal,
     cashStatement: 'APERTURADA'| 'CERRADA',
     saleStation: SaleStation,
-    starDate: Date
+    starDate: Date | string;
     cashRegisterDetails: CashRegisterDetail [];
     initialBalance: number;
+    workshift: number;
 }
