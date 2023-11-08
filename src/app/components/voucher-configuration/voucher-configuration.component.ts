@@ -14,6 +14,7 @@ import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-expor
 import { VoucherConfigurationExcel } from 'src/app/model/voucher-configuration-excel';
 import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
+import {ConfigService} from "../../service/config.service";
 
 @Component({
   selector: 'app-voucher-configuration',
@@ -40,7 +41,8 @@ export class VoucherConfigurationComponent implements OnInit {
     constructor(private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 readonly excelExportService: ExcelExportService<VoucherConfiguration, VoucherConfigurationExcel>,
-                private readonly voucherConfigurationService: VoucherConfigurationService, private readonly sucursalService: SucursalService) {
+                private readonly voucherConfigurationService: VoucherConfigurationService, private readonly sucursalService: SucursalService,
+                private readonly configService: ConfigService) {
         this.buildColsTable();
     }
 
@@ -48,8 +50,8 @@ export class VoucherConfigurationComponent implements OnInit {
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.getItemTitle();
         this.loadVoucherType();
-        this.changeSucursal();
         this.buildFormSearch();
+        this.changeSucursal();
     }
 
     getItemTitle(){
@@ -59,10 +61,10 @@ export class VoucherConfigurationComponent implements OnInit {
     }
 
     changeSucursal(){
-        this.sucursalService.change.subscribe(data => {
+        this.configService.change.subscribe(data=> {
             this.sucursal = data;
             this.search();
-        });
+        })
     }
 
     loadVoucherType() {

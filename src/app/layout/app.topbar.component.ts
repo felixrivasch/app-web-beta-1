@@ -6,6 +6,7 @@ import { SaleStation } from '../model/sale-station';
 import { SaleStationService } from '../service/sale-station.service';
 import { SucursalService } from '../service/sucursal.service';
 import { Constants } from '../utilities/constants';
+import {ConfigService} from "../service/config.service";
 
 @Component({
     selector: 'app-topbar',
@@ -24,7 +25,7 @@ export class AppTopbarComponent implements OnInit {
     constructor(public layoutService: LayoutService,
                 private readonly localStorageService: LocalStorageService,
                 public readonly saleStationService: SaleStationService,
-                private readonly sucursalService: SucursalService,
+                private readonly sucursalService: SucursalService, private readonly configService: ConfigService
     ) { }
 
     ngOnInit(): void {
@@ -48,12 +49,14 @@ export class AppTopbarComponent implements OnInit {
 
     changeSaleStation() {
         this.localStorageService.set('saleStation', this.saleStation);
-        this.saleStationService.setSaleStation(this.saleStation);
+        //this.saleStationService.setSaleStation(this.saleStation);
+        this.configService.setSaleStation(this.saleStation);
     }
 
     changeSucursal(){
         this.localStorageService.set('sucursal', this.sucursal);
-        this.sucursalService.setSucursal(this.sucursal);
+        //this.sucursalService.setSucursal(this.sucursal);
+        this.configService.setSucursal(this.sucursal);
         this.loadSaleStations();
     }
 
