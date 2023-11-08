@@ -33,13 +33,17 @@
                     <input type="text" pInputText placeholder="Search" class="w-12rem sm:w-full">
                 </span>
             </li> -->
-            <li class="ml-3">
+            <!-- <li class="ml-3">
                 <button pButton type="button" icon="pi pi-cog" class="p-button-text p-button-secondary p-button-rounded flex-shrink-0" (click)="onConfigButtonClick()"></button>
-            </li>
+            </li> -->
             <li class="topbar-profile">
-                <button type="button" class="p-link" (click)="onProfileButtonClick()">
+                <!-- <button type="button" class="p-link" (click)="onProfileButtonClick()">
                     <img src="assets/layout/images/avatar.png" alt="Profile" />
-                </button>
+                </button> -->
+                <p-avatar class="cursor-pointer" label="{{nameInitials}}" styleClass="mr-2" size="xlarge" shape="circle"
+                    (click)="onProfileButtonClick()">
+                </p-avatar>
+                <!-- image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" -->
             </li>
         </ul>
     </div>

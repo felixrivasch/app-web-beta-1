@@ -8,5 +8,7 @@ export class UserSummary {
     profile?: string;
     authorities?: Autority[];
     route?: string;
-    sucursals?: Sucursal[]
+    sucursals?: Sucursal[];
+    nameCompany?: string;
+    name?: string;
 }
