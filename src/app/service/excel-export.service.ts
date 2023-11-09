@@ -78,17 +78,17 @@ export class ExcelExportService<T, E> {
                 })
                 .catch(error => {
                     this.messageProcess.reset();
-                    this.showMessage('error', 'Error al descargar excel', error);
+                    this.showMessage('error', 'Descarga de Excel', error);
                 })
             })
             .catch(error => {
                 this.messageProcess.reset();
-                this.showMessage('error', 'Error al construir excel', error);
+                this.showMessage('error', 'Construcción de Excel', error);
             });
         })
         .catch(error => {
             this.messageProcess.reset();
-            this.showMessage('error', 'Error al descargar datos', error);
+            this.showMessage('error', 'Descarga de Datos', error);
         });
     }
 
@@ -159,10 +159,10 @@ export class ExcelExportService<T, E> {
     }
 
     buildExcel(dataResponse: T[]): Promise<any> {
-        const dataExcel = this.generalExcel.toExcelList(dataResponse);
-        const colorText = false;
         return new Promise((resolve, reject) => {
             try {
+                const dataExcel = this.generalExcel.toExcelList(dataResponse);
+                const colorText = false;
                 const workbook = new Workbook();
                 workbook.creator = this.CREATOR;
                 workbook.lastModifiedBy = this.LAST_MODIFIED_BY;
