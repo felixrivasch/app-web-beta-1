@@ -486,7 +486,7 @@ export class ProductComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Está seguro de eliminar el producto <strong>${product.name}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             key: 'delete',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

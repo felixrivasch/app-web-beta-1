@@ -201,7 +201,7 @@ export class SaleStationComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Está seguro de eliminar la estación de venta <strong>${model.name}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             key: 'delete',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

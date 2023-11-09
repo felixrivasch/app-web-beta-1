@@ -68,9 +68,9 @@
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                 <div style="display: flex; justify-content: left; gap: 1rem;">
-                                    <button pButton  class="p-button-success p-button-outlined p-button-rounded"
-                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
-                                    </button>
+                                    <span class="pi pi-file-excel cursor-pointer custom-icon "  pTooltip="Exportar Excel"
+                                          (click)="exportExcel()">
+                                    </span>
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">
                                     <button pButton  pTooltip="Nuevo" tooltipPosition="left" icon="pi pi-plus"
@@ -207,7 +207,7 @@
                     <!-- <p-tabMenu [model]="items" [activeItem]="items[0]">
                     </p-tabMenu> -->
                 </div>
-                
+
             </ng-template>
 
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>

@@ -272,7 +272,7 @@ export class SucursalComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Está seguro de eliminar la sucursal <strong>${sucursal.name}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             key: 'deleteSucursal',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

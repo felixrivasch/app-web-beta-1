@@ -311,7 +311,7 @@ export class AccessProfileComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Está seguro de eliminar el perfil <strong>${profile.name}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
             rejectLabel: 'Cancelar',

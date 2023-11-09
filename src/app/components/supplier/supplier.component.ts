@@ -298,7 +298,7 @@ export class SupplierComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Está seguro de eliminar el proveedor <strong>${model.businessName}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             key: 'delete',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

@@ -17,7 +17,7 @@
                             <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="vouchersType" [style]="{'width':'100%'}"
                                         formControlName="voucherType" optionLabel="name" [showClear]="true">
                             </p-dropdown>
-                            <label for="dropdown">Tipo comprobante</label>  
+                            <label for="dropdown">Tipo comprobante</label>
                         </span>
                         <div class="grid-item-form-filter">
                             <div class="buttons">
@@ -40,9 +40,9 @@
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                 <div style="display: flex; justify-content: left; gap: 1rem;">
-                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
-                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
-                                    </button>
+                                    <span class="pi pi-file-excel cursor-pointer custom-icon "  pTooltip="Exportar Excel"
+                                          (click)="exportExcel()">
+                                    </span>
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">
                                     <button pButton pRipple pTooltip="Nuevo" icon="pi pi-plus"
