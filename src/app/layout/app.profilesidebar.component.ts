@@ -22,6 +22,11 @@ export class AppProfileSidebarComponent {
         this.user = loginResponse.user;
     }
 
+    goAccount() {
+        this.router.navigate(['main/account']);
+        this.visible = false;
+    }
+
     get visible(): boolean {
         return this.layoutService.state.profileSidebarVisible;
     }
