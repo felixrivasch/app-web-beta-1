@@ -23,6 +23,7 @@ import { ButtonModule } from 'primeng/button';
 import {DropdownModule} from "primeng/dropdown";
 import {SucursalService} from "../service/sucursal.service";
 import {SaleStationService} from "../service/sale-station.service";
+import { AvatarModule } from 'primeng/avatar';
 
 
 @NgModule({
@@ -50,7 +51,8 @@ import {SaleStationService} from "../service/sale-station.service";
         RippleModule,
         RouterModule,
         AppConfigModule,
-        DropdownModule
+        DropdownModule,
+        AvatarModule,
     ],
     providers: [
         SucursalService,

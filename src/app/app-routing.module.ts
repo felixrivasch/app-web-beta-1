@@ -25,6 +25,7 @@ const routes: Routes = [
             { path: 'sucursal', loadChildren: () => import('./components/sucursal/sucursal.module').then(m => m.SucursalModule) },
             { path: 'access-profile', loadChildren: () => import('./components/access-profile/access-profile.module').then(m => m.AccessProfileModule) },
             { path: 'user', loadChildren: () => import('./components/user/user.module').then(m => m.UserModule) },
+            { path: 'account', loadChildren: () => import('./components/account/account.module').then(m => m.AccountModule) },
             { path: 'supplier', loadChildren: () => import('./components/supplier/supplier.module').then(m => m.SupplierModule) },
             { path: 'customer', loadChildren: () => import('./components/customer/customer.module').then(m => m.CustomerModule) },
             { path: 'category', loadChildren: () => import('./components/category/category.module').then(m => m.CategoryModule) },

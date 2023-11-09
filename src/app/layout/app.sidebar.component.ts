@@ -1,5 +1,8 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { LayoutService } from './service/app.layout.service';
+import { LocalStorageService } from '../service/local-storage.service';
+import { UserSummary } from '../model/userSummary';
+import { LoginResponse } from '../model/login-response';
 
 @Component({
     selector: 'app-sidebar',
@@ -7,10 +10,18 @@ import { LayoutService } from './service/app.layout.service';
 })
 export class AppSidebarComponent {
     timeout: any = null;
-
+    companyName: string;
     @ViewChild('menuContainer') menuContainer!: ElementRef;
-    constructor(public layoutService: LayoutService, public el: ElementRef) {}
+    constructor(public layoutService: LayoutService, public el: ElementRef,
+                public readonly localStorageService: LocalStorageService
+                ) {
+        this.getCompanyName(); 
+    }
     
+    getCompanyName() {
+        const loginResponse = this.localStorageService.get('user') as LoginResponse;
+        this.companyName = loginResponse.user.nameCompany;
+    }
 
     onMouseEnter() {
         if (!this.layoutService.state.anchored) {
