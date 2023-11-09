@@ -125,7 +125,7 @@ export class CashRegisterComponent implements OnInit {
             this.showMsg('warn', 'Seleccione una estación de venta');
             return;
         }
-        
+
         this.cashRegisterService.findBySucursalAndCashRegister(this.sucursal.id, this.saleStation.id, true)
         .subscribe({
             next: cashRegister => {
@@ -392,7 +392,7 @@ export class CashRegisterComponent implements OnInit {
     }
 
     changeSaleStation(){
-        this.saleStationService.change.subscribe(data => {
+        this.configService.changeSaleStation.subscribe(data => {
             this.saleStation = data;
         });
     }
