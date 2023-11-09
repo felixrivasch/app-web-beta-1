@@ -25,16 +25,16 @@ export class SupplierExcel extends FormatExcel implements GeneralExcel<Supplier,
         }
         super(supplier.id, supplier.createdAt);
         this.company = supplier.company.name;
-        this.name = supplier.name;
-        this.fatherLastName = supplier.fatherLastName;
-        this.motherLastName = supplier.motherLastName;
+        this.name = supplier.person.name;
+        this.fatherLastName = supplier.person.fatherLastName;
+        this.motherLastName = supplier.person.motherLastName;
         this.email = supplier.email;
         this.cellphone = supplier.cellphone;
-        this.address = supplier.address;
-        this.documentType = supplier.documentType.name;
-        this.documentNumber = supplier.documentNumber;
+        this.address = supplier.person.address;
+        this.documentType = supplier.person.documentType.name;
+        this.documentNumber = supplier.person.documentNumber;
         this.businessName = supplier.businessName;
-        this.ubigee = supplier.ubigee.name;
+        this.ubigee = supplier.person.ubigee.name;
     }
 
     toExcel(supplier: Supplier): SupplierExcel {
