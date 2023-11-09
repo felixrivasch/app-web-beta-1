@@ -41,7 +41,7 @@
                         </div>
                     </div>
                 </form>
-                
+
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
                     <p-table #dt1 [columns]="cols" [value]="inventories"  [rows]="perPage" [rowHover]="true" dataKey="id"
                             styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
@@ -51,9 +51,9 @@
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                 <div style="display: flex; justify-content: left; gap: 1rem;">
-                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
-                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
-                                    </button>
+                                    <span class="pi pi-file-excel cursor-pointer custom-icon "  pTooltip="Exportar Excel"
+                                          (click)="exportExcel()">
+                                    </span>
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">
                                     <!-- <button pButton pRipple pTooltip="Nuevo" icon="pi pi-user-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button> -->
@@ -120,7 +120,7 @@
                                                     <label for="dropdown">Tipo movimiento</label>
                                                 </span>
                                                 <span class="grid-item-form-filter p-float-label">
-                                                    <p-dropdown id="supliers" [options]="concepts" 
+                                                    <p-dropdown id="supliers" [options]="concepts"
                                                             formControlName="concept" placeholder="Seleccione proveedor" optionLabel="value"
                                                             [showClear]="true" [style]="{'width':'100%'}" class="p-inputtext-sm">
                                                     </p-dropdown>
@@ -198,9 +198,9 @@
                         </ng-template>
                     </p-table>
                 </div>
-                
+
             </div>
-            
+
         </div>
 
 <!--        <p-dialog [(visible)]="dialog" [style]="{width: '300px', height: '250px'}" header="Comprobante" [modal]="true"-->

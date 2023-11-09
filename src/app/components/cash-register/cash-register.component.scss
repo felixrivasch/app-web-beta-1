@@ -40,7 +40,7 @@
         gap: 0.5rem;
     }
     .cash-detail {
-        display: grid; 
+        display: grid;
         grid-template-columns: 1fr 1fr;
         gap: .5rem;
         .cash-detail__resume {
@@ -108,7 +108,7 @@
                     grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
                     gap: .4rem;
                     padding: .3rem .7rem;
-                    
+
                 }
             }
         }
@@ -203,4 +203,10 @@
     color: #ea8000;
     border-bottom: 1px solid #ea8000;
     cursor: pointer;
+}
+
+
+.custom-icon {
+    color: #0b655b;
+    font-size: 2rem
 }

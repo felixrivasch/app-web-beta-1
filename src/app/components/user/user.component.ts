@@ -170,7 +170,7 @@ export class UserComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Esta seguro de eliminar al usuario <strong>${model.username}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             key: 'deleteUser',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

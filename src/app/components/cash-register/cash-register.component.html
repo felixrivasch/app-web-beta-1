@@ -1,5 +1,5 @@
 <div class="grid">
-    
+
     <p-toast key="tstBox" [baseZIndex]="99999"></p-toast>
     <div class="col-12">
         <div class="card">
@@ -9,7 +9,7 @@
                 <ng-template pTemplate>
                     <div style="display: flex; gap: 1rem;">
                         <!-- <i class="pi pi-desktop"></i> -->
-                        <span>Ya tiene una caja aperturada el día 
+                        <span>Ya tiene una caja aperturada el día
                             <strong>{{cashRegisterOpened.starDate}}</strong>
                             , por favor, ciérrela para aperturar una nueva caja el día de hoy.</span>
                         <span class="cash-register" (click)="goCashRegister()">Ver cajas del día {{cashRegisterOpened.starDate}}</span>
@@ -57,20 +57,9 @@
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                 <div style="display: flex; justify-content: left; align-items: center; gap: 1rem;">
-                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
-                                        (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel" sty>
-                                    </button>
-                                    <!-- <button pButton pRipple class="p-button-info p-button-outlined p-button-rounded"
-                                        (click)="exportPdf()" pTooltip="Exportar Pdf">
-                                        <i class="pi pi-file-pdf" style="font-size: 1.4rem;"></i>
-                                    </button> -->
-                                    <span class="pi pi-file-pdf" severity="info" pTooltip="Exportar Pdf" style="font-size: 2rem; cursor: pointer;"
-                                        (click)="exportPdf()">
+                                    <span class="pi pi-file-excel cursor-pointer custom-icon "  pTooltip="Exportar Excel"
+                                          (click)="exportExcel()">
                                     </span>
-                                    <!-- <button pButton pRipple icon="pi pi-file-pdf" [text]="true"></button> -->
-                                    <!-- <i class="pi pi-file-pdf" pTooltip="Exportar Pdf" style="font-size: 1.4rem;"
-                                        (click)="exportPdf()">
-                                    </i> -->
 
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">

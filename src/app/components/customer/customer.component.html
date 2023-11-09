@@ -44,9 +44,9 @@
                         <ng-template pTemplate="caption">
                             <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                 <div style="display: flex; justify-content: left; gap: 1rem;">
-                                    <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
-                                            (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
-                                    </button>
+                                    <span class="pi pi-file-excel cursor-pointer custom-icon "  pTooltip="Exportar Excel"
+                                          (click)="exportExcel()">
+                                    </span>
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">
                                     <button pButton pRipple pTooltip="Nuevo" icon="pi pi-user-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
@@ -211,7 +211,7 @@
                     </div>
                 </div>
             </form>
-            
+
             <ng-template pTemplate="footer">
                 <div class="grid-container-form-action">
                     <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded" (click)="hideDialog()" ></button>

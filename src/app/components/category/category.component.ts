@@ -208,7 +208,7 @@ export class CategoryComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Está seguro de eliminar la categoría <strong>${category.name}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             key: 'deleteCategory',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

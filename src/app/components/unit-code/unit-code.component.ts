@@ -173,7 +173,7 @@ export class UnitCodeComponent implements OnInit {
         this.confirmationService.confirm({
             message: `¿Está seguro de eliminar a <strong>${model.description}</strong>?`,
             header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'pi pi-trash',
             key: 'delete',
             acceptLabel: 'Aceptar',
             acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',

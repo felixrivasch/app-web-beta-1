@@ -26,7 +26,7 @@
     font-weight: 700;
     font-size: 12px;
     letter-spacing: .3px;
- 
+
     &.status-ENTRADA{
         background: #C8E6C9;
         color: #256029;
@@ -51,4 +51,9 @@
         background: #AEF1E9;
         color: #C63737;
     }
+}
+
+.custom-icon {
+    color: #0b655b;
+    font-size: 2rem
 }

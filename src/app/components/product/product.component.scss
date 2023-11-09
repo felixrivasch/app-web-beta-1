@@ -88,7 +88,7 @@
 
 .title-dialog-product {
     color: #6366F1;
-    font-weight: bold; 
+    font-weight: bold;
     font-size: 1.25rem;
     display: flex;
     justify-content: center;
@@ -100,7 +100,7 @@
     display: grid;
     gap: 1.5rem;
     grid-template-columns: 12rem 12rem;
-    
+
 
     .image {
         padding-top: .3rem;
@@ -113,4 +113,9 @@
     flex-wrap: wrap;
     justify-content: right;
     gap: 1rem;
+}
+
+.custom-icon {
+    color: #0b655b;
+    font-size: 2rem
 }
