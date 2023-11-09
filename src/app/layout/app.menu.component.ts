@@ -30,7 +30,8 @@ export class AppMenuComponent implements OnInit {
                 ]
             },
             {
-                label: 'Super Usuario', icon: 'fa fa-unlock-alt',
+                label: 'Super Usuario',
+                icon: 'pi pi-verified',
                 visible: true,
                 items: [
                     { label: 'Empresas', icon: 'pi pi-building', routerLink: ['/main/company'], rol: ['SUPER_USUARIO','EMPRESA_VER'], visible: true },
@@ -42,7 +43,7 @@ export class AppMenuComponent implements OnInit {
             {
                 label: 'Administración',
                 visible: true,
-                icon: 'pi pi-home',
+                icon: 'pi pi-server',
                 items: [
                     { label: 'Sucursal', icon: 'pi pi-fw pi-home', routerLink: ['/main/sucursal'], rol: ['SUPER_USUARIO', 'SUCURSAL_VER'] ,visible: true,},
                     { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/main/user'], rol: ['SUPER_USUARIO', 'USUARIOS_VER'], visible: true, },
@@ -84,6 +85,7 @@ export class AppMenuComponent implements OnInit {
             },
             {
                 label: 'Operaciones',
+                icon: 'pi pi-sliders-h',
                 visible: true,
                 items: [
                     { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: true, },
