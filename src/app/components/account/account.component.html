@@ -1,8 +1,8 @@
-<div class="flex flex-column md:flex-row gap-5">
-    <div class="md:w-25rem card p-0">
+<div style="display: grid; grid-template-columns: 3fr 7fr; gap: 2rem;">
+    <div class="card p-0">
         <div class="flex flex-column align-items-center border-bottom-1 surface-border p-6">
             <img src="assets/demo/images/avatar/circle/avatar-f-1@2x.png" class="w-6rem h-6rem border-circle shadow-4" alt="Asiya Javayant">
-            <span class="text-900 text-xl font-semibold mt-4">Asiya Javayant</span>
+            <span class="text-900 text-xl font-semibold mt-4">{{user.name}}</span>
         </div>
         <div class="grid-container-account-profile">
             <div *ngFor="let item of items" class="grid-item-account-profile"
@@ -12,7 +12,7 @@
             </div>
         </div>
     </div>
-    <div class="flex-1 card p-0">
+    <div class="card">
         <router-outlet></router-outlet>
     </div>
 </div>

@@ -1,29 +1,6 @@
 <p-toast key="tstPersonUpdate"></p-toast>
 <form [formGroup]="personForm" novalidate>
     <div class="grid-container-form-person">
-        <!-- <div class="col-6">
-            <span class="p-float-label">
-                <p-dropdown id="accessProfile" [options]="listProfile" optionLabel="name" [style]="{'width':'100%'}"
-                            formControlName="accessProfile"  placeholder="Seleccione perfil">
-                </p-dropdown>
-                <label for="accessProfile">Perfil</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('accessProfile')">
-                {{ getFieldMessageError('accessProfile') }}
-            </span>
-        </div> -->
-        <!-- <div class="col-6">
-            <span class="p-float-label">
-                <p-multiSelect id="sucursales" [options]="listSucursal" formControlName="sucursals"
-                                defaultLabel="Seleccione sucursal" optionLabel="name"
-                               selectedItemsLabel="{0} sucursales seleccionadas" scrollHeight="100px">
-                </p-multiSelect>
-                <label for="sucursales">Sucursales</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('sucursals')">
-                {{ getFieldMessageError('sucursals') }}
-            </span>
-        </div> -->
         <div class="grid-item-form-person">
             <span class="p-float-label">
                 <input type="text" pInputText id="name" formControlName="name" required

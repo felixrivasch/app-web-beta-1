@@ -38,7 +38,7 @@ export class UserService implements DownloadData<User> {
     }
 
     changePassword(request: PasswordRequest) {
-        return this.http.post(this.baseUrl + '/change-password', request);
+        return this.http.post(`${this.baseUrl}/change-password`, request);
     }
 
     restorePassword(id: number) {

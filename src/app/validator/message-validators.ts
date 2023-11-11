@@ -55,6 +55,8 @@ export class MessageValidators {
                 case 'installement':
                     const remainder: number = errors['installement'].remainder;
                     return message || remainder > 0 ? `Sobran S/ ${remainder.toFixed(2)}` : `Faltan S/ ${(remainder * - 1).toFixed(2)}`
+                case 'passwordError':
+                    return message || `Las constraseñas no coindicen`;
                 default :
                     return null;
             }

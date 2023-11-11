@@ -2,7 +2,9 @@ import { Component, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { SubscriptionStatus } from 'src/app/enum/subscription-status';
+import { LoginResponse } from 'src/app/model/login-response';
 import { UserSummary } from 'src/app/model/userSummary';
+import { LocalStorageService } from 'src/app/service/local-storage.service';
 
 @Component({
   selector: 'app-account',
@@ -11,7 +13,9 @@ import { UserSummary } from 'src/app/model/userSummary';
 })
 export class AccountComponent implements OnDestroy{
 
-    constructor(private readonly router: Router) {
+    constructor(private readonly router: Router,
+        private readonly localStorageService: LocalStorageService,
+        ) {
     }
 
     items: MenuItem[];
@@ -24,6 +28,11 @@ export class AccountComponent implements OnDestroy{
         ];
     }
     
+    get user() {
+        const user = this.localStorageService.get('user') as LoginResponse;
+        return user.user;
+    }
+
     go(routerLink: string) {
         console.log('routerLink', routerLink);
         this.router.navigate([routerLink]);        

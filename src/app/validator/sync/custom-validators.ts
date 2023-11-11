@@ -217,4 +217,33 @@ export class CustomValidators {
         installementsFormArray.setErrors(null);
         return null;
     }
+
+    static password(formGroup: FormGroup): ValidationErrors | null {
+        let newPassword = formGroup.get('newPassword');
+        let confirmPassword = formGroup.get('confirmPassword');
+
+        let errors = () => {
+            return {
+                passwordError: {
+                    differentPasswords: true,
+                }
+            }
+        }
+
+        if (!newPassword.value) {
+            return null;
+        }
+        if (!confirmPassword.value) {
+            return null;
+        }
+        if (newPassword.value != confirmPassword.value) {
+            newPassword.setErrors(errors());
+            confirmPassword.setErrors(errors());
+            return errors();
+        } else {
+            newPassword.setErrors(null);
+            confirmPassword.setErrors(null);
+            return null;
+        }
+    }
 }
