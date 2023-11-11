@@ -22,8 +22,8 @@ export class AccountComponent implements OnDestroy{
     
     ngOnInit() {
         this.items = [
-            {label: 'Perfil', icon: 'pi pi-user', routerLink: 'main/account/person-setting'},
-            {label: 'Constraseña', icon: 'pi pi-lock', routerLink: 'main/account/password-setting'},
+            {label: 'Perfil', icon: 'pi pi-user', routerLink: 'person-setting'},
+            {label: 'Constraseña', icon: 'pi pi-lock', routerLink: 'password-setting'},
             // {label: 'Otros Datos', icon: 'pi pi-user', routerLink: 'others'},
         ];
     }

@@ -1,15 +1,20 @@
-<div style="display: grid; grid-template-columns: 3fr 7fr; gap: 2rem;">
+<div class="grid-container-account--menu">
     <div class="card p-0">
         <div class="flex flex-column align-items-center border-bottom-1 surface-border p-6">
             <img src="assets/demo/images/avatar/circle/avatar-f-1@2x.png" class="w-6rem h-6rem border-circle shadow-4" alt="Asiya Javayant">
             <span class="text-900 text-xl font-semibold mt-4">{{user.name}}</span>
+            <span class="text-900 text-xl font-semibold mt-4" style="display: flex; flex-direction: column; text-align: center;">
+                <span style="color: gray; font-weight: normal;">Pefil</span>
+                <span>{{user.profile}}</span>
+            </span>
+
         </div>
-        <div class="grid-container-account-profile">
-            <div *ngFor="let item of items" class="grid-item-account-profile"
-                (click)="go(item.routerLink)">
-                <i [class]="item.icon" style="color: #3b82f6;"></i>
+        <div class="grid-container-account--profile">
+            <a *ngFor="let item of items" class="grid-item-account--profile"
+                [routerLink]="[item.routerLink]" routerLinkActive="active">
+                <i [class]="item.icon" style="color: #3b82f6; align-self: center;"></i>
                 <span>{{item.label}}</span>
-            </div>
+            </a>
         </div>
     </div>
     <div class="card">
