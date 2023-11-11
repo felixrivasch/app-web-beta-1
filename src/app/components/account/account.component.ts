@@ -1,4 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
+import { MenuItem } from 'primeng/api';
 import { SubscriptionStatus } from 'src/app/enum/subscription-status';
 import { UserSummary } from 'src/app/model/userSummary';
 
@@ -8,15 +10,24 @@ import { UserSummary } from 'src/app/model/userSummary';
   styleUrls: ['./account.component.scss']
 })
 export class AccountComponent implements OnDestroy{
-    subscription: SubscriptionStatus;
 
-    activeUser!: UserSummary;
+    constructor(private readonly router: Router) {
+    }
+
+    items: MenuItem[];
     
-    // constructor(private chatService: ChatService) { 
-    //     this.subscription = this.chatService.activeUser$.subscribe(data => this.activeUser = data);
-    // }
-
+    ngOnInit() {
+        this.items = [
+            {label: 'Perfil', icon: 'pi pi-user', routerLink: 'main/account/person-setting'},
+            {label: 'Constraseña', icon: 'pi pi-lock', routerLink: 'main/account/password-setting'},
+            // {label: 'Otros Datos', icon: 'pi pi-user', routerLink: 'others'},
+        ];
+    }
+    
+    go(routerLink: string) {
+        console.log('routerLink', routerLink);
+        this.router.navigate([routerLink]);        
+    }
     ngOnDestroy() {
-        // this.subscription.unsubscribe();
     }
 }

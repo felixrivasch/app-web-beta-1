@@ -24,13 +24,15 @@ export class AccountProfileComponent implements OnInit{
     
     ngOnInit() {
         this.items = [
-            {label: 'Perfil', icon: 'pi pi-user', routerLink: ['/main/account']},
-            {label: 'Constraseña', icon: 'pi pi-lock', routerLink: ['/main/account']},
-            {label: 'Perfil', icon: 'pi pi-user', routerLink: ['/main/account']},
+            {label: 'Perfil', icon: 'pi pi-user', routerLink: 'profile'},
+            {label: 'Constraseña', icon: 'pi pi-lock', routerLink: 'password'},
+            {label: 'Otros Datos', icon: 'pi pi-user', routerLink: 'others'},
         ];
     }
     
     go(routerLink: string[]) {
-        this.router.navigate(routerLink);
+        console.log('routerLink', routerLink);
+        
+        
     }
 }

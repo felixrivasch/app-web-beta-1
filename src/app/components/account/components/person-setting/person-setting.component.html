@@ -1,0 +1,118 @@
+<p-toast key="tstPersonUpdate"></p-toast>
+<form [formGroup]="personForm" novalidate>
+    <div class="grid-container-form-person">
+        <!-- <div class="col-6">
+            <span class="p-float-label">
+                <p-dropdown id="accessProfile" [options]="listProfile" optionLabel="name" [style]="{'width':'100%'}"
+                            formControlName="accessProfile"  placeholder="Seleccione perfil">
+                </p-dropdown>
+                <label for="accessProfile">Perfil</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('accessProfile')">
+                {{ getFieldMessageError('accessProfile') }}
+            </span>
+        </div> -->
+        <!-- <div class="col-6">
+            <span class="p-float-label">
+                <p-multiSelect id="sucursales" [options]="listSucursal" formControlName="sucursals"
+                                defaultLabel="Seleccione sucursal" optionLabel="name"
+                               selectedItemsLabel="{0} sucursales seleccionadas" scrollHeight="100px">
+                </p-multiSelect>
+                <label for="sucursales">Sucursales</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('sucursals')">
+                {{ getFieldMessageError('sucursals') }}
+            </span>
+        </div> -->
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
+                <input type="text" pInputText id="name" formControlName="name" required
+                        [style]="{'width':'100%'}" />
+                <label for="name">Nombres</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('name')">
+                {{ getFieldMessageError('name') }}
+            </span>
+        </div>
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
+                <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName" required
+                    [style]="{'width':'100%'}" />
+                <label for="fatherLastName">Apellido paterno</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('fatherLastName')">
+                {{ getFieldMessageError('fatherLastName') }}
+            </span>
+        </div>
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
+                <input type="text" pInputText id="motherLastName" formControlName="motherLastName" required
+                    [style]="{'width':'100%'}"/>
+                <label for="motherLastName">Apellido materno</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('motherLastName')">
+                {{ getFieldMessageError('motherLastName') }}
+            </span>
+        </div>
+        <span class="grid-item-form-filter p-float-label">
+            <p-calendar inputId="calendar" formControlName="birthDate" dateFormat="dd-mm-yy" class="p-inputtext-sm"
+                        [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
+            <label for="calendar">Fecha de nacimiento</label>
+            <span class="from_company__invalid" *ngIf="isValidField('birthDate')">
+                {{ getFieldMessageError('birthDate') }}
+            </span>
+        </span>
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
+                <p-dropdown id="profile" [options]="documentTypes" optionLabel="name" formControlName="documentType"
+                    [style]="{'width':'100%'}" placeholder="Seleccione tipo documento">
+                </p-dropdown>
+                <label for="profile">Tipo documento</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('documentType')">
+                {{ getFieldMessageError('documentType') }}
+            </span>
+        </div>
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
+                <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required
+                    [style]="{'width':'100%'}"/>
+                <label for="documentNumber">Documento</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('documentNumber')">
+                {{ getFieldMessageError('documentNumber') }}
+            </span>
+        </div>
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
+                <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
+                    placeholder="Ingrese ubigeo" [minLength]="1" (completeMethod)="filterCitiesByNombre($event)"
+                    [style]="{'width':'100%'}">
+                    <ng-template let-d pTemplate="item">
+                        {{d.description}}
+                    </ng-template>
+                </p-autoComplete>
+                <label for="ubigee">Ciudad / Distrito</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('ubigee')">
+                {{ getFieldMessageError('ubigee') }}
+            </span>
+        </div>
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
+                <input type="text" pInputText id="address" formControlName="address"
+                    [style]="{'width':'100%'}"/>
+                <label for="email">Dirección</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('address')">
+                {{ getFieldMessageError('address') }}
+            </span>
+        </div>
+    </div>
+    <div class="grid-container-form-action">
+        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded"
+                (click)="cancel()" ></button>
+        <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
+                (click)="update()"></button>
+    </div>
+</form>

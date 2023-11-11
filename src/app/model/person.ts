@@ -5,8 +5,10 @@ export class Person {
     name?: string;
     fatherLastName?: string;
     motherLastName?: string;
+    birthDate?: string;
     documentNumber?: string;
     documentType?: any;
     address?: string;
+    urlPhoto?: string;
     ubigee?: Ubigee;
 }

@@ -14,13 +14,12 @@
         </div>
     </div>
     <div class="p-3 md:px-4 lg:px-6 lg:py-4 mt-2 overflow-y-auto" style="max-height: 53vh;" #chatWindow [scrollTop]="chatWindow.scrollHeight">
-        
+        <!-- <app-profile [hidden]="expression"></app-profile> -->
+        <!-- <app-password></app-password> -->
     </div>
-    <div class="p-3 md:p-4 lg:p-6 flex flex-column sm:flex-row align-items-center mt-auto border-top-1 surface-border gap-3">
-        
-    </div>
+    <!-- <div class="p-3 md:p-4 lg:p-6 flex flex-column sm:flex-row align-items-center mt-auto border-top-1 surface-border gap-3">
+    </div> -->
 </div>
-
 <!-- <p-overlayPanel #op styleClass="w-full sm:w-30rem">
     <ng-template pTemplate>
         <button *ngFor="let emoji of emojis;" pButton pRipple (click)="op.hide(); onEmojiSelect(emoji)" type="button" [label]="emoji" class="p-2 p-button-text text-2xl"></button>

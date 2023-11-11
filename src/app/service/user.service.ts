@@ -17,6 +17,10 @@ export class UserService implements DownloadData<User> {
         return this.http.get(this.baseUrl);
     }
 
+    findById(id: number) {
+        return this.http.get(`${this.baseUrl}/${id}`);
+    }
+
     findAllPage(params: string): Observable<User[]> {
         return this.http.get<User[]>(this.baseUrl + '?' + params);
     }

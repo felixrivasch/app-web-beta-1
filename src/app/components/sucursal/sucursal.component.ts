@@ -138,6 +138,8 @@ export class SucursalComponent implements OnInit {
     }
 
     modelToForm(model: Sucursal): void {
+        console.log(model.ubigee);
+        
         this.modelForm.patchValue({
             name: model.name,
             company: model.company,
@@ -162,16 +164,14 @@ export class SucursalComponent implements OnInit {
             `districtCode=${ubigeo.districtCode}`
         ];
         this.ubiggeService.getCity(params.join('&')).subscribe(
-            data => {
-                if (data != null) {
+            ubigee => {
+                if (ubigee != null) {
                     this.modelForm.patchValue({
-                        ubigee: data
+                        ubigee: ubigee
                     });
                 }
-
             }
         );
-
     }
 
     get name() {

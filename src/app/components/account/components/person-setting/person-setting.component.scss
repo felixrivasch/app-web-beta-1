@@ -1,0 +1,27 @@
+.grid-container-form-person {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    row-gap: 2.5rem;
+    column-gap: 3rem;
+    margin: 3.5rem 3rem;
+    justify-content: right;
+
+    .grid-item-form-person {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
+.grid-container-form-action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: right;
+    gap: 1rem;
+    margin-right: 3rem;
+    margin-bottom: 3rem;
+}
+
+.form-profile--invalid {
+    color: rgb(255, 3, 3);
+}
+
