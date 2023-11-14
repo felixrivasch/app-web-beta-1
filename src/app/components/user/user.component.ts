@@ -46,15 +46,16 @@ export class UserComponent implements OnInit {
 
     buildCols() {
         this.cols = [
-            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
-            { field: 'createdAt', header: 'Fecha registro', width: '85px', minWidth: '50px'},
-            { field: 'username', header: 'Usuario', width: '110px', minWidth: '50px'},
-            { field: 'person.name', header: 'Nombres', width: '100px', minWidth: '50px'},
-            { field: 'person.fatherLastName', header: 'Apellidos', width: '130px', minWidth: '50px'},
-            { field: 'person.cellphone', header: 'Celular', width: '75px', minWidth: '50px'},
-            { field: 'accessProfile.name', header: 'Perfil de acceso', width: '120px', minWidth: '50px'},
-            { field: 'active', header: 'Estado', width: '85px', minWidth: '50px'},
-            { field: 'actions', header: '', width: '70px', minWidth: '50px'},
+            { field: 'actions', header: '#', width: '2rem', minWidth: '2rem' },
+            { field: 'createdAt', header: 'Fecha registro', width: '12rem', minWidth: '12rem'},
+            { field: 'username', header: 'Usuario', width: '10rem', minWidth: '10rem'},
+            { field: 'person.name', header: 'Nombres', width: '12rem', minWidth: '12rem'},
+            { field: 'person.fatherLastName', header: 'Apellidos', width: '15rem', minWidth: '15rem'},
+            { field: 'cellphone', header: 'Celular', width: '8rem', minWidth: '8rem'},
+            { field: 'email', header: 'Email', width: '20rem', minWidth: '20rem'},
+            { field: 'accessProfile.name', header: 'Perfil de acceso', width: '12rem', minWidth: '12rem'},
+            { field: 'status', header: 'Estado', width: '8rem', minWidth: '8rem'},
+            { field: 'actions', header: '', width: '10rem', minWidth: '8rem'},
         ];
     }
 

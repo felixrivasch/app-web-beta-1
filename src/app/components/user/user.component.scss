@@ -6,14 +6,22 @@
     font-size: 12px;
     letter-spacing: .3px;
 
-    &.status-true {
+    &.status-ACTIVO {
         background: #C8E6C9;
         color: #256029;
     }
 
-    &.status-false {
+    &.status-INACTIVO {
         background: #FFCDD2;
         color: #C63737;
+    }
+    &.status-PENDIENTE_ACTIVACION {
+        background: #ffe365;
+        color: #256029;
+    }
+    &.status-BLOQUEADO {
+        background: #4e4e4e;
+        color: #ffffff;
     }
 }
 

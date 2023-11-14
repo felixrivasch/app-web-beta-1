@@ -75,10 +75,11 @@
                                 <td>{{user.username}}</td>
                                 <td>{{user.person?.name}}</td>
                                 <td>{{user.person?.fatherLastName}} {{user.person?.motherLastName}}</td>
-                                <td>{{user.person?.cellphone}}</td>
+                                <td>{{user.cellphone}}</td>
+                                <td>{{user.email}}</td>
                                 <td>{{user.accessProfile.name}}</td>
                                 <td>
-                                    <span [class]="'user-badge status-' + user.active">{{user.active?'ACTIVO':'INACTIVO'}}</span>
+                                    <span [class]="'user-badge status-' + user.status">{{user.status}}</span>
                                 </td>
                                 <td>
                                     <div class="flex">
@@ -92,12 +93,12 @@
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="7">No se encontraron usuarios.</td>
+                                <td colspan="8">No se encontraron usuarios.</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">
                             <tr>
-                                <td colspan="7">Cargando usuarios. Por favor esperar.</td>
+                                <td colspan="8">Cargando usuarios. Por favor esperar.</td>
                             </tr>
                         </ng-template>
                     </p-table>
