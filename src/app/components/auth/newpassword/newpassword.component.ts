@@ -1,11 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Params } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
 import { PasswordRequest } from 'src/app/model/password-request';
 import { AuthService } from 'src/app/service/auth.service';
 import { Constants } from 'src/app/utilities/constants';
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 
 @Component({
     templateUrl: './newpassword.component.html'
@@ -15,11 +17,14 @@ export class NewPasswordComponent implements OnInit {
     newPassword: string;
     confirmPassword: string;
     activationCode: string;
+    createPasswordForm: FormGroup;
 
     constructor(private layoutService: LayoutService,
         private readonly activatedRoute: ActivatedRoute,
         private readonly authService: AuthService,
         private readonly messageService: MessageService,
+        private readonly fb: FormBuilder,
+        private readonly router: Router,
     ) { }
 
     ngOnInit(): void {
@@ -28,8 +33,21 @@ export class NewPasswordComponent implements OnInit {
                 this.activationCode = params['activationCode'];
                 this.validateCode(this.activationCode);
             }
-        })
+        });
     }
+
+    builderForm() {
+        this.createPasswordForm = this.fb.group({
+            activationCode: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            newPassword: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            confirmPassword: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+        }, {
+            validators: [
+                CustomValidators.password,
+            ]
+        });
+    }
+
     rememberMe: boolean = false;
 
     get dark(): boolean {
@@ -39,7 +57,7 @@ export class NewPasswordComponent implements OnInit {
     validateCode(activationCode: string) {
         this.authService.validateCode(activationCode).subscribe({
             next: (response) => {
-
+                
             },
             error: (error: HttpErrorResponse) => {
                 const errorMessage =
@@ -67,7 +85,10 @@ export class NewPasswordComponent implements OnInit {
         } as PasswordRequest
         this.authService.activateAccount(passwordRequest).subscribe({
             next: (response) => {
-
+                this.showMsg('info', 'Su cuenta ha sido activada correctamente');
+                setTimeout(() => {
+                    this.router.navigate(['/auth/login']);
+                }, 3000);
             },
             error: (error: HttpErrorResponse) => {
                 const errorMessage =

@@ -78,6 +78,8 @@ export class UserRegisterComponent implements OnInit {
       this.loadSucursalesByIdCompany();
     } else {
       if (this.user) {
+        console.log('user: ', this.user);
+        
         this.modelToForm(this.user);
       } else {
         this.user = User.initialize();

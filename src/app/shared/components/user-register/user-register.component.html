@@ -78,24 +78,6 @@
             </div>
             <div class="col-6">
                 <span class="p-float-label">
-                    <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required />
-                    <label for="email">Email</label>
-                </span>
-                <span class="from_company__invalid" *ngIf="isValidField('email')">
-                    {{ getFieldMessageError('email') }}
-                </span>
-            </div>
-            <div class="col-6">
-                <span class="p-float-label">
-                    <input type="text" pInputText id="cellphone" formControlName="cellphone"  />
-                    <label for="cellphone">Celular</label>
-                </span>
-                <span class="from_company__invalid" *ngIf="isValidField('cellphone')">
-                    {{ getFieldMessageError('cellphone') }}
-                </span>
-            </div>
-            <div class="col-6">
-                <span class="p-float-label">
                     <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
                                     placeholder="Ingrese ubigeo" [minLength]="1"
                                     (completeMethod)="filterCitiesByNombre($event)">
@@ -116,6 +98,24 @@
                 </span>
                 <span class="from_company__invalid" *ngIf="isValidField('address')">
                     {{ getFieldMessageError('address') }}
+                </span>
+            </div>
+            <div class="col-6">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="email" formControlName="email"  placeholder="example@gmail.com" required />
+                    <label for="email">Email</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('email')">
+                    {{ getFieldMessageError('email') }}
+                </span>
+            </div>
+            <div class="col-6">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="cellphone" formControlName="cellphone"  />
+                    <label for="cellphone">Celular</label>
+                </span>
+                <span class="from_company__invalid" *ngIf="isValidField('cellphone')">
+                    {{ getFieldMessageError('cellphone') }}
                 </span>
             </div>
         </div>

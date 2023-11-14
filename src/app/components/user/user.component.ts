@@ -179,7 +179,7 @@ export class UserComponent implements OnInit {
             rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.users = this.users.filter(val => val.id !== model.id);
-                this.user = {};
+                this.user = null;
                 this.userService.delete(model.id).subscribe(() => {
                     this.showMsg('success', 'Se eliminó correctamente');
                 }, error => {
