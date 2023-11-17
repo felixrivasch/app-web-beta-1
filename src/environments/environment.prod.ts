@@ -1,3 +1,4 @@
 export const environment = {
-  production: true
+  production: true,
+  END_POINT: 'api.qoritec.com:9002/',
 };
