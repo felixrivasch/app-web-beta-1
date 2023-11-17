@@ -110,7 +110,7 @@
 
                             </tr>
                         </ng-template>
-                        <ng-template pTemplate="rowexpansion" let-detail>
+                        <ng-template pTemplate="rowexpansion" let-detail let-sale>
                             <tr>
                                 <td colspan="9">
                                     <div class="p-3">
@@ -133,9 +133,14 @@
                                 <td>{{detail.amount | currency:'S/ ':true:'1.2-2'}}</td>
                                 <td> <span [class]="'purchase status-' + detail.paymentStatus">{{detail.paymentStatus}}</span></td>
                                 <td>
-                                    <button pButton  class="p-button-primary p-button-outlined p-button-rounded"
-                                            (click)="print(sale)" pTooltip="cobrar" icon="pi pi-credit-card" tooltipPosition="left">
-                                    </button>
+                                    <div style="display: flex; gap: 1rem;">
+                                        <button *ngIf="detail.paymentStatus == 'PENDIENTE'" pButton  class="p-button-primary p-button-outlined p-button-rounded"
+                                                (click)="charge(sale, detail)" pTooltip="Cobrar" icon="pi pi-credit-card" tooltipPosition="left">
+                                        </button>
+                                        <button *ngIf="detail.paymentStatus == 'PAGADO'" pButton  class="p-button-primary p-button-outlined p-button-rounded"
+                                                (click)="restoreFeePayment(sale, detail)" pTooltip="Cancelar Cobro" icon="pi pi-step-backward-alt" tooltipPosition="left">
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         </ng-template>
@@ -193,3 +198,4 @@
 </div>
 
 </div>
+<p-confirmDialog [style]="{width: '450px'}" key="chargeFeePayment"></p-confirmDialog>

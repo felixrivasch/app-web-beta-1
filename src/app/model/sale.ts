@@ -6,6 +6,7 @@ import { CashRegisterDetail } from "./cash-register-detail";
 import { FormaPagoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
 import { Customer } from "./customer";
 import { SaleDetail } from "./sale-detail";
+import { FeePayment } from "./FeePayment";
 
 export class Sale {
     id?: number;
@@ -20,8 +21,13 @@ export class Sale {
     typePurchaseSale?: 'CONTADO' | 'CREDITO';
     total?: number;
     cashRegisterDetail?: CashRegisterDetail;
-    paymentDetail?: { methodPayment: FormaPagoMovimientoCaja, cardType: TipoTarjeta };
+    paymentDetail?: {
+        methodPayment: FormaPagoMovimientoCaja,
+        cardType: TipoTarjeta,
+        feePayments: FeePayment[],
+    };
     canceled?: boolean;
     serie?: string;
     observation?: string;
+    paymentStatus?: string;
 }

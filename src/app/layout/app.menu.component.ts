@@ -87,7 +87,7 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase/register-purchase'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: false, },
                     { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale/register-sale'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false, },
-                    { label: 'Cuentas por cobrar', icon: 'pi pi-fw pi-credit-card', routerLink: ['/main/accounts-receivable'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false, },
+                    { label: 'Cuentas por cobrar', icon: 'pi pi-fw pi-credit-card', routerLink: ['/main/accounts-receivable'], rol: ['SUPER_USUARIO', 'CUENTAS_COBRAR_VER'], visible: false, },
                     { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/cash-register'], rol: ['SUPER_USUARIO', 'CAJA_VER'], visible: false, },
                     {
                         label: 'Inventario',

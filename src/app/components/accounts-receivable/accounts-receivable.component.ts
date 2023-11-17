@@ -23,6 +23,9 @@ import {HttpErrorResponse} from "@angular/common/http";
 import {MessageValidators} from "../../validator/message-validators";
 import {Constants} from "../../utilities/constants";
 import {subtractDaysFromDate} from "../../utilities/dateUtil";
+import { FeePayment } from 'src/app/model/FeePayment';
+import { AccountReceivableService } from 'src/app/service/account-receivable.service';
+import { PaymentStatus } from 'src/app/enum/payment-status';
 
 @Component({
   selector: 'app-accounts-receivable',
@@ -63,6 +66,7 @@ export class AccountsReceivableComponent implements OnInit {
                 private readonly customerService: CustomerService, private readonly productService: ProductService,
                 private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe,
                 private readonly reportService: ReportService,
+                private readonly accountReceivableService: AccountReceivableService,
                 private router: Router, private readonly cashRegisterService: CashRegisterService) { }
 
     ngOnInit(): void {
@@ -429,6 +433,81 @@ export class AccountsReceivableComponent implements OnInit {
         this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
 
     }
+
+    charge(sale: Sale, feePayment: FeePayment) {
+        console.log('sale in charge', sale);
+        
+        this.confirmationService.confirm({
+            message: `¿Está seguro que desea confirmar el cobro de la <strong>${feePayment.name}</strong>?`,
+            header: 'Confirmar',
+            icon: 'pi pi-exclamation-triangle',
+            key: 'chargeFeePayment',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
+            accept: () => {
+                feePayment.paymentStatus = PaymentStatus.PAGADO;
+                this.accountReceivableService.charge(feePayment).subscribe({
+                    next: (feePayment) => {
+                        console.log('feePayment', feePayment);
+                        this.sales.forEach((saleE) => {
+                            if (sale.id = saleE.id) {
+                                saleE.paymentDetail.feePayments.forEach(feePaymentE => {
+                                    if(feePaymentE.id == feePayment.id) {
+                                        return feePayment;
+                                    }
+                                    return feePaymentE
+                                });
+                                const feePaymentDebt = saleE.paymentDetail.feePayments.find((feePayment) => feePayment.paymentStatus == PaymentStatus.PENDIENTE);
+                                saleE.paymentStatus = feePaymentDebt ? PaymentStatus.PENDIENTE : PaymentStatus.PAGADO;
+                                return saleE;
+                            }
+                            return saleE;
+                        });
+                    }
+                })
+            },
+        });
+    }
+
+    restoreFeePayment (sale: Sale, feePayment: FeePayment) {
+        console.log('sale in restoreFeePayment', sale);
+
+        console.log('feePayment', feePayment);
+        this.confirmationService.confirm({
+            message: `¿Está seguro que desea restaurar la <strong>${feePayment.name}</strong> a su estado anterior?`,
+            header: 'Confirmar',
+            icon: 'pi pi-exclamation-triangle',
+            key: 'chargeFeePayment',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
+            accept: () => {
+                feePayment.paymentStatus = PaymentStatus.PENDIENTE;
+                this.accountReceivableService.cancelFeePayment(feePayment).subscribe({
+                    next: (feePayment) => {
+                        this.sales.forEach((saleE) => {
+                            if (sale.id = saleE.id) {
+                                saleE.paymentDetail.feePayments.forEach(feePaymentE => {
+                                    if(feePaymentE.id == feePayment.id) {
+                                        return feePayment;
+                                    }
+                                    return feePaymentE
+                                });
+                                const feePaymentDebt = saleE.paymentDetail.feePayments.find((feePayment) => feePayment.paymentStatus == PaymentStatus.PENDIENTE);
+                                saleE.paymentStatus = feePaymentDebt ? PaymentStatus.PENDIENTE : PaymentStatus.PAGADO;
+                                return saleE;
+                            }
+                            return saleE;
+                        });
+                    }
+                })
+            },
+        });
+    }
+
     print(sale: Sale) {
         this.reportService.exportVoucherPdf(sale.id).subscribe({
             next: (dataPdf) => {

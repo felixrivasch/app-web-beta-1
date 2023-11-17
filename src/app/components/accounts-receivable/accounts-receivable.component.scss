@@ -53,12 +53,12 @@
     letter-spacing: .3px;
 
     &.status-PENDIENTE {
-        background: #f6f6f6;
-        color: #256029;
+        background: #C8E6C9;
+        color: rgb(55, 117, 198);
     }
     &.status-PAGADO {
         background: #C8E6C9;
-        color: #C63737;
+        color: #256029;
     }
 }
 

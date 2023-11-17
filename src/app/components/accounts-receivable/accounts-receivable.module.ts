@@ -10,6 +10,7 @@ import {SaleStationService} from "../../service/sale-station.service";
 import {ReportService} from "../../service/report.service";
 import {SaleService} from "../../service/sale.service";
 import {CustomerService} from "../../service/customer.service";
+import { AccountReceivableService } from 'src/app/service/account-receivable.service';
 
 
 @NgModule({
@@ -26,7 +27,8 @@ import {CustomerService} from "../../service/customer.service";
         ProductService,
         ReportService,
         SaleService,
-        CustomerService
+        CustomerService,
+        AccountReceivableService,
     ]
 })
 export class AccountsReceivableModule { }
