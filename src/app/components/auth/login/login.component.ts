@@ -36,8 +36,6 @@ export class LoginComponent implements OnInit {
     }
 
     login() {
-        console.log('Entró');
-        
         if (!this.username || !this.password) {
             this.showMsg('info', 'Ingrese usuario y contraseña', 'Usuario');
         } else {

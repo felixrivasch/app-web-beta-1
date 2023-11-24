@@ -30,7 +30,7 @@ export class LocalStorageService {
 
   public get(key: string): any {
     const str = localStorage.getItem(key);
-    return str ? JSON.parse(str) : null;
+    return str == 'undefined' ? null : JSON.parse(str);
   }
 
   public getSingle(key: string): any {

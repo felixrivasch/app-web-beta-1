@@ -78,8 +78,6 @@ export class UserRegisterComponent implements OnInit {
       this.loadSucursalesByIdCompany();
     } else {
       if (this.user) {
-        console.log('user: ', this.user);
-        
         this.modelToForm(this.user);
       } else {
         this.user = User.initialize();
@@ -103,6 +101,7 @@ export class UserRegisterComponent implements OnInit {
     this.user.accessProfile = this.modelForm.value.accessProfile;
     this.user.sucursals= this.modelForm.value.sucursals;
     this.user.email = this.modelForm.value.email;
+    this.user.person.email = this.modelForm.value.email;
     this.user.cellphone = this.modelForm.value.cellphone;
   }
 
@@ -115,9 +114,31 @@ export class UserRegisterComponent implements OnInit {
         accessProfile: model.accessProfile,
         documentType: model.person.documentType,
         documentNumber: model.person.documentNumber,
-        sucursals: model.sucursals
+        sucursals: model.sucursals,
+        address: model.person.address,
+        email: model.email,
+        cellphone: model.cellphone,
+        ubigee: model.person.ubigee,
     });
+    this.getCity(model.person.ubigee);
   }
+
+    getCity(ubigeo: Ubigee) {
+        const params = [
+            `departmentCode=${ubigeo.departmentCode}`,
+            `provinceCode=${ubigeo.provinceCode}`,
+            `districtCode=${ubigeo.districtCode}`
+        ];
+        this.ubiggeService.getCity(params.join('&')).subscribe(
+            ubigee => {
+                if (ubigee != null) {
+                    this.modelForm.patchValue({
+                        ubigee: ubigee
+                    });
+                }
+            }
+        );
+    }
 
   loadProfiles() {
     this.profileService.findAll().subscribe({

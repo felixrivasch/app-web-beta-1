@@ -89,19 +89,21 @@ export class AppTopbarComponent implements OnInit {
     }
 
     loadSaleStations() {
-        this.saleStationService.findByIdSucursal(this.sucursal.id).subscribe({
-            next: saleStations => {
-                this.saleStations = saleStations;
-            },
-            error: (error: any) => {
-                this.saleStations = [];
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                console.log(errorMessage);
-            }
-        })
+        if (this.sucursal) {
+            this.saleStationService.findByIdSucursal(this.sucursal.id).subscribe({
+                next: saleStations => {
+                    this.saleStations = saleStations;
+                },
+                error: (error: any) => {
+                    this.saleStations = [];
+                    const errorMessage =
+                        error.error.message !== undefined
+                            ? error.error.message
+                            : Constants.ERROR_MESSAGE;
+                    console.log(errorMessage);
+                }
+            });
+        }
     }
 
 }

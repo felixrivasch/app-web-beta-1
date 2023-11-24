@@ -11,4 +11,5 @@ export class Person {
     address?: string;
     urlPhoto?: string;
     ubigee?: Ubigee;
+    email?: string;
 }
