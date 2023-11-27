@@ -84,18 +84,19 @@ export class ProductPriceComponent implements OnInit, ControlValueAccessor {
   calculePrice(input: string) {
     const salePrice = this.productPrice.salePrice ? this.productPrice.salePrice : 0;
     const montoPrecioUtilidad = salePrice - this.precioCompraPorPieza;
-    let margenUtilidadCalculada;
+    let margenUtilidadCalculada: number;
     if (this.precioCompraPorPieza) {
       margenUtilidadCalculada = (montoPrecioUtilidad * 100) / this.precioCompraPorPieza;
     }
 
     if (input === 'P') {
-      this.productPrice.utility = margenUtilidadCalculada;
+      this.productPrice.utility = Number(margenUtilidadCalculada.toFixed(2));
     } else if (input === 'U') {
-      this.productPrice.salePrice = (this.productPrice.utility / 100 * this.precioCompraPorPieza) + this.precioCompraPorPieza;
+      const productSalePrice = (this.productPrice.utility / 100 * this.precioCompraPorPieza) + this.precioCompraPorPieza;
+      this.productPrice.salePrice = Number(productSalePrice.toFixed(2));
     } else {
       if (this.productPrice.salePrice) {
-        this.productPrice.utility = margenUtilidadCalculada;
+        this.productPrice.utility = Number(margenUtilidadCalculada.toFixed(2));
       }
     }
     this.productPrice.netSalePrice = undefined;
@@ -105,6 +106,7 @@ export class ProductPriceComponent implements OnInit, ControlValueAccessor {
       } else {
         this.productPrice.netSalePrice = this.productPrice.salePrice;
       }
+      this.productPrice.netSalePrice = Number(this.productPrice.netSalePrice.toFixed(2));
     }
     this.propagateChange();
   }

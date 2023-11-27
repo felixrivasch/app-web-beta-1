@@ -456,14 +456,14 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         if (igv) {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
-            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv);
-            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv);
-            this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice);
+            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(unitPurchasePriceNotIgv.toFixed(2));
+            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(unitSalePriceNotIgv.toFixed(2));
+            this.modelDetailForm.get('averagePurchacePrice').setValue(averagePurchacePrice.toFixed(2));
 
         } else {
-            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(price);
-            this.modelDetailForm.get('unitSalePriceNotIgv').setValue(price / factor);
-            this.modelDetailForm.get('averagePurchacePrice').setValue(price / factor);
+            this.modelDetailForm.get('unitPurchasePriceNotIgv').setValue(price.toFixed(2));
+            this.modelDetailForm.get('unitSalePriceNotIgv').setValue((price / factor).toFixed(2));
+            this.modelDetailForm.get('averagePurchacePrice').setValue((price / factor).toFixed(2));
         }
     }
 

@@ -296,7 +296,8 @@ export class ProductComponent implements OnInit {
     get precioCompraPorPieza() {
         const {factor, purchasePrice} = this.modelForm.getRawValue();
         if (factor && purchasePrice) {
-            return Number(purchasePrice) / Number(factor);
+            const fixedString = (Number(purchasePrice) / Number(factor)).toFixed(2);
+            return Number(fixedString);
         } else {
             return 0;
         }
@@ -306,7 +307,8 @@ export class ProductComponent implements OnInit {
     get precioCompraPorPiezaNeto() {
         const {factor, unitPurchasePriceNotIgv} = this.modelForm.getRawValue();
         if (factor && unitPurchasePriceNotIgv) {
-            return Number(unitPurchasePriceNotIgv) / Number(factor);
+            const fixedString = (Number(unitPurchasePriceNotIgv) / Number(factor)).toFixed(2);
+            return Number(fixedString);
         } else {
             return 0;
         }
@@ -367,15 +369,15 @@ export class ProductComponent implements OnInit {
             const unitSalePriceNotIgv = unitPurchasePriceNotIgv / factor;
             const averagePurchacePrice = price / factor;
             this.modelForm.patchValue({
-                unitPurchasePriceNotIgv: unitPurchasePriceNotIgv,
-                unitSalePriceNotIgv: unitSalePriceNotIgv,
-                averagePurchacePrice: averagePurchacePrice
+                unitPurchasePriceNotIgv: unitPurchasePriceNotIgv.toFixed(2),
+                unitSalePriceNotIgv: unitSalePriceNotIgv.toFixed(2),
+                averagePurchacePrice: averagePurchacePrice.toFixed(2),
             });
         } else {
             this.modelForm.patchValue({
-                unitPurchasePriceNotIgv: price,
-                unitSalePriceNotIgv: price / factor,
-                averagePurchacePrice: price / factor
+                unitPurchasePriceNotIgv: price.toFixed(2),
+                unitSalePriceNotIgv: (price / factor).toFixed(2),
+                averagePurchacePrice: (price / factor).toFixed(2)
             });
         }
 

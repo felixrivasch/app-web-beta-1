@@ -263,13 +263,13 @@
                                                 [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione"
                                                 emptyFilterMessage="No encontrado">
                                         <ng-template pTemplate="selectedItem">
-                                            <div class="country-item country-item-value" *ngIf="unitPurchase" >
-                                                <div>{{unitPurchase.value.nameComplete}}</div>
+                                            <div class="country-item country-item-value">
+                                                <div>{{unitPurchase?.value?.nameComplete}}</div>
                                             </div>
                                         </ng-template>
-                                        <ng-template let-country pTemplate="item">
+                                        <ng-template let-unitPurchaseC pTemplate="item">
                                             <div class="country-item">
-                                                <div>{{country.nameComplete}}</div>
+                                                <div>{{unitPurchaseC.nameComplete}}</div>
                                             </div>
                                         </ng-template>
                                     </p-dropdown>
