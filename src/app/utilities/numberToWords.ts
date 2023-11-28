@@ -193,9 +193,9 @@ export function NumerosALetras(num: number) {
     }
 
     if (data.enteros === 1) {
-        return (millones(data.enteros)  + ' ' + data.letrasCentavos).trim() + ' ' + data.letrasMonedaSingular;
+        return (millones(data.enteros)  + ' y ' + data.letrasCentavos).trim() + ' ' + data.letrasMonedaSingular;
     }
 
-    return (millones(data.enteros) + ' ' + data.letrasCentavos).trim() + ' ' + data.letrasMonedaPlural ;
+    return (millones(data.enteros) + ' y ' + data.letrasCentavos).trim() + ' ' + data.letrasMonedaPlural ;
 }
 

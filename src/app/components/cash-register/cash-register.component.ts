@@ -438,14 +438,15 @@ export class CashRegisterComponent implements OnInit {
                     incomesExpenses
                     .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.INGRESO)
                     .forEach(incomeExpense => {
-                        const methodPayment = incomeExpense.sale.paymentDetail?.methodPayment;
+                        if (incomeExpense.stateMovement == 'ACTIVO') {
+                            const methodPayment = incomeExpense.sale.paymentDetail?.methodPayment;
                             const amount = incomeExpense.amount;
 
                             if (!groupedDataIncome[methodPayment]) {
                                 groupedDataIncome[methodPayment] = 0;
                             }
                             groupedDataIncome[methodPayment] += amount;
-
+                        }
                     });
                     this.paymentMethodsIncome = [...Object.keys(groupedDataIncome)
                         .map((key, value) => {
@@ -455,14 +456,15 @@ export class CashRegisterComponent implements OnInit {
                     incomesExpenses
                     .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.EGRESO)
                     .forEach(incomeExpense => {
-                        const methodPayment = incomeExpense.purchase.paymentDetail?.methodPayment;
+                        if (incomeExpense.stateMovement == 'ACTIVO') {
+                            const methodPayment = incomeExpense.purchase.paymentDetail?.methodPayment;
                             const amount = incomeExpense.amount;
 
                             if (!groupedDataExpenses[methodPayment]) {
                                 groupedDataExpenses[methodPayment] = 0;
                             }
                             groupedDataExpenses[methodPayment] += amount;
-
+                        }
                     });
 
                     this.paymentMethodsExpense = [...Object.keys(groupedDataExpenses)
@@ -485,6 +487,7 @@ export class CashRegisterComponent implements OnInit {
         let totalIncome = 0;
         cashRegister.cashRegisterDetails
             .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.INGRESO)
+            .filter(incomeExpense => incomeExpense.stateMovement != 'ANULADO')
             .forEach(detail => {
                 totalIncome += detail.amount;
             })
@@ -495,6 +498,7 @@ export class CashRegisterComponent implements OnInit {
         let totalExpense = 0;
         cashRegister.cashRegisterDetails
             .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.EGRESO)
+            .filter(incomeExpense => incomeExpense.stateMovement != 'ANULADO')
             .forEach(detail => {
                 totalExpense += detail.amount;
             })

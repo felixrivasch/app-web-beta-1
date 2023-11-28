@@ -11,7 +11,7 @@
             <p-tabMenu [model]="items" [activeItem]="items[0]">
             </p-tabMenu>
             <div style="display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem;">
-                <div style="display: grid; grid-template-columns: 9fr 3fr; gap: 1rem;">
+                <div *ngIf="showFilters" style="display: grid; grid-template-columns: 9fr 3fr; gap: 1rem;">
                     <form [formGroup]="formSearch">
                         <div class="grid-container-form-filter">
                             <span class="grid-item-form-filter p-float-label">
@@ -71,6 +71,7 @@
                                 </div>
                                 <div style="display: flex; justify-content: right; gap: 1rem;">
                                     <button pButton pRipple pTooltip="Nuevo" icon="pi pi-plus" class="p-button-primary p-button-outlined p-button-rounded"  (click)="open()"></button>
+                                    <button pButton pRipple pTooltip="Filtrar" icon="pi pi-filter" class="p-button-warning p-button-outlined p-button-rounded"  (click)="showFilters = !showFilters"></button>
                                     <button pButton pRipple pTooltip="Actualizar" tooltipPosition="left" icon="pi pi-sync" class="p-button-p-button-primary p-button-outlined p-button-rounded" (click)="refreshTable()"></button>
                                 </div>
                             </div>

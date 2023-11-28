@@ -23,6 +23,8 @@ import { ProductExcel } from 'src/app/model/product-excel';
 import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
 import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
+import { FileService } from 'src/app/service/file.service';
+import { CONTAINER } from 'src/app/enum/storage.enum';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -70,12 +72,14 @@ export class ProductComponent implements OnInit {
     @ViewChild('dt1') pTable: Table;
     @ViewChild('op') oPanel: OverlayPanel;
     productSelected: Product;
+    showFilters: boolean = false;
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly  categoryService: CategoryService,
                 private readonly brandService: BrandService, private readonly datepipe: DatePipe,
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                 private readonly parameterService: ParameterService,
                 readonly excelExportService: ExcelExportService<Product, ProductExcel>,
+                private readonly fileService: FileService,
                 private readonly unitCodeService: UnitCodeService, private fb: FormBuilder) { }
 
     ngOnInit(): void {
@@ -659,10 +663,10 @@ export class ProductComponent implements OnInit {
         for(let file of event.files) {
             const formData = new FormData();
             formData.append('file', file, file.name);
-           this.productService.getUrlImage(formData).subscribe({
+           this.fileService.getUrlImage(formData, CONTAINER.PRODUCTS).subscribe({
                next: resp => {
                    console.log(resp)
-                   this.modelForm.get('photo').setValue(resp.message);
+                   this.modelForm.get('photo').setValue(resp);
                    this.showMsg('info', 'Imagen cargada correctamente');
                }, error: error => {
                    const errorMessage =
