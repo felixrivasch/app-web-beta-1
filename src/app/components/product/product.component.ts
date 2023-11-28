@@ -594,27 +594,30 @@ export class ProductComponent implements OnInit {
         if(this.isPristineForm) return;
         this.formToModel();
         const productId = this.product.id;
-        this.productService.save(this.product).subscribe((data: Product) => {
-            if (productId) {
-                this.products[findIndexById(data.id, this.products)] = data;
-                this.showMsg('success', 'Registro actualizado');
-            } else {
-                this.products.push(data);
-                this.showMsg('success', 'Registro creado');
+        this.productService.save(this.product).subscribe({
+            next: (data: Product) => {
+                if (productId) {
+                    this.products[findIndexById(data.id, this.products)] = data;
+                    this.showMsg('success', 'Registro actualizado');
+                } else {
+                    this.products.push(data);
+                    this.showMsg('success', 'Registro creado');
+                }
+                this.dialog = false;
+            },
+            error: (error) => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
+            },
+            complete: () => {
+                this.products = [...this.products];
+                this.product = {};
             }
-            this.dialog = false;
-        }, error => {
-            const errorMessage =
-                error.error.message !== undefined
-                    ? error.error.message
-                    : Constants.ERROR_MESSAGE;
-            this.showMsg('error', errorMessage);
         });
-
-        this.products = [...this.products];
-        this.product = {};
-}
-
+    }
 
     refreshTable() {
         if (this.lazyLoadEvent) {
