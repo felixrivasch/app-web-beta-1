@@ -1,12 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
+import { FileUpload } from 'primeng/fileupload';
+import { CONTAINER } from 'src/app/enum/storage.enum';
 import { DocumentType } from 'src/app/model/document-type';
 import { LoginResponse } from 'src/app/model/login-response';
 import { Person } from 'src/app/model/person';
 import { Ubigee } from 'src/app/model/ubigee';
 import { User } from 'src/app/model/user';
 import { DocumentTypeService } from 'src/app/service/document-type.service';
+import { FileService } from 'src/app/service/file.service';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { PersonService } from 'src/app/service/person.service';
 import { UbigeeService } from 'src/app/service/ubigee.service';
@@ -26,6 +29,8 @@ export class PersonSettingComponent implements OnInit {
     documentTypes: DocumentType[] = [];
     ubigees: Ubigee[] = [];
     person: Person;
+    uploadedFiles: any[] = [];
+    @ViewChild('fileUploadPhoto') fileUploadPhoto: FileUpload;
 
     constructor(private readonly fb: FormBuilder,
         private readonly documentTypeService: DocumentTypeService,
@@ -34,6 +39,7 @@ export class PersonSettingComponent implements OnInit {
         private readonly userService: UserService,
         private readonly personService: PersonService,
         private readonly localStorageService: LocalStorageService,
+        private readonly fileService: FileService,
     ) {
         
     }
@@ -54,7 +60,7 @@ export class PersonSettingComponent implements OnInit {
             documentNumber: [null, [Validators.required, CustomValidators.number, CustomValidators.dni]],
             ubigee: [null, [Validators.required]],
             address: ['', []],
-            urlPhoto: ['', []],
+            urlPhoto: [{value: '', disabled: true}, []],
         }, {
             validators: [
                 CustomValidators.documentNumber,
@@ -157,7 +163,7 @@ export class PersonSettingComponent implements OnInit {
 
     update() {
         if(this.isInvalidForm) return;
-        if(this.isPristineForm) return;
+        // if(this.isPristineForm) return;
         this.formToModel(this.personForm);
         this.personService.update(this.person).subscribe({
             next: (person) => {
@@ -184,6 +190,32 @@ export class PersonSettingComponent implements OnInit {
 
     getFieldMessageError(field: string | number): string | null {
         return MessageValidators.message(this.personForm, field);
+    }
+
+    onUpload(event: any) {       
+        for(let file of event.files) {
+            const formData = new FormData();
+            formData.append('file', file, file.name);
+           this.fileService.getUrlImage(formData, CONTAINER.USERS).subscribe({
+               next: urlPhoto => {
+                    this.fileService.userPhoto = urlPhoto
+                    let user = this.localStorageService.get('user') as LoginResponse;
+                    user.user.urlPhoto = urlPhoto;
+                    this.localStorageService.set('user', user);
+                    this.personForm.get('urlPhoto').setValue(urlPhoto);
+                    this.showMsg('info', 'Imagen cargada correctamente');
+                    event = null;    
+                    this.uploadedFiles = [];
+                    this.fileUploadPhoto.clear();
+               }, error: error => {
+                   const errorMessage =
+                       error.error.message !== undefined
+                           ? error.error.message
+                           : Constants.ERROR_MESSAGE;
+                   this.showMsg('error', errorMessage);
+               }
+           })
+        }
     }
 
     showMsg(type: 'info' | 'warn' | 'error' | 'success', msg: string) {

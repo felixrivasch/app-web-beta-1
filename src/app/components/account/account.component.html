@@ -1,13 +1,13 @@
 <div class="grid-container-account--menu">
-    <div class="card p-0">
+    <div class="card">
         <div class="flex flex-column align-items-center border-bottom-1 surface-border p-6">
-            <img src="assets/demo/images/avatar/circle/avatar-f-1@2x.png" class="w-6rem h-6rem border-circle shadow-4" alt="Asiya Javayant">
+            <img [src]="user.urlPhoto ? user.urlPhoto : fileService.userPhoto"
+                class="w-10rem h-10rem border-circle shadow-4" alt="Imagen usuario">
             <span class="text-900 text-xl font-semibold mt-4">{{user.name}}</span>
             <span class="text-900 text-xl font-semibold mt-4" style="display: flex; flex-direction: column; text-align: center;">
                 <span style="color: gray; font-weight: normal;">Pefil</span>
                 <span>{{user.profile}}</span>
             </span>
-
         </div>
         <div class="grid-container-account--profile">
             <a *ngFor="let item of items" class="grid-item-account--profile"

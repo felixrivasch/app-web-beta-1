@@ -4,6 +4,7 @@ import { MenuItem } from 'primeng/api';
 import { SubscriptionStatus } from 'src/app/enum/subscription-status';
 import { LoginResponse } from 'src/app/model/login-response';
 import { UserSummary } from 'src/app/model/userSummary';
+import { FileService } from 'src/app/service/file.service';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
 
 @Component({
@@ -15,6 +16,7 @@ export class AccountComponent implements OnDestroy{
 
     constructor(private readonly router: Router,
         private readonly localStorageService: LocalStorageService,
+        protected readonly fileService: FileService,
         ) {
     }
 

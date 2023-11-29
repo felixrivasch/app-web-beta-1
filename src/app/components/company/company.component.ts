@@ -24,6 +24,9 @@ import {Constants} from "../../utilities/constants";
 import {findIndexById, isJson} from "../../utilities/function";
 import { OverlayPanel } from 'primeng/overlaypanel';
 import * as moment from 'moment-timezone';
+import { FileService } from 'src/app/service/file.service';
+import { CONTAINER } from 'src/app/enum/storage.enum';
+import { FileUpload } from 'primeng/fileupload';
 
 @Component({
   selector: 'app-company',
@@ -63,13 +66,14 @@ export class CompanyComponent implements OnInit {
     formPeriodRenewal: FormGroup;
     today: Date = new Date();
     uploadedFiles: any[] = [];
-
+    @ViewChild('fileUploadLogo') fileUploadLogo: FileUpload;
 
     constructor(private readonly companyService: CompanyService, private fb: FormBuilder, private commercialItemService: CommercialItemService,
               private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService,
               private readonly ubiggeService: UbigeeService, private moduleAccessService: ModuleAccessService,
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                 readonly excelExportService: ExcelExportService<Company, CompanyExcel>,
+                private readonly fileService: FileService,
                 private readonly datepipe: DatePipe) { }
 
     ngOnInit(): void {
@@ -388,11 +392,8 @@ export class CompanyComponent implements OnInit {
     }
 
     save() {
-        console.log('this.modelForm.value.serviceStartDate: ', this.modelForm.value.serviceStartDate);
-        console.log('this.modelForm.value.serviceEndDate: ', this.modelForm.value.serviceEndDate);
-        
         if(this.isInvalidForm) return;
-        if(this.isPristineForm) return;
+        // if(this.isPristineForm) return;
         this.formToModel();
         const companyId = this.company.id;
         this.companyService.save(this.company).subscribe({
@@ -620,15 +621,18 @@ export class CompanyComponent implements OnInit {
         })
     }
 
-    onUpload(event: any) {
+    onUpload(event: any) {       
         for(let file of event.files) {
             const formData = new FormData();
             formData.append('file', file, file.name);
-           this.companyService.getUrlImage(formData).subscribe({
+           this.fileService.getUrlImage(formData, CONTAINER.LOGOS).subscribe({
                next: resp => {
-                    this.modelForm.get('urlLogo').setValue(resp.message);
-                   this.modelForm.get('photo').setValue(resp.message);
+                   console.log(resp)
+                   this.modelForm.get('urlLogo').setValue(resp);
                    this.showMsg('info', 'Imagen cargada correctamente');
+                   event = null;    
+                   this.uploadedFiles = [];
+                   this.fileUploadLogo.clear();
                }, error: error => {
                    const errorMessage =
                        error.error.message !== undefined

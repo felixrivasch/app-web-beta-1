@@ -11,4 +11,5 @@ export class UserSummary {
     sucursals?: Sucursal[];
     nameCompany?: string;
     name?: string;
+    urlPhoto?: string;
 }
