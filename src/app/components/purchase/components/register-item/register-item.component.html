@@ -67,12 +67,38 @@
                     <div class="grid-item-purchase">
                         <span class="p-float-label">
                             <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText
-                                [style]="{'width':'100%'}">
+                                [style]="{'width':'100%'}" cancelIcon="pi pi-cart-plus">
                             <label for="voucherNumber">Número de comprobante</label>
                         </span>
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'voucherNumber')">
                             {{ getFieldMessageError(modelForm, 'voucherNumber') }}
                         </span>
+                    </div>
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <input type="text" pInputText id="urlVoucher" formControlName="urlVoucher" />
+                            <label for="photo">Url imagen</label>
+                        </span>
+                    </div>
+                    
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <p-fileUpload #fileUploadVoucher mode="basic" chooseLabel="Cargar comprobante"
+                                [style]="{'width':'100%','background-color': 'grey'}"
+                                accept="image/*" [maxFileSize]="5000000" (onUpload)="onUpload($event)">
+                            </p-fileUpload>
+                            <!-- <label for="voucherNumber">Número de comprobante</label> -->
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'voucherNumber')">
+                            {{ getFieldMessageError(modelForm, 'voucherNumber') }}
+                        </span>
+                    </div>
+                    <div class="grid-item-purchase">
+                        <button pButton pRipple icon="pi pi-trash"
+                            class="p-button-danger p-button-outlined" pTooltip="LImpiar comprabante"
+                            (click)="clearVoucherSelected()">
+                        </button>
+                        <!-- <i class="pi pi-eraser" style="font-size: 2rem"></i> -->
                     </div>
                 </div>
                 <div class="grid-container-detail">

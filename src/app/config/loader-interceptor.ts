@@ -9,7 +9,9 @@ import {LoaderRequestService} from "../service/loader-request.service";
 
 
 
-@Injectable()
+@Injectable({
+    providedIn: 'root'
+})
 export class LoaderInterceptor implements HttpInterceptor {
 
     constructor(public auth: AuthService, private readonly messageService: MessageService,
@@ -26,6 +28,8 @@ export class LoaderInterceptor implements HttpInterceptor {
         }
 
         if (!hideLoader) {
+            console.log('loader: ', hideLoader);
+            
             this.showLoader();
         }
 

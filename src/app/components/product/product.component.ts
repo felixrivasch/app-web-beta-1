@@ -25,6 +25,7 @@ import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
 import { FileService } from 'src/app/service/file.service';
 import { CONTAINER } from 'src/app/enum/storage.enum';
+import { FileUpload } from 'primeng/fileupload';
 
 export const ValidateProducPrice = (control: AbstractControl) => {
 
@@ -71,6 +72,7 @@ export class ProductComponent implements OnInit {
     uploadedFiles: any[] = [];
     @ViewChild('dt1') pTable: Table;
     @ViewChild('op') oPanel: OverlayPanel;
+    @ViewChild('fileUploadImage') fileUploadImage: FileUpload;
     productSelected: Product;
     showFilters: boolean = false;
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
@@ -568,6 +570,8 @@ export class ProductComponent implements OnInit {
     }
 
     edit(product: Product) {
+        console.log('uploadedFiles in next: ', this.uploadedFiles);
+
         this.product = {...product};
         this.builderForm();
         this.modelToForm(product);
@@ -595,7 +599,7 @@ export class ProductComponent implements OnInit {
 
     save() {
         if(this.isInvalidForm) return;
-        if(this.isPristineForm) return;
+        // if(this.isPristineForm) return;
         this.formToModel();
         const productId = this.product.id;
         this.productService.save(this.product).subscribe({
@@ -660,6 +664,8 @@ export class ProductComponent implements OnInit {
     }
 
     onUpload(event: any) {
+        console.log('event: ', event);
+        
         for(let file of event.files) {
             const formData = new FormData();
             formData.append('file', file, file.name);
@@ -668,6 +674,9 @@ export class ProductComponent implements OnInit {
                    console.log(resp)
                    this.modelForm.get('photo').setValue(resp);
                    this.showMsg('info', 'Imagen cargada correctamente');
+                   event = null;    
+                   this.uploadedFiles = [];
+                   this.fileUploadImage.clear();
                }, error: error => {
                    const errorMessage =
                        error.error.message !== undefined

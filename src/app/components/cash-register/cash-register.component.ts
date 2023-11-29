@@ -23,6 +23,7 @@ import {findIndexById} from "../../utilities/function";
 import { HttpErrorResponse } from '@angular/common/http';
 import * as moment from 'moment-timezone';
 import { ConfigService } from 'src/app/service/config.service';
+import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Component({
     selector: 'app-cash-register',
@@ -60,6 +61,8 @@ export class CashRegisterComponent implements OnInit {
     messages: Message[];
     cashRegisterOpened: CashRegister;
     showCashRegisterOpened: boolean;
+    @ViewChild('opCashRegisterDetail') oPanel: OverlayPanel;
+    cashRegisterDetailSelected: CashRegisterDetail;
     constructor(private readonly localStorageService: LocalStorageService, private readonly saleStationService: SaleStationService,
         private readonly cashRegisterService: CashRegisterService, private readonly cashRegisterDetailService: CashRegisterDetailService,
         private readonly confirmationService: ConfirmationService,
@@ -486,8 +489,8 @@ export class CashRegisterComponent implements OnInit {
     getTotalIncome(cashRegister: CashRegister): number{
         let totalIncome = 0;
         cashRegister.cashRegisterDetails
-            .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.INGRESO)
             .filter(incomeExpense => incomeExpense.stateMovement != 'ANULADO')
+            .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.INGRESO)
             .forEach(detail => {
                 totalIncome += detail.amount;
             })
@@ -497,8 +500,8 @@ export class CashRegisterComponent implements OnInit {
     getTotalExpense(cashRegister: CashRegister): number{
         let totalExpense = 0;
         cashRegister.cashRegisterDetails
-            .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.EGRESO)
             .filter(incomeExpense => incomeExpense.stateMovement != 'ANULADO')
+            .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.EGRESO)
             .forEach(detail => {
                 totalExpense += detail.amount;
             })
@@ -629,6 +632,13 @@ export class CashRegisterComponent implements OnInit {
         });
         doc.save('table.pdf')
 
+    }
+
+    viewDetail(event: any, cashRegisterDetail: CashRegisterDetail) {
+        console.log('cashRegisterDetail: ', cashRegisterDetail);
+        
+        this.cashRegisterDetailSelected = cashRegisterDetail;
+        this.oPanel.toggle(event);
     }
 
     translate(lang: string) {

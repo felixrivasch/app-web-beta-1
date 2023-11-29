@@ -26,4 +26,5 @@ export class Purchase {
     canceled?: boolean;
     serie?: string;
     observation?: string;
+    urlVoucher?: string;
 }

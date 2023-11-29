@@ -16,6 +16,7 @@ export class LoginComponent implements OnInit {
     password: string;
     isSaveCredentials: boolean;
     rememberMe: boolean = false;
+    loading: boolean = false;
 
     constructor(private readonly layoutService: LayoutService, private readonly router: Router,
         private readonly loginService: AuthService, private readonly messageService: MessageService,
@@ -39,6 +40,7 @@ export class LoginComponent implements OnInit {
         if (!this.username || !this.password) {
             this.showMsg('info', 'Ingrese usuario y contraseña', 'Usuario');
         } else {
+            this.loading = true;
             this.loginService.login(this.username.trim(), this.password.trim()).subscribe(
                 (data: LoginResponse) => {
                     if (data != null) {
@@ -48,6 +50,7 @@ export class LoginComponent implements OnInit {
                         this.localStorageService.set('sucursal', data.user.sucursals[0])
                         this.router.navigateByUrl('/main/brand')
                     }
+                    this.loading = false;
                 },
                 (error) => {
                     if (error.status === 401) {
@@ -57,6 +60,7 @@ export class LoginComponent implements OnInit {
                         const errorMessage = error?.error?.message !== undefined ? error.error.message : 'No se pudo procesar la petición. Error ' + error.status;
                         this.showMsg('error', errorMessage, 'Usuario');
                     }
+                    this.loading = false;
                 });
         }
 

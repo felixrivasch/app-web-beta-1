@@ -430,15 +430,22 @@
                                     <label for="photo">Url imagen</label>
                                 </span>
                             </div>
-
+                            <div class="grid-item-form-create">
+                                <span class="p-float-label">
+                                    <img [src]="modelForm.getRawValue().photo" alt="Imagen del producto" width="100%" style="border-radius: .5rem;">
+                                    <!-- <p-image [src]="modelForm.getRawValue().photo" id="photo" alt="Imagen del producto"
+                                            width="100%" [style]="{'border-radius': '.5rem'}" [preview]="true"></p-image> -->
+                                    <!-- <label for="photo">Imagen</label> -->
+                                </span>
+                            </div>
                         </div>
-                        <div >
-                            <p-fileUpload (uploadHandler)="onUpload($event)"
+                        <div>
+                            <p-fileUpload #fileUploadImage (uploadHandler)="onUpload($event)"
                                           [multiple]="false" accept="image/*" [maxFileSize]="5000000" chooseLabel="Buscar"
                                           uploadLabel="subir" cancelLabel="Cancelar" [customUpload]="true"
                                           invalidFileSizeMessageDetail="El peso maximo de la imagen debe ser 5 MB">
                                 <ng-template pTemplate="content">
-                                    <ul *ngIf="uploadedFiles.length">
+                                    <ul *ngIf="uploadedFiles.length > 0">
                                         <li *ngFor="let file of uploadedFiles">{{file.name}} - {{file.size}} bytes</li>
                                     </ul>
                                 </ng-template>

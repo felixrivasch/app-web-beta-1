@@ -15,6 +15,7 @@ import {SupplierService} from "../../service/supplier.service";
 import {SucursalService} from "../../service/sucursal.service";
 import {SaleStationService} from "../../service/sale-station.service";
 import {ParameterService} from "../../service/parameter.service";
+import { FileUploadModule } from 'primeng/fileupload';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import {ParameterService} from "../../service/parameter.service";
     CommonModule,
     PurchaseRoutingModule,
       PrimeNgModule,
-      ComponentsModule
+      ComponentsModule,
+      FileUploadModule,
   ],
     providers: [
         PurchaseService,
@@ -36,7 +38,7 @@ import {ParameterService} from "../../service/parameter.service";
         SupplierService,
         SucursalService,
         SaleStationService,
-        ParameterService
+        ParameterService,
     ]
 })
 export class PurchaseModule { }

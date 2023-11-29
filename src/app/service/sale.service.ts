@@ -6,7 +6,9 @@ import { Page } from "../model/page";
 import { Sale } from '../model/sale';
 import { SaleDetail } from '../model/sale-detail';
 
-@Injectable()
+@Injectable({
+    providedIn: 'root'
+})
 export class SaleService {
     constructor(private http: HttpClient) {
     }

@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ConfirmationService, MenuItem, MessageService, PrimeNGConfig} from 'primeng/api';
 import {PuchaseType} from 'src/app/enum/purchase.emun';
@@ -31,6 +31,9 @@ import {NumerosALetras} from "../../../../utilities/numberToWords";
 import {convertStringToDate} from "../../../../utilities/dateUtil";
 import {Constants} from "../../../../utilities/constants";
 import {findIndexById} from "../../../../utilities/function";
+import { FileService } from 'src/app/service/file.service';
+import { CONTAINER } from 'src/app/enum/storage.enum';
+import { FileUpload } from 'primeng/fileupload';
 
 @Component({
   selector: 'app-register-item',
@@ -84,6 +87,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     showInstallements = false;
     regExpDate = /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(\d{4})$/;
     items: MenuItem[];
+    @ViewChild('fileUploadVoucher') fileUploadImage: FileUpload;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -91,7 +95,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                 private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService,
                 private readonly confirmationService: ConfirmationService, private readonly parameterService: ParameterService,
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
-                private readonly datePipe: DatePipe,
+                private readonly datePipe: DatePipe, private readonly fileService: FileService,
                 private router: Router) { }
 
     ngOnInit(): void {
@@ -159,6 +163,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             purchaseType: [null, []],
             serie: [null, [Validators.required, CustomValidators.alphaNumeric]],
             purchaseDetails: this.fb.array([], []),
+            urlVoucher: [{value: null, disabled: true}, []],
         });
     }
 
@@ -565,7 +570,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             sucursal: this.sucursal,
             saleStation: this.saleStation,
             // typePurchaseSale: this.typePurchaseSale.value.label,
-            paymentDetail: paymentDetails
+            paymentDetail: paymentDetails,
         }
         return purchase
     }
@@ -798,6 +803,30 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     existProduct() {
         let idsProduct: number[] = this.purchaseDetails.map(purchaseDetail => purchaseDetail.product.id);
         return idsProduct.includes(this.product.value.id);
+    }
+
+    onUpload(event: any) {
+        const file = new FormData(event.file); 
+        console.log('file:', file);
+        
+        // formData.append('file', file, file.name);
+        this.fileService.getUrlImage(file, CONTAINER.VOUCHERS).subscribe({
+            next: (urlVoucher) => {
+                this.modelForm.get('urlVoucher').setValue(urlVoucher);
+                this.fileUploadImage.clear();
+            },
+            error: (error) => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
+            }
+        })
+    }
+
+    clearVoucherSelected() {
+        this.fileUploadImage.clear();
     }
 
     translate(lang: string) {

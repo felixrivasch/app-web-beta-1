@@ -255,11 +255,14 @@
                                                         </td>
                                                         <td>{{detail.amount | currency :'S/ ':true:'1.2-2'}}</td>
                                                         <td>
-                                                            <div class="flex">
+                                                            <div class="flex justify-content-center">
                                                                 <!-- <button pButton pRipple icon="pi pi-user-plus" class="p-button-rounded p-button-info mr-2" (click)="showUserRegister(company)"></button>
                                                                 <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(company)"></button>
                                                                 <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="delete(company)"></button> -->
-                                                                <button pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-success"></button>
+                                                                <button pButton pRipple icon="pi pi-eye" pTooltip="Ver más" size="small"
+                                                                    class="p-button-rounded p-button-outlined p-button-success p-button-sm"
+                                                                    (click)="viewDetail($event, detail)">
+                                                                </button>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -276,6 +279,69 @@
                                                 </ng-template>
                                             </p-table>
                                         </div>
+                                        <p-overlayPanel #opCashRegisterDetail [dismissable]="true">
+                                            <ng-template pTemplate>
+                                                <div class="card">
+                                                    <div class="grid-container-detail">
+                                                        <span>
+                                                            <label for=""><strong>Fecha de creación:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</p>
+                                                        </span>
+                                                        <!-- <span>
+                                                            <label for=""><strong>Código de barras:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.barcode}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Descripción:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.nameComplete}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Unidad de Compra:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.unitPurchase.description}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Unidad de Venta:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.unitSale.description}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Stock:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.stock}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Empresa:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.company.name}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Categoría:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.category.name}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Marca:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.brand.name}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Tipo Producto:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.productType}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Impuesto:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.igv ? 'Incluye IGV' : 'No incluye IGV'}}</p>
+                                                        </span>
+                                                        <span>
+                                                            <label for=""><strong>Es servicio:</strong></label>
+                                                            <p>{{cashRegisterDetailSelected.isService ? 'SÍ' : 'NO'}}</p>
+                                                        </span> -->
+                                                        <span>
+                                                            <label for=""><strong>Imagen:</strong></label>
+                                                            <p class="image">
+                                                                <img src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen producto" width="50">
+                                                            </p>
+                                                            <!-- <p-image src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen" width="50"></p-image> -->
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        </p-overlayPanel>
                                     </div>
                                 </div>
                             </td>

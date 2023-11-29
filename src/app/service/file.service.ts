@@ -13,7 +13,7 @@ export class FileService {
 
     private baseUrl: string = environment.END_POINT + 'api/v1/storage';
 
-    getUrlImage(file: any, container: CONTAINER) {
+    getUrlImage(file: FormData, container: CONTAINER) {
         const param = new HttpParams()
             .set('container', container);
         return this.http.post(`${this.baseUrl}/upload`, file, { params: param, responseType: 'text' });
