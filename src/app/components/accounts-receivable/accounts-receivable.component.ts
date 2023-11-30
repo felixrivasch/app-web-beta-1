@@ -435,8 +435,6 @@ export class AccountsReceivableComponent implements OnInit {
     }
 
     charge(sale: Sale, feePayment: FeePayment) {
-        console.log('sale in charge', sale);
-        
         this.confirmationService.confirm({
             message: `¿Está seguro que desea confirmar el cobro de la <strong>${feePayment.name}</strong>?`,
             header: 'Confirmar',
@@ -450,7 +448,6 @@ export class AccountsReceivableComponent implements OnInit {
                 feePayment.paymentStatus = PaymentStatus.PAGADO;
                 this.accountReceivableService.charge(feePayment).subscribe({
                     next: (feePayment) => {
-                        console.log('feePayment', feePayment);
                         this.sales.forEach((saleE) => {
                             if (sale.id = saleE.id) {
                                 saleE.paymentDetail.feePayments.forEach(feePaymentE => {
@@ -472,9 +469,6 @@ export class AccountsReceivableComponent implements OnInit {
     }
 
     restoreFeePayment (sale: Sale, feePayment: FeePayment) {
-        console.log('sale in restoreFeePayment', sale);
-
-        console.log('feePayment', feePayment);
         this.confirmationService.confirm({
             message: `¿Está seguro que desea restaurar la <strong>${feePayment.name}</strong> a su estado anterior?`,
             header: 'Confirmar',

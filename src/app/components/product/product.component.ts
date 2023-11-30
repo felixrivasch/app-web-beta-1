@@ -521,6 +521,7 @@ export class ProductComponent implements OnInit {
         this.clearProductPrice();
         this.dialog = false;
         this.submitted = false;
+        this.fileUploadImage.clear();
     }
 
 
@@ -570,8 +571,6 @@ export class ProductComponent implements OnInit {
     }
 
     edit(product: Product) {
-        console.log('uploadedFiles in next: ', this.uploadedFiles);
-
         this.product = {...product};
         this.builderForm();
         this.modelToForm(product);
@@ -664,14 +663,11 @@ export class ProductComponent implements OnInit {
     }
 
     onUpload(event: any) {
-        console.log('event: ', event);
-        
         for(let file of event.files) {
             const formData = new FormData();
             formData.append('file', file, file.name);
            this.fileService.getUrlImage(formData, CONTAINER.PRODUCTS).subscribe({
                next: resp => {
-                   console.log(resp)
                    this.modelForm.get('photo').setValue(resp);
                    this.showMsg('info', 'Imagen cargada correctamente');
                    event = null;    

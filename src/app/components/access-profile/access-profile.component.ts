@@ -356,7 +356,6 @@ export class AccessProfileComponent implements OnInit {
     }
 
     get isInvalidForm(): boolean {
-        console.log(this.modelForm)
         if (this.modelForm.invalid) {
             this.modelForm.markAllAsTouched();
             this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.')

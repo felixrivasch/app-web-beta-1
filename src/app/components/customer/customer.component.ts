@@ -265,8 +265,6 @@ export class CustomerComponent implements OnInit {
     }
 
     delete(model: Customer) {
-        console.log('model', model);
-
         this.confirmationService.confirm({
             message: `¿Esta seguro de eliminar al cliente <strong>${model.person.name} ${model.person.fatherLastName}</strong>?`,
             header: 'Confirmar',

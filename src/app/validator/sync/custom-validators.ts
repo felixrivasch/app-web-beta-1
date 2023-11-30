@@ -87,6 +87,20 @@ export class CustomValidators {
         return null;
     }
 
+    // static stock(control: AbstractControl, currentStock_: number): ValidationErrors | null {
+    //     console.log('currentStock_: ', currentStock_);
+        
+    //     if(control.value == null) return null;
+    //     const currentStock = 100;
+    //     const stock: number = Number(control.value);
+    //     if (stock > currentStock) {
+    //         return {
+    //             stockExceed: true
+    //         }
+    //     }
+    //     return null;
+    // }
+
     static dni(control: AbstractControl): ValidationErrors | null {
         const valueString = String(control.value);
         if (valueString.length != 8) {
@@ -243,6 +257,31 @@ export class CustomValidators {
         } else {
             newPassword.setErrors(null);
             confirmPassword.setErrors(null);
+            return null;
+        }
+    }
+
+    static stock(formGroup: FormGroup): ValidationErrors | null {
+        let currentStock = formGroup.get('product')?.value?.stock;
+        console.log('currentStock: ', currentStock);
+        let quantity = formGroup.get('quantity');
+        if (currentStock == null) {
+            quantity.setErrors(null);
+            return null;
+        }
+        let errors = () => {
+            return {
+                stock: {
+                    stockExceed: true,
+                    currentStock: currentStock,
+                }
+            }
+        }
+        if (currentStock < quantity.value) {
+            quantity.setErrors(errors());
+            return errors();
+        } else {
+            quantity.setErrors(null);
             return null;
         }
     }

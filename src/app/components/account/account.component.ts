@@ -36,7 +36,6 @@ export class AccountComponent implements OnDestroy{
     }
 
     go(routerLink: string) {
-        console.log('routerLink', routerLink);
         this.router.navigate([routerLink]);        
     }
     ngOnDestroy() {

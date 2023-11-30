@@ -191,7 +191,7 @@
         </div>
 
 
-        <p-dialog [(visible)]="dialog" header="Producto" [modal]="true" [style]="{width: '800px'}"
+        <p-dialog [(visible)]="dialog" header="Producto" [modal]="true" [style]="{width: '850px'}" (onHide)="hideDialog()"
                   class="p-fluid" (onHide)="clearProductPrice()">
             <ng-template pTemplate="header">
                 <div class="title-dialog">
@@ -262,7 +262,7 @@
                                 <span class="p-float-label">
                                     <p-dropdown [options]="unitCodes" formControlName="unitPurchase" optionLabel="nameComplete"
                                                 [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione"
-                                                emptyFilterMessage="No encontrado">
+                                                emptyFilterMessage="No encontrado" [style]="{'width': '100%'}">
                                         <ng-template pTemplate="selectedItem">
                                             <div class="country-item country-item-value">
                                                 <div>{{unitPurchase?.value?.nameComplete}}</div>
@@ -284,7 +284,7 @@
                                 <span class="p-float-label">
                                     <p-dropdown [options]="unitCodes" formControlName="unitSale" optionLabel="nameComplete"
                                                 [filter]="true" filterBy="nameComplete" [showClear]="true" placeholder="Seleccione"
-                                                emptyFilterMessage="No encontrado">
+                                                emptyFilterMessage="No encontrado" [style]="{'width': '100%'}">
                                         <ng-template pTemplate="selectedItem">
                                             <div class="country-item country-item-value" *ngIf="unitSale" >
                                                 <div>{{unitSale.value.nameComplete}}</div>
@@ -404,6 +404,14 @@
                                     {{ getFieldMessageError('description') }}
                                 </span>
                             </div>
+                            <div class="grid-item-form-create" style="grid-row: 1/4; grid-column: 3/4;">
+                                <span class="p-float-label">
+                                    <img [src]="modelForm.getRawValue().photo" alt="Imagen del producto" width="100%" style="border-radius: .5rem;">
+                                    <!-- <p-image [src]="modelForm.getRawValue().photo" id="photo" alt="Imagen del producto"
+                                            width="100%" [style]="{'border-radius': '.5rem'}" [preview]="true"></p-image> -->
+                                    <!-- <label for="photo">Imagen</label> -->
+                                </span>
+                            </div>
                             <div class="grid-item-form-create">
                                 <span class="p-float-label">
                                     <p-dropdown [options]="brands"  id="brand" formControlName="brand" placeholder="Seleccione"
@@ -424,32 +432,30 @@
                                     </div>
                                 </span>
                             </div>
-                            <div class="grid-item-form-create">
+                            <div class="grid-item-form-create" style="grid-column: 1/3;">
                                 <span class="p-float-label">
                                     <input type="text" pInputText id="photo" formControlName="photo" />
                                     <label for="photo">Url imagen</label>
                                 </span>
                             </div>
-                            <div class="grid-item-form-create">
-                                <span class="p-float-label">
-                                    <img [src]="modelForm.getRawValue().photo" alt="Imagen del producto" width="100%" style="border-radius: .5rem;">
-                                    <!-- <p-image [src]="modelForm.getRawValue().photo" id="photo" alt="Imagen del producto"
-                                            width="100%" [style]="{'border-radius': '.5rem'}" [preview]="true"></p-image> -->
-                                    <!-- <label for="photo">Imagen</label> -->
-                                </span>
+                           
+                            <div class="grid-item-form-create" style="grid-column: 1/4;">
+                                <label style="padding-left: .7rem;">Foto</label>
+                                    <p-fileUpload #fileUploadImage (uploadHandler)="onUpload($event)"
+                                            [multiple]="false" accept="image/*" [maxFileSize]="5000000"
+                                            chooseLabel="Buscar" uploadLabel="subir" cancelLabel="Cancelar" [customUpload]="true"
+                                            cancelStyleClass="p-button-danger p-button-outlined"
+                                            uploadStyleClass="p-button-success p-button-outlined"
+                                            chooseStyleClass="p-button-primary p-button-outlined"
+                                            chooseIcon="pi pi-search"
+                                            invalidFileSizeMessageDetail="El peso maximo de la imagen debe ser 5 MB">
+                                        <ng-template pTemplate="content">
+                                            <ul *ngIf="uploadedFiles.length">
+                                                <li *ngFor="let file of uploadedFiles">{{file.name}} - {{file.size}} bytes</li>
+                                            </ul>
+                                        </ng-template>
+                                    </p-fileUpload>
                             </div>
-                        </div>
-                        <div>
-                            <p-fileUpload #fileUploadImage (uploadHandler)="onUpload($event)"
-                                          [multiple]="false" accept="image/*" [maxFileSize]="5000000" chooseLabel="Buscar"
-                                          uploadLabel="subir" cancelLabel="Cancelar" [customUpload]="true"
-                                          invalidFileSizeMessageDetail="El peso maximo de la imagen debe ser 5 MB">
-                                <ng-template pTemplate="content">
-                                    <ul *ngIf="uploadedFiles.length > 0">
-                                        <li *ngFor="let file of uploadedFiles">{{file.name}} - {{file.size}} bytes</li>
-                                    </ul>
-                                </ng-template>
-                            </p-fileUpload>
                         </div>
                     </p-tabPanel>
                 </p-tabView>

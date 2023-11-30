@@ -224,7 +224,6 @@ export class PaymentTypeComponent implements OnInit {
         // if (this.isPristineForm) return;
         this.paymentTypeService.save(this.formToModel).subscribe({
             next: (paymentType) => {
-                console.log(paymentType);
                 this.showMsg('success', 'Se registró correctamente')
                 this.hideDialog();
             },

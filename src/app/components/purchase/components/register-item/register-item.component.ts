@@ -807,8 +807,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
 
     onUpload(event: any) {
         const file = new FormData(event.file); 
-        console.log('file:', file);
-        
         // formData.append('file', file, file.name);
         this.fileService.getUrlImage(file, CONTAINER.VOUCHERS).subscribe({
             next: (urlVoucher) => {

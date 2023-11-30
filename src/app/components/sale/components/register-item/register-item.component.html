@@ -158,7 +158,7 @@
                                     <td class="flex justify-content-around">
                                         <button pButton pRipple icon="pi pi-pencil"
                                             class="p-button-success p-button-outlined p-button-rounded"
-                                            (click)="edit(purchaseDetail)"></button>
+                                            (click)="edit(purchaseDetail, rowIndex)"></button>
                                         <button pButton pRipple icon="pi pi-trash"
                                             class="p-button-danger p-button-outlined p-button-rounded"
                                             (click)="removeItemByIndex(rowIndex, purchaseDetail)"></button>
@@ -293,7 +293,7 @@
             <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded"
                     (click)="hideDialog()">
             </button>
-            <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
+            <button pButton pRipple label="Agregar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
                     (click)="addItem()">
             </button>
         </div>

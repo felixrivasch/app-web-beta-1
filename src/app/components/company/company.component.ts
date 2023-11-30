@@ -84,8 +84,6 @@ export class CompanyComponent implements OnInit {
         this.getItemTitle();
         this.buildFormSearch();
         this.buildFormPeriodRenewal();
-        console.log('today', this.today);
-
     }
 
     getItemTitle(){
@@ -577,7 +575,6 @@ export class CompanyComponent implements OnInit {
     }
 
     openSubscription(event: any, company: Company) {
-        console.log('company', company)
         this.company = company;
         this.formPeriodRenewal.reset();
         // const startDate = new Date(company.serviceStartDate);
@@ -627,7 +624,6 @@ export class CompanyComponent implements OnInit {
             formData.append('file', file, file.name);
            this.fileService.getUrlImage(formData, CONTAINER.LOGOS).subscribe({
                next: resp => {
-                   console.log(resp)
                    this.modelForm.get('urlLogo').setValue(resp);
                    this.showMsg('info', 'Imagen cargada correctamente');
                    event = null;    

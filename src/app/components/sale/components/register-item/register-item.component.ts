@@ -36,6 +36,7 @@ import {NumerosALetras} from "../../../../utilities/numberToWords";
 import {convertStringToDate} from "../../../../utilities/dateUtil";
 import {findIndexById} from "../../../../utilities/function";
 import { PurchaseDetail } from 'src/app/model/purchase-detail';
+import { stockValidator } from 'src/app/validator/sync/function-validators';
 
 @Component({
     selector: 'app-register-item',
@@ -159,7 +160,7 @@ export class RegisterItemComponent implements OnInit {
     builderForm() {
         this.modelForm = this.fb.group({
             saleDate: [new Date(), [Validators.required]],
-            customer: [null, [Validators.required]],
+            customer: [null, []],
             voucherType: [null, [Validators.required]],
             // voucherNumber: [{value: null, disabled: true}, [Validators.required, CustomValidators.number]],
             purchaseType: [null, []],
@@ -171,7 +172,7 @@ export class RegisterItemComponent implements OnInit {
 
     buildDetailForm() {
         this.modelDetailForm = this.fb.group({
-            product: [null, [Validators.required]],
+            product: [{ value: null, disabled: false}, [Validators.required]],
             igv: [true],
             quantity: [null, [Validators.required, CustomValidators.number]],
             price: [{value: null, disabled: true}, [Validators.required]],
@@ -182,6 +183,10 @@ export class RegisterItemComponent implements OnInit {
             unitPurchasePriceNotIgv: [null, []],
             unitSalePriceNotIgv: [null, []],
             averagePurchacePrice: [null, []],
+        },{
+            validators: [
+                CustomValidators.stock,
+            ]
         });
 
         this.onChangeProduct();
@@ -223,7 +228,7 @@ export class RegisterItemComponent implements OnInit {
             installments: this.fb.array([], [])
         }, {
             validators: [
-                CustomValidators.installement
+                CustomValidators.installement,
             ]
         });
         this.onChangeCardType();
@@ -261,7 +266,7 @@ export class RegisterItemComponent implements OnInit {
             next: (product: Product) => {
                 this.clearSalesPrice();
                 // this.price.setValue(product.purchasePrice);
-                product.salesPrice?.forEach((pv: any) => {
+                product?.salesPrice?.forEach((pv: any) => {
                     this.addProductPrice(pv);
                 });
             }
@@ -403,8 +408,14 @@ export class RegisterItemComponent implements OnInit {
     }
 
     addItem() {
+       
         if (this.isInvalidForm(this.modelDetailForm)) return;
         if (this.isPristineForm(this.modelDetailForm)) return;
+        if (this.product?.value?.stock < this.quantity.value) {
+            this.showMsg('warn', `Stock insuficiente. Ingrese una cantidad menor o igual a ${this.product?.value?.stock}`);
+            return;
+        }
+
         if (this.dialogType == 'add') {
             if (this.existProduct()) {
                 this.showMsg('info', 'El producto ya se encuentra agregado');
@@ -414,7 +425,9 @@ export class RegisterItemComponent implements OnInit {
         } else {
             this.saleDetails[this.indexSaleDetail] = this.formSaleDetailToModel();
         }
+
         this.localStorageService.set('saleDetails', this.saleDetails);
+        this.modelDetailForm.reset();
         this.dialog = false;
     }
 
@@ -492,8 +505,10 @@ export class RegisterItemComponent implements OnInit {
             discount: modelDetail.discount,
         })
     }
-    edit(saleDetail: SaleDetail) {
+    edit(saleDetail: SaleDetail, index: number) {
+        this.indexSaleDetail = index;
         this.buildDetailForm();
+        this.product.disable();
         this.saleDetail = { ...saleDetail };
         this.clearSalesPrice();
         this.modelDetailToFormDetail(saleDetail);
@@ -505,8 +520,6 @@ export class RegisterItemComponent implements OnInit {
         return this.dialogType == 'add' ? 'Agregar Producto' : 'Editar Producto'
     }
     getPriceIgv(saleDetail: SaleDetail, index: number): number {
-
-        this.indexSaleDetail = index;
         if (saleDetail?.product?.igv) {
             return (saleDetail.price * saleDetail.quantity) / (1 + this.igvValue);
         }

@@ -635,8 +635,6 @@ export class CashRegisterComponent implements OnInit {
     }
 
     viewDetail(event: any, cashRegisterDetail: CashRegisterDetail) {
-        console.log('cashRegisterDetail: ', cashRegisterDetail);
-        
         this.cashRegisterDetailSelected = cashRegisterDetail;
         this.oPanel.toggle(event);
     }

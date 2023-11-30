@@ -136,7 +136,7 @@ export class PersonSettingComponent implements OnInit {
         this.person.documentNumber = this.personForm.value.documentNumber;
         this.person.ubigee = this.personForm.value.ubigee;
         this.person.address = this.personForm.value.address;
-        this.person.urlPhoto = this.personForm.value.urlPhoto;
+        this.person.urlPhoto = this.personForm.getRawValue().urlPhoto;
     }
 
     filterCitiesByNombre(event: any) {

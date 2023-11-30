@@ -57,6 +57,9 @@ export class MessageValidators {
                     return message || remainder > 0 ? `Sobran S/ ${remainder.toFixed(2)}` : `Faltan S/ ${(remainder * - 1).toFixed(2)}`
                 case 'passwordError':
                     return message || `Las constraseñas no coindicen`;
+                case 'stock':
+                    const currentStock: number = errors['stock'].currentStock;
+                    return message || `Máx. stock: ${currentStock}`;
                 default :
                     return null;
             }

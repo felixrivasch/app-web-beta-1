@@ -1,8 +1,11 @@
 <p-sidebar [(visible)]="visible" position="right" [transitionOptions]="'.3s cubic-bezier(0, 0, 0.2, 1)'" styleClass="layout-profile-sidebar w-full sm:w-25rem">
     <div class="flex flex-column mx-auto md:mx-0">
-        <span class="mb-2 font-semibold">Bienvenido</span>
-        <span class="text-color-secondary font-medium mb-5">{{user.name}}</span>
-
+        <div class="flex flex-column  align-items-center">
+            <img [src]="user.urlPhoto ? user.urlPhoto : fileService.userPhoto"
+                class="w-10rem h-10rem border-circle shadow-4" alt="Imagen usuario">
+            <span class="mb-2 mt-3 font-semibold">Bienvenido</span>
+            <span class="text-color-secondary font-medium mb-5">{{user.name}}</span>
+        </div>
         <ul class="list-none m-0 p-0">
             <li>
                 <a class="flex surface-border mb-3 p-3 align-items-center border-1 surface-border border-round hover:surface-hover transition-colors transition-duration-150">

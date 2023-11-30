@@ -92,7 +92,7 @@
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{sale.saleDate | date: 'dd-MM-yyyy'}}</td>
                                 <td>{{sale.saleStation.name}}</td>
-                                <td>{{sale.customer.nameComplete}}</td>
+                                <td>{{sale.customer?.nameComplete}}</td>
                                 <td>{{sale.typePurchaseSale}}</td>
                                 <td>{{sale.voucherType.name}}</td>
                                 <td>{{sale.serie}} - {{sale.voucherNumber}}</td>

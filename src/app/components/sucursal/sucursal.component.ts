@@ -138,8 +138,6 @@ export class SucursalComponent implements OnInit {
     }
 
     modelToForm(model: Sucursal): void {
-        console.log(model.ubigee);
-        
         this.modelForm.patchValue({
             name: model.name,
             company: model.company,
