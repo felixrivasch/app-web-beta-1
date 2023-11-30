@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import {DatePipe, HashLocationStrategy, LocationStrategy} from '@angular/common';
+import {CommonModule, DatePipe, HashLocationStrategy, LocationStrategy} from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AppLayoutModule } from './layout/app.layout.module';
@@ -10,14 +10,19 @@ import { LoaderInterceptor } from './config/loader-interceptor';
 import { AuthService } from './service/auth.service';
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
+import { LoaderComponent } from './layout/loader/loader.component';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 @NgModule({
     declarations: [
-        AppComponent
+        AppComponent,
+        LoaderComponent,
     ],
     imports: [
+        CommonModule,
         AppRoutingModule,
         AppLayoutModule,
+        NgxSpinnerModule,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,

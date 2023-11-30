@@ -174,7 +174,7 @@ export class BrandComponent implements OnInit {
 
     delete(brand: Brand) {
         this.confirmationService.confirm({
-            message: `¿Está seguro de eliminar la categoría <strong>${brand.name}</strong>?`,
+            message: `¿Está seguro de eliminar la marca <strong>${brand.name}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-trash',
             key: 'delete',
