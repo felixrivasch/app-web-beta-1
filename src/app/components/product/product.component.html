@@ -136,6 +136,13 @@
                                     <label for=""><strong>Código de barras:</strong></label>
                                     <p>{{productSelected.barcode}}</p>
                                 </span>
+                                <span style="grid-row: 1/6; grid-column: 3/4;">
+                                    <label for=""><strong>Imagen:</strong></label>
+                                    <p class="image">
+                                        <img [src]="productSelected.photo" alt="Imagen producto" width="200">
+                                    </p>
+                                    <!-- <p-image src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen" width="50"></p-image> -->
+                                </span>
                                 <span>
                                     <label for=""><strong>Descripción:</strong></label>
                                     <p>{{productSelected.nameComplete}}</p>
@@ -175,13 +182,6 @@
                                 <span>
                                     <label for=""><strong>Es servicio:</strong></label>
                                     <p>{{productSelected.isService ? 'SÍ' : 'NO'}}</p>
-                                </span>
-                                <span>
-                                    <label for=""><strong>Imagen:</strong></label>
-                                    <p class="image">
-                                        <img src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen producto" width="50">
-                                    </p>
-                                    <!-- <p-image src="https://thinkconversation.files.wordpress.com/2010/07/visa-logo.jpg" alt="Imagen" width="50"></p-image> -->
                                 </span>
                             </div>
                         </div>
