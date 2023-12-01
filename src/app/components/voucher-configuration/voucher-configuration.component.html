@@ -84,9 +84,9 @@
                                 <td>{{voucher.sucursal.name}}</td>
                                 <td style="display: flex; align-content: center; justify-content: space-around;">
                                     <button pButton pRipple icon="pi pi-pencil" class="p-button-warning  p-button-outlined p-button-rounded"
-                                            (click)="edit(voucher)" pTooltip="editar"></button>
+                                            (click)="edit(voucher)" pTooltip="Editar"></button>
                                     <button pButton pRipple icon="pi pi-trash" class="p-button-danger p-button-outlined p-button-rounded"
-                                            (click)="delete(voucher)" pTooltip="eliminar"></button>
+                                            (click)="delete(voucher)" pTooltip="Eliminar"></button>
                                 </td>
                             </tr>
                         </ng-template>
@@ -106,7 +106,7 @@
 
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '400px', height: '280px'}" header="Comprobante" [modal]="true"
+        <p-dialog [(visible)]="dialog" [style]="{width: '350px'}" header="Comprobante" [modal]="true"
                   class="p-fluid">
             <ng-template pTemplate="header">
                 <div class="title-dialog">
@@ -115,10 +115,10 @@
             </ng-template>
             <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>
                 <div class="grid">
-                    <div class="col-6">
+                    <div class="col-12">
                         <div class="field">
                             <label for="voucherType">Tipo comprobante</label>
-                            <p-dropdown id="voucherType" [options]="vouchersType" optionLabel="name" [autoZIndex]="true" [scrollHeight] = "'100px'"
+                            <p-dropdown id="voucherType" [options]="vouchersType" optionLabel="name" [autoZIndex]="true" [scrollHeight] = "'150px'"
                                         formControlName="voucherType" placeholder="Seleccione tipo comprobante">
                             </p-dropdown>
                             <span class="from_company__invalid" *ngIf="isInvalidField('voucherType')">
@@ -126,7 +126,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-12">
                         <div class="field">
                             <label for="serialNumber">Número de serie</label>
                             <input type="text" pInputText id="serialNumber" formControlName="serialNumber" required

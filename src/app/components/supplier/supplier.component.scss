@@ -33,6 +33,7 @@
         .grid-item-form-filter {
             display: grid;
             grid-template-columns: 1fr;
+            align-self: flex-start;
         }
     }
 
@@ -66,6 +67,7 @@
     .grid-item-form-create {
         display: grid;
         grid-template-columns: 1fr;
+        align-self: flex-start;
 
         .grid-subcontiner-form-create {
             display: grid;
@@ -77,6 +79,7 @@
             .grid-subitem-form-create {
                 display: grid;
                 grid-template-columns: 1fr;
+                align-self: flex-start;
             }
         }
 

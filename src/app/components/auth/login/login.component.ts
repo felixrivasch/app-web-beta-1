@@ -48,7 +48,7 @@ export class LoginComponent implements OnInit {
                         this.loginResponse = data;
                         this.localStorageService.set('user', data);
                         this.localStorageService.set('sucursal', data.user.sucursals[0])
-                        this.router.navigateByUrl('/main/brand')
+                        this.router.navigateByUrl(this.loginResponse.user.route);
                     }
                     this.loading = false;
                 },

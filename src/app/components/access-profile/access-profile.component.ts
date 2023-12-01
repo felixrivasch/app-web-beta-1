@@ -296,6 +296,7 @@ export class AccessProfileComponent implements OnInit {
         this.dialog = false;
         this.submitted = false;
         this.listRoles = [];
+        this.modulesAccessOptions = [];
     }
 
 

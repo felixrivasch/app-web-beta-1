@@ -102,7 +102,7 @@ export class VoucherConfigurationComponent implements OnInit {
     formToModel(): void {
         this.voucher.serialNumber = this.modelForm.value.serialNumber;
         this.voucher.voucherCorrelative = this.modelForm.value.voucherCorrelative;
-        this.voucher.voucherType = this.modelForm.value.voucherType;
+        this.voucher.voucherType = this.modelForm.getRawValue().voucherType;
         this.voucher.sucursal = this.sucursal;
     }
 
@@ -168,6 +168,7 @@ export class VoucherConfigurationComponent implements OnInit {
     edit(voucherConfiguration: VoucherConfiguration) {
         this.voucher = { ...voucherConfiguration };
         this.builderForm();
+        this.modelForm.get('voucherType').disable();
         this.modelToForm(voucherConfiguration);
         this.dialog = true;
     }

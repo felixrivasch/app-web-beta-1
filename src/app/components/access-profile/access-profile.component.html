@@ -82,7 +82,7 @@
         </div>
 
         <p-dialog [(visible)]="dialog" [style]="{width: '720px', height: '750px'}" [modal]="true" class="p-fluid"
-                [draggable]="false">
+                [draggable]="false" (onHide)="hideDialog()">
             <ng-template pTemplate="header">
                 <div class="title-dialog">
                     <span>Perfil de acceso</span>

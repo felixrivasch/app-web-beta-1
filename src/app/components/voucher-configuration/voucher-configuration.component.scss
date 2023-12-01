@@ -1,16 +1,18 @@
 .grid-container-form-filter {
     margin-top: 1rem;
     margin-bottom: 1rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    justify-content: space-around;
+    display: flex;
+    flex-wrap: wrap;
+    // display: grid;
+    // grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    // grid-template-columns: repeat(3, 18rem);
+    justify-content: center;
     row-gap: 1.9rem;
     column-gap: 2rem;
 
     .grid-item-form-filter {
         display: grid;
-        grid-template-columns: 1fr;
-
+        grid-template-columns: 18rem;
         .buttons {
             display: flex;
             // flex-basis: 7rem;

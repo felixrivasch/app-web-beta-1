@@ -53,6 +53,7 @@
     .grid-item-form-create {
         display: grid;
         grid-template-columns: 1fr;
+        align-self: flex-start;
         .buttons {
             display: grid;
             justify-content: right;
@@ -73,6 +74,7 @@
     .grid-item-form-price {
         display: grid;
         grid-template-columns: 1fr;
+        align-self: flex-start;
         .buttons {
             display: grid;
             gap: 2rem;
@@ -115,7 +117,6 @@
     display: grid;
     gap: 1.5rem;
     grid-template-columns: 12rem 12rem;
-
 
     .image {
         padding-top: .3rem;
