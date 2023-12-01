@@ -407,10 +407,17 @@
                             <div class="grid-item-form-create" style="grid-row: 1/4; grid-column: 3/4;">
                                 <span class="p-float-label">
                                     <img [src]="modelForm.getRawValue().photo" alt="Imagen del producto" width="100%" style="border-radius: .5rem;">
-                                    <!-- <p-image [src]="modelForm.getRawValue().photo" id="photo" alt="Imagen del producto"
+                                   
+                                </span>
+                                <p class="image">
+                                    <img *ngIf="modelForm.getRawValue().photo; else elseTemplate" [src]="modelForm.getRawValue().urlLogo" alt="Imagen producto" width="100%">
+                                    <ng-template #elseTemplate>
+                                        <span class="title">Imagen producto</span>
+                                    </ng-template>
+                                </p>
+                                 <!-- <p-image [src]="modelForm.getRawValue().photo" id="photo" alt="Imagen del producto"
                                             width="100%" [style]="{'border-radius': '.5rem'}" [preview]="true"></p-image> -->
                                     <!-- <label for="photo">Imagen</label> -->
-                                </span>
                             </div>
                             <div class="grid-item-form-create">
                                 <span class="p-float-label">
