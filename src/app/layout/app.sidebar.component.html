@@ -1,7 +1,12 @@
 <div class="layout-sidebar" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
     <div class="sidebar-header">
         <a class="app-logo">
-            <h4 style="color: rgba(82, 82, 252);">{{companyName}}</h4>
+            <div class="app-logo-small">
+                <img src="assets/layout/images/util/qoritec_logo.png" alt="Qoritec" width="20px">
+            </div>
+            <div class="app-logo-normal">
+                <h4 style="color: rgba(82, 82, 252);">{{companyName}}</h4>
+            </div>
         </a>
         <button class="layout-sidebar-anchor p-link z-2 mb-2" type="button" (click)="anchor()"></button>
     </div>
