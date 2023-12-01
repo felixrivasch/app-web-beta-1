@@ -11,6 +11,7 @@ const routes: Routes = [
         children: [
             { path: 'person-setting', component: PersonSettingComponent },
             { path: 'password-setting', component: PasswordSettingComponent },
+            { path: '', redirectTo: 'person-setting', pathMatch: 'full' },
         ]
     }
 ];

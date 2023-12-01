@@ -42,6 +42,8 @@ export class MessageValidators {
                     return message || `*Formato de fecha inválido`;
                 case 'invalidNumber':
                     return message || `*El campo solo admite números`;
+                case 'invalidDecimalNumber':
+                    return message || `*El campo solo admite números con 2 decimales`;
                 case 'numberWithWhiteSpace':
                     return message || `*El campo no admite espacios en blanco`;
                 case 'rucNotEnabled':

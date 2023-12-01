@@ -87,6 +87,19 @@ export class CustomValidators {
         return null;
     }
 
+    static decimalNumber(control: AbstractControl): ValidationErrors | null {
+        if(control.value == null) return null;
+        const number: string = String(control.value);
+        const regExp: RegExp = /^[0-9]+(\.[0-9]{1,2})?$/;
+
+        if (number && !regExp.test(number)) {
+            return {
+                invalidDecimalNumber: true
+            }
+        }
+        return null;
+    }
+
     // static stock(control: AbstractControl, currentStock_: number): ValidationErrors | null {
     //     console.log('currentStock_: ', currentStock_);
         

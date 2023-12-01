@@ -87,6 +87,7 @@ export class CustomerComponent implements OnInit {
 
     formToModel(): void {
         let person: Person = {};
+        person.id = this.customer.person?.id;
         person.name = this.modelForm.value.name;
         person.fatherLastName = this.modelForm.value.fatherLastName;
         person.motherLastName = this.modelForm.value.motherLastName;

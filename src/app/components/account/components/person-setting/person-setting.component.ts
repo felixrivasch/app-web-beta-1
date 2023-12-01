@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MessageService } from 'primeng/api';
+import { MessageService, PrimeNGConfig } from 'primeng/api';
 import { FileUpload } from 'primeng/fileupload';
 import { CONTAINER } from 'src/app/enum/storage.enum';
 import { DocumentType } from 'src/app/model/document-type';
@@ -17,6 +17,8 @@ import { UserService } from 'src/app/service/user.service';
 import { Constants } from 'src/app/utilities/constants';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
+import * as moment from 'moment-timezone';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-person-setting',
@@ -40,11 +42,14 @@ export class PersonSettingComponent implements OnInit {
         private readonly personService: PersonService,
         private readonly localStorageService: LocalStorageService,
         private readonly fileService: FileService,
+        private readonly translateService: TranslateService,
+        private readonly config: PrimeNGConfig,
     ) {
         
     }
 
     ngOnInit(): void {
+        this.translate('es');
         this.builderForm();
         this.loadDocumentType();
         this.findUserById();
@@ -85,10 +90,10 @@ export class PersonSettingComponent implements OnInit {
     }
 
     findUserById() {
-        this.userService.findById(this.userId).subscribe({
-            next: (user: User) => {
-                this.person = user.person;
-                this.modelToForm(user.person);
+        this.personService.findByUserId(this.userId).subscribe({
+            next: (person) => {
+                this.person = person;
+                this.modelToForm(person);
             }
         })
     }
@@ -113,11 +118,12 @@ export class PersonSettingComponent implements OnInit {
     }
 
     modelToForm(person: Person){
+        const birthDate = moment(person.birthDate).tz('America/Lima').format();
         this.personForm.patchValue({
             name: person.name,
             fatherLastName: person.fatherLastName,
             motherLastName: person.motherLastName,
-            birthDate: person.birthDate,
+            birthDate: new Date(birthDate),
             documentType: person.documentType,
             documentNumber: person.documentNumber,
             ubigee: person.ubigee,
@@ -220,5 +226,10 @@ export class PersonSettingComponent implements OnInit {
 
     showMsg(type: 'info' | 'warn' | 'error' | 'success', msg: string) {
         this.messageService.add({ key: 'tstPersonUpdate', severity: type, summary: 'Empresa', detail: msg });
+    }
+
+    translate(lang: string) {
+        this.translateService.use(lang);
+        this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
     }
 }

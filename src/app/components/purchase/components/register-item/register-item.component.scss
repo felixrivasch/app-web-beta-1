@@ -9,6 +9,7 @@
     .grid-item-purchase {
         display: grid;
         grid-template-columns: 1fr;
+        align-self: flex-start;
     }
 }
 .grid-container-detail {
@@ -53,6 +54,7 @@
     display: grid;
     grid-template-columns: 1fr;
     align-items: center;
+    align-self: flex-start;
 }
 
 .sales-prices-container {

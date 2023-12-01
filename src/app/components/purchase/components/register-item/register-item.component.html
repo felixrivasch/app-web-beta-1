@@ -80,25 +80,9 @@
                             <label for="photo">Url imagen</label>
                         </span>
                     </div>
-                    
                     <div class="grid-item-purchase">
-                        <span class="p-float-label">
-                            <p-fileUpload #fileUploadVoucher mode="basic" chooseLabel="Cargar comprobante"
-                                [style]="{'width':'100%','background-color': 'grey'}"
-                                accept="image/*" [maxFileSize]="5000000" (onUpload)="onUpload($event)">
-                            </p-fileUpload>
-                            <!-- <label for="voucherNumber">Número de comprobante</label> -->
-                        </span>
-                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'voucherNumber')">
-                            {{ getFieldMessageError(modelForm, 'voucherNumber') }}
-                        </span>
-                    </div>
-                    <div class="grid-item-purchase">
-                        <button pButton pRipple icon="pi pi-trash"
-                            class="p-button-danger p-button-outlined" pTooltip="LImpiar comprabante"
-                            (click)="clearVoucherSelected()">
-                        </button>
-                        <!-- <i class="pi pi-eraser" style="font-size: 2rem"></i> -->
+                        <button style="width: 100%;" pButton label="Cargar comprobante" icon="pi pi-upload" class="p-button-primary p-button-outlined"
+                        (click)="openUpload()"></button>
                     </div>
                 </div>
                 <div class="grid-container-detail">
@@ -202,6 +186,26 @@
         </div>
     </div>
 </div>
+
+
+<p-dialog [(visible)]="dialogUpload" [style]="{width: '455px'}" [modal]="true" class="p-fluid"
+    [draggable]="false" (onHide)="hideDialogUpload()">
+    <!-- <label style="padding-left: .7rem;">Comprobante</label> -->
+    <p-fileUpload #fileUploadVoucher (uploadHandler)="onUpload($event)"
+        [multiple]="false" accept="image/*" [maxFileSize]="5000000"
+        chooseLabel="Buscar" uploadLabel="subir" cancelLabel="Cancelar" [customUpload]="true"
+        cancelStyleClass="p-button-danger p-button-outlined"
+        uploadStyleClass="p-button-success p-button-outlined"
+        chooseStyleClass="p-button-primary p-button-outlined"
+        chooseIcon="pi pi-search"
+        invalidFileSizeMessageDetail="El peso maximo de la imagen debe ser 5 MB">
+        <ng-template pTemplate="content">
+            <ul *ngIf="uploadedFiles.length">
+                <li *ngFor="let file of uploadedFiles">{{file.name}} - {{file.size}} bytes</li>
+            </ul>
+        </ng-template>
+    </p-fileUpload>
+</p-dialog>
 
 <p-confirmDialog [style]="{width: '450px'}" key="removePurchaseItem"></p-confirmDialog>
 

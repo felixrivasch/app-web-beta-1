@@ -88,6 +88,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     regExpDate = /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(\d{4})$/;
     items: MenuItem[];
     @ViewChild('fileUploadVoucher') fileUploadImage: FileUpload;
+    uploadedFiles: any[] = [];
+    dialogUpload: boolean = false;
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -174,7 +176,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
             amount: [null, [Validators.required, CustomValidators.number]],
             price: [null, [Validators.required]],
             factor: [{value: null, disabled: true}, []],
-            discount: [0, [CustomValidators.number]],
+            discount: [0, [CustomValidators.decimalNumber]],
             discountPercent: [{value: null, disabled: true}, []],
             purchasePrice: [{value: null, disabled: true}, []],
             salesPrice: this.fb.array([], []),
@@ -262,7 +264,8 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                     return;
                 }
                 this.calculatePriceNotIgv();
-                this.pricePerSaleUnit.setValue(purchasePrice / this.factor.value);
+                const pricePerSaleUnit = Number((purchasePrice / this.factor.value).toFixed(2))
+                this.pricePerSaleUnit.setValue(pricePerSaleUnit);
                 this.discountPercent.setValue(this.discountPercentString);
 
             }
@@ -453,8 +456,6 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
 
     calculatePriceNotIgv() {
-
-
         const {igv, factor} = this.modelDetailForm.getRawValue();
         const price =  this.modelDetailForm.getRawValue().price;
         const unitPurchasePriceNotIgv = price / (1 + this.igvValue);
@@ -805,24 +806,36 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         return idsProduct.includes(this.product.value.id);
     }
 
-    onUpload(event: any) {
-        const file = new FormData(event.file); 
-        // formData.append('file', file, file.name);
-        this.fileService.getUrlImage(file, CONTAINER.VOUCHERS).subscribe({
-            next: (urlVoucher) => {
-                this.modelForm.get('urlVoucher').setValue(urlVoucher);
-                this.fileUploadImage.clear();
-            },
-            error: (error) => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            }
-        })
+    openUpload() {
+        this.dialogUpload = true;
     }
 
+    onUpload(event: any) {
+        for(let file of event.files) {
+            const formData = new FormData();
+            formData.append('file', file, file.name);
+            this.fileService.getUrlImage(formData, CONTAINER.VOUCHERS).subscribe({
+                next: (urlVoucher) => {
+                    this.modelForm.get('urlVoucher').setValue(urlVoucher);
+                    this.showMsg('info', 'Comprobante cargado correctamente'); 
+                    this.hideDialogUpload();
+                },
+                error: (error) => {
+                    const errorMessage =
+                        error.error.message !== undefined
+                            ? error.error.message
+                            : Constants.ERROR_MESSAGE;
+                    this.showMsg('error', errorMessage);
+                }
+            })
+        }  
+    }
+
+    hideDialogUpload() {
+        this.uploadedFiles = [];
+        this.fileUploadImage.clear();
+        this.dialogUpload = false;
+    }
     clearVoucherSelected() {
         this.fileUploadImage.clear();
     }

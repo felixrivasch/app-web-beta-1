@@ -17,6 +17,10 @@ export class PersonService {
         return this.http.get(`${this.baseUrl}/${id}`);
     }
 
+    findByUserId(userId: number) {
+        return this.http.get<Person>(`${this.baseUrl}/find-by-user/${userId}`);
+    }
+
     update(person: Person) {
         return this.http.put(`${this.baseUrl}`, person);
     }

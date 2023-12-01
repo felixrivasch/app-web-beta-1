@@ -152,7 +152,7 @@ export class CashRegisterComponent implements OnInit {
     goCashRegister() {
         const cashReisterStartDate = moment(this.cashRegisterOpened.starDate).tz('America/Lima').format();
         this.startDate = new Date(cashReisterStartDate);
-        const today = moment(new Date()).tz('America/Lima').format('YYYY-MM-DD');
+        const today = moment(new Date()).tz('America/Lima').format();
         this.showCashRegisterOpened = (this.cashRegisterOpened.starDate != today);
         this.search();
     }
