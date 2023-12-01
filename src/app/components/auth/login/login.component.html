@@ -8,6 +8,9 @@
 <p-toast key="tst" [baseZIndex]="99999"></p-toast>
 <div class="px-5 min-h-screen flex justify-content-center align-items-center">
     <div class="border-1 surface-border surface-card border-round py-7 px-4 md:px-7 z-1">
+        <div class="mb-4 flex justify-content-center">
+            <img src="assets/layout/images/util/logo.png" width="250px" alt="Profile" />
+        </div>
         <div class="mb-4">
             <div class="text-900 text-xl font-bold mb-2">Inicia sesion</div>
             <span class="text-600 font-medium">Por favor, ingresa tus credenciales</span>
@@ -26,7 +29,7 @@
             </span>
             <div class="mb-4 flex flex-wrap gap-3">
                 <div>
-                    <p-checkbox name="checkbox" value="val" 
+                    <p-checkbox name="checkbox" value="val"
                                 [(ngModel)]="rememberMe" styleClass="mr-2" [binary]="true"
                                 (ngModelChange)="onChangeIsSaveCredentials($event)"
                                 >

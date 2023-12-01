@@ -12,7 +12,7 @@ export class FileService {
     userPhoto: string;
 
     constructor(private http: HttpClient) {
-        this.userPhoto = 'assets/layout/images/util/person_default_1.png';
+        this.userPhoto = 'assets/layout/images/util/user-default.png';
     }
 
     private baseUrl: string = environment.END_POINT + 'api/v1/storage';

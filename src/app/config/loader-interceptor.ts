@@ -28,17 +28,12 @@ export class LoaderInterceptor implements HttpInterceptor {
         }
 
         if (!hideLoader) {
-            console.log('loader: ', hideLoader);
-            
             this.showLoader();
         }
 
         return next.handle(request).pipe(
             map((event: HttpEvent<any>) => {
-                console.log('event instanceof HttpResponse: ', event instanceof HttpResponse);
-                
                 if (event instanceof HttpResponse) {
-
                     this.onEnd();
                 }
                 return event;
