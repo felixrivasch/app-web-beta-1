@@ -7,9 +7,6 @@ export class Supplier {
     id?: number;
     createdAt?: Date;
     company?: Company;
-    name?: string;
-    fatherLastName?: string;
-    motherLastName?: string;
     email?: string;
     cellphone?: number;
     address?: string;
@@ -17,5 +14,7 @@ export class Supplier {
     documentNumber?: string;
     businessName?: string;
     ubigee?: Ubigee;
-    person?: Person;
+    legalRepresentativeName?: string;
+    legalRepresentativeFatherLastName?: string;
+    legalRepresentativeMotherLastName?: string;
 }

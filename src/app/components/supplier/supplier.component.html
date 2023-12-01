@@ -89,14 +89,14 @@
                         <tr>
                             <td>{{rowIndex + 1}}</td>
                             <td>{{supplier.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                            <td>{{supplier.person.documentType.name}}</td>
-                            <td>{{supplier.person.documentNumber}}</td>
+                            <td>{{supplier.documentType?.name}}</td>
+                            <td>{{supplier.documentNumber}}</td>
                             <td>{{supplier.businessName}}</td>
-                            <td>{{supplier.person.ubigee.name}}</td>
-                            <td>{{supplier.person.address}}</td>
+                            <td>{{supplier.ubigee?.name}}</td>
+                            <td>{{supplier.address}}</td>
                             <td>{{supplier.cellphone}}</td>
                             <td>{{supplier.email}}</td>
-                            <td>{{supplier.person.name}} {{supplier.person.fatherLastName}} {{supplier.person.motherLastName}}</td>
+                            <td>{{supplier.legalRepresentativeName}} {{supplier.legalRepresentativeFatherLastName}} {{supplier.legalRepresentativeMotherLastName}}</td>
                             <td style="display: flex; align-content: center; justify-content: space-around;">
                                 <button pButton  icon="pi pi-pencil" class="p-button-rounded p-button-outlined p-button-warning"
                                     (click)="edit(supplier)" pTooltip="editar"></button>

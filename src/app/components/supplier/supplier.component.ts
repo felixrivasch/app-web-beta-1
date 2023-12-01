@@ -72,7 +72,7 @@ export class SupplierComponent implements OnInit {
             { field: 'address', header: 'Dirección', width: '6rem', minWidth: '14rem' },
             { field: 'cellphone', header: 'Celular', width: '6rem', minWidth: '8rem' },
             { field: 'email', header: 'Email', width: '6rem', minWidth: '15rem' },
-            { field: 'name', header: 'Representante legal', width: '20rem', minWidth: '20rem' },
+            { field: 'legalRepresentativeName', header: 'Representante legal', width: '20rem', minWidth: '20rem' },
             { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];
     }
@@ -108,35 +108,33 @@ export class SupplierComponent implements OnInit {
 
     formToModel(): void {
         let person: Person = {};
-        person.name = this.modelForm.value.name;
-        person.fatherLastName = this.modelForm.value.fatherLastName;
-        person.motherLastName = this.modelForm.value.motherLastName;
-        person.documentNumber = this.modelForm.value.documentNumber;
-        person.documentType = this.modelForm.value.documentType;
-        person.address = this.modelForm.value.address;
-        person.ubigee = this.modelForm.value.ubigee;
+        this.supplier.legalRepresentativeName = this.modelForm.value.name;
+        this.supplier.legalRepresentativeMotherLastName = this.modelForm.value.motherLastName;
+        this.supplier.legalRepresentativeFatherLastName = this.modelForm.value.fatherLastName;
+        this.supplier.documentNumber = this.modelForm.value.documentNumber;
+        this.supplier.documentType = this.modelForm.value.documentType;
+        this.supplier.address = this.modelForm.value.address;
+        this.supplier.ubigee = this.modelForm.value.ubigee;
         this.supplier.businessName = this.modelForm.value.businessName;
         this.supplier.email = this.modelForm.value.email;
         this.supplier.cellphone = this.modelForm.value.cellphone;
-        this.supplier.person = person;
-
     }
 
     modelToForm(model: Supplier): void {
         this.modelForm.patchValue({
-            name: model.person.name,
             businessName: model.businessName,
-            fatherLastName: model.person.fatherLastName,
-            motherLastName: model.person.motherLastName,
-            documentNumber: model.person.documentNumber,
-            documentType: model.person.documentType,
+            name: model.legalRepresentativeName,
+            fatherLastName: model.legalRepresentativeFatherLastName,
+            motherLastName: model.legalRepresentativeMotherLastName,
+            documentNumber: model.documentNumber,
+            documentType: model.documentType,
             email: model.email,
             cellphone: model.cellphone,
-            address: model.person.address,
-            ubigee: model.person.ubigee
+            address: model.address,
+            ubigee: model.ubigee
         });
 
-        this.getCity(model.person.ubigee);
+        this.getCity(model.ubigee);
     }
 
 

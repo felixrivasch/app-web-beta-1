@@ -34,7 +34,6 @@ export class PurchaseExcel extends FormatExcel implements GeneralExcel<Purchase,
         }
         super(purchase.id, purchase.purchaseDate);
         this.company = purchase.company.name;
-        this.supplier = purchase.supplier.name;
         this.sucursal = purchase.sucursal.name;
         // this.purchaseDetails = purchase.purchaseDetails;
         // this.purchaseDate = purchase.purchaseDate;
