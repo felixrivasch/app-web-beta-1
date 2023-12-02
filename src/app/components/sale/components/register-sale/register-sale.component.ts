@@ -82,7 +82,7 @@ export class RegisterSaleComponent implements OnInit {
     buildColums() {
         this.cols = [
             { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
-            { field: 'saleDate', header: 'Fecha', width: '100px', minWidth: '7rem' },
+            { field: 'createdAt', header: 'Fecha de registro', width: '100px', minWidth: '7rem' },
             { field: 'saleStation', header: 'Estación venta', width: '200px', minWidth: '10rem' },
             { field: 'customer', header: 'Cliente', width: '200px', minWidth: '15rem' },
             { field: 'typePurchaseSale', header: 'Tipo compra', width: '180px', minWidth: '10rem' },
@@ -445,15 +445,15 @@ export class RegisterSaleComponent implements OnInit {
         this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
 
     }
+
     print(sale: Sale) {
-        this.reportService.exportVoucherPdf(sale.id).subscribe({
-            next: (dataPdf) => {
-
-            },
-            error: (error: HttpErrorResponse) => {
-
-            }
-        })
+        let link = document.createElement('a');
+        link.href = sale.urlVoucher;
+        link.target = '_blank';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        link.remove();
     }
 
     showMsg(type: 'error' | 'info' | 'warn', msg: string) {

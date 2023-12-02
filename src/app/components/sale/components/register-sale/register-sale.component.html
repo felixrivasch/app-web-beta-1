@@ -90,7 +90,7 @@
                         <ng-template pTemplate="body" let-sale let-rowIndex="rowIndex" let-expanded="expanded">
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
-                                <td>{{sale.saleDate | date: 'dd-MM-yyyy'}}</td>
+                                <td>{{sale.createdAt | date: 'dd-MM-yyyy'}}</td>
                                 <td>{{sale.saleStation.name}}</td>
                                 <td>{{sale.customer?.nameComplete}}</td>
                                 <td>{{sale.typePurchaseSale}}</td>
@@ -160,7 +160,7 @@
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="11">No se encontraron compras.</td>
+                                <td colspan="11">No se encontraron ventas.</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">

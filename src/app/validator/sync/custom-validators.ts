@@ -276,8 +276,28 @@ export class CustomValidators {
 
     static stock(formGroup: FormGroup): ValidationErrors | null {
         let currentStock = formGroup.get('product')?.value?.stock;
-        console.log('currentStock: ', currentStock);
         let quantity = formGroup.get('quantity');
+
+        if(quantity.value == "" || quantity.value == null) {
+            return {
+                required: true
+            }
+        };
+
+        const number: string = String(quantity.value);
+
+        const regExpNumber: RegExp = /^[0-9]\d*$/;
+        if (number != number.replace(' ', '')) {
+            return {
+                numberWithWhiteSpace: true
+            }
+        }
+        if (number && !regExpNumber.test(number)) {
+            return {
+                invalidNumber: true
+            }
+        }
+
         if (currentStock == null) {
             quantity.setErrors(null);
             return null;

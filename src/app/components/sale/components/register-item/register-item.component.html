@@ -254,14 +254,15 @@
                             <label>
                                 <strong>Cantidad </strong>({{product?.value?.unitSale?.description}}):
                             </label>
-                            <input id="quantity" formControlName="quantity" pKeyFilter="money" type="text" pInputText
+                            <input id="quantity" formControlName="quantity" style="width: 100%;"
+                                type="text" pInputText
                                 (input)="calcultePriceSale()" />
                             <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'quantity')">
                                 {{ getFieldMessageError(modelDetailForm, 'quantity') }}
                             </span>
                         </div>
                     </div>
-                        <div class="purchase_detail__field">
+                    <div class="purchase_detail__field">
                         <div class="field">
                             <label>
                                 <strong>Precio venta x </strong>{{product?.value?.unitSale?.description}}:
@@ -275,8 +276,10 @@
                     </div>
                     <div class="purchase_detail__field">
                         <div class="field">
-                            <label><strong>Desc x </strong>{{product?.value?.unitSale?.description}}:</label>
-                            <input id="discount" formControlName="discount" style="width: 100%; margin-bottom: 0.2em"
+                            <label>
+                                <strong>Desc x </strong>{{product?.value?.unitSale?.description}}:
+                            </label>
+                            <input id="discount" formControlName="discount" style="width: 100%;"
                                 type="text" pInputText />
                         </div>
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelDetailForm, 'discount')">

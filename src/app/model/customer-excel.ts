@@ -29,9 +29,9 @@ export class CustomerExcel extends FormatExcel implements GeneralExcel<Customer,
         this.email = customer.email;
         this.cellphone = customer.cellphone;
         this.address = customer.address;
-        this.documentType = customer.documentType.name;
-        this.documentNumber = customer.documentNumber;
-        this.ubigee = customer.ubigee.name;
+        this.documentType = customer.person.documentType.name;
+        this.documentNumber = customer.person.documentNumber;
+        this.ubigee = customer.person.ubigee.name;
     }
 
     toExcel(customer: Customer): CustomerExcel {

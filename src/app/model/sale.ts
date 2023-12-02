@@ -30,4 +30,6 @@ export class Sale {
     serie?: string;
     observation?: string;
     paymentStatus?: string;
+    createdAt?: Date;
+    urlVoucher?: string;
 }

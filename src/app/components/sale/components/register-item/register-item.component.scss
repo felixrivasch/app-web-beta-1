@@ -58,7 +58,7 @@
 .purchase_detail__field {
     display: grid;
     grid-template-columns: 1fr;
-    align-items: center;
+    align-items: flex-start;
 }
 
 .sales-prices-container {

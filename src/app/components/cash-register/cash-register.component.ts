@@ -131,11 +131,12 @@ export class CashRegisterComponent implements OnInit {
 
         this.cashRegisterService.findBySucursalAndCashRegister(this.sucursal.id, this.saleStation.id, true)
         .subscribe({
-            next: cashRegister => {
+            next: (cashRegister: CashRegister) => {
                 this.cashRegisterOpened = cashRegister;
                 if (cashRegister) {
                     const today = moment(new Date()).tz('America/Lima').format('YYYY-MM-DD');
-                    this.showCashRegisterOpened = (this.cashRegisterOpened.starDate != today);
+                    const startDate = moment(cashRegister.starDate).tz('America/Lima').format('YYYY-MM-DD');
+                    this.showCashRegisterOpened = ( startDate != today);
                 }
             },
             error: (error: HttpErrorResponse) => {
@@ -152,7 +153,7 @@ export class CashRegisterComponent implements OnInit {
     goCashRegister() {
         const cashReisterStartDate = moment(this.cashRegisterOpened.starDate).tz('America/Lima').format();
         this.startDate = new Date(cashReisterStartDate);
-        const today = moment(new Date()).tz('America/Lima').format();
+        const today = moment(new Date()).tz('America/Lima').format('YYYY-MM-DD');
         this.showCashRegisterOpened = (this.cashRegisterOpened.starDate != today);
         this.search();
     }

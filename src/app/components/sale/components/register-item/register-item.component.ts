@@ -174,9 +174,9 @@ export class RegisterItemComponent implements OnInit {
         this.modelDetailForm = this.fb.group({
             product: [{ value: null, disabled: false}, [Validators.required]],
             igv: [true],
-            quantity: [null, [Validators.required, CustomValidators.number]],
+            quantity: [0, [Validators.required, CustomValidators.number]],
             price: [{value: null, disabled: true}, [Validators.required]],
-            discount: [0, [CustomValidators.number]],
+            discount: [0, [CustomValidators.decimalNumber]],
             discountPercent: [{ value: null, disabled: true }, []],
             salePrice: [{ value: null, disabled: true }, []],
             salesPrice: this.fb.array([], []),
