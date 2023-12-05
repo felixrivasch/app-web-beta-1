@@ -5,3 +5,18 @@
     font-weight: 600;
     font-size: 1.2rem;
 }
+.grid-container-user-register {
+    padding-top: 1rem;
+    margin-bottom: 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    row-gap: 2rem;
+    column-gap: 2rem;
+    .grid-item-user-register{
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+        align-self: flex-start;
+        gap: 1rem;
+    }
+}
