@@ -2,7 +2,6 @@ import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ConfirmationService, MenuItem, MessageService, PrimeNGConfig} from 'primeng/api';
 import {PuchaseType} from 'src/app/enum/purchase.emun';
-import {ValidateProducPrice} from 'src/app/components/product/product.component';
 import {Product} from 'src/app/model/product';
 import {ProductPrice} from 'src/app/model/product-price';
 import {Purchase} from 'src/app/model/purchase';
@@ -318,7 +317,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     }
     createItemFormProductPrice(productPrice?:any): FormGroup {
         return this.fb.group({
-            productPrice: [productPrice, [Validators.required, ValidateProducPrice]]
+            productPrice: [productPrice, [Validators.required, CustomValidators.validateProducPrice]]
         });
     }
 

@@ -1,4 +1,4 @@
-<p-dialog [(visible)]="dialog" [style]="{width: '600px', height: '460px'}" [modal]="true" class="p-fluid"
+<p-dialog [(visible)]="dialog" [style]="{width: '600px'}" [modal]="true" class="p-fluid"
             (onHide)="hideDialog()">
     <ng-template pTemplate="header">
         <div class="title-dialog">
@@ -79,7 +79,7 @@
             <div class="col-6">
                 <span class="p-float-label">
                     <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
-                                    placeholder="Ingrese ubigeo" [minLength]="1"
+                                    placeholder="Ingrese ubigeo" [minLength]="1" [autoHighlight]="true" [forceSelection]="true"
                                     (completeMethod)="filterCitiesByNombre($event)">
                         <ng-template let-d pTemplate="item">
                             {{d.description}}

@@ -78,6 +78,6 @@ export class LoginComponent implements OnInit {
     }
 
     showMsg(type: string, msg: string, title: string) {
-        this.messageService.add({ key: 'tst', severity: type, summary: title, detail: msg });
+        this.messageService.add({ key: 'tstLogin', severity: type, summary: title, detail: msg });
     }
 }

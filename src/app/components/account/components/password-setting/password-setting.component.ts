@@ -67,6 +67,7 @@ export class PasswordSettingComponent {
         this.userService.changePassword(this.passwordForm.value).subscribe({
             next: (person) => {
                 this.showMsg('success', 'Constraseña actualizada correctamente');
+                this.passwordForm.reset();
             },
             error: (error: any) => {
                 const errorMessage =

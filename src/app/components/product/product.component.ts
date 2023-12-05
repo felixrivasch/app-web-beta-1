@@ -27,23 +27,6 @@ import { FileService } from 'src/app/service/file.service';
 import { CONTAINER } from 'src/app/enum/storage.enum';
 import { FileUpload } from 'primeng/fileupload';
 
-export const ValidateProducPrice = (control: AbstractControl) => {
-
-    if (!control.value) {
-        return null;
-    }
-    if (!control.value.utility) {
-        return {utility: true};
-    }
-    if (!control.value.salePrice) {
-        return {salePrice: true};
-    }
-    if (!control.value.wholesaleUnit) {
-      return {wholesaleUnit: true};
-    }
-    return null;
-};
-
 @Component({
   selector: 'app-product',
   templateUrl: './product.component.html',
@@ -88,9 +71,9 @@ export class ProductComponent implements OnInit {
         this.productTypes = [
             {label: 'ARTICULO', value: 'ARTICULO'},
             {label: 'PAQUETE', value: 'PAQUETE'},
-            // {label: 'PLATILLO', value: 'PLATILLO'},
-            // {label: 'INSUMO', value: 'INSUMO'},
-            // {label: 'COMBO', value: 'COMBO'},
+            {label: 'PLATILLO', value: 'PLATILLO'},
+            {label: 'INSUMO', value: 'INSUMO'},
+            {label: 'COMBO', value: 'COMBO'},
         ];
         this.getItemTitle();
         this.translate('es');
@@ -380,11 +363,13 @@ export class ProductComponent implements OnInit {
                 averagePurchacePrice: averagePurchacePrice.toFixed(2),
             });
         } else {
-            this.modelForm.patchValue({
-                unitPurchasePriceNotIgv: price.toFixed(2),
-                unitSalePriceNotIgv: (price / factor).toFixed(2),
-                averagePurchacePrice: (price / factor).toFixed(2)
-            });
+            if (price) {
+                this.modelForm.patchValue({
+                    unitPurchasePriceNotIgv: Number(price).toFixed(2),
+                    unitSalePriceNotIgv: (price / factor).toFixed(2),
+                    averagePurchacePrice: (price / factor).toFixed(2)
+                });
+            }
         }
 
 
@@ -403,7 +388,7 @@ export class ProductComponent implements OnInit {
 
     createItemFormProductPrice(productPrice?:any): FormGroup {
         return this.fb.group({
-            productPrice: [productPrice, [Validators.required, ValidateProducPrice]]
+            productPrice: [productPrice, [Validators.required, CustomValidators.validateProducPrice]]
         });
     }
 
@@ -411,18 +396,23 @@ export class ProductComponent implements OnInit {
     deleteProductPrice(i:number) {
         const itemsFa = this.modelForm.get('salesPrice') as FormArray;
         this.confirmationService.confirm({
-            key: 'pv',
-            icon: 'pi pi-info-circle',
-            message: `Está seguro de eliminar el precio ${(i + 1)}?`,
+            header: 'Eliminar precio de venta',
+            icon: 'pi pi-trash',
+            key: 'deletePv',
+            acceptLabel: 'Aceptar',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'Cancelar',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
+            message: `Está seguro que desea eliminar el precio ${(i + 1)}?`,
             accept: () => {
                 itemsFa.removeAt(i);
             },
-            acceptLabel: 'Si',
-            rejectLabel: 'No'
         });
     }
 
     isValidFieldInArray(formArray: FormArray, index: number) {
+        console.log('formArray: ', formArray);
+        
         return (formArray.controls[index] as any).controls.productPrice.errors &&
                 (formArray.controls[index] as any).controls.productPrice.touched
     }
@@ -691,6 +681,5 @@ export class ProductComponent implements OnInit {
     translate(lang: string) {
         this.translateService.use(lang);
         this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
-
     }
 }

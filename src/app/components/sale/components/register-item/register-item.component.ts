@@ -25,7 +25,6 @@ import {Subscription} from 'rxjs';
 import {FormaPagoMovimientoCaja, TipoTarjeta} from 'src/app/enum/cash-register';
 import {PuchaseType} from 'src/app/enum/purchase.emun';
 import {CustomValidators} from 'src/app/validator/sync/custom-validators';
-import {ValidateProducPrice} from 'src/app/components/product/product.component';
 
 import {HttpErrorResponse} from '@angular/common/http';
 import {MessageValidators} from 'src/app/validator/message-validators';
@@ -315,7 +314,7 @@ export class RegisterItemComponent implements OnInit {
     }
     createItemFormProductPrice(productPrice?: any): FormGroup {
         return this.fb.group({
-            productPrice: [productPrice, [Validators.required, ValidateProducPrice]]
+            productPrice: [productPrice, [Validators.required, CustomValidators.validateProducPrice]]
         });
     }
 

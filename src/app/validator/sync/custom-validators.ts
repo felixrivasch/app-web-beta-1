@@ -318,4 +318,23 @@ export class CustomValidators {
             return null;
         }
     }
+
+        static validateProducPrice(control: AbstractControl): ValidationErrors | null {
+        if (!control.value) {
+            return null;
+        }    
+        if (control.value.utility === '') {
+            return {utility: true};
+        }
+        if (control.value.utility === '0') {
+            return null;
+        }
+        if (!control.value.salePrice) {
+            return {salePrice: true};
+        }
+        if (!control.value.wholesaleUnit) {
+          return {wholesaleUnit: true};
+        }
+        return null;
+    };
 }
