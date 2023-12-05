@@ -6,11 +6,11 @@
     font-size: 1.2rem;
 }
 .grid-container-user-register {
-    padding-top: 1rem;
+    padding-top: 1.5rem;
     margin-bottom: 4rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    row-gap: 2rem;
+    row-gap: 2.5rem;
     column-gap: 2rem;
     .grid-item-user-register{
         display: grid;
