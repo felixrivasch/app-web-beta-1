@@ -136,9 +136,9 @@ export class CashRegisterComponent implements OnInit {
                 this.cashRegisterOpened.starDate = moment(cashRegister.starDate).tz('America/Lima').format('DD-MM-YYYY');
 
                 if (cashRegister) {
-                    const today = moment(new Date()).tz('America/Lima').format('YYYY-MM-DD');
-                    const startDate = moment(cashRegister.starDate).tz('America/Lima').format('YYYY-MM-DD');
-                    this.showCashRegisterOpened = ( startDate != today);
+                    const today = moment(new Date()).tz('America/Lima').format('DD-MM-YYYY');
+                    const startDate = cashRegister.starDate;
+                    this.showCashRegisterOpened = (startDate != today);
                 }
             },
             error: (error: HttpErrorResponse) => {
