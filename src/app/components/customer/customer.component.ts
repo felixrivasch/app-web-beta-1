@@ -14,6 +14,7 @@ import { CustomerExcel } from 'src/app/model/customer-excel';
 import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
 import {Person} from "../../model/person";
+import { DocumentType } from 'src/app/model/document-type';
 
 @Component({
   selector: 'app-customer',
@@ -54,7 +55,7 @@ export class CustomerComponent implements OnInit {
     }
 
     loadDocumentType() {
-        this.documentTypeService.findAll().subscribe((data: any[]) => {
+        this.documentTypeService.findAll().subscribe((data: DocumentType[]) => {
             this.documentsType = data;
         });
     }
@@ -65,7 +66,7 @@ export class CustomerComponent implements OnInit {
             fatherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
             motherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
             documentNumber: [ '', [Validators.required, CustomValidators.number]],
-            documentType: [ null, [Validators.required]],
+            documentType: [ {id:1,name:'DNI',description:'Documento Nacional de Identidad',amountDigit:8}, [Validators.required]],
             email: ['', [Validators.required, Validators.email, CustomValidators.email, Validators.maxLength(150)]],
             cellphone: [ null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
             address: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],

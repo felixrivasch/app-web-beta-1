@@ -119,6 +119,26 @@
             </ng-template>
             <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
                 <div class="grid mt-3">
+                    <div class="col-6">
+                        <div class="p-float-label">
+                            <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"
+                                        placeholder="Seleccione tipo documento">
+                            </p-dropdown>
+                            <label for="profile">Tipo documento</label>
+                        </div>
+                        <span class="form_customer__invalid" *ngIf="isInvalidField('documentType')">
+                            {{ getFieldMessageError('documentType') }}
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-float-label">
+                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus />
+                            <label for="documentNumber">Documento</label>
+                        </div>
+                        <span class="form_customer__invalid" *ngIf="isInvalidField('documentNumber')">
+                            {{ getFieldMessageError('documentNumber') }}
+                        </span>
+                    </div>
                     <div class="col-4">
                         <div class="p-float-label">
                             <input type="text" pInputText id="name" formControlName="name" required autofocus  />
@@ -144,26 +164,6 @@
                         </div>
                         <span class="form_customer__invalid" *ngIf="isInvalidField('motherLastName')">
                             {{ getFieldMessageError('motherLastName') }}
-                        </span>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-float-label">
-                            <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"
-                                        placeholder="Seleccione tipo documento">
-                            </p-dropdown>
-                            <label for="profile">Tipo documento</label>
-                        </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('documentType')">
-                            {{ getFieldMessageError('documentType') }}
-                        </span>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-float-label">
-                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus />
-                            <label for="documentNumber">Documento</label>
-                        </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('documentNumber')">
-                            {{ getFieldMessageError('documentNumber') }}
                         </span>
                     </div>
                     <div class="col-6">
