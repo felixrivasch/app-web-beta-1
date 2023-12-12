@@ -124,6 +124,7 @@ export class UserRegisterComponent implements OnInit {
   }
 
     getCity(ubigeo: Ubigee) {
+        if (!ubigeo) return;
         const params = [
             `departmentCode=${ubigeo.departmentCode}`,
             `provinceCode=${ubigeo.provinceCode}`,
