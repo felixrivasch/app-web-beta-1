@@ -13,5 +13,9 @@ export class Customer {
     documentType?: DocumentType;
     documentNumber?: string;
     ubigee?: Ubigee;
-    person?: Person;
+    name?: string;
+    fatherLastName?: string;
+    motherLastName?: string;
+    businessName?: string;
+    nameComplete?: string;
 }

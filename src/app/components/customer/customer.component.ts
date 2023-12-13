@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Ubigee} from "../../model/ubigee";
@@ -15,13 +15,16 @@ import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
 import {Person} from "../../model/person";
 import { DocumentType } from 'src/app/model/document-type';
+import { Subscription, take } from 'rxjs';
+import { PersonService } from 'src/app/service/person.service';
+import { Reniec } from 'src/app/model/reniec';
 
 @Component({
   selector: 'app-customer',
   templateUrl: './customer.component.html',
   styleUrls: ['./customer.component.scss']
 })
-export class CustomerComponent implements OnInit {
+export class CustomerComponent implements OnInit, OnDestroy {
 
     totalRecords: number;
     perPage = 10;
@@ -36,11 +39,14 @@ export class CustomerComponent implements OnInit {
     @ViewChild('dt1') pTable: Table;
     items: MenuItem[];
     formSearch: FormGroup;
+    subscriptions: Subscription[] = [];
 
     constructor(private readonly customerService: CustomerService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 readonly excelExportService: ExcelExportService<Customer, CustomerExcel>,
-                private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService) { }
+                private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService,
+                private readonly personService: PersonService,
+                ) { }
 
     ngOnInit(): void {
         this.loadDocumentType();
@@ -62,20 +68,57 @@ export class CustomerComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            name: ['', [Validators.required,CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            fatherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            motherLastName: [ '', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            name: [{value:'', disabled: false}, []],
+            fatherLastName: [ {value:'', disabled: false}, []],
+            motherLastName: [ {value:'', disabled: false}, []],
+            businessName: [ {value:'', disabled: false}, []],
             documentNumber: [ '', [Validators.required, CustomValidators.number]],
             documentType: [ {id:1,name:'DNI',description:'Documento Nacional de Identidad',amountDigit:8}, [Validators.required]],
-            email: ['', [Validators.required, Validators.email, CustomValidators.email, Validators.maxLength(150)]],
-            cellphone: [ null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
-            address: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            ubigee: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]]
+            email: ['', [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
+            cellphone: [ null, [CustomValidators.number, CustomValidators.phone]],
+            address: ['', [CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            ubigee: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]]
         }, {
             validators: [
                 CustomValidators.documentNumber,
             ]
         });
+
+        const documentNumberSubs = this.documentNumber.valueChanges.subscribe({
+            next: (documentNumber) => {
+                this.modelForm.patchValue({
+                    name: '',
+                    fatherLastName: '',
+                    motherLastName: '',
+                    businessName: '',
+                    address: '',
+                });
+            }
+        });
+
+        this.subscriptions.push(documentNumberSubs);
+    }
+
+    get documentType() {
+        return this.modelForm.get('documentType');
+    }
+    get documentNumber() {
+        return this.modelForm.get('documentNumber');
+    }
+    get name() {
+        return this.modelForm.get('name');
+    }
+    get fatherLastName() {
+        return this.modelForm.get('fatherLastName');
+    }
+    get motherLastName() {
+        return this.modelForm.get('motherLastName');
+    }
+    get businessName() {
+        return this.modelForm.get('businessName');
+    }
+    get address() {
+        return this.modelForm.get('address');
     }
 
     buildFormSearch() {
@@ -87,35 +130,32 @@ export class CustomerComponent implements OnInit {
     }
 
     formToModel(): void {
-        let person: Person = {};
-        person.id = this.customer.person?.id;
-        person.name = this.modelForm.value.name;
-        person.fatherLastName = this.modelForm.value.fatherLastName;
-        person.motherLastName = this.modelForm.value.motherLastName;
-        person.documentNumber = this.modelForm.value.documentNumber;
-        person.documentType = this.modelForm.value.documentType;
-        person.address = this.modelForm.value.address;
-        person.ubigee = this.modelForm.value.ubigee;
+        this.customer.name = this.modelForm.getRawValue().name;
+        this.customer.fatherLastName = this.modelForm.getRawValue().fatherLastName;
+        this.customer.motherLastName = this.modelForm.getRawValue().motherLastName;
+        this.customer.businessName = this.modelForm.getRawValue().businessName;
+        this.customer.documentType = this.modelForm.value.documentType;
+        this.customer.documentNumber = this.modelForm.value.documentNumber;
+        this.customer.address = this.modelForm.value.address;
+        this.customer.ubigee = this.modelForm.value.ubigee;
         this.customer.email = this.modelForm.value.email;
         this.customer.cellphone = this.modelForm.value.cellphone;
-        this.customer.person = person;
-
     }
 
     modelToForm(model: Customer): void {
         this.modelForm.patchValue({
-            name: model.person.name,
-            fatherLastName: model.person.fatherLastName,
-            motherLastName: model.person.motherLastName,
-            documentNumber: model.person.documentNumber,
-            documentType: model.person.documentType,
+            documentNumber: model.documentNumber,
+            documentType: model.documentType,
             email: model.email,
             cellphone: model.cellphone,
-            address: model.person.address,
-            ubigee: model.person.ubigee
+            address: model.address,
+            ubigee: model.ubigee
         });
-
-        this.getCity(model.person.ubigee);
+        this.name.setValue(model.name);
+        this.fatherLastName.setValue(model.fatherLastName);
+        this.motherLastName.setValue(model.motherLastName);
+        this.businessName.setValue(model.businessName);
+        this.getCity(model.ubigee);
     }
 
 
@@ -128,6 +168,7 @@ export class CustomerComponent implements OnInit {
 
 
     getCity(ubigeo: Ubigee) {
+        if(!ubigeo) return;
         const params = [
             `departmentCode=${ubigeo.departmentCode}`,
             `provinceCode=${ubigeo.provinceCode}`,
@@ -198,6 +239,7 @@ export class CustomerComponent implements OnInit {
         this.customer = {};
         this.builderForm();
         this.dialog = true;
+        
     }
 
     edit(customer: Customer) {
@@ -268,7 +310,7 @@ export class CustomerComponent implements OnInit {
 
     delete(model: Customer) {
         this.confirmationService.confirm({
-            message: `¿Esta seguro de eliminar al cliente <strong>${model.person.name} ${model.person.fatherLastName}</strong>?`,
+            message: `¿Esta seguro de eliminar al cliente <strong>${model.name} ${model.fatherLastName}</strong>?`,
             header: 'Confirmar',
             icon: 'pi pi-trash',
             key: 'deleteCustomer',
@@ -320,6 +362,88 @@ export class CustomerComponent implements OnInit {
         this.pTable.reset();
     }
 
+    searchPerson() {
+        if (this.documentNumber.errors) {
+            this.showMsg('error', 'Por favor, digite un número de documento válido.');
+            return;
+        }
+        const documentType = this.documentType.value;
+        const documentNumber = this.documentNumber.value;
+        switch (documentType.name) {
+            case 'RUC':
+                this.name.clearValidators();
+                this.fatherLastName.clearValidators();
+                this.motherLastName.clearValidators();
+                this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
+                this.modelForm.updateValueAndValidity();
+                this.findByRucNumber(documentNumber);
+                break;
+            default:
+                this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.businessName.clearValidators();
+                this.modelForm.updateValueAndValidity();
+                this.findByDniOrCeNumber(documentType.name, documentNumber);
+                break;
+        }
+    }
+
+
+    findByDniOrCeNumber(documentType: string, dniNumber: string) {
+        this.personService.findByDocumentNumber(documentType, dniNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        name: personReniec.name,
+                        fatherLastName: personReniec.fatherLastName,
+                        motherLastName: personReniec.motherLastName,
+                    });
+                    this.modelForm.get('name').disable();
+                    this.modelForm.get('fatherLastName').disable();
+                    this.modelForm.get('motherLastName').disable();
+                } else {
+                    this.modelForm.patchValue({
+                        name: '',
+                        fatherLastName: '',
+                        motherLastName: '',
+                    });
+                    this.modelForm.get('name').enable();
+                    this.modelForm.get('fatherLastName').enable();
+                    this.modelForm.get('motherLastName').enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el ${documentType}`);
+            }
+        });
+    }
+
+    findByRucNumber(rucNumber: string) {
+        this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        businessName: personReniec.businessName,
+                        address: personReniec.address,
+                    });
+                    this.modelForm.get('businessName').disable();
+                    this.modelForm.get('address').disable();
+                } else {
+                    this.modelForm.patchValue({
+                        businessName: '',
+                        address: '',
+                    })
+                    this.modelForm.get('businessName').enable();
+                    this.modelForm.get('address').enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
+            }
+        })
+    }
+
     clearFilter() {
         this.buildFormSearch();
     }
@@ -336,4 +460,7 @@ export class CustomerComponent implements OnInit {
         return MessageValidators.message(this.modelForm, field);
     }
 
+    ngOnDestroy(): void {
+        this.subscriptions.forEach(subscription => subscription.unsubscribe());
+    }
 }

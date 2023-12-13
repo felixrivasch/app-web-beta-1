@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { Person } from '../model/person';
+import { Reniec } from '../model/reniec';
 
 @Injectable({
     providedIn: 'root'
@@ -24,4 +25,12 @@ export class PersonService {
     update(person: Person) {
         return this.http.put(`${this.baseUrl}`, person);
     }
+
+    findByDocumentNumber(documentType: string, documentNumber: string) {
+        const param = new HttpParams()
+                    .set('document_type', documentType)
+                    .set('document_number', documentNumber);
+        return this.http.get<Reniec>(`${this.baseUrl}/find-document-number`, {params: param});
+    }
+
 }

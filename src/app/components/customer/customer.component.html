@@ -57,18 +57,19 @@
 
                         <ng-template pTemplate="header">
                             <tr>
-                                <th style="min-width:9rem">#</th>
+                                <th style="min-width:3rem">#</th>
                                 <th style="min-width:10rem" pSortableColumn="createdAt"> Fecha registro<p-sortIcon field="createdAt"></p-sortIcon></th>
-                                <th style="min-width:12rem" pSortableColumn="name"> Nombre<p-sortIcon field="name"></p-sortIcon></th>
-                                <th style="min-width:12rem" pSortableColumn="fatherLastName"> Apellido Paterno<p-sortIcon field="fatherLastName"></p-sortIcon></th>
-                                <th style="min-width:12rem" pSortableColumn="motherLastName"> Apellido Materno<p-sortIcon field="motherLastName"></p-sortIcon></th>
-                                <th style="min-width:12rem" pSortableColumn="documentType"> Tipo documento<p-sortIcon field="documentType"></p-sortIcon></th>
-                                <th style="min-width:12rem" pSortableColumn="documentNumber"> Documento<p-sortIcon field="documentNumber"></p-sortIcon></th>
-                                <th style="min-width:15rem" pSortableColumn="ubigee"> Ciudad / Distrito<p-sortIcon field="ubigee"></p-sortIcon></th>
+                                <th style="min-width:10rem" pSortableColumn="name"> Nombre<p-sortIcon field="name"></p-sortIcon></th>
+                                <th style="min-width:12rem" pSortableColumn="fatherLastName"> Apellido paterno<p-sortIcon field="fatherLastName"></p-sortIcon></th>
+                                <th style="min-width:12rem" pSortableColumn="motherLastName"> Apellido materno<p-sortIcon field="motherLastName"></p-sortIcon></th>
+                                <th style="min-width:12rem" pSortableColumn="businessName"> Razón social<p-sortIcon field="businessName"></p-sortIcon></th>
+                                <th style="min-width:8rem" pSortableColumn="documentType"> Tipo doc.<p-sortIcon field="documentType"></p-sortIcon></th>
+                                <th style="min-width:9rem" pSortableColumn="documentNumber"> Documento<p-sortIcon field="documentNumber"></p-sortIcon></th>
+                                <!-- <th style="min-width:15rem" pSortableColumn="ubigee"> Ciudad / Distrito<p-sortIcon field="ubigee"></p-sortIcon></th>
                                 <th style="min-width:15rem" pSortableColumn="address"> Dirección<p-sortIcon field="address"></p-sortIcon></th>
-                                <th style="min-width:10rem" pSortableColumn="cellphone"> Celular<p-sortIcon field="cellphone"></p-sortIcon></th>
-                                <th style="min-width:12rem" pSortableColumn="email"> Email<p-sortIcon field="email"></p-sortIcon></th>
-                                <th style="min-width:9rem">
+                                <th style="min-width:8rem" pSortableColumn="cellphone"> Celular<p-sortIcon field="cellphone"></p-sortIcon></th>
+                                <th style="min-width:12rem" pSortableColumn="email"> Email<p-sortIcon field="email"></p-sortIcon></th> -->
+                                <th style="min-width:8rem">
                                     <div class="flex justify-content-between align-items-center">
                                     </div>
                                 </th>
@@ -78,15 +79,16 @@
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{customer.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                                <td>{{customer.person.name}}</td>
-                                <td>{{customer.person.fatherLastName}}</td>
-                                <td>{{customer.person.motherLastName}}</td>
-                                <td>{{customer.person.documentType.name}}</td>
-                                <td>{{customer.person.documentNumber}}</td>
-                                <td>{{customer.person.ubigee.name}}</td>
-                                <td>{{customer.person.address}}</td>
+                                <td>{{customer.name}}</td>
+                                <td>{{customer.fatherLastName}}</td>
+                                <td>{{customer.motherLastName}}</td>
+                                <td>{{customer.businessName}}</td>
+                                <td>{{customer.documentType.name}}</td>
+                                <td>{{customer.documentNumber}}</td>
+                                <!-- <td>{{customer.ubigee?.name}}</td>
+                                <td>{{customer.address}}</td>
                                 <td>{{customer.cellphone}}</td>
-                                <td>{{customer.email}}</td>
+                                <td>{{customer.email}}</td> -->
                                 <td style="display: flex; justify-content: space-around;">
                                     <button pButton  icon="pi pi-pencil" class="p-button-rounded p-button-outlined p-button-warning p-mr-2"
                                             (click)="edit(customer)" pTooltip="editar"></button>
@@ -97,12 +99,12 @@
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="12">No se encontraron clientes.</td>
+                                <td colspan="9">No se encontraron clientes.</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">
                             <tr>
-                                <td colspan="12">Cargando clientes. Por favor esperar.</td>
+                                <td colspan="9">Cargando clientes. Por favor esperar.</td>
                             </tr>
                         </ng-template>
                     </p-table>
@@ -132,44 +134,60 @@
                     </div>
                     <div class="col-6">
                         <div class="p-float-label">
-                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus />
+                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus
+                                    placeholder="Digite y presione enter"
+                                    (keydown.enter)="searchPerson()"/>
                             <label for="documentNumber">Documento</label>
                         </div>
                         <span class="form_customer__invalid" *ngIf="isInvalidField('documentNumber')">
                             {{ getFieldMessageError('documentNumber') }}
                         </span>
                     </div>
-                    <div class="col-4">
-                        <div class="p-float-label">
-                            <input type="text" pInputText id="name" formControlName="name" required autofocus  />
-                            <label for="name">Nombres</label>
+                    <ng-container *ngIf="documentType.value.id == 3; else elseTemplate">
+                        <div class="col-12">
+                            <div class="p-float-label">
+                                <input type="text" pInputText id="businessName" formControlName="businessName" autofocus  />
+                                <label for="businessName">Nombres ó Razón social</label>
+                            </div>
+                            <span class="form_customer__invalid" *ngIf="isInvalidField('businessName')">
+                                {{ getFieldMessageError('businessName') }}
+                            </span>
                         </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('name')">
-                            {{ getFieldMessageError('name') }}
-                        </span>
-                    </div>
-                    <div class="col-4">
-                        <div class="p-float-label">
-                            <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"  required autofocus />
-                            <label for="fatherLastName">Apellido paterno</label>
+                    </ng-container>
+                    <ng-template #elseTemplate>
+                        <div class="col-4">
+                            <div class="p-float-label">
+                                <input type="text" pInputText id="name" formControlName="name" required autofocus  />
+                                <label for="name">Nombres</label>
+                            </div>
+                            <span class="form_customer__invalid" *ngIf="isInvalidField('name')">
+                                {{ getFieldMessageError('name') }}
+                            </span>
                         </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('fatherLastName')">
-                            {{ getFieldMessageError('fatherLastName') }}
-                        </span>
-                    </div>
-                    <div class="col-4">
-                        <div class="p-float-label">
-                            <input type="text" pInputText id="motherLastName"  formControlName="motherLastName" required autofocus />
-                            <label for="motherLastName">Apellido materno</label>
+                        <div class="col-4">
+                            <div class="p-float-label">
+                                <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"  required autofocus />
+                                <label for="fatherLastName">Apellido paterno</label>
+                            </div>
+                            <span class="form_customer__invalid" *ngIf="isInvalidField('fatherLastName')">
+                                {{ getFieldMessageError('fatherLastName') }}
+                            </span>
                         </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('motherLastName')">
-                            {{ getFieldMessageError('motherLastName') }}
-                        </span>
-                    </div>
-                    <div class="col-6">
+                        <div class="col-4">
+                            <div class="p-float-label">
+                                <input type="text" pInputText id="motherLastName"  formControlName="motherLastName" required autofocus />
+                                <label for="motherLastName">Apellido materno</label>
+                            </div>
+                            <span class="form_customer__invalid" *ngIf="isInvalidField('motherLastName')">
+                                {{ getFieldMessageError('motherLastName') }}
+                            </span>
+                        </div>
+                    </ng-template>
+                    
+                    <div class="col-12">
                         <div class="p-float-label">
                             <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
-                                            placeholder="Ingrese ubigeo" [minLength]="1" [scrollHeight] = "'7rem'"
+                                            placeholder="Ingrese ciudad ó distrito" [minLength]="1" [scrollHeight] = "'7rem'"
                                             (completeMethod)="filterCitiesByNombre($event)">
                                 <ng-template let-d pTemplate="item">
                                     {{d.description}}
@@ -181,7 +199,7 @@
                             {{ getFieldMessageError('ubigee') }}
                         </span>
                     </div>
-                    <div class="col-6">
+                    <div class="col-12">
                         <div class="p-float-label">
                             <input type="text" pInputText id="address" formControlName="address"  />
                             <label for="address">Dirección</label>
