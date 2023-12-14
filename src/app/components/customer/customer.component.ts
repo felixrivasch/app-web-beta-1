@@ -99,7 +99,6 @@ export class CustomerComponent implements OnInit, OnDestroy {
 
         const documentTypeSubs = this.documentType.valueChanges.subscribe({
             next: (documentType: DocumentType) => {
-                console.log('documentType', documentType);
                 switch (documentType.name) {
                     case 'RUC':
                         this.name.clearValidators();
@@ -160,7 +159,7 @@ export class CustomerComponent implements OnInit, OnDestroy {
         this.customer.documentType = this.modelForm.value.documentType;
         this.customer.documentNumber = this.modelForm.value.documentNumber;
         this.customer.address = this.modelForm.value.address;
-        this.customer.ubigee = this.modelForm.value.ubigee;
+        this.customer.ubigee = this.modelForm.value.ubigee || null;
         this.customer.email = this.modelForm.value.email;
         this.customer.cellphone = this.modelForm.value.cellphone;
     }
@@ -454,8 +453,8 @@ export class CustomerComponent implements OnInit, OnDestroy {
                     this.modelForm.get('address').disable();
                 } else {
                     this.modelForm.patchValue({
-                        businessName: '',
-                        address: '',
+                        businessName: null,
+                        address: null,
                     })
                     this.modelForm.get('businessName').enable();
                     this.modelForm.get('address').enable();

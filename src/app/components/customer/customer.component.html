@@ -26,7 +26,7 @@
                         </span>
                         <span class="grid-item-form-filter p-float-label">
                             <input type="text" pInputText formControlName="name" />
-                            <label for="inputtext-left">Nombre</label>
+                            <label for="inputtext-left">Nombre o razón social</label>
                         </span>
                         <div class="grid-item-form-filter">
                             <div class="buttons">
@@ -58,13 +58,13 @@
                         <ng-template pTemplate="header">
                             <tr>
                                 <th style="min-width:3rem">#</th>
-                                <th style="min-width:10rem" pSortableColumn="createdAt"> Fecha registro<p-sortIcon field="createdAt"></p-sortIcon></th>
-                                <th style="min-width:10rem" pSortableColumn="fullName"> Nombres y Apellidos<p-sortIcon field="fullName"></p-sortIcon></th>
-                                <th style="min-width:12rem" pSortableColumn="businessName"> Razón social<p-sortIcon field="businessName"></p-sortIcon></th>
+                                <th style="min-width:8rem" pSortableColumn="createdAt"> Fecha registro<p-sortIcon field="createdAt"></p-sortIcon></th>
                                 <th style="min-width:8rem" pSortableColumn="documentType"> Tipo doc.<p-sortIcon field="documentType"></p-sortIcon></th>
                                 <th style="min-width:9rem" pSortableColumn="documentNumber"> Documento<p-sortIcon field="documentNumber"></p-sortIcon></th>
-                                <!-- <th style="min-width:15rem" pSortableColumn="ubigee"> Ciudad / Distrito<p-sortIcon field="ubigee"></p-sortIcon></th>
-                                <th style="min-width:15rem" pSortableColumn="address"> Dirección<p-sortIcon field="address"></p-sortIcon></th>
+                                <th style="min-width:12rem" pSortableColumn="fullName">Nombres o Razón social<p-sortIcon field="fullName"></p-sortIcon></th>
+                                <!-- <th style="min-width:10rem" pSortableColumn="fullName"> Nombres y apellidos<p-sortIcon field="fullName"></p-sortIcon></th> -->
+                                <th style="min-width:15rem" pSortableColumn="ubigee"> Ciudad / distrito<p-sortIcon field="ubigee"></p-sortIcon></th>
+                                <!-- <th style="min-width:15rem" pSortableColumn="address"> Dirección<p-sortIcon field="address"></p-sortIcon></th>
                                 <th style="min-width:8rem" pSortableColumn="cellphone"> Celular<p-sortIcon field="cellphone"></p-sortIcon></th>
                                 <th style="min-width:12rem" pSortableColumn="email"> Email<p-sortIcon field="email"></p-sortIcon></th> -->
                                 <th style="min-width:8rem">
@@ -77,12 +77,12 @@
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{customer.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                                <td>{{customer.fullName}}</td>
-                                <td>{{customer.businessName}}</td>
                                 <td>{{customer.documentType.name}}</td>
                                 <td>{{customer.documentNumber}}</td>
-                                <!-- <td>{{customer.ubigee?.name}}</td>
-                                <td>{{customer.address}}</td>
+                                <td>{{customer.fullName || customer.businessName}}</td>
+                                <!-- <td>{{customer.businessName}}</td> -->
+                                <td>{{customer.ubigee?.name}}</td>
+                                <!-- <td>{{customer.address}}</td>
                                 <td>{{customer.cellphone}}</td>
                                 <td>{{customer.email}}</td> -->
                                 <td style="display: flex; justify-content: space-around;">

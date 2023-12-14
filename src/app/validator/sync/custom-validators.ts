@@ -101,8 +101,6 @@ export class CustomValidators {
     }
 
     // static stock(control: AbstractControl, currentStock_: number): ValidationErrors | null {
-    //     console.log('currentStock_: ', currentStock_);
-        
     //     if(control.value == null) return null;
     //     const currentStock = 100;
     //     const stock: number = Number(control.value);

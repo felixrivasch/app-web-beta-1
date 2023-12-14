@@ -69,12 +69,12 @@ export class SupplierComponent implements OnInit, OnDestroy {
 
     buildColsTable() {
         this.cols = [
-            { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
-            { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
-            { field: 'businessName', header: 'Razón social', width: '30rem', minWidth: '30rem' },
+            { field: 'actions', header: '#', width: '20px', minWidth: '3rem' },
+            { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '12rem' },
             { field: 'documentType', header: 'Tipo doc.', width: '8rem', minWidth: '8rem' },
             { field: 'documentNumber', header: 'Documento', width: '11rem', minWidth: '10rem' },
-            { field: 'fullName', header: 'Nombres y apellidos', width: '6rem', minWidth: '15rem' },
+            { field: 'businessName', header: 'Razón social ó Nombres', width: '30rem', minWidth: '25rem' },
+            // { field: 'fullName', header: 'Nombres y apellidos', width: '6rem', minWidth: '15rem' },
             { field: 'ubigee', header: 'Ciudad / Distrito', width: '28rem', minWidth: '13rem' },
             // { field: 'address', header: 'Dirección', width: '6rem', minWidth: '14rem' },
             // { field: 'cellphone', header: 'Celular', width: '6rem', minWidth: '8rem' },
@@ -116,7 +116,6 @@ export class SupplierComponent implements OnInit, OnDestroy {
 
         const documentTypeSubs = this.documentType.valueChanges.subscribe({
             next: (documentType: DocumentType) => {
-                console.log('documentType', documentType);
                 switch (documentType.name) {
                     case 'RUC':
                         this.name.clearValidators();
@@ -247,8 +246,6 @@ export class SupplierComponent implements OnInit, OnDestroy {
     }
 
     searchPerson() {
-        console.log('this.modelForm: ', this.modelForm);
-        
         if (this.documentNumber.errors) {
             this.showMsg('error', 'Por favor, digite un número de documento válido.');
             return;
@@ -504,85 +501,4 @@ export class SupplierComponent implements OnInit, OnDestroy {
     ngOnDestroy(): void {
         this.subscriptions.forEach(subscription => subscription.unsubscribe());
     }
-
-    // searchPerson() {
-    //     if (this.documentNumber.errors) {
-    //         this.showMsg('error', 'Por favor, digite un número de documento válido.');
-    //         return;
-    //     }
-    //     const documentType = this.documentType.value;
-    //     const documentNumber = this.documentNumber.value;
-    //     switch (documentType.name) {
-    //         case 'RUC':
-    //             this.name.clearValidators();
-    //             this.fatherLastName.clearValidators();
-    //             this.motherLastName.clearValidators();
-    //             this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
-    //             this.modelForm.updateValueAndValidity();
-    //             this.findByRucNumber(documentNumber);
-    //             break;
-    //         default:
-    //             this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-    //             this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-    //             this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-    //             this.businessName.clearValidators();
-    //             this.modelForm.updateValueAndValidity();
-    //             this.findByDniOrCeNumber(documentType.name, documentNumber);
-    //             break;
-    //     }
-    // }
-
-    // findByDniOrCeNumber(documentType: string, dniNumber: string) {
-    //     this.personService.findByDocumentNumber(documentType, dniNumber).subscribe({
-    //         next: (personReniec: Reniec) => {
-    //             if (personReniec) {
-    //                 this.modelForm.patchValue({
-    //                     name: personReniec.name,
-    //                     fatherLastName: personReniec.fatherLastName,
-    //                     motherLastName: personReniec.motherLastName,
-    //                 });
-    //                 this.modelForm.get('name').disable();
-    //                 this.modelForm.get('fatherLastName').disable();
-    //                 this.modelForm.get('motherLastName').disable();
-    //             } else {
-    //                 this.modelForm.patchValue({
-    //                     name: '',
-    //                     fatherLastName: '',
-    //                     motherLastName: '',
-    //                 });
-    //                 this.modelForm.get('name').enable();
-    //                 this.modelForm.get('fatherLastName').enable();
-    //                 this.modelForm.get('motherLastName').enable();
-    //             }
-    //         },
-    //         error: (error) => {
-    //             this.showMsg('warn', `Ocurrió un problema al consultar el ${documentType}`);
-    //         }
-    //     });
-    // }
-
-    // findByRucNumber(rucNumber: string) {
-    //     this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
-    //         next: (personReniec: Reniec) => {
-    //             if (personReniec) {
-    //                 this.modelForm.patchValue({
-    //                     businessName: personReniec.businessName,
-    //                     address: personReniec.address,
-    //                 });
-    //                 this.modelForm.get('businessName').disable();
-    //                 this.modelForm.get('address').disable();
-    //             } else {
-    //                 this.modelForm.patchValue({
-    //                     businessName: '',
-    //                     address: '',
-    //                 })
-    //                 this.modelForm.get('businessName').enable();
-    //                 this.modelForm.get('address').enable();
-    //             }
-    //         },
-    //         error: (error) => {
-    //             this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
-    //         }
-    //     })
-    // }
 }
