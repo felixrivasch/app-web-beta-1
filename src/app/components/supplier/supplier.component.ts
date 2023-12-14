@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import {ConfirmationService, MenuItem, MessageService} from "primeng/api";
 import {Supplier} from "../../model/supplier";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
@@ -13,15 +13,18 @@ import {ExcelExportService, LoadDataRequest} from 'src/app/service/excel-export.
 import {SupplierExcel} from 'src/app/model/supplier-excel';
 import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
-import {Reniec} from "../../model/reniec";
-import {PersonService} from "../../service/person.service";
+import {Person} from "../../model/person";
+import { PersonService } from 'src/app/service/person.service';
+import { Reniec } from 'src/app/model/reniec';
+import { Subscription } from 'rxjs';
+import { DocumentType } from 'src/app/model/document-type';
 
 @Component({
   selector: 'app-supplier',
   templateUrl: './supplier.component.html',
   styleUrls: ['./supplier.component.scss']
 })
-export class SupplierComponent implements OnInit {
+export class SupplierComponent implements OnInit, OnDestroy {
 
     totalRecords: number;
     perPage = 10;
@@ -36,11 +39,14 @@ export class SupplierComponent implements OnInit {
     @ViewChild('dt1') pTable: Table;
     items: MenuItem[];
     formSearch: FormGroup;
+    subscriptions: Subscription[] = [];
 
     constructor(private readonly supplierService: SupplierService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService,
-                readonly excelExportService: ExcelExportService<Supplier, SupplierExcel>, private readonly personService: PersonService) {
+                readonly excelExportService: ExcelExportService<Supplier, SupplierExcel>,
+                private readonly personService: PersonService,
+                ) {
                     this.buildColsTable();
                 }
 
@@ -48,7 +54,6 @@ export class SupplierComponent implements OnInit {
         this.loadDocumentType();
         this.getItemTitle();
         this.buildFormSearch();
-
     }
 
     getItemTitle(){
@@ -82,21 +87,55 @@ export class SupplierComponent implements OnInit {
     builderForm() {
         const documentType = this.documentsType.filter(it => it.name == 'RUC')[0];
         this.modelForm = this.fb.group({
-            name: [{value:null, disabled: false}, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            fatherLastName: [ {value:null, disabled: false}, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            motherLastName: [ {value:null, disabled: false}, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            name: [null, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            fatherLastName: [ null, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            motherLastName: [ null, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
             documentNumber: [ null, [Validators.required, CustomValidators.number]],
             documentType: [ documentType, [Validators.required]],
-            businessName: [{value:null, disabled: false}, [CustomValidators.whiteSpaces]],
-            email: [null, [ Validators.email, CustomValidators.email, Validators.maxLength(150)]],
-            cellphone: [ null, [ CustomValidators.number, CustomValidators.phone]],
-            address: [null, [ CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            ubigee: [null, [ CustomValidators.whiteSpaces, Validators.maxLength(150)]]
+            businessName: [null, [CustomValidators.whiteSpaces]],
+            email: [null, [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
+            cellphone: [ null, [CustomValidators.number, CustomValidators.phone]],
+            address: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            ubigee: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]]
         }, {
             validators: [
                 CustomValidators.documentNumber,
             ]
         });
+        const documentNumberSubs = this.documentNumber.valueChanges.subscribe({
+            next: (documentNumber) => {
+                this.modelForm.patchValue({
+                    name: null,
+                    fatherLastName: null,
+                    motherLastName: null,
+                    businessName: null,
+                    address: null,
+                });
+            }
+        });
+
+        const documentTypeSubs = this.documentType.valueChanges.subscribe({
+            next: (documentType: DocumentType) => {
+                console.log('documentType', documentType);
+                switch (documentType.name) {
+                    case 'RUC':
+                        this.name.clearValidators();
+                        this.fatherLastName.clearValidators();
+                        this.motherLastName.clearValidators();
+                        this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
+                        this.modelForm.updateValueAndValidity();
+                        break;
+                    default:
+                        this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                        this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                        this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                        this.businessName.clearValidators();
+                        this.modelForm.updateValueAndValidity();
+                        break;
+                }
+            }
+        })
+        this.subscriptions.push(documentNumberSubs, documentTypeSubs);
     }
 
     buildFormSearch() {
@@ -120,7 +159,7 @@ export class SupplierComponent implements OnInit {
         this.supplier.documentNumber = this.modelForm.value.documentNumber;
         this.supplier.documentType = this.modelForm.value.documentType;
         this.supplier.address = this.modelForm.value.address;
-        this.supplier.ubigee = this.modelForm.value.ubigee;
+        this.supplier.ubigee = this.modelForm.value.ubigee || null;
         this.supplier.email = this.modelForm.value.email;
         this.supplier.cellphone = this.modelForm.value.cellphone;
     }
@@ -197,17 +236,88 @@ export class SupplierComponent implements OnInit {
     get nameSearch() {
         return this.formSearch.get('name');
     }
-
     get documentNumberSearch() {
         return this.formSearch.get('documentNumber');
     }
-
     get businessNameSearch() {
         return this.formSearch.get('businessName');
     }
-
     get documentTypeSearch() {
         return this.formSearch.get('documentType');
+    }
+
+    searchPerson() {
+        console.log('this.modelForm: ', this.modelForm);
+        
+        if (this.documentNumber.errors) {
+            this.showMsg('error', 'Por favor, digite un número de documento válido.');
+            return;
+        }
+        const documentType = this.documentType.value;
+        const documentNumber = this.documentNumber.value;
+        switch (documentType.name) {
+            case 'RUC':
+                this.findByRucNumber(documentNumber);
+                break;
+            default:
+                this.findByDniOrCeNumber(documentType.name, documentNumber);
+                break;
+        }
+    }
+
+
+    findByDniOrCeNumber(documentType: string, dniNumber: string) {
+        this.personService.findByDocumentNumber(documentType, dniNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        name: personReniec.name,
+                        fatherLastName: personReniec.fatherLastName,
+                        motherLastName: personReniec.motherLastName,
+                    });
+                    this.modelForm.get('name').disable();
+                    this.modelForm.get('fatherLastName').disable();
+                    this.modelForm.get('motherLastName').disable();
+                } else {
+                    this.modelForm.patchValue({
+                        name: null,
+                        fatherLastName: null,
+                        motherLastName: null,
+                    });
+                    this.modelForm.get('name').enable();
+                    this.modelForm.get('fatherLastName').enable();
+                    this.modelForm.get('motherLastName').enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el ${documentType}`);
+            }
+        });
+    }
+
+    findByRucNumber(rucNumber: string) {
+        this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        businessName: personReniec.businessName,
+                        address: personReniec.address,
+                    });
+                    this.modelForm.get('businessName').disable();
+                    this.modelForm.get('address').disable();
+                } else {
+                    this.modelForm.patchValue({
+                        businessName: null,
+                        address: null,
+                    })
+                    this.modelForm.get('businessName').enable();
+                    this.modelForm.get('address').enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
+            }
+        })
     }
 
     loadLazy(event: TableLazyLoadEvent) {
@@ -391,85 +501,88 @@ export class SupplierComponent implements OnInit {
         return MessageValidators.message(this.modelForm, field, message);
     }
 
-
-    searchPerson() {
-        if (this.documentNumber.errors) {
-            this.showMsg('error', 'Por favor, digite un número de documento válido.');
-            return;
-        }
-        const documentType = this.documentType.value;
-        const documentNumber = this.documentNumber.value;
-        switch (documentType.name) {
-            case 'RUC':
-                this.name.clearValidators();
-                this.fatherLastName.clearValidators();
-                this.motherLastName.clearValidators();
-                this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
-                this.modelForm.updateValueAndValidity();
-                this.findByRucNumber(documentNumber);
-                break;
-            default:
-                this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                this.businessName.clearValidators();
-                this.modelForm.updateValueAndValidity();
-                this.findByDniOrCeNumber(documentType.name, documentNumber);
-                break;
-        }
+    ngOnDestroy(): void {
+        this.subscriptions.forEach(subscription => subscription.unsubscribe());
     }
 
-    findByDniOrCeNumber(documentType: string, dniNumber: string) {
-        this.personService.findByDocumentNumber(documentType, dniNumber).subscribe({
-            next: (personReniec: Reniec) => {
-                if (personReniec) {
-                    this.modelForm.patchValue({
-                        name: personReniec.name,
-                        fatherLastName: personReniec.fatherLastName,
-                        motherLastName: personReniec.motherLastName,
-                    });
-                    this.modelForm.get('name').disable();
-                    this.modelForm.get('fatherLastName').disable();
-                    this.modelForm.get('motherLastName').disable();
-                } else {
-                    this.modelForm.patchValue({
-                        name: '',
-                        fatherLastName: '',
-                        motherLastName: '',
-                    });
-                    this.modelForm.get('name').enable();
-                    this.modelForm.get('fatherLastName').enable();
-                    this.modelForm.get('motherLastName').enable();
-                }
-            },
-            error: (error) => {
-                this.showMsg('warn', `Ocurrió un problema al consultar el ${documentType}`);
-            }
-        });
-    }
+    // searchPerson() {
+    //     if (this.documentNumber.errors) {
+    //         this.showMsg('error', 'Por favor, digite un número de documento válido.');
+    //         return;
+    //     }
+    //     const documentType = this.documentType.value;
+    //     const documentNumber = this.documentNumber.value;
+    //     switch (documentType.name) {
+    //         case 'RUC':
+    //             this.name.clearValidators();
+    //             this.fatherLastName.clearValidators();
+    //             this.motherLastName.clearValidators();
+    //             this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
+    //             this.modelForm.updateValueAndValidity();
+    //             this.findByRucNumber(documentNumber);
+    //             break;
+    //         default:
+    //             this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+    //             this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+    //             this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+    //             this.businessName.clearValidators();
+    //             this.modelForm.updateValueAndValidity();
+    //             this.findByDniOrCeNumber(documentType.name, documentNumber);
+    //             break;
+    //     }
+    // }
 
-    findByRucNumber(rucNumber: string) {
-        this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
-            next: (personReniec: Reniec) => {
-                if (personReniec) {
-                    this.modelForm.patchValue({
-                        businessName: personReniec.businessName,
-                        address: personReniec.address,
-                    });
-                    this.modelForm.get('businessName').disable();
-                    this.modelForm.get('address').disable();
-                } else {
-                    this.modelForm.patchValue({
-                        businessName: '',
-                        address: '',
-                    })
-                    this.modelForm.get('businessName').enable();
-                    this.modelForm.get('address').enable();
-                }
-            },
-            error: (error) => {
-                this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
-            }
-        })
-    }
+    // findByDniOrCeNumber(documentType: string, dniNumber: string) {
+    //     this.personService.findByDocumentNumber(documentType, dniNumber).subscribe({
+    //         next: (personReniec: Reniec) => {
+    //             if (personReniec) {
+    //                 this.modelForm.patchValue({
+    //                     name: personReniec.name,
+    //                     fatherLastName: personReniec.fatherLastName,
+    //                     motherLastName: personReniec.motherLastName,
+    //                 });
+    //                 this.modelForm.get('name').disable();
+    //                 this.modelForm.get('fatherLastName').disable();
+    //                 this.modelForm.get('motherLastName').disable();
+    //             } else {
+    //                 this.modelForm.patchValue({
+    //                     name: '',
+    //                     fatherLastName: '',
+    //                     motherLastName: '',
+    //                 });
+    //                 this.modelForm.get('name').enable();
+    //                 this.modelForm.get('fatherLastName').enable();
+    //                 this.modelForm.get('motherLastName').enable();
+    //             }
+    //         },
+    //         error: (error) => {
+    //             this.showMsg('warn', `Ocurrió un problema al consultar el ${documentType}`);
+    //         }
+    //     });
+    // }
+
+    // findByRucNumber(rucNumber: string) {
+    //     this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
+    //         next: (personReniec: Reniec) => {
+    //             if (personReniec) {
+    //                 this.modelForm.patchValue({
+    //                     businessName: personReniec.businessName,
+    //                     address: personReniec.address,
+    //                 });
+    //                 this.modelForm.get('businessName').disable();
+    //                 this.modelForm.get('address').disable();
+    //             } else {
+    //                 this.modelForm.patchValue({
+    //                     businessName: '',
+    //                     address: '',
+    //                 })
+    //                 this.modelForm.get('businessName').enable();
+    //                 this.modelForm.get('address').enable();
+    //             }
+    //         },
+    //         error: (error) => {
+    //             this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
+    //         }
+    //     })
+    // }
 }

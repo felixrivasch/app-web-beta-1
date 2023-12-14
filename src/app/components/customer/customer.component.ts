@@ -88,16 +88,38 @@ export class CustomerComponent implements OnInit, OnDestroy {
         const documentNumberSubs = this.documentNumber.valueChanges.subscribe({
             next: (documentNumber) => {
                 this.modelForm.patchValue({
-                    name: '',
-                    fatherLastName: '',
-                    motherLastName: '',
-                    businessName: '',
-                    address: '',
+                    name: null,
+                    fatherLastName: null,
+                    motherLastName: null,
+                    businessName: null,
+                    address: null,
                 });
             }
         });
 
-        this.subscriptions.push(documentNumberSubs);
+        const documentTypeSubs = this.documentType.valueChanges.subscribe({
+            next: (documentType: DocumentType) => {
+                console.log('documentType', documentType);
+                switch (documentType.name) {
+                    case 'RUC':
+                        this.name.clearValidators();
+                        this.fatherLastName.clearValidators();
+                        this.motherLastName.clearValidators();
+                        this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
+                        this.modelForm.updateValueAndValidity();
+                        break;
+                    default:
+                        this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                        this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                        this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                        this.businessName.clearValidators();
+                        this.modelForm.updateValueAndValidity();
+                        break;
+                }
+            }
+        })
+
+        this.subscriptions.push(documentNumberSubs, documentTypeSubs);
     }
 
     get documentType() {
@@ -405,9 +427,9 @@ export class CustomerComponent implements OnInit, OnDestroy {
                     this.modelForm.get('motherLastName').disable();
                 } else {
                     this.modelForm.patchValue({
-                        name: '',
-                        fatherLastName: '',
-                        motherLastName: '',
+                        name: null,
+                        fatherLastName: null,
+                        motherLastName: null,
                     });
                     this.modelForm.get('name').enable();
                     this.modelForm.get('fatherLastName').enable();

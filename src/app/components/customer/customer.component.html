@@ -130,7 +130,7 @@
                     </div>
                     <div class="col-6">
                         <div class="p-float-label">
-                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required autofocus
+                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" autofocus
                                     placeholder="Digite y presione enter"
                                     (keydown.enter)="searchPerson()"/>
                             <label for="documentNumber">Documento</label>
@@ -153,7 +153,7 @@
                     <ng-template #elseTemplate>
                         <div class="col-4">
                             <div class="p-float-label">
-                                <input type="text" pInputText id="name" formControlName="name" required autofocus  />
+                                <input type="text" pInputText id="name" formControlName="name" autofocus  />
                                 <label for="name">Nombres</label>
                             </div>
                             <span class="form_customer__invalid" *ngIf="isInvalidField('name')">
@@ -162,7 +162,7 @@
                         </div>
                         <div class="col-4">
                             <div class="p-float-label">
-                                <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"  required autofocus />
+                                <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName" autofocus />
                                 <label for="fatherLastName">Apellido paterno</label>
                             </div>
                             <span class="form_customer__invalid" *ngIf="isInvalidField('fatherLastName')">
@@ -171,7 +171,7 @@
                         </div>
                         <div class="col-4">
                             <div class="p-float-label">
-                                <input type="text" pInputText id="motherLastName"  formControlName="motherLastName" required autofocus />
+                                <input type="text" pInputText id="motherLastName"  formControlName="motherLastName" autofocus />
                                 <label for="motherLastName">Apellido materno</label>
                             </div>
                             <span class="form_customer__invalid" *ngIf="isInvalidField('motherLastName')">
