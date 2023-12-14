@@ -67,16 +67,17 @@ export class CustomerComponent implements OnInit, OnDestroy {
     }
 
     builderForm() {
+        const documentType = this.documentsType.filter(it => it.name == 'DNI')[0];
         this.modelForm = this.fb.group({
-            name: [{value:'', disabled: false}, []],
-            fatherLastName: [ {value:'', disabled: false}, []],
-            motherLastName: [ {value:'', disabled: false}, []],
-            businessName: [ {value:'', disabled: false}, []],
-            documentNumber: [ '', [Validators.required, CustomValidators.number]],
-            documentType: [ {id:1,name:'DNI',description:'Documento Nacional de Identidad',amountDigit:8}, [Validators.required]],
-            email: ['', [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
+            name: [{value:null, disabled: false}, []],
+            fatherLastName: [ {value:null, disabled: false}, []],
+            motherLastName: [ {value:null, disabled: false}, []],
+            businessName: [ {value:null, disabled: false}, []],
+            documentNumber: [ null, [Validators.required, CustomValidators.number]],
+            documentType: [ documentType, [Validators.required]],
+            email: [null, [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
             cellphone: [ null, [CustomValidators.number, CustomValidators.phone]],
-            address: ['', [CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            address: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]],
             ubigee: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]]
         }, {
             validators: [
@@ -239,7 +240,7 @@ export class CustomerComponent implements OnInit, OnDestroy {
         this.customer = {};
         this.builderForm();
         this.dialog = true;
-        
+
     }
 
     edit(customer: Customer) {

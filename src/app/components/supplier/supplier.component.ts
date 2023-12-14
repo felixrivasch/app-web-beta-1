@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService} from "primeng/api";
+import {ConfirmationService, MenuItem, MessageService} from "primeng/api";
 import {Supplier} from "../../model/supplier";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Ubigee} from "../../model/ubigee";
@@ -7,13 +7,14 @@ import {SupplierService} from "../../service/supplier.service";
 import {DocumentTypeService} from "../../service/document-type.service";
 import {UbigeeService} from "../../service/ubigee.service";
 import {Table, TableLazyLoadEvent} from "primeng/table";
-import { MessageValidators } from 'src/app/validator/message-validators';
-import { CustomValidators } from 'src/app/validator/sync/custom-validators';
-import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
-import { SupplierExcel } from 'src/app/model/supplier-excel';
+import {MessageValidators} from 'src/app/validator/message-validators';
+import {CustomValidators} from 'src/app/validator/sync/custom-validators';
+import {ExcelExportService, LoadDataRequest} from 'src/app/service/excel-export.service';
+import {SupplierExcel} from 'src/app/model/supplier-excel';
 import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
-import {Person} from "../../model/person";
+import {Reniec} from "../../model/reniec";
+import {PersonService} from "../../service/person.service";
 
 @Component({
   selector: 'app-supplier',
@@ -39,7 +40,7 @@ export class SupplierComponent implements OnInit {
     constructor(private readonly supplierService: SupplierService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
                 private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService,
-                readonly excelExportService: ExcelExportService<Supplier, SupplierExcel>) {
+                readonly excelExportService: ExcelExportService<Supplier, SupplierExcel>, private readonly personService: PersonService) {
                     this.buildColsTable();
                 }
 
@@ -65,30 +66,32 @@ export class SupplierComponent implements OnInit {
         this.cols = [
             { field: 'actions', header: '#', width: '20px', minWidth: '5rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
-            { field: 'documentType', header: 'Tipo de Documento', width: '7rem', minWidth: '10rem' },
+            { field: 'businessName', header: 'Razón social', width: '30rem', minWidth: '30rem' },
+            { field: 'documentType', header: 'Tipo doc.', width: '8rem', minWidth: '8rem' },
             { field: 'documentNumber', header: 'Documento', width: '11rem', minWidth: '10rem' },
-            { field: 'businessName', header: 'Razón Social', width: '17rem', minWidth: '15rem' },
+            { field: 'fullName', header: 'Nombres y apellidos', width: '6rem', minWidth: '15rem' },
             { field: 'ubigee', header: 'Ciudad / Distrito', width: '28rem', minWidth: '13rem' },
-            { field: 'address', header: 'Dirección', width: '6rem', minWidth: '14rem' },
-            { field: 'cellphone', header: 'Celular', width: '6rem', minWidth: '8rem' },
-            { field: 'email', header: 'Email', width: '6rem', minWidth: '15rem' },
-            { field: 'legalRepresentativeName', header: 'Representante legal', width: '20rem', minWidth: '20rem' },
+            // { field: 'address', header: 'Dirección', width: '6rem', minWidth: '14rem' },
+            // { field: 'cellphone', header: 'Celular', width: '6rem', minWidth: '8rem' },
+            // { field: 'email', header: 'Email', width: '6rem', minWidth: '15rem' },
+            // { field: 'legalRepresentativeName', header: 'Representante legal', width: '20rem', minWidth: '20rem' },
             { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];
     }
 
     builderForm() {
+        const documentType = this.documentsType.filter(it => it.name == 'RUC')[0];
         this.modelForm = this.fb.group({
-            name: ['', [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            fatherLastName: [ '', [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            motherLastName: [ '', [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
-            documentNumber: [ '', [Validators.required, CustomValidators.number]],
-            documentType: [ null, [Validators.required]],
-            businessName: ['', [CustomValidators.whiteSpaces]],
-            email: ['', [Validators.required, Validators.email, CustomValidators.email, Validators.maxLength(150)]],
-            cellphone: [ null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
-            address: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            ubigee: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]]
+            name: [{value:null, disabled: false}, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            fatherLastName: [ {value:null, disabled: false}, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            motherLastName: [ {value:null, disabled: false}, [ CustomValidators.whiteSpaces, Validators.maxLength(100)]],
+            documentNumber: [ null, [Validators.required, CustomValidators.number]],
+            documentType: [ documentType, [Validators.required]],
+            businessName: [{value:null, disabled: false}, [CustomValidators.whiteSpaces]],
+            email: [null, [ Validators.email, CustomValidators.email, Validators.maxLength(150)]],
+            cellphone: [ null, [ CustomValidators.number, CustomValidators.phone]],
+            address: [null, [ CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            ubigee: [null, [ CustomValidators.whiteSpaces, Validators.maxLength(150)]]
         }, {
             validators: [
                 CustomValidators.documentNumber,
@@ -107,7 +110,10 @@ export class SupplierComponent implements OnInit {
 
 
     formToModel(): void {
-        let person: Person = {};
+        this.supplier.name = this.modelForm.getRawValue().name;
+        this.supplier.fatherLastName = this.modelForm.getRawValue().fatherLastName;
+        this.supplier.motherLastName = this.modelForm.getRawValue().motherLastName;
+        this.supplier.businessName = this.modelForm.getRawValue().businessName;
         this.supplier.legalRepresentativeName = this.modelForm.value.name;
         this.supplier.legalRepresentativeMotherLastName = this.modelForm.value.motherLastName;
         this.supplier.legalRepresentativeFatherLastName = this.modelForm.value.fatherLastName;
@@ -115,17 +121,12 @@ export class SupplierComponent implements OnInit {
         this.supplier.documentType = this.modelForm.value.documentType;
         this.supplier.address = this.modelForm.value.address;
         this.supplier.ubigee = this.modelForm.value.ubigee;
-        this.supplier.businessName = this.modelForm.value.businessName;
         this.supplier.email = this.modelForm.value.email;
         this.supplier.cellphone = this.modelForm.value.cellphone;
     }
 
     modelToForm(model: Supplier): void {
         this.modelForm.patchValue({
-            businessName: model.businessName,
-            name: model.legalRepresentativeName,
-            fatherLastName: model.legalRepresentativeFatherLastName,
-            motherLastName: model.legalRepresentativeMotherLastName,
             documentNumber: model.documentNumber,
             documentType: model.documentType,
             email: model.email,
@@ -133,6 +134,10 @@ export class SupplierComponent implements OnInit {
             address: model.address,
             ubigee: model.ubigee
         });
+        this.name.setValue(model.name);
+        this.fatherLastName.setValue(model.fatherLastName);
+        this.motherLastName.setValue(model.motherLastName);
+        this.businessName.setValue(model.businessName);
 
         this.getCity(model.ubigee);
     }
@@ -147,6 +152,7 @@ export class SupplierComponent implements OnInit {
 
 
     getCity(ubigeo: Ubigee) {
+        if (!ubigeo) return;
         const params = [
             `departmentCode=${ubigeo.departmentCode}`,
             `provinceCode=${ubigeo.provinceCode}`,
@@ -163,6 +169,28 @@ export class SupplierComponent implements OnInit {
             }
         );
 
+    }
+
+    get documentType() {
+        return this.modelForm.get('documentType');
+    }
+    get documentNumber() {
+        return this.modelForm.get('documentNumber');
+    }
+    get name() {
+        return this.modelForm.get('name');
+    }
+    get fatherLastName() {
+        return this.modelForm.get('fatherLastName');
+    }
+    get motherLastName() {
+        return this.modelForm.get('motherLastName');
+    }
+    get businessName() {
+        return this.modelForm.get('businessName');
+    }
+    get address() {
+        return this.modelForm.get('address');
     }
 
 
@@ -361,5 +389,87 @@ export class SupplierComponent implements OnInit {
 
     getFieldMessageError(field: string | number, message?: string): string | null {
         return MessageValidators.message(this.modelForm, field, message);
+    }
+
+
+    searchPerson() {
+        if (this.documentNumber.errors) {
+            this.showMsg('error', 'Por favor, digite un número de documento válido.');
+            return;
+        }
+        const documentType = this.documentType.value;
+        const documentNumber = this.documentNumber.value;
+        switch (documentType.name) {
+            case 'RUC':
+                this.name.clearValidators();
+                this.fatherLastName.clearValidators();
+                this.motherLastName.clearValidators();
+                this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
+                this.modelForm.updateValueAndValidity();
+                this.findByRucNumber(documentNumber);
+                break;
+            default:
+                this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.businessName.clearValidators();
+                this.modelForm.updateValueAndValidity();
+                this.findByDniOrCeNumber(documentType.name, documentNumber);
+                break;
+        }
+    }
+
+    findByDniOrCeNumber(documentType: string, dniNumber: string) {
+        this.personService.findByDocumentNumber(documentType, dniNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        name: personReniec.name,
+                        fatherLastName: personReniec.fatherLastName,
+                        motherLastName: personReniec.motherLastName,
+                    });
+                    this.modelForm.get('name').disable();
+                    this.modelForm.get('fatherLastName').disable();
+                    this.modelForm.get('motherLastName').disable();
+                } else {
+                    this.modelForm.patchValue({
+                        name: '',
+                        fatherLastName: '',
+                        motherLastName: '',
+                    });
+                    this.modelForm.get('name').enable();
+                    this.modelForm.get('fatherLastName').enable();
+                    this.modelForm.get('motherLastName').enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el ${documentType}`);
+            }
+        });
+    }
+
+    findByRucNumber(rucNumber: string) {
+        this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        businessName: personReniec.businessName,
+                        address: personReniec.address,
+                    });
+                    this.modelForm.get('businessName').disable();
+                    this.modelForm.get('address').disable();
+                } else {
+                    this.modelForm.patchValue({
+                        businessName: '',
+                        address: '',
+                    })
+                    this.modelForm.get('businessName').enable();
+                    this.modelForm.get('address').enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
+            }
+        })
     }
 }

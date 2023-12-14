@@ -3,9 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-    production: false,
-    // END_POINT: 'http://localhost:9002/',
-    END_POINT: 'https://api.qoritec.com/',
+    production: true,
+    END_POINT: 'http://localhost:9002/',
+    //END_POINT: 'https://api.qoritec.com/',
 
 };
 

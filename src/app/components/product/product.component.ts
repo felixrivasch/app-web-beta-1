@@ -411,8 +411,6 @@ export class ProductComponent implements OnInit {
     }
 
     isValidFieldInArray(formArray: FormArray, index: number) {
-        console.log('formArray: ', formArray);
-        
         return (formArray.controls[index] as any).controls.productPrice.errors &&
                 (formArray.controls[index] as any).controls.productPrice.touched
     }
@@ -660,7 +658,7 @@ export class ProductComponent implements OnInit {
                next: resp => {
                    this.modelForm.get('photo').setValue(resp);
                    this.showMsg('info', 'Imagen cargada correctamente');
-                   event = null;    
+                   event = null;
                    this.uploadedFiles = [];
                    this.fileUploadImage.clear();
                }, error: error => {

@@ -17,4 +17,8 @@ export class Supplier {
     legalRepresentativeName?: string;
     legalRepresentativeFatherLastName?: string;
     legalRepresentativeMotherLastName?: string;
+    name?: string;
+    fatherLastName?: string;
+    motherLastName?: string;
+
 }

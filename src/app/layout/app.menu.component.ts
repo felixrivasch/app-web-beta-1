@@ -32,7 +32,7 @@ export class AppMenuComponent implements OnInit {
                 visible: false,
                 items: [
                     { label: 'Empresas', icon: 'pi pi-building', routerLink: ['/main/company'], rol: ['SUPER_USUARIO','EMPRESA_VER'], visible: false },
-                    { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/unit-code'], rol: ['SUPER_USUARIO', 'ESTACION_VENTA_VER'], visible: false },
+                    { label: 'Unidades de medida', icon: 'pi pi-fw pi-pound', routerLink: ['/main/unit-code'], rol: ['SUPER_USUARIO', 'UNIDAD_MEDIDA_VER'], visible: false },
 
                 ],
                 rol: ['SUPER_USUARIO']
