@@ -124,7 +124,7 @@
                                         </button>
                                         <button pButton pRipple pTooltip="Agregar cliente" label="Cliente" icon="pi pi-user-plus"
                                                 class="p-button-primary p-button-outlined p-button-rounded"
-                                                (click)="open()">
+                                                (click)="openCustomer()">
                                         </button>
                                     </div>
                                 </div>
@@ -459,5 +459,7 @@
     </form>
 </p-dialog>
 
+<app-customer-register *ngIf="dialogCustomer" [dialog]="dialogCustomer" [customer]="null" (_customer)="addCustomer($event)">
+</app-customer-register>
 
 <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>

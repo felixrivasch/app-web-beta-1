@@ -14,6 +14,7 @@ import {CustomerService} from "../../service/customer.service";
 import {RegisterSaleComponent} from "./components/register-sale/register-sale.component";
 import {RegisterItemComponent} from "./components/register-item/register-item.component";
 import {VoucherConfigurationService} from "../../service/voucher-configuration.service";
+import { CustomerRegisterComponent } from '../customer/customer-register/customer-register.component';
 
 
 
@@ -27,7 +28,8 @@ import {VoucherConfigurationService} from "../../service/voucher-configuration.s
     imports: [
         CommonModule,
         SaleRoutingModule,
-        PrimeNgModule
+        PrimeNgModule,
+        CustomerRegisterComponent
     ],
     providers: [
         SaleService,

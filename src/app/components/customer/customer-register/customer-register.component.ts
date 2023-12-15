@@ -32,6 +32,11 @@ import { InputTextModule } from 'primeng/inputtext';
         ButtonModule,
         InputTextModule,
     ],
+    providers: [
+        DocumentTypeService,
+        UbigeeService,
+        
+    ],
     templateUrl: './customer-register.component.html',
     styleUrls: ['./customer-register.component.scss']
 })

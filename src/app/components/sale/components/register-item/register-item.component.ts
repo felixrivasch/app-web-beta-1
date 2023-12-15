@@ -54,6 +54,7 @@ export class RegisterItemComponent implements OnInit {
     products: Product[];
     dialog: boolean = false;
     dialogType: 'edit' | 'add';
+    dialogCustomer: boolean = false;
     productSelected: Product;
 
     productTypes: any[] = [];
@@ -819,6 +820,24 @@ export class RegisterItemComponent implements OnInit {
     existProduct() {
         let idsProduct: number[] = this.saleDetails.map(saleDetail => saleDetail.product.id);
         return idsProduct.includes(this.product.value.id);
+    }
+
+    openCustomer() {
+        this.dialogCustomer = true;
+    }
+
+    addCustomer(emit: {customer: Customer, show: boolean}) {
+        this.dialogCustomer = emit.show;
+        if (!emit.customer) return;
+
+        const customerId = this.customer?.id;
+        if (customerId) {
+            this.customers[findIndexById(emit.customer.id, this.customers)] = emit.customer;
+            this.showMsg('success', 'Registro actualizado');
+        } else {
+            this.customers.push(emit.customer);
+            this.showMsg('success', 'Registro creado');
+        }
     }
 
     translate(lang: string) {
