@@ -133,9 +133,9 @@ export class CashRegisterComponent implements OnInit {
         .subscribe({
             next: (cashRegister: CashRegister) => {
                 this.cashRegisterOpened = cashRegister;
-                this.cashRegisterOpened.starDate = moment(cashRegister.starDate).tz('America/Lima').format('DD-MM-YYYY');
-
+                
                 if (cashRegister) {
+                    this.cashRegisterOpened.starDate = moment(cashRegister.starDate).tz('America/Lima').format('DD-MM-YYYY');
                     const today = moment(new Date()).tz('America/Lima').format('DD-MM-YYYY');
                     const startDate = cashRegister.starDate;
                     this.showCashRegisterOpened = (startDate != today);

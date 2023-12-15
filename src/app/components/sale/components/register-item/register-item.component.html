@@ -37,22 +37,7 @@
                             {{ getFieldMessageError(modelForm, 'customer') }}
                         </span>
                     </div> -->
-                    <div class="grid-item-purchase">
-                        <span class="p-float-label">
-                            <p-autoComplete field="nameComplete" formControlName="customer" name="customer"
-                                [inputStyle]="{'width':'100%'}" placeholder="Buscar cliente" 
-                                [minLength]="1" [showClear]="true" [style]="{'width':'100%'}"
-                                [suggestions]="customers" (completeMethod)="filterCustomerByName($event)">
-                                <ng-template let-d pTemplate="item">
-                                    {{d.nameComplete}}
-                                </ng-template>
-                            </p-autoComplete>
-                            <label for="customer">Cliente</label>
-                        </span>
-                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'customer')">
-                            {{ getFieldMessageError(modelForm, 'customer') }}
-                        </span>
-                    </div>
+                    
                     <!-- <div class="grid-item-purchase">
                         <span class="p-float-label">
                             <p-dropdown id="purchaseType" [options]="purchasesType" [style]="{'width':'100%'}"
@@ -86,6 +71,22 @@
                             {{ getFieldMessageError(modelForm, 'serie') }}
                         </span>
                     </div>
+                    <div class="grid-item-purchase">
+                        <span class="p-float-label">
+                            <p-autoComplete field="fullName" formControlName="customer" name="customer"
+                                [inputStyle]="{'width':'100%'}" placeholder="Buscar cliente" 
+                                [minLength]="1" [showClear]="true" [style]="{'width':'100%'}"
+                                [suggestions]="customers" (completeMethod)="filterCustomerByName($event)">
+                                <ng-template let-d pTemplate="item">
+                                    {{d.fullName || d.businessName}}
+                                </ng-template>
+                            </p-autoComplete>
+                            <label for="customer">Cliente</label>
+                        </span>
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'customer')">
+                            {{ getFieldMessageError(modelForm, 'customer') }}
+                        </span>
+                    </div>
                     <!-- <div class="grid-item-purchase">
                         <span class="p-float-label">
                             <input id="voucherNumber" type="text" formControlName="voucherNumber" pInputText
@@ -117,7 +118,11 @@
                                         </button>
                                     </div>
                                     <div style="display: flex; justify-content: right; gap: 1rem;">
-                                        <button pButton pRipple pTooltip="Agregar" label="Agregar" icon="pi pi-plus"
+                                        <button pButton pRipple pTooltip="Agregar producto" label="Producto" icon="pi pi-plus"
+                                                class="p-button-primary p-button-outlined p-button-rounded"
+                                                (click)="open()">
+                                        </button>
+                                        <button pButton pRipple pTooltip="Agregar cliente" label="Cliente" icon="pi pi-user-plus"
                                                 class="p-button-primary p-button-outlined p-button-rounded"
                                                 (click)="open()">
                                         </button>
@@ -453,4 +458,6 @@
 
     </form>
 </p-dialog>
+
+
 <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>

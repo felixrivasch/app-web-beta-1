@@ -1,5 +1,4 @@
-<app-modal-dialog-excel-generation [dataProcess]="excelExportService.messageProcess"
-                                [blocking]="true">
+<app-modal-dialog-excel-generation [dataProcess]="excelExportService.messageProcess"[blocking]="true">
 </app-modal-dialog-excel-generation>
 
 <p-toast key="excelExportTst"></p-toast>
@@ -109,134 +108,11 @@
             </div>
         </div>
 
-        <p-dialog [(visible)]="dialog" [style]="{width: '600px'}" header="Cliente" [modal]="true" class="p-fluid">
-            <ng-template pTemplate="header">
-                <div class="title-dialog">
-                    <span>Cliente</span>
-                </div>
-            </ng-template>
-            <form *ngIf="modelForm"  [formGroup]="modelForm" novalidate>
-                <div class="grid mt-3">
-                    <div class="col-6">
-                        <div class="p-float-label">
-                            <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"
-                                        placeholder="Seleccione tipo documento">
-                            </p-dropdown>
-                            <label for="profile">Tipo documento</label>
-                        </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('documentType')">
-                            {{ getFieldMessageError('documentType') }}
-                        </span>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-float-label">
-                            <input type="text" pInputText id="documentNumber" formControlName="documentNumber" autofocus
-                                    placeholder="Digite y presione enter"
-                                    (keydown.enter)="searchPerson()"/>
-                            <label for="documentNumber">Documento</label>
-                        </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('documentNumber')">
-                            {{ getFieldMessageError('documentNumber') }}
-                        </span>
-                    </div>
-                    <ng-container *ngIf="documentType.value.id == 3; else elseTemplate">
-                        <div class="col-12">
-                            <div class="p-float-label">
-                                <input type="text" pInputText id="businessName" formControlName="businessName" autofocus  />
-                                <label for="businessName">Nombres ó Razón social</label>
-                            </div>
-                            <span class="form_customer__invalid" *ngIf="isInvalidField('businessName')">
-                                {{ getFieldMessageError('businessName') }}
-                            </span>
-                        </div>
-                    </ng-container>
-                    <ng-template #elseTemplate>
-                        <div class="col-4">
-                            <div class="p-float-label">
-                                <input type="text" pInputText id="name" formControlName="name" autofocus  />
-                                <label for="name">Nombres</label>
-                            </div>
-                            <span class="form_customer__invalid" *ngIf="isInvalidField('name')">
-                                {{ getFieldMessageError('name') }}
-                            </span>
-                        </div>
-                        <div class="col-4">
-                            <div class="p-float-label">
-                                <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName" autofocus />
-                                <label for="fatherLastName">Apellido paterno</label>
-                            </div>
-                            <span class="form_customer__invalid" *ngIf="isInvalidField('fatherLastName')">
-                                {{ getFieldMessageError('fatherLastName') }}
-                            </span>
-                        </div>
-                        <div class="col-4">
-                            <div class="p-float-label">
-                                <input type="text" pInputText id="motherLastName"  formControlName="motherLastName" autofocus />
-                                <label for="motherLastName">Apellido materno</label>
-                            </div>
-                            <span class="form_customer__invalid" *ngIf="isInvalidField('motherLastName')">
-                                {{ getFieldMessageError('motherLastName') }}
-                            </span>
-                        </div>
-                    </ng-template>
-
-                    <div class="col-12">
-                        <div class="p-float-label">
-                            <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
-                                            placeholder="Ingrese ciudad ó distrito" [minLength]="1" [scrollHeight] = "'7rem'"
-                                            (completeMethod)="filterCitiesByNombre($event)">
-                                <ng-template let-d pTemplate="item">
-                                    {{d.description}}
-                                </ng-template>
-                            </p-autoComplete>
-                            <label for="email">Ciudad / distrito</label>
-                        </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('ubigee')">
-                            {{ getFieldMessageError('ubigee') }}
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <div class="p-float-label">
-                            <input type="text" pInputText id="address" formControlName="address"  />
-                            <label for="address">Dirección</label>
-                        </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('address')">
-                            {{ getFieldMessageError('address') }}
-                        </span>
-                    </div>
-                    <div class="col-6">
-                        <span class="p-input-icon-left p-float-label">
-                            <i class="pi pi-phone"></i>
-                            <input type="text" pInputText id="cellphone" formControlName="cellphone" />
-                            <label for="cellphone">Celular</label>
-                        </span>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('cellphone')">
-                            {{ getFieldMessageError('cellphone') }}
-                        </span>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-float-label">
-                            <input type="text" pInputText id="email" formControlName="email"  placeholder="example@mail.com" />
-                            <label for="address">Email</label>
-                        </div>
-                        <span class="form_customer__invalid" *ngIf="isInvalidField('email')">
-                            {{ getFieldMessageError('email') }}
-                        </span>
-                    </div>
-                </div>
-            </form>
-
-            <ng-template pTemplate="footer">
-                <div class="grid-container-form-action">
-                    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded" (click)="hideDialog()" ></button>
-                    <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded" (click)="save()"></button>
-                </div>
-            </ng-template>
-        </p-dialog>
+        <app-customer-register *ngIf="dialog" [dialog]="dialog" [customer]="customer" (_customer)="addCustomer($event)">
+        </app-customer-register>
 
         <p-confirmDialog #mm [style]="{width: '450px'}" key="deleteCustomer">
         </p-confirmDialog>
 
     </div>
-
 </div>

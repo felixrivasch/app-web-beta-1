@@ -40,6 +40,7 @@ export class CustomerComponent implements OnInit, OnDestroy {
     items: MenuItem[];
     formSearch: FormGroup;
     subscriptions: Subscription[] = [];
+    customerDialog: boolean = false;
 
     constructor(private readonly customerService: CustomerService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, public fb: FormBuilder,
@@ -66,147 +67,12 @@ export class CustomerComponent implements OnInit, OnDestroy {
         });
     }
 
-    builderForm() {
-        const documentType = this.documentsType.filter(it => it.name == 'DNI')[0];
-        this.modelForm = this.fb.group({
-            name: [{value:null, disabled: false}, []],
-            fatherLastName: [ {value:null, disabled: false}, []],
-            motherLastName: [ {value:null, disabled: false}, []],
-            businessName: [ {value:null, disabled: false}, []],
-            documentNumber: [ null, [Validators.required, CustomValidators.number]],
-            documentType: [ documentType, [Validators.required]],
-            email: [null, [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
-            cellphone: [ null, [CustomValidators.number, CustomValidators.phone]],
-            address: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            ubigee: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]]
-        }, {
-            validators: [
-                CustomValidators.documentNumber,
-            ]
-        });
-
-        const documentNumberSubs = this.documentNumber.valueChanges.subscribe({
-            next: (documentNumber) => {
-                this.modelForm.patchValue({
-                    name: null,
-                    fatherLastName: null,
-                    motherLastName: null,
-                    businessName: null,
-                    address: null,
-                });
-            }
-        });
-
-        const documentTypeSubs = this.documentType.valueChanges.subscribe({
-            next: (documentType: DocumentType) => {
-                switch (documentType.name) {
-                    case 'RUC':
-                        this.name.clearValidators();
-                        this.fatherLastName.clearValidators();
-                        this.motherLastName.clearValidators();
-                        this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
-                        this.modelForm.updateValueAndValidity();
-                        break;
-                    default:
-                        this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                        this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                        this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                        this.businessName.clearValidators();
-                        this.modelForm.updateValueAndValidity();
-                        break;
-                }
-            }
-        })
-
-        this.subscriptions.push(documentNumberSubs, documentTypeSubs);
-    }
-
-    get documentType() {
-        return this.modelForm.get('documentType');
-    }
-    get documentNumber() {
-        return this.modelForm.get('documentNumber');
-    }
-    get name() {
-        return this.modelForm.get('name');
-    }
-    get fatherLastName() {
-        return this.modelForm.get('fatherLastName');
-    }
-    get motherLastName() {
-        return this.modelForm.get('motherLastName');
-    }
-    get businessName() {
-        return this.modelForm.get('businessName');
-    }
-    get address() {
-        return this.modelForm.get('address');
-    }
-
     buildFormSearch() {
         this.formSearch = this.fb.group({
             documentNumber: [null, []],
             name: [null, []],
             documentType: [null, []]
         })
-    }
-
-    formToModel(): void {
-        this.customer.name = this.modelForm.getRawValue().name;
-        this.customer.fatherLastName = this.modelForm.getRawValue().fatherLastName;
-        this.customer.motherLastName = this.modelForm.getRawValue().motherLastName;
-        this.customer.businessName = this.modelForm.getRawValue().businessName;
-        this.customer.documentType = this.modelForm.value.documentType;
-        this.customer.documentNumber = this.modelForm.value.documentNumber;
-        this.customer.address = this.modelForm.value.address;
-        this.customer.ubigee = this.modelForm.value.ubigee || null;
-        this.customer.email = this.modelForm.value.email;
-        this.customer.cellphone = this.modelForm.value.cellphone;
-    }
-
-    modelToForm(model: Customer): void {
-        this.modelForm.patchValue({
-            documentNumber: model.documentNumber,
-            documentType: model.documentType,
-            email: model.email,
-            cellphone: model.cellphone,
-            address: model.address,
-            ubigee: model.ubigee
-        });
-        this.name.setValue(model.name);
-        this.fatherLastName.setValue(model.fatherLastName);
-        this.motherLastName.setValue(model.motherLastName);
-        this.businessName.setValue(model.businessName);
-        this.getCity(model.ubigee);
-    }
-
-
-    filterCitiesByNombre(event: any) {
-        const query = event.query;
-        this.ubiggeService.findCity(query).subscribe(data => {
-            this.ubigees = data;
-        });
-    }
-
-
-    getCity(ubigeo: Ubigee) {
-        if(!ubigeo) return;
-        const params = [
-            `departmentCode=${ubigeo.departmentCode}`,
-            `provinceCode=${ubigeo.provinceCode}`,
-            `districtCode=${ubigeo.districtCode}`
-        ];
-        this.ubiggeService.getCity(params.join('&')).subscribe(
-            data => {
-                if (data != null) {
-                    this.modelForm.patchValue({
-                        ubigee: data
-                    });
-                }
-
-            }
-        );
-
     }
 
     loadLazy(event: TableLazyLoadEvent) {
@@ -258,21 +124,13 @@ export class CustomerComponent implements OnInit, OnDestroy {
     }
 
     open() {
-        this.customer = {};
-        this.builderForm();
+        this.customer = null;
         this.dialog = true;
-
     }
 
     edit(customer: Customer) {
         this.customer = { ...customer };
-        this.builderForm();
-        this.modelToForm(customer);
         this.dialog = true;
-    }
-
-    hideDialog() {
-        this.dialog = false;
     }
 
     get isInvalidForm(): boolean {
@@ -300,34 +158,6 @@ export class CustomerComponent implements OnInit, OnDestroy {
 
     get documentTypeSearch() {
         return this.formSearch.get('documentType');
-    }
-
-    save() {
-        if(this.isInvalidForm) return;
-        if(this.isPristineForm) return;
-        if (this.modelForm.valid) {
-            this.formToModel();
-            const customerId = this.customer.id;
-            this.customerService.save(this.customer).subscribe( data => {
-                if (customerId) {
-                    this.customers[findIndexById(data.id, this.customers)] = data;
-                    this.showMsg('success', 'Registro actualizado');
-                } else {
-                    this.customers.push(data);
-                    this.showMsg('success', 'Registro creado');
-                }
-                this.dialog = false;
-            }, error => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            });
-
-            this.customers = [...this.customers];
-            this.customer = {};
-        }
     }
 
     delete(model: Customer) {
@@ -384,86 +214,18 @@ export class CustomerComponent implements OnInit, OnDestroy {
         this.pTable.reset();
     }
 
-    searchPerson() {
-        if (this.documentNumber.errors) {
-            this.showMsg('error', 'Por favor, digite un número de documento válido.');
-            return;
+    addCustomer(emit: {customer: Customer, show: boolean}) {
+        this.dialog = emit.show;
+        if (!emit.customer) return;
+
+        const customerId = this.customer?.id;
+        if (customerId) {
+            this.customers[findIndexById(emit.customer.id, this.customers)] = emit.customer;
+            this.showMsg('success', 'Registro actualizado');
+        } else {
+            this.customers.push(emit.customer);
+            this.showMsg('success', 'Registro creado');
         }
-        const documentType = this.documentType.value;
-        const documentNumber = this.documentNumber.value;
-        switch (documentType.name) {
-            case 'RUC':
-                this.name.clearValidators();
-                this.fatherLastName.clearValidators();
-                this.motherLastName.clearValidators();
-                this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
-                this.modelForm.updateValueAndValidity();
-                this.findByRucNumber(documentNumber);
-                break;
-            default:
-                this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                this.businessName.clearValidators();
-                this.modelForm.updateValueAndValidity();
-                this.findByDniOrCeNumber(documentType.name, documentNumber);
-                break;
-        }
-    }
-
-
-    findByDniOrCeNumber(documentType: string, dniNumber: string) {
-        this.personService.findByDocumentNumber(documentType, dniNumber).subscribe({
-            next: (personReniec: Reniec) => {
-                if (personReniec) {
-                    this.modelForm.patchValue({
-                        name: personReniec.name,
-                        fatherLastName: personReniec.fatherLastName,
-                        motherLastName: personReniec.motherLastName,
-                    });
-                    this.modelForm.get('name').disable();
-                    this.modelForm.get('fatherLastName').disable();
-                    this.modelForm.get('motherLastName').disable();
-                } else {
-                    this.modelForm.patchValue({
-                        name: null,
-                        fatherLastName: null,
-                        motherLastName: null,
-                    });
-                    this.modelForm.get('name').enable();
-                    this.modelForm.get('fatherLastName').enable();
-                    this.modelForm.get('motherLastName').enable();
-                }
-            },
-            error: (error) => {
-                this.showMsg('warn', `Ocurrió un problema al consultar el ${documentType}`);
-            }
-        });
-    }
-
-    findByRucNumber(rucNumber: string) {
-        this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
-            next: (personReniec: Reniec) => {
-                if (personReniec) {
-                    this.modelForm.patchValue({
-                        businessName: personReniec.businessName,
-                        address: personReniec.address,
-                    });
-                    this.modelForm.get('businessName').disable();
-                    this.modelForm.get('address').disable();
-                } else {
-                    this.modelForm.patchValue({
-                        businessName: null,
-                        address: null,
-                    })
-                    this.modelForm.get('businessName').enable();
-                    this.modelForm.get('address').enable();
-                }
-            },
-            error: (error) => {
-                this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
-            }
-        })
     }
 
     clearFilter() {

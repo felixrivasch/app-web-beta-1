@@ -159,7 +159,7 @@ export class RegisterItemComponent implements OnInit {
     builderForm() {
         this.modelForm = this.fb.group({
             saleDate: [new Date(), [Validators.required]],
-            customer: [null, []],
+            customer: [{value: null, disabled: false}, []],
             voucherType: [null, [Validators.required]],
             // voucherNumber: [{value: null, disabled: true}, [Validators.required, CustomValidators.number]],
             purchaseType: [null, []],
