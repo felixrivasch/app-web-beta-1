@@ -84,7 +84,7 @@
                         <ng-template pTemplate="body" let-inventory let-expanded="expanded">
                             <tr>
                                 <td>
-                                    <button type="button" pButton pRipple (click)="loadInventoryRecord(inventory)" [pRowToggler]="inventory"
+                                    <button type="button" pButton pRipple (click)="loadInventoryRecord(inventory, expanded)" [pRowToggler]="inventory"
                                             class="p-button-text p-button-rounded p-button-plain"
                                             [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
                                 </td>

@@ -186,13 +186,15 @@ export class InventoryComponent implements OnInit {
         });
     }
 
-    loadInventoryRecord(inventory: Inventory){
-        this.inventory = inventory;
-        if (this.lazyLoadEventRecords) {
-            this.loadLazyDetail(this.lazyLoadEventRecords)
+    loadInventoryRecord(inventory: Inventory, expanded: boolean){
+        if (!expanded) {
+            this.inventory = inventory;
+            if (this.lazyLoadEventRecords) {
+                this.loadLazyDetail(this.lazyLoadEventRecords)
+            }
         }
-
     }
+
     loadLazyDetail(event: TableLazyLoadEvent) {
         let params = [];
         this.lazyLoadEventRecords = event;
