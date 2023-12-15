@@ -36,6 +36,7 @@ import {convertStringToDate} from "../../../../utilities/dateUtil";
 import {findIndexById} from "../../../../utilities/function";
 import { PurchaseDetail } from 'src/app/model/purchase-detail';
 import { stockValidator } from 'src/app/validator/sync/function-validators';
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
     selector: 'app-register-item',
@@ -99,7 +100,9 @@ export class RegisterItemComponent implements OnInit {
         private readonly confirmationService: ConfirmationService, private readonly parameterService: ParameterService,
         private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
         private readonly voucherConfigurationService: VoucherConfigurationService,
-        private readonly datePipe: DatePipe, private router: Router) {
+        private readonly datePipe: DatePipe, private router: Router,
+        private readonly configService: ConfigService,
+        ) {
 
         }
 
@@ -107,7 +110,6 @@ export class RegisterItemComponent implements OnInit {
         this.builderForm();
         this.translate('es');
         this.loadProducts();
-        this.loadVoucherTypes();
         this.loadCustomer();
         this.buildCols();
         this.getSaleDetails();
@@ -170,6 +172,16 @@ export class RegisterItemComponent implements OnInit {
         this.onChangesVoucherType();
     }
 
+    get customerSelected() {
+        const customer: Customer = this.modelForm.get('customer').value;
+        if(!customer) return null;
+        return `${customer.fullName || customer.businessName} - ${customer.documentType.name}: ${customer.documentNumber}`
+    }
+
+    kickCustomer() {
+        this.modelForm.get('customer').setValue(null);
+    }
+
     buildDetailForm() {
         this.modelDetailForm = this.fb.group({
             product: [{ value: null, disabled: false}, [Validators.required]],
@@ -207,7 +219,6 @@ export class RegisterItemComponent implements OnInit {
                 if (!voucherType) {
                     this.serie.setValue(null);
                 }
-                this.loadVoucherConfiguration();
             }
         })
     }
@@ -292,9 +303,14 @@ export class RegisterItemComponent implements OnInit {
     }
     changeSucursal() {
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
-        this.sucursalService.change.subscribe(data => {
-            this.sucursal = data;
+        this.configService.change.subscribe({
+            next: (data) => {
+                this.sucursal = data;
+                this.loadVoucherTypes();
+            }
         });
+
+        this.configService.change.emit(this.sucursal);
     }
 
     changeSaleStation() {
@@ -328,7 +344,8 @@ export class RegisterItemComponent implements OnInit {
     }
 
     loadVoucherTypes() {
-        this.voucherTypeService.findAll().subscribe(data => {
+        if(!this.sucursal) return;
+        this.voucherTypeService.findBySucursal(this.sucursal.id).subscribe(data => {
             this.vouchersType = data;
         });
     }
@@ -798,25 +815,25 @@ export class RegisterItemComponent implements OnInit {
         return form.pristine;
     }
 
-    loadVoucherConfiguration() {
-        if (!this.sucursal || !this.voucherType.value) {
-            return;
-        }
-        this.voucherConfigurationService.findBySucursalAndType(this.sucursal.id, this.voucherType.value.id).subscribe({
-            next: voucherConfiguration => {
-                this.serie.setValue(voucherConfiguration.serialNumber);
-                // this.voucherNumber.setValue(voucherConfiguration.voucherCorrelative + 1);
-            },
-            error: (error: HttpErrorResponse) => {
-                const errorMessage:string =
-                    error.error.message != undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('warn', errorMessage);
-                this.serie.setValue(null);
-            }
-        })
-    }
+    // loadVoucherConfiguration() {
+    //     if (!this.sucursal || !this.voucherType.value) {
+    //         return;
+    //     }
+    //     this.voucherConfigurationService.findBySucursalAndType(this.sucursal.id, this.voucherType.value.id).subscribe({
+    //         next: voucherConfiguration => {
+    //             this.serie.setValue(voucherConfiguration.serialNumber);
+    //             // this.voucherNumber.setValue(voucherConfiguration.voucherCorrelative + 1);
+    //         },
+    //         error: (error: HttpErrorResponse) => {
+    //             const errorMessage:string =
+    //                 error.error.message != undefined
+    //                     ? error.error.message
+    //                     : Constants.ERROR_MESSAGE;
+    //             this.showMsg('warn', errorMessage);
+    //             this.serie.setValue(null);
+    //         }
+    //     })
+    // }
     existProduct() {
         let idsProduct: number[] = this.saleDetails.map(saleDetail => saleDetail.product.id);
         return idsProduct.includes(this.product.value.id);

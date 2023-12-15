@@ -73,7 +73,7 @@
                     </div>
                     <div class="grid-item-purchase">
                         <span class="p-float-label">
-                            <p-autoComplete field="fullName" formControlName="customer" name="customer"
+                            <p-autoComplete field="ssss" formControlName="customer" name="customer"
                                 [inputStyle]="{'width':'100%'}" placeholder="Buscar cliente" 
                                 [minLength]="1" [showClear]="true" [style]="{'width':'100%'}"
                                 [suggestions]="customers" (completeMethod)="filterCustomerByName($event)">
@@ -118,13 +118,13 @@
                                         </button>
                                     </div>
                                     <div style="display: flex; justify-content: right; gap: 1rem;">
+                                        <button pButton pRipple pTooltip="Nuevo cliente" label="Cliente" icon="pi pi-user-plus"
+                                                class="p-button-primary p-button-outlined p-button-rounded" tooltipPosition="left"
+                                                (click)="openCustomer()">
+                                        </button>
                                         <button pButton pRipple pTooltip="Agregar producto" label="Producto" icon="pi pi-plus"
                                                 class="p-button-primary p-button-outlined p-button-rounded"
                                                 (click)="open()">
-                                        </button>
-                                        <button pButton pRipple pTooltip="Agregar cliente" label="Cliente" icon="pi pi-user-plus"
-                                                class="p-button-primary p-button-outlined p-button-rounded"
-                                                (click)="openCustomer()">
                                         </button>
                                     </div>
                                 </div>
@@ -137,7 +137,16 @@
                             </ng-template>
                             <ng-template pTemplate="header" let-columns>
                                 <tr>
-                                    <th colspan="10">DETALLE DE LA VENTA</th>
+                                    <th colspan="10"> 
+                                        <div style="display: flex; justify-content: space-between; gap: 2rem;">
+                                            <div>DETALLE DE LA VENTA:</div>
+                                            <div>{{customerSelected}}
+                                                <i *ngIf="customerSelected" class="pi pi-trash" style="font-size: 1rem; color: red;"
+                                                    pTooltip="Quitar cliente" tooltipPosition="left"
+                                                    (click)="kickCustomer()"></i>
+                                            </div>
+                                        </div>
+                                    </th>
                                 </tr>
                                 <tr>
                                     <th *ngFor="let col of columns" [pSortableColumn]="col.field"

@@ -17,5 +17,5 @@ export class Customer {
     fatherLastName?: string;
     motherLastName?: string;
     businessName?: string;
-    nameComplete?: string;
+    fullName?: string
 }

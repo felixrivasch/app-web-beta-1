@@ -176,6 +176,20 @@ export class CustomValidators {
         let documentType = formGroup.get('documentType');
         let documentNumber = formGroup.get('documentNumber');
 
+        if(documentNumber.value == null) return null;
+        const number: string = String(documentNumber.value);
+        const regExp: RegExp = /^[0-9]\d*$/;
+        if (number != number.replace(' ', '')) {
+            return {
+                numberWithWhiteSpace: true
+            }
+        }
+        else if (number && !regExp.test(number)) {
+            return {
+                invalidNumber: true
+            }
+        }
+
         let errors = (documentType: AbstractControl, documentNumber: AbstractControl) => {
             return {
                 documentNumberLength: {
@@ -317,7 +331,7 @@ export class CustomValidators {
         }
     }
 
-        static validateProducPrice(control: AbstractControl): ValidationErrors | null {
+    static validateProducPrice(control: AbstractControl): ValidationErrors | null {
         if (!control.value) {
             return null;
         }    

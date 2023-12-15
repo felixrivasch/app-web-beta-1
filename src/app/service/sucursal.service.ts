@@ -7,7 +7,9 @@ import {Page} from "../model/page";
 import { DownloadData } from '../model/download-data';
 import { SucursalExcel } from '../model/sucursal-excel';
 
-@Injectable()
+@Injectable({
+    providedIn: 'root'
+})
 export class SucursalService implements DownloadData<Sucursal>{
     private sucursal: Sucursal;
     @Output() change: EventEmitter<Sucursal> = new EventEmitter();
