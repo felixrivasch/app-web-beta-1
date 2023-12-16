@@ -218,6 +218,8 @@ export class RegisterItemComponent implements OnInit {
             next: (voucherType: VoucherType) => {
                 if (!voucherType) {
                     this.serie.setValue(null);
+                }else {
+                    this.loadVoucherConfiguration();
                 }
             }
         })
@@ -425,7 +427,7 @@ export class RegisterItemComponent implements OnInit {
     }
 
     addItem() {
-       
+
         if (this.isInvalidForm(this.modelDetailForm)) return;
         if (this.isPristineForm(this.modelDetailForm)) return;
         if (this.product?.value?.stock < this.quantity.value) {
@@ -469,7 +471,7 @@ export class RegisterItemComponent implements OnInit {
                 this.localStorageService.set('saleDetails', this.saleDetails);
             },
         });
-        
+
     }
 
     calcultePriceSale() {
@@ -815,25 +817,24 @@ export class RegisterItemComponent implements OnInit {
         return form.pristine;
     }
 
-    // loadVoucherConfiguration() {
-    //     if (!this.sucursal || !this.voucherType.value) {
-    //         return;
-    //     }
-    //     this.voucherConfigurationService.findBySucursalAndType(this.sucursal.id, this.voucherType.value.id).subscribe({
-    //         next: voucherConfiguration => {
-    //             this.serie.setValue(voucherConfiguration.serialNumber);
-    //             // this.voucherNumber.setValue(voucherConfiguration.voucherCorrelative + 1);
-    //         },
-    //         error: (error: HttpErrorResponse) => {
-    //             const errorMessage:string =
-    //                 error.error.message != undefined
-    //                     ? error.error.message
-    //                     : Constants.ERROR_MESSAGE;
-    //             this.showMsg('warn', errorMessage);
-    //             this.serie.setValue(null);
-    //         }
-    //     })
-    // }
+    loadVoucherConfiguration() {
+        if (!this.sucursal || !this.voucherType.value) {
+            return;
+        }
+        this.voucherConfigurationService.findBySucursalAndType(this.sucursal.id, this.voucherType.value.id).subscribe({
+            next: voucherConfiguration => {
+                this.serie.setValue(voucherConfiguration.serialNumber);
+            },
+            error: (error: HttpErrorResponse) => {
+                const errorMessage:string =
+                    error.error.message != undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('warn', errorMessage);
+                this.serie.setValue(null);
+            }
+        })
+    }
     existProduct() {
         let idsProduct: number[] = this.saleDetails.map(saleDetail => saleDetail.product.id);
         return idsProduct.includes(this.product.value.id);
