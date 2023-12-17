@@ -414,7 +414,7 @@
                                         [src]="modelForm.getRawValue().photo" alt="Imagen producto"
                                         style="border-radius: .5rem;" width="100%">
                                     <ng-template #elseTemplate>
-                                        <img src="assets/layout/images/util/image_not_found.png" 
+                                        <img src="assets/layout/images/util/image_not_found.png"
                                             style="border-radius: .5rem;" alt="Imagen producto" width="100%">
                                     </ng-template>
                                 </p>
@@ -448,7 +448,7 @@
                                     <label for="photo">Url imagen</label>
                                 </span>
                             </div>
-                           
+
                             <div class="grid-item-form-create" style="grid-column: 1/4;">
                                 <label style="padding-left: .7rem;">Foto</label>
                                     <p-fileUpload #fileUploadImage (uploadHandler)="onUpload($event)"
@@ -479,10 +479,10 @@
                             (click)="save()"></button>
                 </div>
             </ng-template>
-            <p-confirmDialog [style]="{width: '450px'}" key="pv"></p-confirmDialog>
+            <p-confirmDialog [style]="{width: '450px'}" key="deletePv"></p-confirmDialog>
         </p-dialog>
 
-        <p-confirmDialog #mm [style]="{width: '450px'}" key="deletePv">
+        <p-confirmDialog #mm [style]="{width: '450px'}" key="delete">
         </p-confirmDialog>
 
     </div>

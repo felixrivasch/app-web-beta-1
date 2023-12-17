@@ -17,6 +17,7 @@ import { DatePipe } from '@angular/common';
 import { Product } from 'src/app/model/product';
 import { ProductService } from 'src/app/service/product.service';
 import {Constants} from "../../utilities/constants";
+import {ConfigService} from "../../service/config.service";
 
 @Component({
   selector: 'app-inventory',
@@ -47,7 +48,7 @@ export class InventoryComponent implements OnInit {
     @ViewChild('dt2') pTableDetail: Table;
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig, private readonly datepipe: DatePipe, private readonly productService: ProductService,
-                public fb: FormBuilder, private readonly sucursalService: SucursalService,private readonly inventoryService: InventoryService) {
+                public fb: FormBuilder, private readonly inventoryService: InventoryService, private readonly configService: ConfigService) {
 
     }
 
@@ -71,8 +72,9 @@ export class InventoryComponent implements OnInit {
         ];
     }
     changeSucursal(){
-        this.sucursalService.change.subscribe(data => {
+        this.configService.change.subscribe(data => {
             this.sucursal = data;
+            console.log('sucursal ', this.sucursal)
             this.search();
         });
     }

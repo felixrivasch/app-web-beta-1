@@ -45,7 +45,7 @@ export class PersonSettingComponent implements OnInit {
         private readonly translateService: TranslateService,
         private readonly config: PrimeNGConfig,
     ) {
-        
+
     }
 
     ngOnInit(): void {
@@ -99,6 +99,7 @@ export class PersonSettingComponent implements OnInit {
     }
 
     getCity(ubigeo: Ubigee) {
+        if (!ubigeo) return;
         const params = [
             `departmentCode=${ubigeo.departmentCode}`,
             `provinceCode=${ubigeo.provinceCode}`,
@@ -198,7 +199,7 @@ export class PersonSettingComponent implements OnInit {
         return MessageValidators.message(this.personForm, field);
     }
 
-    onUpload(event: any) {       
+    onUpload(event: any) {
         for(let file of event.files) {
             const formData = new FormData();
             formData.append('file', file, file.name);
@@ -210,7 +211,7 @@ export class PersonSettingComponent implements OnInit {
                     this.localStorageService.set('user', user);
                     this.personForm.get('urlPhoto').setValue(urlPhoto);
                     this.showMsg('info', 'Imagen cargada correctamente');
-                    event = null;    
+                    event = null;
                     this.uploadedFiles = [];
                     this.fileUploadPhoto.clear();
                }, error: error => {
