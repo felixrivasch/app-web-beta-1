@@ -106,7 +106,7 @@ export class LoginComponent implements OnInit {
     }
 
     loadSucursalsByCompany() {
-        this.sucursalService.findAllByCompany().subscribe({
+        this.sucursalService.findAll().subscribe({
             next: (sucursals) => {
                 this.configService.sucursalsByCompany = sucursals;
             },
@@ -117,7 +117,7 @@ export class LoginComponent implements OnInit {
     }
 
     loadSucursalsByIdCompany() {
-        this.sucursalService.findAllByIdCompany(this.idCompany).subscribe({
+        this.sucursalService.findByIdCompany(this.idCompany).subscribe({
             next: (sucursals) => {
                 this.configService.sucursalsByIdCompany = sucursals;
             },

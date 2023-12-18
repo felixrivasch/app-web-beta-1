@@ -26,13 +26,17 @@ export class SucursalService implements DownloadData<Sucursal>{
         return this.http.get<Page<Sucursal>>(`${this.baseUrl}?${params}`);
     }
 
-    findAllByIdCompany(idCompany: number): Observable<Sucursal[]> {
+    findAll(): Observable<Sucursal[]> {
+        return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all`);
+    }
+
+    findByIdCompany(idCompany: number): Observable<Sucursal[]> {
         const param = new HttpParams().set('id_company', idCompany);
         return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all`, {params: param});
     }
 
-    findAllByCompany(): Observable<Sucursal[]> {
-        return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all`);
+    findAllByUser(): Observable<Sucursal[]> {
+        return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all-user`);
     }
 
     save(model: Sucursal): Observable<Sucursal> {
@@ -46,11 +50,6 @@ export class SucursalService implements DownloadData<Sucursal>{
     delete(id: number): Observable<void> {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
     }
-
-    findAllByUser(): Observable<Sucursal[]> {
-        return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all-user`);
-    }
-
 
     setSucursal(sucursal: Sucursal) {
         this.sucursal = sucursal;

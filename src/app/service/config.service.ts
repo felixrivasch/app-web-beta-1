@@ -55,12 +55,7 @@ export class ConfigService {
 
     get documentsType() {
         let documentsType: DocumentType[];
-        if (this._documentsType) {
-            documentsType = this._documentsType;
-        } else {
-            documentsType = this.localStorageService.get('documentsType');
-        }
-        return documentsType;
+        return documentsType = this._documentsType ? this._documentsType : this.localStorageService.get('documentsType')
     }
     set documentsType(documentsType) {
         this._documentsType = documentsType;
@@ -69,13 +64,8 @@ export class ConfigService {
     }
 
     get sucursalsByCompany() {
-        let sucursals: Sucursal[];
-        if (this._sucursalsByCompany) {
-            sucursals = this._sucursalsByCompany;
-        } else {
-            sucursals = this.localStorageService.get('sucursalsByCompany');
-        }
-        return sucursals;
+        return this._sucursalsByCompany ? this._sucursalsByCompany 
+                                        : this.localStorageService.get('sucursalsByCompany') as Sucursal[];
     }
     set sucursalsByCompany(sucursals) {
         this._sucursalsByCompany = sucursals;
@@ -84,13 +74,8 @@ export class ConfigService {
     }
 
     get sucursalsByIdCompany() {
-        let sucursalsByIdCompany: Sucursal[];
-        if (this._sucursalsByIdCompany) {
-            sucursalsByIdCompany = this._sucursalsByIdCompany;
-        } else {
-            sucursalsByIdCompany = this.localStorageService.get('sucursalsByIdCompany');
-        }
-        return sucursalsByIdCompany;
+        return this._sucursalsByIdCompany ? this._sucursalsByIdCompany 
+                                        : this.localStorageService.get('sucursalsByIdCompany') as Sucursal[];
     }
     set sucursalsByIdCompany(sucursalsByIdCompany) {
         this._sucursalsByIdCompany = sucursalsByIdCompany;
@@ -99,13 +84,8 @@ export class ConfigService {
     }
 
     get accessProfilesByCompany() {
-        let accessProfilesByCompany: AccessProfile[];
-        if (this._accessProfilesByCompany) {
-            accessProfilesByCompany = this._accessProfilesByCompany;
-        } else {
-            accessProfilesByCompany = this.localStorageService.get('accessProfilesByCompany');
-        }
-        return accessProfilesByCompany;
+        return this._accessProfilesByCompany ? this._accessProfilesByCompany 
+                                            : this.localStorageService.get('accessProfilesByCompany') as AccessProfile[];
     }
     set accessProfilesByCompany(accessProfilesByCompany) {
         this._accessProfilesByCompany = accessProfilesByCompany;
@@ -114,13 +94,8 @@ export class ConfigService {
     }
 
     get accessProfilesByIdCompany() {
-        let accessProfilesByIdCompany: AccessProfile[];
-        if (this._accessProfilesByIdCompany) {
-            accessProfilesByIdCompany = this._accessProfilesByIdCompany;
-        } else {
-            accessProfilesByIdCompany = this.localStorageService.get('accessProfilesByIdCompany');
-        }
-        return accessProfilesByIdCompany;
+        return this._accessProfilesByIdCompany  ? this._accessProfilesByIdCompany
+                                                : this.localStorageService.get('accessProfilesByIdCompany') as AccessProfile[];
     }
     set accessProfilesByIdCompany(accessProfilesByIdCompany) {
         this._accessProfilesByIdCompany = accessProfilesByIdCompany;
