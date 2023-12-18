@@ -45,29 +45,31 @@ export class UserRegisterComponent implements OnInit {
               private readonly personService: PersonService,
               private readonly configService: ConfigService,
         ) {
-    this.builderForm();
+
   }
 
   ngOnInit(): void {
     // this.loadSucursales();
     this.loadDocumentType();
+    this.builderForm();
     this.setInputUserCompany();
   }
 
   builderForm() {
+    const documentType = this.documentsType.filter(it => it.name == 'DNI')[0];
     this.modelForm = this.fb.group({
         accessProfile: [null, [Validators.required]],
-        name: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-        fatherLastName: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-        motherLastName: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-        email: ['', [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
-        cellphone: [null, [Validators.required, CustomValidators.number, CustomValidators.phone]],
-        documentType: [null, [Validators.required]],
+        name: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+        fatherLastName: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+        motherLastName: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+        email: [null, [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
+        cellphone: [null, [CustomValidators.number, CustomValidators.phone]],
+        documentType: [documentType, [Validators.required]],
         documentNumber: [null, [Validators.required, CustomValidators.number, CustomValidators.dni]],
         active: [false, [Validators.required]],
-        sucursals: [[], [Validators.required]],
-        ubigee: [[], [Validators.required]],
-        address: [[], []],
+        sucursals: [null, [Validators.required]],
+        ubigee: [null, []],
+        address: [null, []],
     }, {
         validators: [
             CustomValidators.documentNumber,
@@ -89,9 +91,6 @@ export class UserRegisterComponent implements OnInit {
     get motherLastName() {
         return this.modelForm.get('motherLastName');
     }
-    get businessName() {
-        return this.modelForm.get('businessName');
-    }
     
   setInputUserCompany() {
     if (this.company) {
@@ -111,39 +110,36 @@ export class UserRegisterComponent implements OnInit {
   }
 
   formToModel(): void {
-    const person: Person = {
-        name: this.modelForm.value.name,
-        fatherLastName: this.modelForm.value.fatherLastName,
-        motherLastName: this.modelForm.value.motherLastName,
-        documentType: this.modelForm.value.documentType,
-        documentNumber: this.modelForm.value.documentNumber,
-        ubigee: this.modelForm.value.ubigee,
-        address: this.modelForm.value.address,
-    };
-    this.user.person = person;    
+    this.user.name = this.modelForm.value.name,
+    this.user.fatherLastName = this.modelForm.value.fatherLastName,
+    this.user.motherLastName = this.modelForm.value.motherLastName,
+    this.user.documentType = this.modelForm.value.documentType,
+    this.user.documentNumber = this.modelForm.value.documentNumber,
+    this.user.ubigee = this.modelForm.value.ubigee,
+    this.user.address = this.modelForm.value.address,
     this.user.accessProfile = this.modelForm.value.accessProfile;
     this.user.sucursals= this.modelForm.value.sucursals;
     this.user.email = this.modelForm.value.email;
-    this.user.person.email = this.modelForm.value.email;
     this.user.cellphone = this.modelForm.value.cellphone;
   }
 
   
   modelToForm(model: User): void {
     this.modelForm.patchValue({
-        name: model.person.name,
-        fatherLastName: model.person.fatherLastName,
-        motherLastName: model.person.motherLastName,
         accessProfile: model.accessProfile,
-        documentType: model.person.documentType,
-        documentNumber: model.person.documentNumber,
         sucursals: model.sucursals,
-        address: model.person.address,
         email: model.email,
         cellphone: model.cellphone,
-        ubigee: model.person.ubigee,
+        name: model.name,
+        fatherLastName: model.fatherLastName,
+        motherLastName: model.motherLastName,
+        documentType: model.documentType,
+        documentNumber: model.documentNumber,
+        ubigee: model.ubigee,
+        address: model.address,
+        sucursal: model.sucursals,
     });
-    this.getCity(model.person.ubigee);
+    this.getCity(model.ubigee);
   }
 
     getCity(ubigeo: Ubigee) {
@@ -196,7 +192,6 @@ export class UserRegisterComponent implements OnInit {
                 this.name.clearValidators();
                 this.fatherLastName.clearValidators();
                 this.motherLastName.clearValidators();
-                this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
                 this.modelForm.updateValueAndValidity();
                 this.findByRucNumber(documentNumber);
                 break;
@@ -204,7 +199,6 @@ export class UserRegisterComponent implements OnInit {
                 this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
                 this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
                 this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
-                this.businessName.clearValidators();
                 this.modelForm.updateValueAndValidity();
                 this.findByDniOrCeNumber(documentType.name, documentNumber);
                 break;

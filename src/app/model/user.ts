@@ -1,6 +1,8 @@
 import {AccessProfile} from "./access-profile";
+import { DocumentType } from "./document-type";
 import {Person} from "./person";
 import {Sucursal} from "./sucursal";
+import { Ubigee } from "./ubigee";
 
 export class User {
     id?: number;
@@ -8,10 +10,18 @@ export class User {
     createdAt?: Date;
     active?: boolean;
     accessProfile?: AccessProfile;
-    person?: Person ={};
     sucursals?: Sucursal[];
     email?: string;
     cellphone?: number;
+    ubigee?: Ubigee;
+    documentType?: DocumentType;
+    documentNumber?: number;
+    name?: string;
+    fatherLastName?: string;
+    motherLastName?: string;
+    businessName?: string;
+    fullName?: string;
+    address?: string;
 
     static initialize() {
         let user: User = {
@@ -20,7 +30,6 @@ export class User {
             username: undefined,
             active: undefined,
             accessProfile: {},
-            person: {},
             sucursals: []
         }
         return user;

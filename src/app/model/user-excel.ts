@@ -8,7 +8,7 @@ export class UserExcel extends FormatExcel implements GeneralExcel<User, UserExc
     username?: string;
     active?: string;
     perfil?: string;
-    documentNumber?: string;
+    documentNumber?: number;
     personName?: string;
     personLastname?: string;
 
@@ -21,9 +21,9 @@ export class UserExcel extends FormatExcel implements GeneralExcel<User, UserExc
         this.username = user.username;
         this.active = user.active ? 'ACTIVO' : "INACTIVO";
         this.perfil = user.accessProfile.name;
-        this.documentNumber = user.person.documentNumber;
-        this.personName = user.person.name;
-        this.personLastname = user.person.fatherLastName;
+        this.documentNumber = user.documentNumber;
+        this.personName = user.name;
+        this.personLastname = user.fatherLastName;
     }
 
     toExcel(user: User): UserExcel {
