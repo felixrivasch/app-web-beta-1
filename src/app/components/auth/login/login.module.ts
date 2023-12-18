@@ -11,6 +11,7 @@ import { LoginResponse } from 'src/app/model/login-response';
 import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { ToastModule } from 'primeng/toast';
 import { AuthService } from 'src/app/service/auth.service';
+import { DocumentTypeService } from 'src/app/service/document-type.service';
 
 @NgModule({
     imports: [
@@ -22,6 +23,9 @@ import { AuthService } from 'src/app/service/auth.service';
         FormsModule,
         AppConfigModule,
         ToastModule,
+    ],
+    providers: [
+        DocumentTypeService,
     ],
     declarations: [LoginComponent],
 })

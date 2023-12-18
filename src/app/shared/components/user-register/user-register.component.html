@@ -9,25 +9,24 @@
         <div class="grid-container-user-register">
             <div class="grid-item-user-register">
                 <span class="p-float-label">
-                    <p-dropdown id="accessProfile" [options]="listProfile" optionLabel="name" [style]="{'width':'100%'}"
-                                formControlName="accessProfile"  placeholder="Seleccione perfil">
+                    <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"
+                                placeholder="Seleccione tipo documento" [style]="{'width':'100%'}">
                     </p-dropdown>
-                    <label for="accessProfile">Perfil</label>
+                    <label for="profile">Tipo documento</label>
                 </span>
-                <span class="from_company__invalid" *ngIf="isValidField('accessProfile')">
-                    {{ getFieldMessageError('accessProfile') }}
+                <span class="from_company__invalid" *ngIf="isValidField('documentType')">
+                    {{ getFieldMessageError('documentType') }}
                 </span>
             </div>
             <div class="grid-item-user-register">
                 <span class="p-float-label">
-                    <p-multiSelect id="sucursales" [options]="listSucursal" formControlName="sucursals"
-                                    defaultLabel="Seleccione sucursal" optionLabel="name"
-                                   selectedItemsLabel="{0} sucursales seleccionadas" scrollHeight="100px">
-                    </p-multiSelect>
-                    <label for="sucursales">Sucursales</label>
+                    <input type="text" pInputText id="documentNumber" formControlName="documentNumber"
+                            placeholder="Digite y presione enter"
+                            (keydown.enter)="searchPerson()"/>
+                    <label for="documentNumber">Documento</label>
                 </span>
-                <span class="from_company__invalid" *ngIf="isValidField('sucursals')">
-                    {{ getFieldMessageError('sucursals') }}
+                <span class="from_company__invalid" *ngIf="isValidField('documentNumber')">
+                    {{ getFieldMessageError('documentNumber') }}
                 </span>
             </div>
             <div class="grid-item-user-register" style="grid-column: 1/3;">
@@ -61,25 +60,27 @@
                     </div>
                 </div>
             </div>
-            
             <div class="grid-item-user-register">
                 <span class="p-float-label">
-                    <p-dropdown id="profile" [options]="documentsType" optionLabel="name" formControlName="documentType"
-                                placeholder="Seleccione tipo documento" [style]="{'width':'100%'}">
+                    <p-dropdown id="accessProfile" [options]="listProfile" optionLabel="name" [style]="{'width':'100%'}"
+                                formControlName="accessProfile"  placeholder="Seleccione perfil">
                     </p-dropdown>
-                    <label for="profile">Tipo documento</label>
+                    <label for="accessProfile">Perfil</label>
                 </span>
-                <span class="from_company__invalid" *ngIf="isValidField('documentType')">
-                    {{ getFieldMessageError('documentType') }}
+                <span class="from_company__invalid" *ngIf="isValidField('accessProfile')">
+                    {{ getFieldMessageError('accessProfile') }}
                 </span>
             </div>
             <div class="grid-item-user-register">
                 <span class="p-float-label">
-                    <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required />
-                    <label for="documentNumber">Documento</label>
+                    <p-multiSelect id="sucursales" [options]="listSucursal" formControlName="sucursals"
+                                    defaultLabel="Seleccione sucursal" optionLabel="name"
+                                   selectedItemsLabel="{0} sucursales seleccionadas" scrollHeight="100px">
+                    </p-multiSelect>
+                    <label for="sucursales">Sucursales</label>
                 </span>
-                <span class="from_company__invalid" *ngIf="isValidField('documentNumber')">
-                    {{ getFieldMessageError('documentNumber') }}
+                <span class="from_company__invalid" *ngIf="isValidField('sucursals')">
+                    {{ getFieldMessageError('sucursals') }}
                 </span>
             </div>
             <div class="grid-item-user-register">

@@ -9,7 +9,7 @@ import {DocumentType} from "../model/document-type";
 export class DocumentTypeService {
     constructor(private http: HttpClient) {
     }
-    baseUrl: string = environment.END_POINT + 'api/v1/document-type';
+    private baseUrl: string = environment.END_POINT + 'api/v1/document-type';
 
     findAll(): Observable<DocumentType[]> {
         return this.http.get<DocumentType[]>(this.baseUrl);

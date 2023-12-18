@@ -1,15 +1,30 @@
 import {EventEmitter, Injectable, Output} from "@angular/core";
 import {Sucursal} from "../model/sucursal";
 import {SaleStation} from "../model/sale-station";
+import { DocumentType } from "../model/document-type";
+import { LocalStorageService } from "./local-storage.service";
 
 @Injectable({providedIn: 'root'})
 export class ConfigService {
 
-    @Output() sucursal: Sucursal
+    private sucursal: Sucursal
     @Output() change: EventEmitter<Sucursal> = new EventEmitter();
 
     private saleStation: SaleStation;
     @Output() changeSaleStation: EventEmitter<SaleStation> = new EventEmitter();
+
+    private _documentsType: DocumentType[];
+    @Output() changeDocumentsType: EventEmitter<DocumentType[]> = new EventEmitter();
+
+    private _sucursals: Sucursal[];
+    @Output() changeSucursals: EventEmitter<Sucursal[]> = new EventEmitter();
+
+    private _sucursalsByIdCompany: Sucursal[];
+    @Output() changeSucursalsByIdCompany: EventEmitter<Sucursal[]> = new EventEmitter();
+
+    constructor(private readonly localStorageService: LocalStorageService) {
+
+    }
 
     setSucursal(sucursal:Sucursal) {
         this.sucursal = sucursal;
@@ -29,5 +44,50 @@ export class ConfigService {
 
     getSaleStation() {
         return this.saleStation;
+    }
+
+    get documentsType() {
+        let documentsType: DocumentType[];
+        if (this._documentsType) {
+            documentsType = this._documentsType;
+        } else {
+            documentsType = this.localStorageService.get('documentsType');
+        }
+        return documentsType;
+    }
+    set documentsType(documentsType) {
+        this._documentsType = documentsType;
+        this.localStorageService.set('documentsType', documentsType);
+        this.changeDocumentsType.emit(this._documentsType);
+    }
+
+    get sucursals() {
+        let sucursals: Sucursal[];
+        if (this._sucursals) {
+            sucursals = this._sucursals;
+        } else {
+            sucursals = this.localStorageService.get('sucursals');
+        }
+        return sucursals;
+    }
+    set sucursals(sucursals) {
+        this._sucursals = sucursals;
+        this.localStorageService.set('sucursals', sucursals);
+        this.changeSucursals.emit(this._sucursals);
+    }
+
+    get sucursalsByIdCompany() {
+        let sucursalsByIdCompany: Sucursal[];
+        if (this._sucursalsByIdCompany) {
+            sucursalsByIdCompany = this._sucursalsByIdCompany;
+        } else {
+            sucursalsByIdCompany = this.localStorageService.get('sucursalsByIdCompany');
+        }
+        return sucursalsByIdCompany;
+    }
+    set sucursalsByIdCompany(sucursalsByIdCompany) {
+        this._sucursalsByIdCompany = sucursalsByIdCompany;
+        this.localStorageService.set('sucursalsByIdCompany', sucursalsByIdCompany);
+        this.changeSucursalsByIdCompany.emit(this._sucursalsByIdCompany);
     }
 }

@@ -12,4 +12,5 @@ export class UserSummary {
     nameCompany?: string;
     name?: string;
     urlPhoto?: string;
+    idCompany?:1
 }

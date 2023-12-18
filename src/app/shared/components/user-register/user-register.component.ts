@@ -6,12 +6,15 @@ import { AccessProfile } from 'src/app/model/access-profile';
 import { Company } from 'src/app/model/company';
 import { DocumentType } from 'src/app/model/document-type';
 import { Person } from 'src/app/model/person';
+import { Reniec } from 'src/app/model/reniec';
 import { Sucursal } from 'src/app/model/sucursal';
 import { Ubigee } from 'src/app/model/ubigee';
 import { User } from 'src/app/model/user';
 import { UserRegister } from 'src/app/model/user-register';
 import { AccessProfileService } from 'src/app/service/access-profile.service';
+import { ConfigService } from 'src/app/service/config.service';
 import { DocumentTypeService } from 'src/app/service/document-type.service';
+import { PersonService } from 'src/app/service/person.service';
 import { SucursalService } from 'src/app/service/sucursal.service';
 import { UbigeeService } from 'src/app/service/ubigee.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
@@ -39,6 +42,8 @@ export class UserRegisterComponent implements OnInit {
               private readonly sucursalService: SucursalService,
               private readonly documentTypeService: DocumentTypeService,
               private readonly ubiggeService: UbigeeService,
+              private readonly personService: PersonService,
+              private readonly configService: ConfigService,
         ) {
     this.builderForm();
   }
@@ -69,7 +74,25 @@ export class UserRegisterComponent implements OnInit {
         ]
     });
   }
-
+    get name() {
+        return this.modelForm.get('name');
+    }
+    get documentType() {
+        return this.modelForm.get('documentType');
+    }
+    get documentNumber() {
+        return this.modelForm.get('documentNumber');
+    }
+    get fatherLastName() {
+        return this.modelForm.get('fatherLastName');
+    }
+    get motherLastName() {
+        return this.modelForm.get('motherLastName');
+    }
+    get businessName() {
+        return this.modelForm.get('businessName');
+    }
+    
   setInputUserCompany() {
     if (this.company) {
       this.user = {...UserRegister.initialize(), company: {}}
@@ -166,37 +189,121 @@ export class UserRegisterComponent implements OnInit {
   }
 
   loadSucursales() {
-    this.sucursalService.findAll().subscribe({
-        next: (sucursales) => {
-          this.listSucursal = sucursales;
-        },
-        error: (error) => {
-          this.showMsg('error', 'Ocurrió un problema al cargar las sucursales');
-        }
-    });
+    // this.sucursalService.findAll().subscribe({
+    //     next: (sucursales) => {
+    //       this.listSucursal = sucursales;
+    //     },
+    //     error: (error) => {
+    //       this.showMsg('error', 'Ocurrió un problema al cargar las sucursales');
+    //     }
+    // });
+    this.listSucursal = this.configService.sucursals;
   }
 
   loadSucursalesByIdCompany() {
-    this.sucursalService.findByIdCompany(this.company.id).subscribe({
-      next: (sucursales) => {
-        this.listSucursal = sucursales;
-      },
-      error: (error) => {
-        this.showMsg('error', 'Ocurrió un problema al cargar las sucursales');
-      }
-    })
+    // this.sucursalService.findByIdCompany(this.company.id).subscribe({
+    //   next: (sucursales) => {
+    //     this.listSucursal = sucursales;
+    //   },
+    //   error: (error) => {
+    //     this.showMsg('error', 'Ocurrió un problema al cargar las sucursales');
+    //   }
+    // })
+    this.listSucursal = this.configService.sucursalsByIdCompany;
   }
 
   loadDocumentType() {
-    this.documentTypeService.findAll().subscribe({
-        next: (documentTypes) => {
-          this.documentsType = documentTypes;
-        },
-        error: (error) => {
-          this.showMsg('warn', 'Ocurrió un problema al cargar los tipos de documento');
-        }
-    });
+    // this.configService.changeDocumentsType.subscribe({
+    //     next: (documentTypes) => {
+    //       this.documentsType = documentTypes;
+    //     },
+    //     error: (error) => {
+    //       this.showMsg('warn', 'Ocurrió un problema al cargar los tipos de documento');
+    //     }
+    // });
+    this.documentsType = this.configService.documentsType;
   }
+
+    searchPerson() {
+        if (this.documentNumber.errors) {
+            this.showMsg('error', 'Por favor, digite un número de documento válido.');
+            return;
+        }
+        const documentType = this.documentType.value;
+        const documentNumber = this.documentNumber.value;
+        switch (documentType?.name) {
+            case 'RUC':
+                this.name.clearValidators();
+                this.fatherLastName.clearValidators();
+                this.motherLastName.clearValidators();
+                this.businessName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(250)]);
+                this.modelForm.updateValueAndValidity();
+                this.findByRucNumber(documentNumber);
+                break;
+            default:
+                this.name.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.fatherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.motherLastName.addValidators([Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]);
+                this.businessName.clearValidators();
+                this.modelForm.updateValueAndValidity();
+                this.findByDniOrCeNumber(documentType.name, documentNumber);
+                break;
+        }
+    }
+
+    findByRucNumber(rucNumber: string) {
+        this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        businessName: personReniec.businessName,
+                        address: personReniec.address,
+                    });
+                    this.modelForm.get('businessName').disable();
+                    this.modelForm.get('address').disable();
+                } else {
+                    this.modelForm.patchValue({
+                        businessName: null,
+                        address: null,
+                    })
+                    this.modelForm.get('businessName').enable();
+                    this.modelForm.get('address').enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
+            }
+        })
+    }
+
+    findByDniOrCeNumber(documentType: string, dniNumber: string) {
+        this.personService.findByDocumentNumber(documentType, dniNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        name: personReniec.name,
+                        fatherLastName: personReniec.fatherLastName,
+                        motherLastName: personReniec.motherLastName,
+                    });
+                    this.name.disable();
+                    this.fatherLastName.disable();
+                    this.motherLastName.disable();
+                } else {
+                    this.modelForm.patchValue({
+                        name: null,
+                        fatherLastName: null,
+                        motherLastName: null,
+                    });
+                    this.name.enable();
+                    this.fatherLastName.enable();
+                    this.motherLastName.enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el ${documentType}`);
+            }
+        });
+    }
 
   hideDialog() {
     this.outputUser.emit({user: null, show: false});
