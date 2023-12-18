@@ -84,11 +84,12 @@ export class CustomerComponent implements OnInit, OnDestroy {
         params.push(`pageNumber=${pageNumber}`);
         params.push(`perPage=${this.perPage}`);
 
-        if (event.sortOrder) {
-            params.push(`sortOrder=${event.sortOrder}`);
-        }
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
+            params.push(`sortOrder=${event.sortOrder}`);
+        } else{
+            params.push(`sortOrder=${-1}`);
+            params.push(`sortField=createdAt`);
         }
 
         params = params.concat(this.filterParams);

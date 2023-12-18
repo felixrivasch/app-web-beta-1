@@ -133,11 +133,12 @@ export class InventoryComponent implements OnInit {
         params.push(`pageNumber=${pageNumber}`);
         params.push(`perPage=${this.perPage}`);
 
-        if (event.sortOrder) {
-            params.push(`sortOrder=${event.sortOrder}`);
-        }
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
+            params.push(`sortOrder=${event.sortOrder}`);
+        } else{
+            params.push(`sortOrder=${-1}`);
+            params.push(`sortField=createdAt`);
         }
         if (this.sucursal !== undefined) {
             params.push(`sucursal_id=${this.sucursal.id}`);
