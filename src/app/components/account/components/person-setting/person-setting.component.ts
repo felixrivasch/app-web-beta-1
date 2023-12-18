@@ -19,6 +19,7 @@ import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 import * as moment from 'moment-timezone';
 import { TranslateService } from '@ngx-translate/core';
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
     selector: 'app-person-setting',
@@ -44,6 +45,7 @@ export class PersonSettingComponent implements OnInit {
         private readonly fileService: FileService,
         private readonly translateService: TranslateService,
         private readonly config: PrimeNGConfig,
+        private readonly configService: ConfigService,
     ) {
 
     }
@@ -57,15 +59,15 @@ export class PersonSettingComponent implements OnInit {
 
     builderForm() {
         this.personForm = this.fb.group({
-            name: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            fatherLastName: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            motherLastName: ['', [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            name: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            fatherLastName: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            motherLastName: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
             birthDate: [null, []],
             documentType: [null, [Validators.required]],
             documentNumber: [null, [Validators.required, CustomValidators.number, CustomValidators.dni]],
-            ubigee: [null, [Validators.required]],
-            address: ['', []],
-            urlPhoto: [{value: '', disabled: true}, []],
+            ubigee: [null, []],
+            address: [null, []],
+            urlPhoto: [{value: null, disabled: true}, []],
         }, {
             validators: [
                 CustomValidators.documentNumber,
@@ -74,14 +76,7 @@ export class PersonSettingComponent implements OnInit {
     }
 
     loadDocumentType() {
-        this.documentTypeService.findAll().subscribe({
-            next: (documentTypes) => {
-                this.documentTypes = documentTypes;
-            },
-            error: (error) => {
-                this.showMsg('warn', 'Ocurrió un problema al cargar los tipos de documento');
-            }
-        });
+        this.documentTypes = this.configService.documentsType;
     }
 
     get userId() {

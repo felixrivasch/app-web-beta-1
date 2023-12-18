@@ -4,6 +4,27 @@
     <div class="grid-container-form-person">
         <div class="grid-item-form-person">
             <span class="p-float-label">
+                <p-dropdown id="profile" [options]="documentTypes" optionLabel="name" formControlName="documentType"
+                    [style]="{'width':'100%'}" placeholder="Seleccione tipo documento">
+                </p-dropdown>
+                <label for="profile">Tipo documento</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('documentType')">
+                {{ getFieldMessageError('documentType') }}
+            </span>
+        </div>
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
+                <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required
+                    [style]="{'width':'100%'}"/>
+                <label for="documentNumber">Documento</label>
+            </span>
+            <span class="form-profile--invalid" *ngIf="isValidField('documentNumber')">
+                {{ getFieldMessageError('documentNumber') }}
+            </span>
+        </div>
+        <div class="grid-item-form-person">
+            <span class="p-float-label">
                 <input type="text" pInputText id="name" formControlName="name" required
                         [style]="{'width':'100%'}" />
                 <label for="name">Nombres</label>
@@ -40,27 +61,6 @@
                 {{ getFieldMessageError('birthDate') }}
             </span>
         </span>
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <p-dropdown id="profile" [options]="documentTypes" optionLabel="name" formControlName="documentType"
-                    [style]="{'width':'100%'}" placeholder="Seleccione tipo documento">
-                </p-dropdown>
-                <label for="profile">Tipo documento</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('documentType')">
-                {{ getFieldMessageError('documentType') }}
-            </span>
-        </div>
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required
-                    [style]="{'width':'100%'}"/>
-                <label for="documentNumber">Documento</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('documentNumber')">
-                {{ getFieldMessageError('documentNumber') }}
-            </span>
-        </div>
         <div class="grid-item-form-person">
             <span class="p-float-label">
                 <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
