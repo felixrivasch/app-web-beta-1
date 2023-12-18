@@ -34,7 +34,7 @@
                             <tr>
                                 <th pSortableColumn="createdAt"> <p-sortIcon field="createdAt"></p-sortIcon>Fecha registro</th>
                                 <th pSortableColumn="name"> <p-sortIcon field="name"></p-sortIcon>Nombre</th>
-                                <th pSortableColumn="gateType"> <p-sortIcon field="gateType"></p-sortIcon>Permisos</th>
+                                <th pSortableColumn="permissions"> <p-sortIcon field="permissions"></p-sortIcon>Permisos</th>
                                 <th style="width: 8rem">
                                     <div class="flex justify-content-between align-items-center">
                                     </div>
@@ -49,10 +49,8 @@
                                 <td style="min-width: 12rem;">
                                     <span class="image-text ml-2">{{profile.name}}</span>
                                 </td>
-                                <td style="min-width: 1000px;" class="permision">
-                                    <li *ngFor="let permission of profile.permissions">
-                                        *{{permission.code}}
-                                    </li>
+                                <td style="min-width: 250px;" class="permision">
+                                    <div [innerHtml]="getResumePermisions(profile.permissions)"></div>
                                 </td>
                                 <td class="text-center" style="min-width: 8rem;">
                                     <div class="flex">

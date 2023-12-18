@@ -47,6 +47,7 @@ export class AccessProfileComponent implements OnInit {
     user: any =  this.localStorageService.get('user')['user'];
     companySelected: Company;
     items: MenuItem[];
+    resumePermisions: string;
 
     constructor(private readonly accessProfileService: AccessProfileService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly router: Router,
@@ -72,10 +73,19 @@ export class AccessProfileComponent implements OnInit {
         this.cols = [
             { field: 'createdAt', header: 'Fecha de registro', width: '100px' },
             { field: 'name', header: 'Nombre', width: '100px' },
-            { field: 'permissions', header: 'Permisos', width: '650px' },
+            { field: 'permissions', header: 'Permisos', width: '100px' },
             { field: 'company.name', header: 'Empresa', width: '100px' },
             { field: 'accion', header: '', width: '100px' }
         ];
+    }
+
+    getResumePermisions (permissions: Permission[]) {
+        let resumePermisions = '';
+        permissions.filter((value, index) => index <=5).map(permission => {
+            resumePermisions = `${resumePermisions} <strong> * </strong> ${permission.code}`;
+        });
+
+        return permissions.length <= 5 ? resumePermisions : `${resumePermisions} <strong>. . .</strong>`;
     }
 
     getItemTitle(){
@@ -129,6 +139,8 @@ export class AccessProfileComponent implements OnInit {
     }
 
     initializeForm() {
+        const personalData = 'Datos personales';
+        this.modulesAccess = this.modulesAccess.filter(m => m.name != personalData);
         this.modulesAccess.forEach(m => {
             m.permissions.forEach(per => {
                 this.modelForm.addControl(`${per.id}`, this.fb.control(false, []));

@@ -74,7 +74,6 @@ export class InventoryComponent implements OnInit {
     changeSucursal(){
         this.configService.change.subscribe(data => {
             this.sucursal = data;
-            console.log('sucursal ', this.sucursal)
             this.search();
         });
     }

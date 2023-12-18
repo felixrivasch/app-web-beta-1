@@ -95,7 +95,6 @@ export class ProductComponent implements OnInit {
             // { field: 'category', header: 'Categoría', width: '150px', minWidth: '10rem' },
             // { field: 'unitPurchase', header: 'Unidad compra', width: '150px', minWidth: '7rem' },
             // { field: 'unitSale', header: 'Unidad venta', width: '150px', minWidth: '7rem' },
-            { field: 'stock', header: 'Stock', width: '7rem', minWidth: '6rem' },
             { field: 'purchasePrice', header: 'Precio compra', width: '130px', minWidth: '7rem' },
             { field: 'factor', header: 'Factor', width: '7rem', minWidth: '7rem' },
             // { field: 'isService', header: 'Servicio', width: '100px', minWidth: '7rem' },

@@ -18,6 +18,7 @@ import { PersonService } from 'src/app/service/person.service';
 import { Reniec } from 'src/app/model/reniec';
 import { Subscription } from 'rxjs';
 import { DocumentType } from 'src/app/model/document-type';
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
   selector: 'app-supplier',
@@ -46,6 +47,7 @@ export class SupplierComponent implements OnInit, OnDestroy {
                 private readonly documentTypeService: DocumentTypeService, private readonly ubiggeService: UbigeeService,
                 readonly excelExportService: ExcelExportService<Supplier, SupplierExcel>,
                 private readonly personService: PersonService,
+                private readonly configService: ConfigService,
                 ) {
                     this.buildColsTable();
                 }
@@ -62,9 +64,7 @@ export class SupplierComponent implements OnInit, OnDestroy {
         ];
     }
     loadDocumentType() {
-        this.documentTypeService.findAll().subscribe((data: any[]) => {
-            this.documentsType = data;
-        });
+        this.documentsType = this.configService.documentsType;
     }
 
     buildColsTable() {

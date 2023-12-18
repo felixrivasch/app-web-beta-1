@@ -174,7 +174,7 @@ export class CompanyComponent implements OnInit {
                 control = this.fb.control({value: null, disabled: false}, [Validators.required]);
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             } else if(per.name == 'Empresa') {
-                control = this.fb.control({value: null, disabled: true}, [Validators.required]);
+                control = this.fb.control({value: false, disabled: true}, [Validators.required]);
                 (<FormArray>this.modelForm.get('accessModules')).push(control);
             } else {
                 control = this.fb.control({value: null, disabled: false}, []);
