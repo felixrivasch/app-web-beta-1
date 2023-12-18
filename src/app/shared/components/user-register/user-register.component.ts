@@ -56,6 +56,7 @@ export class UserRegisterComponent implements OnInit {
   }
 
   builderForm() {
+    this.documentsType = this.documentsType.filter(it => it.name != 'RUC');
     const documentType = this.documentsType.filter(it => it.name == 'DNI')[0];
     this.modelForm = this.fb.group({
         accessProfile: [null, [Validators.required]],
@@ -110,9 +111,9 @@ export class UserRegisterComponent implements OnInit {
   }
 
   formToModel(): void {
-    this.user.name = this.modelForm.value.name,
-    this.user.fatherLastName = this.modelForm.value.fatherLastName,
-    this.user.motherLastName = this.modelForm.value.motherLastName,
+    this.user.name = this.modelForm.getRawValue().name,
+    this.user.fatherLastName = this.modelForm.getRawValue().fatherLastName,
+    this.user.motherLastName = this.modelForm.getRawValue().motherLastName,
     this.user.documentType = this.modelForm.value.documentType,
     this.user.documentNumber = this.modelForm.value.documentNumber,
     this.user.ubigee = this.modelForm.value.ubigee,
