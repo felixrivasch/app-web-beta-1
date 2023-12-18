@@ -20,6 +20,7 @@ import { Customer } from 'src/app/model/customer';
 import { findIndexById } from 'src/app/utilities/function';
 import { Constants } from 'src/app/utilities/constants';
 import { InputTextModule } from 'primeng/inputtext';
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
     selector: 'app-customer-register',
@@ -58,26 +59,23 @@ export class CustomerRegisterComponent implements OnInit {
         private readonly documentTypeService: DocumentTypeService,
         private readonly ubiggeService: UbigeeService,
         private readonly personService: PersonService,
+        private readonly configService: ConfigService,
     ) {
-        this.loadDocumentType();
     }
 
     ngOnInit(): void {
-        
+        this.loadDocumentType();
+        if (this.customer) {
+            this.builderForm();
+            this.modelToForm(this.customer)
+            
+        } else {
+            this.builderForm();
+        }
     }
 
     loadDocumentType() {
-        this.documentTypeService.findAll().subscribe((data: DocumentType[]) => {
-            this.documentsType = data;
-            
-            if (this.customer) {
-                this.builderForm();
-                this.modelToForm(this.customer)
-                
-            } else {
-                this.builderForm();
-            }
-        });
+        this.documentsType = this.configService.documentsType;
     }
 
     builderForm() {

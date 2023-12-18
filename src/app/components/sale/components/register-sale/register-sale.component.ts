@@ -82,15 +82,15 @@ export class RegisterSaleComponent implements OnInit {
     buildColums() {
         this.cols = [
             { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
-            { field: 'createdAt', header: 'Fecha de registro', width: '100px', minWidth: '7rem' },
-            { field: 'saleStation', header: 'Estación venta', width: '200px', minWidth: '10rem' },
+            { field: 'createdAt', header: 'Fecha de registro', width: '100px', minWidth: '11.7rem' },
+            { field: 'saleStation', header: 'Estación venta', width: '200px', minWidth: '10.5rem' },
             { field: 'customer', header: 'Cliente', width: '200px', minWidth: '15rem' },
-            { field: 'typePurchaseSale', header: 'Tipo compra', width: '180px', minWidth: '10rem' },
-            { field: 'voucherType', header: 'Tipo comprobante', width: '180px', minWidth: '12rem' },
-            { field: 'voucherNumber', header: 'Comprobante', width: '150px', minWidth: '10rem' },
-            { field: 'total', header: 'Total', width: '170px', minWidth: '10rem' },
+            { field: 'typePurchaseSale', header: 'Tipo venta', width: '180px', minWidth: '9rem' },
+            { field: 'voucherType', header: 'Tipo comprobante', width: '180px', minWidth: '12.5rem' },
+            { field: 'voucherNumber', header: 'Comprobante', width: '150px', minWidth: '10.5rem' },
+            { field: 'total', header: 'Total', width: '170px', minWidth: '7rem' },
             { field: 'canceled', header: 'Estado', width: '85px', minWidth: '9rem' },
-            { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
+            // { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
             { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
         ];
     }

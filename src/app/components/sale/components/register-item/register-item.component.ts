@@ -197,7 +197,7 @@ export class RegisterItemComponent implements OnInit {
             averagePurchacePrice: [null, []],
         },{
             validators: [
-                CustomValidators.stock,
+                // CustomValidators.stock,
             ]
         });
 
@@ -481,7 +481,7 @@ export class RegisterItemComponent implements OnInit {
         for (let index = 0; index < itemsArray.length; index++) {
             const salePrice = itemsArray[index];
             if (quantity >= salePrice.productPrice.wholesaleUnit) {
-                this.modelDetailForm.get('price').setValue(salePrice.productPrice.salePrice);
+                this.modelDetailForm.get('price').setValue(salePrice.productPrice.salePrice.toFixed(2));
                 break;
             }
         };

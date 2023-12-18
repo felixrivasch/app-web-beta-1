@@ -90,7 +90,7 @@
                         <ng-template pTemplate="body" let-sale let-rowIndex="rowIndex" let-expanded="expanded">
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
-                                <td>{{sale.createdAt | date: 'dd-MM-yyyy'}}</td>
+                                <td>{{sale.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                                 <td>{{sale.saleStation.name}}</td>
                                 <td>{{sale.customer?.nameComplete}}</td>
                                 <td>{{sale.typePurchaseSale}}</td>
@@ -100,7 +100,7 @@
                                 <td>
                                     <span [class]="'purchase status-' + sale.canceled">{{sale.canceled ? 'Anulado' : ''}}</span>
                                 </td>
-                                <td>{{sale.observation}}</td>
+                                <!-- <td>{{sale.observation}}</td> -->
                                 <td>
                                     <div style="display: flex; gap: .5rem; justify-content: space-between;">
                                         <button pButton pRipple [icon]="expanded ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
