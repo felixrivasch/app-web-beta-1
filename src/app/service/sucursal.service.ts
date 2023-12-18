@@ -26,12 +26,12 @@ export class SucursalService implements DownloadData<Sucursal>{
         return this.http.get<Page<Sucursal>>(`${this.baseUrl}?${params}`);
     }
 
-    findByIdCompany(idCompany: number): Observable<Sucursal[]> {
+    findAllByIdCompany(idCompany: number): Observable<Sucursal[]> {
         const param = new HttpParams().set('id_company', idCompany);
         return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all`, {params: param});
     }
 
-    findByCompany(): Observable<Sucursal[]> {
+    findAllByCompany(): Observable<Sucursal[]> {
         return this.http.get<Sucursal[]>(`${this.baseUrl}/find-all`);
     }
 

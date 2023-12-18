@@ -12,8 +12,13 @@ export class AccessProfileService implements DownloadData<AccessProfile>{
     }
     baseUrl: string = environment.END_POINT + 'api/v1/access-profile';
 
-    findAll() {
+    findByCompany() {
         return this.http.get<AccessProfile[]>(this.baseUrl + '/company');
+    }
+
+    findByIdCompany(idCompany: number) {
+        const param = new HttpParams().set('id_company', idCompany);
+        return this.http.get<AccessProfile[]>(this.baseUrl + '/company', {params: param});
     }
 
     findAllPage(params: any): Observable<Page<AccessProfile>> {
@@ -30,11 +35,6 @@ export class AccessProfileService implements DownloadData<AccessProfile>{
 
     delete(id: number) {
         return this.http.delete(this.baseUrl + '/' + id);
-    }
-
-    findByIdCompany(idCompany: number) {
-        const param = new HttpParams().set('id_company', idCompany);
-        return this.http.get<AccessProfile[]>(this.baseUrl + '/company', {params: param});
     }
 
     load(params: string, optionalValue?: any): Observable<Page<AccessProfile>> {

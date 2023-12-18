@@ -3,6 +3,7 @@ import {Sucursal} from "../model/sucursal";
 import {SaleStation} from "../model/sale-station";
 import { DocumentType } from "../model/document-type";
 import { LocalStorageService } from "./local-storage.service";
+import { AccessProfile } from "../model/access-profile";
 
 @Injectable({providedIn: 'root'})
 export class ConfigService {
@@ -21,6 +22,12 @@ export class ConfigService {
 
     private _sucursalsByIdCompany: Sucursal[];
     @Output() changeSucursalsByIdCompany: EventEmitter<Sucursal[]> = new EventEmitter();
+
+    private _accessProfilesByCompany: AccessProfile[];
+    @Output() changeAccessProfilesByCompany: EventEmitter<AccessProfile[]> = new EventEmitter();
+
+    private _accessProfilesByIdCompany: AccessProfile[];
+    @Output() changeProfilesByIdCompany: EventEmitter<AccessProfile[]> = new EventEmitter();
 
     constructor(private readonly localStorageService: LocalStorageService) {
 
@@ -89,5 +96,35 @@ export class ConfigService {
         this._sucursalsByIdCompany = sucursalsByIdCompany;
         this.localStorageService.set('sucursalsByIdCompany', sucursalsByIdCompany);
         this.changeSucursalsByIdCompany.emit(this._sucursalsByIdCompany);
+    }
+
+    get accessProfilesByCompany() {
+        let accessProfilesByCompany: AccessProfile[];
+        if (this._accessProfilesByCompany) {
+            accessProfilesByCompany = this._accessProfilesByCompany;
+        } else {
+            accessProfilesByCompany = this.localStorageService.get('accessProfilesByCompany');
+        }
+        return accessProfilesByCompany;
+    }
+    set accessProfilesByCompany(accessProfilesByCompany) {
+        this._accessProfilesByCompany = accessProfilesByCompany;
+        this.localStorageService.set('accessProfilesByCompany', accessProfilesByCompany);
+        this.changeAccessProfilesByCompany.emit(this._accessProfilesByCompany);
+    }
+
+    get accessProfilesByIdCompany() {
+        let accessProfilesByIdCompany: AccessProfile[];
+        if (this._accessProfilesByIdCompany) {
+            accessProfilesByIdCompany = this._accessProfilesByIdCompany;
+        } else {
+            accessProfilesByIdCompany = this.localStorageService.get('accessProfilesByIdCompany');
+        }
+        return accessProfilesByIdCompany;
+    }
+    set accessProfilesByIdCompany(accessProfilesByIdCompany) {
+        this._accessProfilesByIdCompany = accessProfilesByIdCompany;
+        this.localStorageService.set('accessProfilesByIdCompany', accessProfilesByIdCompany);
+        this.changeProfilesByIdCompany.emit(this._accessProfilesByIdCompany);
     }
 }

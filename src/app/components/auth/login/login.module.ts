@@ -12,6 +12,7 @@ import { LocalStorageService } from 'src/app/service/local-storage.service';
 import { ToastModule } from 'primeng/toast';
 import { AuthService } from 'src/app/service/auth.service';
 import { DocumentTypeService } from 'src/app/service/document-type.service';
+import { AccessProfileService } from 'src/app/service/access-profile.service';
 
 @NgModule({
     imports: [
@@ -26,6 +27,7 @@ import { DocumentTypeService } from 'src/app/service/document-type.service';
     ],
     providers: [
         DocumentTypeService,
+        AccessProfileService,
     ],
     declarations: [LoginComponent],
 })

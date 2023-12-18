@@ -165,27 +165,11 @@ export class UserRegisterComponent implements OnInit {
     }
 
   loadProfiles() {
-    this.profileService.findAll().subscribe({
-        next: (profiles) => {
-          this.listProfile = profiles;
-        },
-        error: (error) => {
-          this.listProfile = [];
-          this.showMsg('error', 'Ocurrió un problema al cargar las perfiles');
-        }
-    });
+    this.listProfile = this.configService.accessProfilesByCompany;
   }
 
   loadProfilesByIdCompany() {
-    this.profileService.findByIdCompany(this.company.id).subscribe({
-      next: (profiles) => {
-        this.listProfile = profiles;
-      },
-      error: (error) => {
-        this.listProfile = [];
-        this.showMsg('error', 'Ocurrió un problema al cargar los perfiles');
-      }
-    })
+    this.listProfile = this.configService.accessProfilesByIdCompany;
   }
 
   loadSucursales() {

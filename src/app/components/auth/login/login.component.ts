@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
 import { LoginResponse } from 'src/app/model/login-response';
+import { AccessProfileService } from 'src/app/service/access-profile.service';
 import { AuthService } from 'src/app/service/auth.service';
 import { ConfigService } from 'src/app/service/config.service';
 import { DocumentTypeService } from 'src/app/service/document-type.service';
@@ -20,6 +21,7 @@ export class LoginComponent implements OnInit {
     password: string;
     isSaveCredentials: boolean;
     rememberMe: boolean = false;
+    idCompany: number;
 
     constructor(private readonly layoutService: LayoutService, private readonly router: Router,
         private readonly loginService: AuthService, private readonly messageService: MessageService,
@@ -27,7 +29,7 @@ export class LoginComponent implements OnInit {
         private readonly configService: ConfigService,
         private readonly documentTypeService: DocumentTypeService,
         private readonly sucursalService: SucursalService,
-
+        private readonly accessProfileService: AccessProfileService,
     ) { }
 
     ngOnInit(): void {
@@ -50,12 +52,13 @@ export class LoginComponent implements OnInit {
         } else {
             this.loginService.login(this.username.trim(), this.password.trim()).subscribe(
                 (data: LoginResponse) => {
-                    if (data != null) {
-                        this.loginResponse = {};
-                        this.loginResponse = data;
-                        this.localStorageService.set('user', data);
-                        this.localStorageService.set('sucursal', data.user.sucursals[0])
-                        this.router.navigateByUrl(this.loginResponse.user.route);
+                    this.loginResponse = data;
+                    this.localStorageService.set('user', data);
+                    this.localStorageService.set('sucursal', data.user.sucursals[0]);
+                    this.router.navigateByUrl(this.loginResponse.user.route);
+                    const loginResponse = this.localStorageService.get('user') as LoginResponse;
+                    if (loginResponse) {
+                        this.idCompany = loginResponse.user.idCompany;
                     }
                     this.loadConfig();
                 },
@@ -85,7 +88,10 @@ export class LoginComponent implements OnInit {
 
     loadConfig() {
         this.loadDocumentsType();
-        this.loadSucursals();
+        this.loadSucursalsByCompany();
+        this.loadSucursalsByIdCompany();
+        this.loadAccesssProfilesByCompany();
+        this.loadAccesssProfilesByIdCompany();
     }
 
     loadDocumentsType() {
@@ -99,26 +105,46 @@ export class LoginComponent implements OnInit {
         })
     }
 
-    loadSucursals() {
-        this.sucursalService.findByCompany().subscribe({
+    loadSucursalsByCompany() {
+        this.sucursalService.findAllByCompany().subscribe({
             next: (sucursals) => {
                 this.configService.sucursalsByCompany = sucursals;
             },
             error: (error) => {
-                this.showMsg('error', 'Ocurrió un problema al cargar las sucursales', 'Tipo de documento');
+                this.showMsg('error', 'Ocurrió un problema al cargar las sucursales', 'Sucursales');
             } 
         })
     }
 
     loadSucursalsByIdCompany() {
-        const loginResponse = this.localStorageService.get('user') as LoginResponse;
-        const idCompany = loginResponse.user.idCompany;
-        this.sucursalService.findByIdCompany(idCompany).subscribe({
+        this.sucursalService.findAllByIdCompany(this.idCompany).subscribe({
             next: (sucursals) => {
                 this.configService.sucursalsByIdCompany = sucursals;
             },
             error: (error) => {
-                this.showMsg('error', 'Ocurrió un problema al cargar las sucursales', 'Tipo de documento');
+                this.showMsg('error', 'Ocurrió un problema al cargar las sucursales', 'Sucursales');
+            } 
+        })
+    }
+
+    loadAccesssProfilesByCompany() {
+        this.accessProfileService.findByCompany().subscribe({
+            next: (accessProfiles) => {
+                this.configService.accessProfilesByCompany = accessProfiles;
+            },
+            error: (error) => {
+                this.showMsg('error', 'Ocurrió un problema al cargar los pefiles de acceso', 'Pefiles de acceso');
+            } 
+        })
+    }
+
+    loadAccesssProfilesByIdCompany() {
+        this.accessProfileService.findByIdCompany(this.idCompany).subscribe({
+            next: (accessProfiles) => {
+                this.configService.accessProfilesByIdCompany = accessProfiles;
+            },
+            error: (error) => {
+                this.showMsg('error', 'Ocurrió un problema al cargar los perfiles de acceso', 'Pefiles de acceso');
             } 
         })
     }
