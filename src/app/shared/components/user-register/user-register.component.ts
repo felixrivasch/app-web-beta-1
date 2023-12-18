@@ -189,38 +189,14 @@ export class UserRegisterComponent implements OnInit {
   }
 
   loadSucursales() {
-    // this.sucursalService.findAll().subscribe({
-    //     next: (sucursales) => {
-    //       this.listSucursal = sucursales;
-    //     },
-    //     error: (error) => {
-    //       this.showMsg('error', 'Ocurrió un problema al cargar las sucursales');
-    //     }
-    // });
-    this.listSucursal = this.configService.sucursals;
+    this.listSucursal = this.configService.sucursalsByCompany;
   }
 
   loadSucursalesByIdCompany() {
-    // this.sucursalService.findByIdCompany(this.company.id).subscribe({
-    //   next: (sucursales) => {
-    //     this.listSucursal = sucursales;
-    //   },
-    //   error: (error) => {
-    //     this.showMsg('error', 'Ocurrió un problema al cargar las sucursales');
-    //   }
-    // })
     this.listSucursal = this.configService.sucursalsByIdCompany;
   }
 
   loadDocumentType() {
-    // this.configService.changeDocumentsType.subscribe({
-    //     next: (documentTypes) => {
-    //       this.documentsType = documentTypes;
-    //     },
-    //     error: (error) => {
-    //       this.showMsg('warn', 'Ocurrió un problema al cargar los tipos de documento');
-    //     }
-    // });
     this.documentsType = this.configService.documentsType;
   }
 

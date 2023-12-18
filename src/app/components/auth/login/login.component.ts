@@ -100,9 +100,9 @@ export class LoginComponent implements OnInit {
     }
 
     loadSucursals() {
-        this.sucursalService.findAll().subscribe({
+        this.sucursalService.findByCompany().subscribe({
             next: (sucursals) => {
-                this.configService.sucursals = sucursals;
+                this.configService.sucursalsByCompany = sucursals;
             },
             error: (error) => {
                 this.showMsg('error', 'Ocurrió un problema al cargar las sucursales', 'Tipo de documento');
@@ -115,7 +115,7 @@ export class LoginComponent implements OnInit {
         const idCompany = loginResponse.user.idCompany;
         this.sucursalService.findByIdCompany(idCompany).subscribe({
             next: (sucursals) => {
-                this.configService.sucursals = sucursals;
+                this.configService.sucursalsByIdCompany = sucursals;
             },
             error: (error) => {
                 this.showMsg('error', 'Ocurrió un problema al cargar las sucursales', 'Tipo de documento');

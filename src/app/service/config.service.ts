@@ -16,7 +16,7 @@ export class ConfigService {
     private _documentsType: DocumentType[];
     @Output() changeDocumentsType: EventEmitter<DocumentType[]> = new EventEmitter();
 
-    private _sucursals: Sucursal[];
+    private _sucursalsByCompany: Sucursal[];
     @Output() changeSucursals: EventEmitter<Sucursal[]> = new EventEmitter();
 
     private _sucursalsByIdCompany: Sucursal[];
@@ -61,19 +61,19 @@ export class ConfigService {
         this.changeDocumentsType.emit(this._documentsType);
     }
 
-    get sucursals() {
+    get sucursalsByCompany() {
         let sucursals: Sucursal[];
-        if (this._sucursals) {
-            sucursals = this._sucursals;
+        if (this._sucursalsByCompany) {
+            sucursals = this._sucursalsByCompany;
         } else {
-            sucursals = this.localStorageService.get('sucursals');
+            sucursals = this.localStorageService.get('sucursalsByCompany');
         }
         return sucursals;
     }
-    set sucursals(sucursals) {
-        this._sucursals = sucursals;
-        this.localStorageService.set('sucursals', sucursals);
-        this.changeSucursals.emit(this._sucursals);
+    set sucursalsByCompany(sucursals) {
+        this._sucursalsByCompany = sucursals;
+        this.localStorageService.set('sucursalsByCompany', sucursals);
+        this.changeSucursals.emit(this._sucursalsByCompany);
     }
 
     get sucursalsByIdCompany() {
