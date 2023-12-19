@@ -59,12 +59,12 @@ export class PersonSettingComponent implements OnInit {
 
     builderForm() {
         this.personForm = this.fb.group({
-            name: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            fatherLastName: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            motherLastName: [null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            name: [{value: null, disabled: true}, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            fatherLastName: [{value: null, disabled: true}, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            motherLastName: [{value: null, disabled: true}, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150)]],
             birthDate: [null, []],
-            documentType: [null, [Validators.required]],
-            documentNumber: [null, [Validators.required, CustomValidators.number, CustomValidators.dni]],
+            documentType: [{value: null, disabled: true}, [Validators.required]],
+            documentNumber: [{value: null, disabled: true}, [Validators.required, CustomValidators.number, CustomValidators.dni]],
             ubigee: [null, []],
             address: [null, []],
             email: [null, [Validators.required, CustomValidators.email]],
@@ -224,7 +224,7 @@ export class PersonSettingComponent implements OnInit {
     }
 
     showMsg(type: 'info' | 'warn' | 'error' | 'success', msg: string) {
-        this.messageService.add({ key: 'tstPersonUpdate', severity: type, summary: 'Empresa', detail: msg });
+        this.messageService.add({ key: 'tstPersonUpdate', severity: type, summary: 'Actualización de Perfil', detail: msg });
     }
 
     translate(lang: string) {

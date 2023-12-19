@@ -103,6 +103,9 @@
                     <input type="text" pInputText id="email" formControlName="email" [style]="{'width':'100%'}"/>
                     <label for="email">Email</label>
                 </span>
+                <span class="form-profile--invalid" *ngIf="isValidField('email')">
+                    {{ getFieldMessageError('email') }}
+                </span>
             </div>
         </div>
         <div class="grid-subcontainer-form-person">
