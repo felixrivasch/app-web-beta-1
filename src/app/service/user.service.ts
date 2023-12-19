@@ -11,7 +11,7 @@ import { Page } from '../model/page';
 export class UserService implements DownloadData<User> {
 
     constructor(private http: HttpClient) { }
-    baseUrl: string = environment.END_POINT + 'api/v1/user';
+    private baseUrl: string = environment.END_POINT + 'api/v1/user';
 
     findAll() {
         return this.http.get(this.baseUrl);
@@ -31,6 +31,10 @@ export class UserService implements DownloadData<User> {
         } else {
             return this.http.put<User>(this.baseUrl, model);
         }
+    }
+
+    update(model: User) {
+        return this.http.put<User>(this.baseUrl, model);
     }
 
     delete(id: number) {

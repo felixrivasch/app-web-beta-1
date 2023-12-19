@@ -31,7 +31,7 @@ export class PersonSettingComponent implements OnInit {
     personForm: FormGroup;
     documentTypes: DocumentType[] = [];
     ubigees: Ubigee[] = [];
-    person: Person;
+    person: User;
     uploadedFiles: any[] = [];
     @ViewChild('fileUploadPhoto') fileUploadPhoto: FileUpload;
 
@@ -85,7 +85,7 @@ export class PersonSettingComponent implements OnInit {
     }
 
     findUserById() {
-        this.personService.findByUserId(this.userId).subscribe({
+        this.userService.findById(this.userId).subscribe({
             next: (person) => {
                 this.person = person;
                 this.modelToForm(person);
@@ -113,13 +113,13 @@ export class PersonSettingComponent implements OnInit {
 
     }
 
-    modelToForm(person: Person){
-        const birthDate = moment(person.birthDate).tz('America/Lima').format();
+    modelToForm(person: User){
+        // const birthDate = moment(person.birthDate).tz('America/Lima').format();
         this.personForm.patchValue({
             name: person.name,
             fatherLastName: person.fatherLastName,
             motherLastName: person.motherLastName,
-            birthDate: new Date(birthDate),
+            // birthDate: new Date(birthDate),
             documentType: person.documentType,
             documentNumber: person.documentNumber,
             ubigee: person.ubigee,
@@ -133,7 +133,7 @@ export class PersonSettingComponent implements OnInit {
         this.person.name = this.personForm.value.name;
         this.person.fatherLastName = this.personForm.value.fatherLastName;
         this.person.motherLastName = this.personForm.value.motherLastName;
-        this.person.birthDate = this.personForm.value.birthDate;
+        // this.person.birthDate = this.personForm.value.birthDate;
         this.person.documentType = this.personForm.value.documentType;
         this.person.documentNumber = this.personForm.value.documentNumber;
         this.person.ubigee = this.personForm.value.ubigee;
@@ -167,7 +167,7 @@ export class PersonSettingComponent implements OnInit {
         if(this.isInvalidForm) return;
         // if(this.isPristineForm) return;
         this.formToModel(this.personForm);
-        this.personService.update(this.person).subscribe({
+        this.userService.update(this.person).subscribe({
             next: (person) => {
                 this.modelToForm(person);
                 this.showMsg('success', 'Registro actualizado');

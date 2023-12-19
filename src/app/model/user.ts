@@ -22,6 +22,7 @@ export class User {
     businessName?: string;
     fullName?: string;
     address?: string;
+    urlPhoto?: string;
 
     static initialize() {
         let user: User = {
