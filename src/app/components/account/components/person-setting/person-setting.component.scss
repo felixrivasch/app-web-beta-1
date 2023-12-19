@@ -1,14 +1,21 @@
 .grid-container-form-person {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    row-gap: 2.5rem;
-    column-gap: 3rem;
+    grid-template-columns: 1fr;
+    row-gap: 2.4rem;
+    column-gap: 2rem;
     margin: 2.5rem 2rem;
-    justify-content: right;
 
-    .grid-item-form-person {
+    .grid-subcontainer-form-person {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+        column-gap: 2rem;
+        row-gap: 2.4rem;
+
+        .grid-subitem-form-person {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-self: flex-start;
+        }
     }
 }
 

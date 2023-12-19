@@ -37,6 +37,10 @@ export class UserService implements DownloadData<User> {
         return this.http.put<User>(this.baseUrl, model);
     }
 
+    updatePersonalInfo(model: User) {
+        return this.http.put<User>(`${this.baseUrl}/personal-info`, model);
+    }
+
     delete(id: number) {
         return this.http.delete(this.baseUrl + '/' + id);
     }

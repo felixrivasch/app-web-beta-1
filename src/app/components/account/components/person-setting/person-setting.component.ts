@@ -67,6 +67,7 @@ export class PersonSettingComponent implements OnInit {
             documentNumber: [null, [Validators.required, CustomValidators.number, CustomValidators.dni]],
             ubigee: [null, []],
             address: [null, []],
+            email: [null, [Validators.required, CustomValidators.email]],
             urlPhoto: [{value: null, disabled: true}, []],
         }, {
             validators: [
@@ -124,6 +125,7 @@ export class PersonSettingComponent implements OnInit {
             documentNumber: person.documentNumber,
             ubigee: person.ubigee,
             address: person.address,
+            email: person.email,
             urlPhoto: person.urlPhoto,
         });
         this.getCity(person.ubigee);
@@ -138,6 +140,7 @@ export class PersonSettingComponent implements OnInit {
         this.person.documentNumber = this.personForm.value.documentNumber;
         this.person.ubigee = this.personForm.value.ubigee;
         this.person.address = this.personForm.value.address;
+        this.person.email = this.personForm.value.email;
         this.person.urlPhoto = this.personForm.getRawValue().urlPhoto;
     }
 
@@ -167,7 +170,7 @@ export class PersonSettingComponent implements OnInit {
         if(this.isInvalidForm) return;
         // if(this.isPristineForm) return;
         this.formToModel(this.personForm);
-        this.userService.update(this.person).subscribe({
+        this.userService.updatePersonalInfo(this.person).subscribe({
             next: (person) => {
                 this.modelToForm(person);
                 this.showMsg('success', 'Registro actualizado');

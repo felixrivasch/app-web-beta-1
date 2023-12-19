@@ -2,98 +2,120 @@
 <h4 style="padding-left: 2rem;">Actualización de Perfil</h4>
 <form [formGroup]="personForm" novalidate>
     <div class="grid-container-form-person">
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <p-dropdown id="profile" [options]="documentTypes" optionLabel="name" formControlName="documentType"
-                    [style]="{'width':'100%'}" placeholder="Seleccione tipo documento">
-                </p-dropdown>
-                <label for="profile">Tipo documento</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('documentType')">
-                {{ getFieldMessageError('documentType') }}
-            </span>
+        <div class="grid-subcontainer-form-person">
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <p-dropdown id="profile" [options]="documentTypes" optionLabel="name" formControlName="documentType"
+                        [style]="{'width':'100%'}" placeholder="Seleccione tipo documento">
+                    </p-dropdown>
+                    <label for="profile">Tipo documento</label>
+                </span>
+                <span class="form-profile--invalid" *ngIf="isValidField('documentType')">
+                    {{ getFieldMessageError('documentType') }}
+                </span>
+            </div>
+            
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="documentNumber" formControlName="documentNumber"
+                        [style]="{'width':'100%'}"/>
+                    <label for="documentNumber">Documento</label>
+                </span>
+                <span class="form-profile--invalid" *ngIf="isValidField('documentNumber')">
+                    {{ getFieldMessageError('documentNumber') }}
+                </span>
+            </div>
         </div>
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required
-                    [style]="{'width':'100%'}"/>
-                <label for="documentNumber">Documento</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('documentNumber')">
-                {{ getFieldMessageError('documentNumber') }}
-            </span>
-        </div>
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <input type="text" pInputText id="name" formControlName="name" required
+        <div class="grid-subcontainer-form-person">
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="name" formControlName="name" required
+                            [style]="{'width':'100%'}" />
+                    <label for="name">Nombres</label>
+                </span>
+                <span class="form-profile--invalid" *ngIf="isValidField('name')">
+                    {{ getFieldMessageError('name') }}
+                </span>
+            </div>
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName" required
                         [style]="{'width':'100%'}" />
-                <label for="name">Nombres</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('name')">
-                {{ getFieldMessageError('name') }}
-            </span>
+                    <label for="fatherLastName">Apellido paterno</label>
+                </span>
+                <span class="form-profile--invalid" *ngIf="isValidField('fatherLastName')">
+                    {{ getFieldMessageError('fatherLastName') }}
+                </span>
+            </div>
         </div>
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName" required
-                    [style]="{'width':'100%'}" />
-                <label for="fatherLastName">Apellido paterno</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('fatherLastName')">
-                {{ getFieldMessageError('fatherLastName') }}
-            </span>
+        <div class="grid-subcontainer-form-person">
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="motherLastName" formControlName="motherLastName" required
+                        [style]="{'width':'100%'}"/>
+                    <label for="motherLastName">Apellido materno</label>
+                </span>
+                <span class="form-profile--invalid" *ngIf="isValidField('motherLastName')">
+                    {{ getFieldMessageError('motherLastName') }}
+                </span>
+            </div>
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <p-calendar inputId="calendar" formControlName="birthDate" dateFormat="dd-mm-yy" class="p-inputtext-sm"
+                                [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
+                    <label for="calendar">Fecha de nacimiento</label>
+                    <span class="from_company__invalid" *ngIf="isValidField('birthDate')">
+                        {{ getFieldMessageError('birthDate') }}
+                    </span>
+                </span>
+            </div>
         </div>
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <input type="text" pInputText id="motherLastName" formControlName="motherLastName" required
-                    [style]="{'width':'100%'}"/>
-                <label for="motherLastName">Apellido materno</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('motherLastName')">
-                {{ getFieldMessageError('motherLastName') }}
-            </span>
+        <div class="grid-subcontainer-form-person">
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
+                        placeholder="Ingrese ubigeo" [minLength]="1" (completeMethod)="filterCitiesByNombre($event)"
+                        [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}">
+                        <ng-template let-d pTemplate="item">
+                            {{d.description}}
+                        </ng-template>
+                    </p-autoComplete>
+                    <label for="ubigee">Ciudad / Distrito</label>
+                </span>
+                <span class="form-profile--invalid" *ngIf="isValidField('ubigee')">
+                    {{ getFieldMessageError('ubigee') }}
+                </span>
+            </div>
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="address" formControlName="address"
+                        [style]="{'width':'100%'}"/>
+                    <label for="email">Dirección</label>
+                </span>
+                <span class="form-profile--invalid" *ngIf="isValidField('address')">
+                    {{ getFieldMessageError('address') }}
+                </span>
+            </div>
         </div>
-        <span class="grid-item-form-filter p-float-label">
-            <p-calendar inputId="calendar" formControlName="birthDate" dateFormat="dd-mm-yy" class="p-inputtext-sm"
-                        [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
-            <label for="calendar">Fecha de nacimiento</label>
-            <span class="from_company__invalid" *ngIf="isValidField('birthDate')">
-                {{ getFieldMessageError('birthDate') }}
-            </span>
-        </span>
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
-                    placeholder="Ingrese ubigeo" [minLength]="1" (completeMethod)="filterCitiesByNombre($event)"
-                    [style]="{'width':'100%'}">
-                    <ng-template let-d pTemplate="item">
-                        {{d.description}}
-                    </ng-template>
-                </p-autoComplete>
-                <label for="ubigee">Ciudad / Distrito</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('ubigee')">
-                {{ getFieldMessageError('ubigee') }}
-            </span>
+        <div class="grid-subcontainer-form-person">
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="email" formControlName="email" [style]="{'width':'100%'}"/>
+                    <label for="email">Email</label>
+                </span>
+            </div>
         </div>
-        <div class="grid-item-form-person">
-            <span class="p-float-label">
-                <input type="text" pInputText id="address" formControlName="address"
-                    [style]="{'width':'100%'}"/>
-                <label for="email">Dirección</label>
-            </span>
-            <span class="form-profile--invalid" *ngIf="isValidField('address')">
-                {{ getFieldMessageError('address') }}
-            </span>
+        <div class="grid-subcontainer-form-person">
+            <div class="grid-subitem-form-person">
+                <span class="p-float-label">
+                    <input type="text" pInputText id="urlPhoto" formControlName="urlPhoto" [style]="{'width':'100%'}"/>
+                    <label for="urlPhoto">Url de foto</label>
+                </span>
+            </div>
         </div>
-        <div class="grid-item-form-person" style="grid-column: 1/3;">
-            <span class="p-float-label">
-                <input type="text" pInputText id="urlPhoto" formControlName="urlPhoto" [style]="{'width':'100%'}"/>
-                <label for="urlPhoto">Url de foto</label>
-            </span>
-        </div>
-        <div class="grid-item-form-person" style="grid-column: 1/3;">
-            <label style="padding-left: .7rem;">Foto</label>
+        <div class="grid-subcontainer-form-person">
+            <div class="grid-subitem-form-person">
+                <label style="padding-left: .7rem;">Foto</label>
                 <p-fileUpload #fileUploadPhoto (uploadHandler)="onUpload($event)"
                         [multiple]="false" accept="image/*" [maxFileSize]="5000000"
                         chooseLabel="Buscar" uploadLabel="subir" cancelLabel="Cancelar" [customUpload]="true"
@@ -108,6 +130,7 @@
                         </ul>
                     </ng-template>
                 </p-fileUpload>
+            </div>
         </div>
     </div>
     <div class="grid-container-form-action">
