@@ -97,8 +97,8 @@ export class UserRegisterComponent implements OnInit {
     if (this.company) {
       this.user = {...UserRegister.initialize(), company: {}}
       this.user.company = this.company
-      this.loadProfilesByIdCompany();
-      this.loadSucursalesByIdCompany();
+      this.loadProfilesByIdCompany(this.company.id);
+      this.loadSucursalesByIdCompany(this.company.id);
     } else {
       if (this.user) {
         this.modelToForm(this.user);
@@ -161,21 +161,35 @@ export class UserRegisterComponent implements OnInit {
         );
     }
 
-  loadProfiles() {
-    this.listProfile = this.configService.accessProfilesByCompany;
-  }
+    loadProfiles() {
+        this.listProfile = this.configService.accessProfilesByCompany;
+    }
 
-  loadProfilesByIdCompany() {
-    this.listProfile = this.configService.accessProfilesByIdCompany;
-  }
+    loadProfilesByIdCompany(idCompany: number) {
+        this.profileService.findByIdCompany(idCompany).subscribe({
+            next: (accessProfiles) => {
+                this.listProfile = accessProfiles;
+            },
+            error: (error) => {
+                this.showMsg('error', 'Ocurrió un problema al cargar los perfiles de acceso de la empresa');
+            } 
+        });
+    }
 
-  loadSucursales() {
-    this.listSucursal = this.configService.sucursalsByCompany;
-  }
+    loadSucursales() {
+        this.listSucursal = this.configService.sucursalsByCompany;
+    }
 
-  loadSucursalesByIdCompany() {
-    this.listSucursal = this.configService.sucursalsByIdCompany;
-  }
+    loadSucursalesByIdCompany(idCompany: number) {
+        this.sucursalService.findByIdCompany(idCompany).subscribe({
+            next: (sucursals) => {
+                this.listSucursal = sucursals;
+            },
+            error: (error) => {
+                this.showMsg('error', 'Ocurrió un problema al cargar las sucursales de la empresa');
+            } 
+        });
+    }
 
   loadDocumentType() {
     this.documentsType = this.configService.documentsType;

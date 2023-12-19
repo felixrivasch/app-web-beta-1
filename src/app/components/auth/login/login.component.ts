@@ -91,7 +91,7 @@ export class LoginComponent implements OnInit {
         this.loadSucursalsByCompany();
         this.loadSucursalsByIdCompany();
         this.loadAccesssProfilesByCompany();
-        this.loadAccesssProfilesByIdCompany();
+        // this.loadAccesssProfilesByIdCompany();
     }
 
     loadDocumentsType() {
@@ -138,16 +138,16 @@ export class LoginComponent implements OnInit {
         })
     }
 
-    loadAccesssProfilesByIdCompany() {
-        this.accessProfileService.findByIdCompany(this.idCompany).subscribe({
-            next: (accessProfiles) => {
-                this.configService.accessProfilesByIdCompany = accessProfiles;
-            },
-            error: (error) => {
-                this.showMsg('error', 'Ocurrió un problema al cargar los perfiles de acceso', 'Pefiles de acceso');
-            } 
-        })
-    }
+    // loadAccesssProfilesByIdCompany() {
+    //     this.accessProfileService.findByIdCompany(this.idCompany).subscribe({
+    //         next: (accessProfiles) => {
+    //             this.configService.accessProfilesByIdCompany = accessProfiles;
+    //         },
+    //         error: (error) => {
+    //             this.showMsg('error', 'Ocurrió un problema al cargar los perfiles de acceso', 'Pefiles de acceso');
+    //         } 
+    //     })
+    // }
 
     showMsg(type: 'info'|'warn'|'error'|'success', msg: string, title: string) {
         this.messageService.add({ key: 'tstLogin', severity: type, summary: title, detail: msg });
