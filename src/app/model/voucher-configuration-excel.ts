@@ -20,8 +20,8 @@ export class VoucherConfigurationExcel extends FormatExcel implements GeneralExc
         this.serialNumber = voucherConfiguration.serialNumber
         this.voucherCorrelative = voucherConfiguration.voucherCorrelative
         this.productCorrelative = voucherConfiguration.productCorrelative
-        this.voucherType = voucherConfiguration.voucherType.name;
-        this.sucursal = voucherConfiguration.sucursal.name;
+        this.voucherType = voucherConfiguration.voucherType?.name;
+        this.sucursal = voucherConfiguration.sucursal?.name;
     }
 
     toExcel(voucherConfiguration: VoucherConfiguration): VoucherConfigurationExcel {

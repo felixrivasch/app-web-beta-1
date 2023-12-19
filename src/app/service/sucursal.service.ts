@@ -5,7 +5,6 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {Sucursal} from "../model/sucursal";
 import {Page} from "../model/page";
 import { DownloadData } from '../model/download-data';
-import { SucursalExcel } from '../model/sucursal-excel';
 
 @Injectable({
     providedIn: 'root'
@@ -16,7 +15,7 @@ export class SucursalService implements DownloadData<Sucursal>{
     constructor(private http: HttpClient) {
     }
 
-    baseUrl: string = environment.END_POINT + 'api/v1/sucursal';
+    private baseUrl: string = environment.END_POINT + 'api/v1/sucursal';
 
     findById(id: number): Observable<Sucursal> {
         return this.http.get<Sucursal>(`${this.baseUrl}/${id}`);
@@ -61,6 +60,6 @@ export class SucursalService implements DownloadData<Sucursal>{
     }
 
     load(params: string, optionalValue?: any): Observable<Page<Sucursal>> {
-        throw new Error('Method not implemented.');
+        return this.http.get<Page<Sucursal>>(`${this.baseUrl}?${params}`);
     }
 }

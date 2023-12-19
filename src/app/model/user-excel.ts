@@ -20,7 +20,7 @@ export class UserExcel extends FormatExcel implements GeneralExcel<User, UserExc
         super(user.id, user.createdAt);
         this.username = user.username;
         this.active = user.active ? 'ACTIVO' : "INACTIVO";
-        this.perfil = user.accessProfile.name;
+        this.perfil = user.accessProfile?.name;
         this.documentNumber = user.documentNumber;
         this.personName = user.name;
         this.personLastname = user.fatherLastName;

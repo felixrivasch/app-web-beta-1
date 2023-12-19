@@ -296,7 +296,7 @@ export class SucursalComponent implements OnInit {
     exportExcel() {
         const LoadDataRequest: LoadDataRequest<Sucursal, SucursalExcel> = {
             service: this.sucursalService,
-            generalExcel: new SucursalExcel(Sucursal.initialize()),
+            generalExcel: new SucursalExcel(),
             filterParams: [],
             rowsPerPage: 500,
             filename: 'Sucursal',

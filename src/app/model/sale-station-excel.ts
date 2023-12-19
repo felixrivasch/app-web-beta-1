@@ -16,7 +16,7 @@ export class SaleStationExcel extends FormatExcel implements GeneralExcel<SaleSt
         }
         super(saleStation.id, saleStation.createdAt);
         this.name = saleStation.name;
-        this.sucursal = saleStation.sucursal.name;
+        this.sucursal = saleStation.sucursal?.name;
         this.active = saleStation.active ? 'ACTIVA' : 'INACTIVA';
     }
 

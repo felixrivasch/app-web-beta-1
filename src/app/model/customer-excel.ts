@@ -22,16 +22,16 @@ export class CustomerExcel extends FormatExcel implements GeneralExcel<Customer,
             return;
         }
         super(customer.id, customer.createdAt);
-        this.company = customer.company.name;
+        this.company = customer.company?.name;
         this.name = customer.name;
         this.fatherLastName = customer.fatherLastName;
         this.motherLastName = customer.motherLastName;
         this.email = customer.email;
         this.cellphone = customer.cellphone;
         this.address = customer.address;
-        this.documentType = customer.documentType.name;
+        this.documentType = customer.documentType?.name;
         this.documentNumber = customer.documentNumber;
-        this.ubigee = customer.ubigee.name;
+        this.ubigee = customer.ubigee?.name;
     }
 
     toExcel(customer: Customer): CustomerExcel {
