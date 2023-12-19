@@ -86,7 +86,8 @@
             <div class="grid-item-user-register">
                 <span class="p-float-label">
                     <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
-                                    placeholder="Ingrese ubigeo" [minLength]="1" [autoHighlight]="true" [forceSelection]="true"
+                                    placeholder="Ingrese ubigeo" [minLength]="1" [autoHighlight]="true"
+                                    [forceSelection]="true"
                                     (completeMethod)="filterCitiesByNombre($event)"
                                     scrollHeight="120px">
                         <ng-template let-d pTemplate="item">

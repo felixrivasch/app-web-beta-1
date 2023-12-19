@@ -223,6 +223,7 @@
                     <div class="product__search">
                         <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
                                 placeholder="Bucar producto" [minLength]="1" [style]="{'width':'100%'}"
+                                [forceSelection]="true"
                                 (completeMethod)="filterProductByName($event)">
                             <ng-template let-d pTemplate="item">
                                 {{d.name}} {{d.description}}

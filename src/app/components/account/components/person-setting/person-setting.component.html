@@ -75,7 +75,8 @@
                 <span class="p-float-label">
                     <p-autoComplete field="description" formControlName="ubigee" name="ubigee" [suggestions]="ubigees"
                         placeholder="Ingrese ubigeo" [minLength]="1" (completeMethod)="filterCitiesByNombre($event)"
-                        [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}">
+                        [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" 
+                        [forceSelection]="true">
                         <ng-template let-d pTemplate="item">
                             {{d.description}}
                         </ng-template>

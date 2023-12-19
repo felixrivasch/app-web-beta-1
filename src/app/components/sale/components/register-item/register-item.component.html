@@ -76,6 +76,7 @@
                             <p-autoComplete field="ssss" formControlName="customer" name="customer"
                                 [inputStyle]="{'width':'100%'}" placeholder="Buscar cliente" 
                                 [minLength]="1" [showClear]="true" [style]="{'width':'100%'}"
+                                [forceSelection]="true"
                                 [suggestions]="customers" (completeMethod)="filterCustomerByName($event)">
                                 <ng-template let-d pTemplate="item">
                                     {{d.fullName || d.businessName}}
@@ -226,7 +227,8 @@
                 <div style="display: grid; gap: 2rem;">
                     <div class="product-container">
                         <p-autoComplete field="nameComplete" formControlName="product" name="product" [suggestions]="products"
-                            placeholder="Buscar producto" [minLength]="1" (completeMethod)="filterProductByName($event)">
+                            placeholder="Buscar producto" [minLength]="1" (completeMethod)="filterProductByName($event)"
+                            [forceSelection]="true">
                             <ng-template let-d pTemplate="item">
                                 {{d.name}} {{d.description}}
                             </ng-template>

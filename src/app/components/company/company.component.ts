@@ -27,6 +27,8 @@ import * as moment from 'moment-timezone';
 import { FileService } from 'src/app/service/file.service';
 import { CONTAINER } from 'src/app/enum/storage.enum';
 import { FileUpload } from 'primeng/fileupload';
+import { PersonService } from 'src/app/service/person.service';
+import { Reniec } from 'src/app/model/reniec';
 
 @Component({
   selector: 'app-company',
@@ -74,7 +76,9 @@ export class CompanyComponent implements OnInit {
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                 readonly excelExportService: ExcelExportService<Company, CompanyExcel>,
                 private readonly fileService: FileService,
-                private readonly datepipe: DatePipe) { }
+                private readonly personService: PersonService,
+                private readonly datepipe: DatePipe,
+                ) { }
 
     ngOnInit(): void {
         this.loadCommercialItem();
@@ -110,23 +114,29 @@ export class CompanyComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            commercialItem: [ '', [ Validators.required ] ],
-            ruc:            [ '', [ Validators.required, CustomValidators.number, CustomValidators.ruc ], [ AsyncValidators.ruc ] ],
+            commercialItem: [ null, [ Validators.required ] ],
+            ruc:            [ '', [ Validators.required, CustomValidators.number, CustomValidators.ruc ] ],
             active:         [ {value: false, disabled: false}, [] ],
             trialMode:      [ {value: false, disabled: false}, [] ],
-            businessName:   [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
-            companyName:    [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
-            email:          [ '', [ Validators.email, CustomValidators.email, Validators.maxLength(150) ] ],
-            ubigee:         [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            businessName:   [ null, [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            companyName:    [ null, [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            email:          [ null, [ Validators.email, CustomValidators.email, Validators.maxLength(150) ] ],
+            ubigee:         [ null, [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
             licenceItem:    [ {value: null, disabled: true}, [] ],
-            address:        [ '', [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
-            urlLogo:        [ {value: '', disabled: true}, [ CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
-            cellphone:      [ '', [ Validators.required, CustomValidators.number, CustomValidators.phone ] ],
-            phone:      [ '', [ CustomValidators.number, Validators.maxLength(9) ] ],
+            address:        [ null, [ Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            urlLogo:        [ {value: null, disabled: true}, [ CustomValidators.whiteSpaces, Validators.maxLength(150) ] ],
+            cellphone:      [ null, [ Validators.required, CustomValidators.number, CustomValidators.phone ] ],
+            phone:      [ null, [ CustomValidators.number, Validators.maxLength(9) ] ],
             serviceStartDate:   [ new Date(), [ Validators.required ] ],
             serviceEndDate:     [ new Date(), [ Validators.required ] ],
             accessModules: this.fb.array( [], [ Validators.required ] ),
         });
+    }
+    get ruc() {
+        return this.modelForm.get('ruc');
+    }
+    get businessName() {
+        return this.modelForm.get('businessName');
     }
 
     buildFormSearch() {
@@ -166,6 +176,38 @@ export class CompanyComponent implements OnInit {
         return this.formSearch.get('serviceEndDate');
     }
 
+    searchRuc() {
+        if (this.ruc.errors) {
+            this.showMsg('error', 'Por favor, digite un número de RUC válido.');
+            return;
+        }
+        const ruc = this.ruc.value;
+        this.findByRucNumber(ruc);
+    }
+
+    findByRucNumber(rucNumber: string) {
+        this.personService.findByDocumentNumber('RUC', rucNumber).subscribe({
+            next: (personReniec: Reniec) => {
+                if (personReniec) {
+                    this.modelForm.patchValue({
+                        businessName: personReniec.businessName,
+                        address: personReniec.address,
+                    });
+                    this.businessName.disable();
+                } else {
+                    this.modelForm.patchValue({
+                        businessName: null,
+                        address: null,
+                    })
+                    this.businessName.enable();
+                }
+            },
+            error: (error) => {
+                this.showMsg('warn', `Ocurrió un problema al consultar el RUC`);
+            }
+        })
+    }
+
     initializeFormMudules() {
         const modulesRequired: string[] = ['Usuarios', 'Perfiles', 'Sucursal'];
         this.modulesAccess.forEach(per => {
@@ -187,7 +229,7 @@ export class CompanyComponent implements OnInit {
         this.modelForm.getRawValue
         this.company.commercialItem = this.modelForm.value.commercialItem;
         this.company.ruc = this.modelForm.value.ruc;
-        this.company.businessName = this.modelForm.value.businessName;
+        this.company.businessName = this.modelForm.getRawValue().businessName;
         this.company.name = this.modelForm.value.companyName;
         this.company.email = this.modelForm.value.email;
         this.company.ubigee = this.modelForm.value.ubigee;
