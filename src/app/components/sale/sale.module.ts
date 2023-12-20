@@ -15,6 +15,7 @@ import {RegisterSaleComponent} from "./components/register-sale/register-sale.co
 import {RegisterItemComponent} from "./components/register-item/register-item.component";
 import {VoucherConfigurationService} from "../../service/voucher-configuration.service";
 import { CustomerRegisterComponent } from '../customer/customer-register/customer-register.component';
+import { ComponentsModule } from 'src/app/shared/components/components.module';
 
 
 
@@ -29,7 +30,8 @@ import { CustomerRegisterComponent } from '../customer/customer-register/custome
         CommonModule,
         SaleRoutingModule,
         PrimeNgModule,
-        CustomerRegisterComponent
+        CustomerRegisterComponent,
+        ComponentsModule,
     ],
     providers: [
         SaleService,

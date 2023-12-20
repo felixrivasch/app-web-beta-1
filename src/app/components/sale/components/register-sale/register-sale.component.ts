@@ -24,6 +24,9 @@ import { MessageValidators } from 'src/app/validator/message-validators';
 import {Constants} from "../../../../utilities/constants";
 import {subtractDaysFromDate} from "../../../../utilities/dateUtil";
 import { ConfigService } from 'src/app/service/config.service';
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { CustomerExcel } from 'src/app/model/customer-excel';
+import { SaleExcel } from 'src/app/model/sale-excel';
 
 @Component({
     selector: 'app-register-sale',
@@ -65,6 +68,7 @@ export class RegisterSaleComponent implements OnInit {
         private readonly reportService: ReportService,
         private router: Router, private readonly cashRegisterService: CashRegisterService,
         private readonly configService: ConfigService,
+        readonly excelExportService: ExcelExportService<Sale, SaleExcel>,
         ) { }
 
     ngOnInit(): void {
@@ -194,7 +198,9 @@ export class RegisterSaleComponent implements OnInit {
                 params.push(`date_to=${dateTo}`);
             }
         }
-
+        if (this.sucursal !== undefined) {
+            params.push(`sucursal_id=${this.sucursal.id}`);
+        }
         if (this.customerSearch.value) {
             params.push(`customer_id=${this.customerSearch.value.id}`);
         }
@@ -232,9 +238,6 @@ export class RegisterSaleComponent implements OnInit {
         } else{
             params.push(`sortOrder=${-1}`);
             params.push(`sortField=createdAt`);
-        }
-        if (this.sucursal !== undefined) {
-            params.push(`sucursal_id=${this.sucursal.id}`);
         }
 
         params = params.concat(this.filterParams);
@@ -338,7 +341,20 @@ export class RegisterSaleComponent implements OnInit {
     }
 
     exportExcel() {
-
+        const loadDataRequest: LoadDataRequest<Sale, SaleExcel> = {
+            service: this.saleService,
+            generalExcel: new SaleExcel(),
+            filterParams: this.filterParams,
+            rowsPerPage: 500,
+            filename: 'Sale',
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(loadDataRequest);
     }
 
     search() {

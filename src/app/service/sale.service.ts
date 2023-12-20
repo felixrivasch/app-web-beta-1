@@ -5,14 +5,16 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Page } from "../model/page";
 import { Sale } from '../model/sale';
 import { SaleDetail } from '../model/sale-detail';
+import { DownloadData } from '../model/download-data';
 
 @Injectable({
     providedIn: 'root'
 })
-export class SaleService {
+export class SaleService implements DownloadData<Sale> {
     constructor(private http: HttpClient) {
     }
-    baseUrl: string = environment.END_POINT + 'api/v1/sale';
+
+    private baseUrl: string = environment.END_POINT + 'api/v1/sale';
 
     findById(id: number): Observable<Sale> {
         return this.http.get<Sale>(`${this.baseUrl}/${id}`);
@@ -47,6 +49,10 @@ export class SaleService {
         // .set('observation', observation);
         // return this.http.delete(`${this.baseUrl}/cancel/${id}`, {params: param});
         return this.http.delete(`${this.baseUrl}/cancel/${id}?observation=${observation}`);
+    }
+
+    load(params: string, optionalValue?: any): Observable<Page<Sale>> {
+        return this.http.get<Page<Sale>>(`${this.baseUrl}?${params}`);
     }
 
 }

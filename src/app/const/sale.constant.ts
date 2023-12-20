@@ -1,0 +1,15 @@
+export const HEADERS: {name: string, width: number}[] = [
+    { name: 'ID', width: 7 },
+    { name: 'Fecha de creación', width: 24 },
+    { name: 'Cliente', width: 20 },
+    { name: 'Estación de venta', width: 20 },
+    { name: 'Tipo de venta', width: 40 },
+    { name: 'Tipo de comprobante', width: 20 },
+    { name: 'Serie', width: 20 },
+    { name: 'Número de comprobante', width: 50 },
+    { name: 'Método de pago', width: 15 },
+    { name: 'Cancelado', width: 35 },
+    { name: 'Total', width: 15 },
+    { name: 'Estado de pago', width: 23 },
+    { name: 'Url del comprobante', width: 150 },
+];
