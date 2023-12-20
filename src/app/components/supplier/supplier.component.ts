@@ -411,7 +411,7 @@ export class SupplierComponent implements OnInit, OnDestroy {
                     this.suppliers[findIndexById(data.id, this.suppliers)] = data;
                     this.showMsg('success', 'Registro actualizado');
                 } else {
-                    this.suppliers.push(data);
+                    this.suppliers.unshift(data);
                     this.showMsg('success', 'Registro creado');
                 }
                 this.dialog = false;

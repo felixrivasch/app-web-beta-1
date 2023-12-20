@@ -224,7 +224,7 @@ export class CustomerComponent implements OnInit, OnDestroy {
             this.customers[findIndexById(emit.customer.id, this.customers)] = emit.customer;
             this.showMsg('success', 'Registro actualizado');
         } else {
-            this.customers.push(emit.customer);
+            this.customers.unshift(emit.customer);
             this.showMsg('success', 'Registro creado');
         }
     }

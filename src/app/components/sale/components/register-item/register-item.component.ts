@@ -703,7 +703,7 @@ export class RegisterItemComponent implements OnInit {
                     this.showMsg('success', 'Registro actualizado');
                     this.router.navigateByUrl("/main/sale/register-sale")
                 } else {
-                    this.sales.push(data);
+                    this.sales.unshift(data);
                     this.showMsg('success', 'Registro creado');
                     this.router.navigateByUrl("/main/sale/register-sale")
                 }

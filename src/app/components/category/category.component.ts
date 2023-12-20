@@ -189,7 +189,7 @@ export class CategoryComponent implements OnInit {
                 this.categories[findIndexById(data.id, this.categories)] = data;
                 this.showMsg('success', 'Registro actualizado');
             } else {
-                this.categories.push(data);
+                this.categories.unshift(data);
                 this.showMsg('success', 'Registro creado');
             }
             this.dialog = false;

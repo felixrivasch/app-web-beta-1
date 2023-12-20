@@ -443,7 +443,7 @@ export class CompanyComponent implements OnInit {
                     this.showMsg('success', 'Se actualizó correctamente');
                     this.companies[findIndexById(company.id, this.companies)] = company;
                 } else {
-                    this.companies.push(company);
+                    this.companies.unshift(company);
                     this.showMsg('success', 'Se registró correctamente');
                 }
                 this.dialog = false;

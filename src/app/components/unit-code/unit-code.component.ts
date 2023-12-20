@@ -152,7 +152,7 @@ export class UnitCodeComponent implements OnInit {
                         this.unitCodes[findIndexById(data.id, this.unitCodes)] = data;
                         this.showMsg('success', 'Registro actualizado');
                     } else {
-                        this.unitCodes.push(data);
+                        this.unitCodes.unshift(data);
                         this.showMsg('success', 'Registro creado');
                     }
                     this.dialog = false;

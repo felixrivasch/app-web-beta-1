@@ -180,7 +180,7 @@ export class SaleStationComponent implements OnInit {
                         this.saleStations[findIndexById(data.id, this.saleStations)] = data;
                         this.showMsg('success', 'Registro actualizado');
                     } else {
-                        this.saleStations.push(data);
+                        this.saleStations.unshift(data);
                         this.showMsg('success', 'Registro creado');
                     }
                     this.dialog = false;

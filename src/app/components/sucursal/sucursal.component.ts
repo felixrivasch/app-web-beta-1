@@ -248,7 +248,7 @@ export class SucursalComponent implements OnInit {
                     this.sucursales[findIndexById(sucursal.id, this.sucursales)] = sucursal;
                     this.showMsg('success', 'Registro actualizado');
                 } else {
-                    this.sucursales.push(sucursal);
+                    this.sucursales.unshift(sucursal);
                     this.showMsg('success', 'Registro creado');
                 }
             },

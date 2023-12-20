@@ -157,7 +157,7 @@ export class BrandComponent implements OnInit {
                 this.brands[findIndexById(data.id, this.brands)] = data;
                 this.showMsg('success', 'Registro actualizado');
             } else {
-                this.brands.push(data);
+                this.brands.unshift(data);
                 this.showMsg('success', 'Registro creado');
             }
             this.dialog = false;

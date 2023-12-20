@@ -693,7 +693,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
                     this.showMsg('success', 'Registro actualizado');
                     this.router.navigateByUrl("/main/purchase/register-purchase")
                 } else {
-                    this.purchases.push(data);
+                    this.purchases.unshift(data);
                     this.showMsg('success', 'Registro creado');
                     this.router.navigateByUrl("/main/purchase/register-purchase")
                 }

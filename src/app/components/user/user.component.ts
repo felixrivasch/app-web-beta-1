@@ -126,7 +126,7 @@ export class UserComponent implements OnInit {
                     this.users[findIndexById(user.id, this.users)] = user;
                     this.showMsg('success', 'Registro actualizado');
                 } else {
-                    this.users.push(user);
+                    this.users.unshift(user);
                     this.showMsg('success', 'Registro creado');
                 }
                 this.users = [...this.users];

@@ -595,7 +595,7 @@ export class ProductComponent implements OnInit {
                     this.products[findIndexById(data.id, this.products)] = data;
                     this.showMsg('success', 'Registro actualizado');
                 } else {
-                    this.products.push(data);
+                    this.products.unshift(data);
                     this.showMsg('success', 'Registro creado');
                 }
                 this.dialog = false;

@@ -207,7 +207,7 @@ export class VoucherConfigurationComponent implements OnInit {
                     this.vouchers[findIndexById(data.id, this.vouchers)] = data;
                     this.showMsg('success', 'Registro actualizado');
                 } else {
-                    this.vouchers.push(data);
+                    this.vouchers.unshift(data);
                     this.showMsg('success', 'Registro creado');
                 }
                 this.dialog = false;
