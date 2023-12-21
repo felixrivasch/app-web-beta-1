@@ -6,6 +6,7 @@ export const environment = {
     production: true,
     END_POINT: 'http://localhost:9002/',
     // END_POINT: 'https://api.qoritec.com/',
+    useHotjar: false,
 
 };
 
