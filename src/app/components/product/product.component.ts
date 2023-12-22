@@ -460,7 +460,7 @@ export class ProductComponent implements OnInit, OnDestroy {
     loadUnicodes() {
         this.unitCodeService.findAll().subscribe((data: UnitCode[]) => {
             this.unitCodes = data;
-            this.unitCodeUnit = this.unitCodes.find(unitCode => unitCode.description = 'Unidad UND');
+            this.unitCodeUnit = this.unitCodes.find(unitCode => unitCode.code == 'NIU');
         }, error => {
             this.unitCodes = [];
             const errorMessage =
