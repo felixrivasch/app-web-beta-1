@@ -184,3 +184,7 @@
     justify-content: right;
     gap: 1rem;
 }
+
+p-dropdown-filter-container::ng-deep {
+    max-width: 5rem;
+}

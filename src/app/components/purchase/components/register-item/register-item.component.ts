@@ -89,6 +89,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     @ViewChild('fileUploadVoucher') fileUploadImage: FileUpload;
     uploadedFiles: any[] = [];
     dialogUpload: boolean = false;
+    suppliers: Supplier[];
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
@@ -168,6 +169,25 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
         });
     }
 
+    get supplierSelected() {
+        const supplier: Supplier = this.modelForm.get('supplier').value;
+        if(!supplier) return null;
+        return `${supplier.fullName || supplier.businessName} - ${supplier.documentType?.name}: ${supplier.documentNumber}`
+    }
+
+    filterSuppliersByName(event: any) {
+        const query = event.query;
+        this.supplierService.findByName(query).subscribe({
+            next: customers => {
+                this.suppliers = customers;
+            }
+        })
+    }
+
+    kickSupplier() {
+        this.modelForm.get('supplier').setValue(null);
+    }
+
     buildDetailForm() {
         this.modelDetailForm = this.fb.group({
             product: [null, [Validators.required]],
@@ -242,6 +262,7 @@ export class RegisterItemComponent implements OnInit, OnDestroy {
     onChangeProduct() {
         this.modelDetailForm.get('product')!.valueChanges.subscribe({
             next: (product: Product) => {
+                if (!product) return;
                 this.clearSalesPrice();
                 this.factor.setValue(product.factor);
                 this.price.setValue(product.purchasePrice);

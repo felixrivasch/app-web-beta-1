@@ -1,7 +1,7 @@
 import {Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Page} from "../model/page";
 import {Supplier} from "../model/supplier";
 import { DownloadData } from '../model/download-data';
@@ -35,6 +35,11 @@ export class SupplierService implements DownloadData<Supplier> {
 
     delete(id: number): Observable<void> {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    }
+
+    findByName(name: string): Observable<Supplier[]> {
+        const param = new HttpParams().set('name', name);
+        return this.http.get<Supplier[]>(`${this.baseUrl}/find-by-name`, {params: param});
     }
 
     load(params: string, optionalValue?: any): Observable<Page<Supplier>> {

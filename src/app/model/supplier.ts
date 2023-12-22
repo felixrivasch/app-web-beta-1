@@ -20,5 +20,5 @@ export class Supplier {
     name?: string;
     fatherLastName?: string;
     motherLastName?: string;
-
+    fullName?: string;
 }

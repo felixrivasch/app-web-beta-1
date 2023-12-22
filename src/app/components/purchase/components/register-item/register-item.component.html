@@ -20,11 +20,23 @@
                     </div>
                     <div class="grid-item-purchase">
                         <span class="p-float-label">
-                            <p-dropdown id="supliers" [options]="supliers" [style]="{'width':'100%'}"
+                            <!-- <p-dropdown id="supliers" [options]="supliers" [style]="{'width':'100%', 'max-width':'100%'}"
                                 formControlName="supplier" placeholder="Seleccione proveedor" optionLabel="businessName"
+                                [filter]="true"
                                 [showClear]="true">
                             </p-dropdown>
-                            <label for="supliers">Proveedor</label>
+                            <label for="supliers">Proveedor</label> -->
+
+                            <p-autoComplete field="ssss" formControlName="supplier" name="supplier"
+                                [inputStyle]="{'width':'100%'}" placeholder="Buscar Proveedor" 
+                                [minLength]="1" [showClear]="true" [style]="{'width':'100%'}"
+                                [forceSelection]="true"
+                                [suggestions]="suppliers" (completeMethod)="filterSuppliersByName($event)">
+                                <ng-template let-d pTemplate="item">
+                                    {{d.fullName || d.businessName}}
+                                </ng-template>
+                            </p-autoComplete>
+                            <label for="supplier">Proveedor</label>
                         </span>
                         <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'supplier')">
                             {{ getFieldMessageError(modelForm, 'supplier') }}
@@ -120,7 +132,16 @@
                             </ng-template>
                             <ng-template pTemplate="header" let-columns>
                                 <tr>
-                                    <th colspan="10">DETALLE DE LA COMPRA</th>
+                                    <th colspan="10">
+                                        <div style="display: flex; justify-content: space-between; gap: 2rem;">
+                                            <span>DETALLE DE LA COMPRA</span>
+                                            <div>{{supplierSelected}}
+                                                <i *ngIf="supplierSelected" class="pi pi-trash" style="font-size: 1rem; color: red;"
+                                                    pTooltip="Quitar proveedor" tooltipPosition="left"
+                                                    (click)="kickSupplier()"></i>
+                                            </div>
+                                        </div>
+                                    </th>
                                 </tr>
                                 <tr>
                                     <th *ngFor="let col of columns" [pSortableColumn]="col.field"
