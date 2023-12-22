@@ -10,9 +10,9 @@
                     <div style="display: flex; gap: 1rem;">
                         <!-- <i class="pi pi-desktop"></i> -->
                         <span>Ya tiene una caja aperturada el día
-                            <strong>{{cashRegisterOpened.starDate}}</strong>
+                            <strong>{{starDateFormatted}}</strong>
                             , por favor, ciérrela para aperturar una nueva caja el día de hoy.</span>
-                        <span class="cash-register" (click)="goCashRegister()">Ver cajas del día {{cashRegisterOpened.starDate}}</span>
+                        <span class="cash-register" (click)="goCashRegister()">Ver cajas del día {{starDateFormatted}}</span>
                         <!-- <p-button pButton pRipple severity="info" [link]="true">Ir a la caja 25/09/2023</p-button> -->
                     </div>
                 </ng-template>

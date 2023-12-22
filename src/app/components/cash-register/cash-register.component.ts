@@ -35,7 +35,7 @@ export class CashRegisterComponent implements OnInit {
 
     saleStation: SaleStation;
     sucursal: Sucursal;
-    startDate: Date = new Date();
+    startDate: Date | string = new Date();
     initialBalance: number = 0;
     cols: any[];
     cashRegisters: CashRegister[] = [];
@@ -63,6 +63,8 @@ export class CashRegisterComponent implements OnInit {
     showCashRegisterOpened: boolean;
     @ViewChild('opCashRegisterDetail') oPanel: OverlayPanel;
     cashRegisterDetailSelected: CashRegisterDetail;
+    starDateFormatted: string | Date;
+
     constructor(private readonly localStorageService: LocalStorageService, private readonly saleStationService: SaleStationService,
         private readonly cashRegisterService: CashRegisterService, private readonly cashRegisterDetailService: CashRegisterDetailService,
         private readonly confirmationService: ConfirmationService,
@@ -135,10 +137,10 @@ export class CashRegisterComponent implements OnInit {
                 this.cashRegisterOpened = cashRegister;
                 
                 if (cashRegister) {
-                    this.cashRegisterOpened.starDate = moment(cashRegister.starDate).tz('America/Lima').format('DD-MM-YYYY');
-                    const today = moment(new Date()).tz('America/Lima').format('DD-MM-YYYY');
                     const startDate = cashRegister.starDate;
+                    const today = moment(new Date()).tz('America/Lima').format('DD-MM-YYYY');
                     this.showCashRegisterOpened = (startDate != today);
+                    this.starDateFormatted = moment(new Date(startDate)).tz('America/Lima').format('DD-MM-YYYY');
                 }
             },
             error: (error: HttpErrorResponse) => {
@@ -153,8 +155,7 @@ export class CashRegisterComponent implements OnInit {
     }
 
     goCashRegister() {
-        const cashReisterStartDate = moment(this.cashRegisterOpened.starDate).tz('America/Lima').format('DD-MM-YYYY');
-        this.startDate = new Date(cashReisterStartDate);
+        this.startDate = new Date(this.cashRegisterOpened.starDate);
         const today = moment(new Date()).tz('America/Lima').format('YYYY-MM-DD');
         this.showCashRegisterOpened = (this.cashRegisterOpened.starDate != today);
         this.search();
