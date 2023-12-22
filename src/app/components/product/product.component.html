@@ -224,8 +224,16 @@
                                 </span>
                             </div>
                             <div class="grid-item-form-create">
+                                <!-- <span class="p-float-label"> -->
+                                    <div style="display: flex; justify-content: center; vertical-align: middle; gap: 2rem;">
+                                        <label for="name">Servicio</label>
+                                        <p-inputSwitch formControlName="isService"></p-inputSwitch>
+                                    </div>
+                                <!-- </span> -->
+                            </div>
+                            <div class="grid-item-form-create">
                                 <span class="p-float-label">
-                                    <p-dropdown [options]="productTypes" id="productType" formControlName="productType"   placeholder="Seleccione" optionLabel="label" [showClear]="true"></p-dropdown>
+                                    <p-dropdown [options]="productServiceTypes" id="productType" formControlName="productType"   placeholder="Seleccione" optionLabel="label" [showClear]="true"></p-dropdown>
                                     <label for="productType">Tipo</label>
                                 </span>
                                 <span class="form_product__invalid" *ngIf="isValidField('productType')">
@@ -300,7 +308,7 @@
                             </div>
                             <div class="grid-item-form-create">
                                 <span class="p-float-label">
-                                    <input [readOnly]="equalUnits" pKeyFilter="money"
+                                    <input pKeyFilter="money"
                                             style="width: 100%;" formControlName="factor" id="factor"
                                             type="text" [min]="1" pInputText />
                                     <label for="factor" style="display: block">Factor</label>
@@ -427,14 +435,6 @@
                                 </span>
                                 <span class="form_product__invalid" *ngIf="isValidField('category')">
                                     {{ getFieldMessageError('category') }}
-                                </span>
-                            </div>
-                            <div class="grid-item-form-create">
-                                <span class="p-float-label">
-                                    <div style="display: grid; justify-content: center; align-items: center;">
-                                        <p-inputSwitch formControlName="isService" ></p-inputSwitch>
-                                        <label for="name">Servicio</label>
-                                    </div>
                                 </span>
                             </div>
                             <div class="grid-item-form-create" style="grid-column: 1/3;">

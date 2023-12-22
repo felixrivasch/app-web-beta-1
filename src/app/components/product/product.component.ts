@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {ConfirmationService, LazyLoadEvent, MenuItem, MessageService, PrimeNGConfig, SelectItem} from "primeng/api";
 import {Product} from "../../model/product";
@@ -26,13 +26,14 @@ import {findIndexById} from "../../utilities/function";
 import { FileService } from 'src/app/service/file.service';
 import { CONTAINER } from 'src/app/enum/storage.enum';
 import { FileUpload } from 'primeng/fileupload';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-product',
   templateUrl: './product.component.html',
   styleUrls: ['./product.component.scss']
 })
-export class ProductComponent implements OnInit {
+export class ProductComponent implements OnInit, OnDestroy {
 
     totalRecords: number;
     perPage = 10;
@@ -45,6 +46,7 @@ export class ProductComponent implements OnInit {
     productTypes: SelectItem[];
     categories: Category[] = [];
     unitCodes: UnitCode[] = [];
+    unitCodeUnit: UnitCode;
     productTypeSelected: SelectItem;
     modelForm: FormGroup;
     productPrice: ProductPrice = {};
@@ -58,6 +60,10 @@ export class ProductComponent implements OnInit {
     @ViewChild('fileUploadImage') fileUploadImage: FileUpload;
     productSelected: Product;
     showFilters: boolean = false;
+    subscriptions: Subscription[] = [];
+    serviceTypes: SelectItem[];
+    productServiceTypes: SelectItem[];
+
     constructor(private readonly productService: ProductService, private readonly messageService: MessageService,
                 private readonly confirmationService: ConfirmationService, private readonly  categoryService: CategoryService,
                 private readonly brandService: BrandService, private readonly datepipe: DatePipe,
@@ -75,6 +81,13 @@ export class ProductComponent implements OnInit {
             {label: 'INSUMO', value: 'INSUMO'},
             {label: 'COMBO', value: 'COMBO'},
         ];
+        this.serviceTypes = [
+            {label: 'SERVICIOS_PROFESIONALES', value: 'SERVICIOS_PROFESIONALES'},
+            {label: 'SERVICIO_INTERNET', value: 'SERVICIO_INTERNET'},
+            {label: 'SERVICIO_GAS', value: 'SERVICIO_GAS'},
+            {label: 'SERVICIO_TELEFONIA', value: 'SERVICIO_TELEFONIA'},
+            {label: 'SERVICIO_TRANSPORTE_PUBLICO', value: 'SERVICIO_TRANSPORTE_PUBLICO'},
+        ]
         this.getItemTitle();
         this.translate('es');
         this.buildFormSearch();
@@ -87,7 +100,7 @@ export class ProductComponent implements OnInit {
     get cols() {
         return [
             { field: 'index', header: '#', width: '5rem', minWidth: '3rem' },
-            { field: 'createdAt', header: 'Fecha creación', width: '12rem', minWidth: '12rem' },
+            { field: 'createdAt', header: 'Fecha creación', width: '11rem', minWidth: '11rem' },
             { field: 'barcode', header: 'Código', width: '9rem', minWidth: '7rem' },
             { field: 'name', header: 'Nombre', width: '14rem', minWidth: '14rem' },
             { field: 'description', header: 'Descripcion', width: '18rem', minWidth: '18rem' },
@@ -149,11 +162,11 @@ export class ProductComponent implements OnInit {
             name: [ null, [Validators.required, CustomValidators.whiteSpaces, Validators.maxLength(255)]],
             description: ['', [CustomValidators.whiteSpaces]],
             productType: [null, [Validators.required]],
-            category: [null, [Validators.required]],
+            category: [null, []],
             brand: [null, []],
             unitPurchase: [ null, [Validators.required]],
             unitSale: [ null, [Validators.required]],
-            factor: [1, [Validators.required, CustomValidators.number]],
+            factor: [{value: 1, disabled: true}, [Validators.required, CustomValidators.number]],
             isService: [false],
             igv: [true],
             salesPrice: this.fb.array([], [Validators.required]),
@@ -166,6 +179,49 @@ export class ProductComponent implements OnInit {
             averageUnitSalePriceNotIgv: [0, [Validators.required]],
             photo:[{value: null, disabled: true}, []]
         });
+
+        this.productServiceTypes = this.productTypes;
+
+        const isServiceSubs = this.isService.valueChanges.subscribe({
+            next: (isService) => {
+                const unidPurchaseSale = isService ? this.unitCodeUnit : null;
+                this.unitPurchase.setValue(unidPurchaseSale);
+                this.unitSale.setValue(unidPurchaseSale);
+                if (isService) {
+                    this.unitPurchase.disable()
+                    this.unitSale.disable()
+                    this.productServiceTypes = this.serviceTypes;
+                } else {
+                    this.unitPurchase.enable()
+                    this.unitSale.enable()
+                    this.productServiceTypes = this.productTypes;
+                }
+            }
+        });
+
+        const unitPurshaseSubs = this.unitPurchase.valueChanges.subscribe({
+            next: (unitPurchase: UnitCode) => {
+                if (unitPurchase?.code == this.unitSale.getRawValue()?.code) {
+                    this.factor.setValue(1);
+                    this.factor.disable();
+                } else {
+                    unitPurchase && this.unitSale.getRawValue() ? this.factor.enable() : this.factor.disable();
+                }
+            }
+        });
+
+        const unitSaleSubs = this.unitSale.valueChanges.subscribe({
+            next: (unitSale: UnitCode) => {
+                if (unitSale?.code == this.unitPurchase.getRawValue()?.code) {
+                    this.factor.setValue(1);
+                    this.factor.disable()
+                } else {
+                    unitSale && this.unitPurchase.getRawValue() ? this.factor.enable() : this.factor.disable();
+                }
+            }
+        });
+
+        this.subscriptions.push(isServiceSubs, unitPurshaseSubs, unitSaleSubs);
     }
 
     formToModel(): void {
@@ -176,7 +232,7 @@ export class ProductComponent implements OnInit {
         this.product.unitPurchase = this.modelForm.value.unitPurchase;
         this.product.unitSale = this.modelForm.value.unitSale;
         this.product.isService = this.modelForm.value.isService;
-        this.product.factor = this.modelForm.value.factor;
+        this.product.factor = this.modelForm.getRawValue().factor;
         this.product.productType = this.modelForm.value.productType.value;
         this.product.category = this.modelForm.value.category;
         this.product.brand = this.modelForm.value.brand;
@@ -215,9 +271,7 @@ export class ProductComponent implements OnInit {
             brand: model.brand,
             photo: model.photo
         });
-
     }
-
 
     get barcode() {
         return this.modelForm.get('barcode');
@@ -225,11 +279,17 @@ export class ProductComponent implements OnInit {
     get name() {
         return this.modelForm.get('name');
     }
+    get isService() {
+        return this.modelForm.get('isService');
+    }
     get unitPurchase() {
         return this.modelForm.get('unitPurchase');
     }
     get unitSale() {
         return this.modelForm.get('unitSale');
+    }
+    get factor() {
+        return this.modelForm.get('factor');
     }
     get productType() {
         return this.modelForm.get('productType');
@@ -272,15 +332,6 @@ export class ProductComponent implements OnInit {
         return this.modelForm.get('salesPrice') as FormArray;
     }
 
-    get equalUnits() {
-        if (this.modelForm.getRawValue().unitPurchase && this.modelForm.getRawValue().unitSale) {
-            return this.modelForm.getRawValue().unitPurchase.code === this.modelForm.getRawValue().unitSale.code;
-        } else {
-            return this.modelForm.getRawValue().unitPurchase === this.modelForm.getRawValue().unitSale;
-        }
-
-    }
-
     get precioCompraPorPieza() {
         const {factor, purchasePrice} = this.modelForm.getRawValue();
         if (factor && purchasePrice) {
@@ -312,14 +363,6 @@ export class ProductComponent implements OnInit {
 
     get dateSearch() {
         return this.formSearch.get('dateFrom');
-    }
-
-    changeUnitCode() {
-        if (this.equalUnits) {
-            this.modelForm.patchValue({
-                factor: 1
-            });
-        }
     }
 
     getUnitLabelPurchase() {
@@ -417,6 +460,7 @@ export class ProductComponent implements OnInit {
     loadUnicodes() {
         this.unitCodeService.findAll().subscribe((data: UnitCode[]) => {
             this.unitCodes = data;
+            this.unitCodeUnit = this.unitCodes.find(unitCode => unitCode.description = 'Unidad UND');
         }, error => {
             this.unitCodes = [];
             const errorMessage =
@@ -679,5 +723,9 @@ export class ProductComponent implements OnInit {
     translate(lang: string) {
         this.translateService.use(lang);
         this.translateService.get('calendar').subscribe(res => this.config.setTranslation(res));
+    }
+
+    ngOnDestroy(): void {
+        this.subscriptions.forEach(subscription => subscription.unsubscribe());
     }
 }
