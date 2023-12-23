@@ -18,6 +18,9 @@ src/assets/sass/theme/_vendor_extensions
 /tmp
 /out-tsc
 
+# custom compiled output
+public
+
 # dependencies
 /node_modules
 
