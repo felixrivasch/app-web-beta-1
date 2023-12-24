@@ -31,8 +31,7 @@
                       ],
                       "styles": [
                           "src/styles.scss",
-                          "src/assets/layout/styles/layout/preloading.scss",
-                          "src/assets/layout/styles/theme/theme-light/indigo/theme.scss"
+                          "src/assets/layout/styles/layout/preloading.scss"
                       ],
                       "scripts": []
                   },
