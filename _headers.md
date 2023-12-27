@@ -1,2 +1,2 @@
-*.css
-  Content-Type: text/css;charset=utf-8
+/*
+  X-Content-Type-Options: nosniff
