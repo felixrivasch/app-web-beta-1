@@ -145,6 +145,7 @@
                             <div class="grid-subitem-form-create">
                                 <span class="p-float-label">
                                     <input type="text" pInputText id="documentNumber" formControlName="documentNumber" required
+                                            placeholder="Digite y presione enter"
                                             (keydown.enter)="searchPerson()"
                                             />
                                     <label for="documentNumber">Documento</label>
@@ -255,31 +256,31 @@
                     <div class="grid-container-legal-representative">
                         <div class="grid-item-legal-representative">
                             <div class="p-float-label">
-                                <input type="text" pInputText id="name" formControlName="name" />
-                                <label for="name">Nombres</label>
+                                <input type="text" pInputText id="legalRepresentativeName" formControlName="legalRepresentativeName" />
+                                <label for="legalRepresentativeName">Nombres</label>
                             </div>
-                            <span class="form_supplier__invalid" *ngIf="isInvalidField('name')">
-                                {{ getFieldMessageError('name') }}
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('legalRepresentativeName')">
+                                {{ getFieldMessageError('legalRepresentativeName') }}
                             </span>
                         </div>
                         <div class="grid-item-legal-representative">
                             <div class="p-float-label">
-                                <input type="text" pInputText id="fatherLastName" formControlName="fatherLastName"
+                                <input type="text" pInputText id="legalRepresentativeFatherLastName" formControlName="legalRepresentativeFatherLastName"
                                     />
-                                <label for="fatherLastName">Apellido paterno</label>
+                                <label for="legalRepresentativeFatherLastName">Apellido paterno</label>
                             </div>
-                            <span class="form_supplier__invalid" *ngIf="isInvalidField('fatherLastName')">
-                                {{ getFieldMessageError('fatherLastName') }}
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('legalRepresentativeFatherLastName')">
+                                {{ getFieldMessageError('legalRepresentativeFatherLastName') }}
                             </span>
                         </div>
                         <div class="grid-item-legal-representative">
                             <div class="p-float-label">
-                                <input type="text" pInputText id="motherLastName" formControlName="motherLastName"
+                                <input type="text" pInputText id="legalRepresentativeMotherLastName" formControlName="legalRepresentativeMotherLastName"
                                     />
-                                <label for="motherLastName">Apellido materno</label>
+                                <label for="legalRepresentativeMotherLastName">Apellido materno</label>
                             </div>
-                            <span class="form_supplier__invalid" *ngIf="isInvalidField('motherLastName')">
-                                {{ getFieldMessageError('motherLastName') }}
+                            <span class="form_supplier__invalid" *ngIf="isInvalidField('legalRepresentativeMotherLastName')">
+                                {{ getFieldMessageError('legalRepresentativeMotherLastName') }}
                             </span>
                         </div>
                     </div>

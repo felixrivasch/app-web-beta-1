@@ -96,7 +96,10 @@ export class SupplierComponent implements OnInit, OnDestroy {
             email: [null, [Validators.email, CustomValidators.email, Validators.maxLength(150)]],
             cellphone: [ null, [CustomValidators.number, CustomValidators.phone]],
             address: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]],
-            ubigee: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]]
+            ubigee: [null, [CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            legalRepresentativeName: [null, [ CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            legalRepresentativeFatherLastName: [null, [ CustomValidators.whiteSpaces, Validators.maxLength(150)]],
+            legalRepresentativeMotherLastName: [null, [ CustomValidators.whiteSpaces, Validators.maxLength(150)]],
         }, {
             validators: [
                 CustomValidators.documentNumber,
@@ -148,16 +151,20 @@ export class SupplierComponent implements OnInit, OnDestroy {
 
 
     formToModel(): void {
-        this.supplier.name = this.modelForm.getRawValue().name;
-        this.supplier.fatherLastName = this.modelForm.getRawValue().fatherLastName;
-        this.supplier.motherLastName = this.modelForm.getRawValue().motherLastName;
-        this.supplier.businessName = this.modelForm.getRawValue().businessName;
-        this.supplier.legalRepresentativeName = this.modelForm.value.name;
-        this.supplier.legalRepresentativeMotherLastName = this.modelForm.value.motherLastName;
-        this.supplier.legalRepresentativeFatherLastName = this.modelForm.value.fatherLastName;
+        if(this.documentType.value.name == 'RUC'){
+            this.supplier.businessName = this.modelForm.getRawValue().businessName;
+            this.supplier.legalRepresentativeName = this.modelForm.value.legalRepresentativeName;
+            this.supplier.legalRepresentativeMotherLastName = this.modelForm.value.legalRepresentativeMotherLastName;
+            this.supplier.legalRepresentativeFatherLastName = this.modelForm.value.legalRepresentativeFatherLastName;
+        } else {
+            this.supplier.name = this.modelForm.getRawValue().name;
+            this.supplier.fatherLastName = this.modelForm.getRawValue().fatherLastName;
+            this.supplier.motherLastName = this.modelForm.getRawValue().motherLastName;
+        }
+
         this.supplier.documentNumber = this.modelForm.value.documentNumber;
         this.supplier.documentType = this.modelForm.value.documentType;
-        this.supplier.address = this.modelForm.value.address;
+        this.supplier.address = this.modelForm.getRawValue().address;
         this.supplier.ubigee = this.modelForm.value.ubigee || null;
         this.supplier.email = this.modelForm.value.email;
         this.supplier.cellphone = this.modelForm.value.cellphone;
@@ -172,6 +179,20 @@ export class SupplierComponent implements OnInit, OnDestroy {
             address: model.address,
             ubigee: model.ubigee
         });
+        if(model.documentType.name == 'RUC'){
+            this.modelForm.patchValue({
+                businessName: model.businessName,
+                legalRepresentativeName: model.legalRepresentativeName,
+                legalRepresentativeMotherLastName: model.legalRepresentativeMotherLastName,
+                legalRepresentativeFatherLastName: model.legalRepresentativeFatherLastName,
+            });
+        } else {
+            this.modelForm.patchValue({
+                name: model.name,
+                fatherLastName: model.fatherLastName,
+                motherLastName: model.motherLastName,
+            });
+        }
         this.name.setValue(model.name);
         this.fatherLastName.setValue(model.fatherLastName);
         this.motherLastName.setValue(model.motherLastName);
@@ -230,7 +251,15 @@ export class SupplierComponent implements OnInit, OnDestroy {
     get address() {
         return this.modelForm.get('address');
     }
-
+    get legalRepresentativeName() {
+        return this.modelForm.get('legalRepresentativeName');
+    }
+    get legalRepresentativeFatherLastName() {
+        return this.modelForm.get('legalRepresentativeFatherLastName');
+    }
+    get legalRepresentativeMotherLastName() {
+        return this.modelForm.get('legalRepresentativeMotherLastName');
+    }
 
     get nameSearch() {
         return this.formSearch.get('name');
@@ -250,6 +279,19 @@ export class SupplierComponent implements OnInit, OnDestroy {
             this.showMsg('error', 'Por favor, digite un número de documento válido.');
             return;
         }
+        this.modelForm.patchValue({
+            name: null,
+            fatherLastName: null,
+            motherLastName: null,
+            businessName: null,
+            email: null,
+            cellphone: null,
+            address: null,
+            ubigee: null,
+            legalRepresentativeName: null,
+            legalRepresentativeFatherLastName: null,
+            legalRepresentativeMotherLastName: null,
+        });
         const documentType = this.documentType.value;
         const documentNumber = this.documentNumber.value;
         switch (documentType.name) {
