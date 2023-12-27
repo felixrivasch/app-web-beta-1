@@ -4,6 +4,9 @@ image: node
 before_script:
   - npm i
 pages:
+  http_headers:
+    '/*.css':
+      - "Content-Type: text/css"
   script:
     - npm run build-prd
   artifacts:
