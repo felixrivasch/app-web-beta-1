@@ -1,2 +1,2 @@
-/*.css
-  Content-Type: text/css
+*.css
+  Content-Type: text/css;charset=utf-8
