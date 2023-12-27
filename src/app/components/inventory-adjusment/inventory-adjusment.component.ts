@@ -148,17 +148,11 @@ export class InventoryAdjusmentComponent implements OnInit {
     }
 
     formToModel() {
-        console.log('this.inventorieAdjusment: ', this.inventorieAdjusment);
-        
-        this.inventorieAdjusment.sucursal = this.configService.getSucursal();
-        const inventoryAdjustmentDetail: InventoryAdjusmentDetail = {
-            product: this.product.value,
-            inventoryMovementType: this.movement?.value?.value,
-            quantity: this.amount.value,
-            observation: this.observation.value,
-        };
-        this.inventorieAdjusment.inventoryAdjustmentDetails = [];
-        this.inventorieAdjusment.inventoryAdjustmentDetails.push(inventoryAdjustmentDetail);
+        this.inventorieAdjusment.sucursal = this.sucursal ? this.sucursal : this.configService.getSucursal();
+        this.inventorieAdjusment.product = this.product.value;
+        this.inventorieAdjusment.inventoryMovementType = this.movement?.value?.value;
+        this.inventorieAdjusment.quantity = this.amount.value;
+        this.inventorieAdjusment.observation = this.observation.value;
     }
 
     get isInvalidForm(): boolean {
