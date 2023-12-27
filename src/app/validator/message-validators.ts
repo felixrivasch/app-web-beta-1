@@ -62,6 +62,10 @@ export class MessageValidators {
                 case 'stock':
                     const currentStock: number = errors['stock'].currentStock;
                     return message || `Máx. stock: ${currentStock}`;
+                case 'factor':
+                    const unitPurchase: boolean = errors['factor'].unitPurchase;
+                    const unitSale: boolean = errors['factor'].unitSale;
+                    return message || `*Seleccione: ${unitPurchase ? 'Unidad de compra' : ''} ${unitSale ? 'Unidad de venta' : ''}`;
                 default :
                     return null;
             }

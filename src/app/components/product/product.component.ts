@@ -166,7 +166,7 @@ export class ProductComponent implements OnInit, OnDestroy {
             brand: [null, []],
             unitPurchase: [ null, [Validators.required]],
             unitSale: [ null, [Validators.required]],
-            factor: [{value: 1, disabled: true}, [Validators.required, CustomValidators.number]],
+            factor: [{value: null, disabled: false}, [Validators.required, CustomValidators.number]],
             isService: [false],
             igv: [true],
             salesPrice: this.fb.array([], [Validators.required]),
@@ -178,6 +178,8 @@ export class ProductComponent implements OnInit, OnDestroy {
             averageUnitPurchacePriceNotIgv: [0, [Validators.required]],
             averageUnitSalePriceNotIgv: [0, [Validators.required]],
             photo:[{value: null, disabled: true}, []]
+        }, {
+            validators: [CustomValidators.factor]
         });
 
         this.productServiceTypes = this.productTypes;
@@ -229,8 +231,8 @@ export class ProductComponent implements OnInit, OnDestroy {
         this.product.barcode = this.modelForm.value.barcode;
         this.product.name = this.modelForm.value.name;
         this.product.description = this.modelForm.value.description;
-        this.product.unitPurchase = this.modelForm.value.unitPurchase;
-        this.product.unitSale = this.modelForm.value.unitSale;
+        this.product.unitPurchase = this.modelForm.getRawValue().unitPurchase;
+        this.product.unitSale = this.modelForm.getRawValue().unitSale;
         this.product.isService = this.modelForm.value.isService;
         this.product.factor = this.modelForm.getRawValue().factor;
         this.product.productType = this.modelForm.value.productType.value;
@@ -260,8 +262,6 @@ export class ProductComponent implements OnInit, OnDestroy {
             barcode: model.barcode,
             name: model.name,
             description: model.description,
-            unitPurchase: model.unitPurchase,
-            unitSale: model.unitSale,
             isService: model.isService,
             igv: model.igv,
             factor: model.factor,
@@ -271,6 +271,8 @@ export class ProductComponent implements OnInit, OnDestroy {
             brand: model.brand,
             photo: model.photo
         });
+        this.unitPurchase.setValue(model.unitPurchase);
+        this.unitSale.setValue(model.unitSale);
     }
 
     get barcode() {
@@ -604,6 +606,8 @@ export class ProductComponent implements OnInit, OnDestroy {
 
     edit(product: Product) {
         this.product = {...product};
+        console.log('this.product: ', this.product);
+        
         this.builderForm();
         this.modelToForm(product);
         this.calculatePriceNotIgv();
@@ -611,6 +615,20 @@ export class ProductComponent implements OnInit, OnDestroy {
             this.addProductPrice(pv);
         });
         this.dialog = true;
+    }
+
+    clickFactor() {
+        console.log('this.unitPurchase.value: ', this.unitPurchase.value);
+        console.log('this.unitSale.value: ', this.unitSale.value);
+        
+        if (!this.unitPurchase.value) {
+            this.showMsg('info', 'Por favor, seleccione la unidad de compra.');
+            return;
+        }
+        if (!this.unitSale.value) {
+            this.showMsg('info', 'Por favor, seleccione la unidad de venta.');
+            return;
+        }
     }
 
     get isInvalidForm(): boolean {

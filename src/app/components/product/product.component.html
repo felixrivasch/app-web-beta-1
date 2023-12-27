@@ -310,7 +310,8 @@
                                 <span class="p-float-label">
                                     <input pKeyFilter="money"
                                             style="width: 100%;" formControlName="factor" id="factor"
-                                            type="text" [min]="1" pInputText />
+                                            type="text" [min]="1" pInputText
+                                            (click)="clickFactor()"/>
                                     <label for="factor" style="display: block">Factor</label>
                                 </span>
                                 <span class="form_product__invalid" *ngIf="isValidField('factor')">

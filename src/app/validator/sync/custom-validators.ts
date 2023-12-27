@@ -331,6 +331,44 @@ export class CustomValidators {
         }
     }
 
+    static factor(formGroup: FormGroup): ValidationErrors | null {
+        let factor = formGroup.get('factor');
+        let unitPurchase = formGroup.get('unitPurchase');
+        let unitSale = formGroup.get('unitSale');
+        
+        let errorsUnitPurchase = () => {
+            return {
+                factor: {
+                    unitPurchase: true
+                }
+            }
+        };
+
+        let errorsUnitSale = () => {
+            return {
+                factor: {
+                    unitSale: true
+                }
+            }
+        };
+
+        if(unitPurchase.value == null) {
+            factor.setErrors(errorsUnitPurchase());
+            return errorsUnitPurchase();
+        };
+
+        if(unitSale.value == null) {
+            factor.setErrors(errorsUnitSale());
+            return errorsUnitSale();
+        };
+
+        if (factor == null) {
+            factor.setErrors(null);
+            return null;
+        }
+        return null;
+    }
+
     static validateProducPrice(control: AbstractControl): ValidationErrors | null {
         if (!control.value) {
             return null;
