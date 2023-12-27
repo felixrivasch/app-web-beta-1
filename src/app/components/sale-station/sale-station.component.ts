@@ -13,6 +13,7 @@ import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-expor
 import { SaleStationExcel } from 'src/app/model/sale-station-excel';
 import {Constants} from "../../utilities/constants";
 import {findIndexById} from "../../utilities/function";
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
   selector: 'app-sale-station',
@@ -36,13 +37,16 @@ export class SaleStationComponent implements OnInit {
 
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
                 readonly excelExportService: ExcelExportService<SaleStation, SaleStationExcel>,
-                public fb: FormBuilder, private readonly sucursalService: SucursalService,private readonly saleStationService: SaleStationService) {
+                public fb: FormBuilder, private readonly sucursalService: SucursalService,private readonly saleStationService: SaleStationService,
+                public readonly configService: ConfigService,
+                ) {
 
     }
 
     ngOnInit(): void {
         this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
         this.changeSucursal();
+        this.changeSaleStation();
         this.buildColsTable();
         this.getItemTitle();
     }
@@ -54,12 +58,17 @@ export class SaleStationComponent implements OnInit {
     }
 
     changeSucursal(){
-        this.sucursalService.change.subscribe(data => {
+        this.configService.change.subscribe(data => {
             this.sucursal = data;
             this.search();
         });
     }
 
+    changeSaleStation(){
+        this.configService.changeSaleStation.subscribe(data => {
+            this.saleStation = data;
+        });
+    }
 
     buildColsTable() {
         this.cols = [
