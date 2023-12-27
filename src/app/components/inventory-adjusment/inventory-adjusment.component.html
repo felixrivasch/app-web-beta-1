@@ -82,14 +82,14 @@
                         <ng-template pTemplate="body" let-inventory let-rowIndex="rowIndex">
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
-                                <td>{{inventory.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
-                                <td>{{inventory.product.nameComplete}}</td>
-                                <td>{{inventory.inventoryMovementType}}</td>
-                                <td>{{inventory.inventoryMovementConcept}}</td>
-                                <td>{{inventory.quantity}}</td>
-                                <td>{{inventory.stock}}</td>
-                                <td>{{inventory.oldStock}}</td>
-                                <td>{{inventory.observation}}</td>
+                                <td>{{inventory.inventoryAdjustmentDetails[0].createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                <td>{{inventory.inventoryAdjustmentDetails[0].product?.name}}</td>
+                                <td>{{inventory.inventoryAdjustmentDetails[0].inventoryMovementType}}</td>
+                                <td>{{inventory.inventoryAdjustmentDetails[0].inventoryMovementConcept}}</td>
+                                <td>{{inventory.inventoryAdjustmentDetails[0].quantity}}</td>
+                                <td>{{inventory.inventoryAdjustmentDetails[0].stock}}</td>
+                                <td>{{inventory.inventoryAdjustmentDetails[0].oldStock}}</td>
+                                <td>{{inventory.inventoryAdjustmentDetails[0].observation}}</td>
                                 <td style="display: flex; align-content: center; justify-content: space-around;">
                                     <!--                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"-->
                                     <!--                                        (click)="edit(inventory)" pTooltip="editar"></button>-->
@@ -115,7 +115,7 @@
             </div>
         </div>
 
-            <p-dialog [(visible)]="dialog" [style]="{width: '500px', height: '350px'}" header="Ajuste de inventario" [modal]="true"
+            <p-dialog [(visible)]="dialog" [style]="{width: '500px'}" header="Ajuste de inventario" [modal]="true"
                       class="p-fluid">
 
                 <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>

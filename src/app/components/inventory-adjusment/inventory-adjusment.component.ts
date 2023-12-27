@@ -9,6 +9,8 @@ import {Product} from "../../model/product";
 import {Table, TableLazyLoadEvent} from "primeng/table";
 import {InventoryMovementType} from "../../enum/inventory.enum";
 import {Constants} from "../../utilities/constants";
+import { ConfigService } from 'src/app/service/config.service';
+import { InventoryAdjusmentDetail } from 'src/app/model/inventory-adjusment-detail';
 
 
 @Component({
@@ -29,8 +31,11 @@ export class InventoryAdjusmentComponent implements OnInit {
     products: Product[] =[];
     movements = Object.keys(InventoryMovementType).map(key => ({ value: key, label: InventoryMovementType[key] }));
     @ViewChild('dt1') pTable: Table;
+    inventorieAdjusment: InventoryAdjusment = {};
+
   constructor(private readonly inventoryAdjusmentService: InventoryAdjusmentService, private readonly productService: ProductService,
-              public fb: FormBuilder, private readonly messageService: MessageService) { }
+              public fb: FormBuilder, private readonly messageService: MessageService,
+              public readonly configService: ConfigService) { }
 
   ngOnInit(): void {
       this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
@@ -51,17 +56,26 @@ export class InventoryAdjusmentComponent implements OnInit {
     get product() {
         return this.modelForm.get('product');
     }
+    get amount() {
+        return this.modelForm.get('amount');
+    }
+    get movement() {
+        return this.modelForm.get('movement');
+    }
+    get observation() {
+        return this.modelForm.get('observation');
+    }
 
     buildColsTable() {
         this.cols = [
-            { field: 'actions', header: '#', width: '5rem', minWidth: '5rem' },
+            { field: 'actions', header: '#', width: '3rem', minWidth: '3rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'product', header: 'Producto', width: '28rem', minWidth: '13rem' },
-            { field: 'inventoryMovementType', header: 'Tipo Movimiento', width: '28rem', minWidth: '13rem' },
-            { field: 'inventoryMovementConcept', header: 'Concepto', width: '28rem', minWidth: '13rem' },
-            { field: 'quantity', header: 'Cantidad', width: '28rem', minWidth: '13rem' },
-            { field: 'stock', header: 'Stock', width: '28rem', minWidth: '13rem' },
-            { field: 'oldStock', header: 'Stock anterior', width: '28rem', minWidth: '13rem' },
+            { field: 'inventoryMovementType', header: 'Tipo Movimiento', width: '11rem', minWidth: '11rem' },
+            { field: 'inventoryMovementConcept', header: 'Concepto', width: '9rem', minWidth: '9rem' },
+            { field: 'quantity', header: 'Cantidad', width: '8rem', minWidth: '8rem' },
+            { field: 'stock', header: 'Stock', width: '7rem', minWidth: '7rem' },
+            { field: 'oldStock', header: 'Stock anterior', width: '11rem', minWidth: '11rem' },
             { field: 'observation', header: 'Observacíon', width: '28rem', minWidth: '13rem' },
             { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];
@@ -133,15 +147,55 @@ export class InventoryAdjusmentComponent implements OnInit {
             });
     }
 
-    save() {
+    formToModel() {
+        console.log('this.inventorieAdjusment: ', this.inventorieAdjusment);
+        
+        this.inventorieAdjusment.sucursal = this.configService.getSucursal();
+        const inventoryAdjustmentDetail: InventoryAdjusmentDetail = {
+            product: this.product.value,
+            inventoryMovementType: this.movement?.value?.value,
+            quantity: this.amount.value,
+            observation: this.observation.value,
+        };
+        this.inventorieAdjusment.inventoryAdjustmentDetails = [];
+        this.inventorieAdjusment.inventoryAdjustmentDetails.push(inventoryAdjustmentDetail);
+    }
 
+    get isInvalidForm(): boolean {
+        if (this.modelForm.invalid) {
+            this.modelForm.markAllAsTouched();
+            this.showMsg('warn', 'Por favor, ingrese los datos de forma correcta.');
+        }
+        return this.modelForm.invalid;
+    }
+
+    get isPristineForm(): boolean {
+        if (this.modelForm.pristine) {
+            this.showMsg('info', 'Por favor, edite al menos un campo.');
+        }
+        return this.modelForm.pristine;
+    }
+
+    save() {
+        if(this.isInvalidForm) return;
+        if(this.isPristineForm) return;
+        this.formToModel();
+        this.inventoryAdjusmentService.save(this.inventorieAdjusment).subscribe({
+            next: (inventorieAdjusment) => {
+                this.inventoriesAdjusment.unshift(inventorieAdjusment);
+                this.hideDialog();
+            },
+            error: () => {
+                this.showMsg('error', 'Ha ocurrido un error al realizar');
+            }
+        })
     }
 
     exportExcel() {
 
     }
 
-    showMsg(type: string, msg: string) {
+    showMsg(type: 'info'|'warn'|'success'|'error', msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Ajuste de Inventario', detail: msg });
     }
 }
