@@ -1,3 +1,28 @@
+.grid-container-form-inventory {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+    column-gap: 2rem;
+    margin: 1.4rem 1rem;
+
+    .grid-subcontainer-form-inventory {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        column-gap: 1rem;
+        row-gap: 2rem;
+
+        .grid-item-form-inventory {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-self: flex-start;
+        }
+    }
+}
+
+.form-inventory--invalid {
+    color: rgb(255, 3, 3);
+}
+
 .inventory {
     border-radius: var(--border-radius);
     padding: .25em .5rem;

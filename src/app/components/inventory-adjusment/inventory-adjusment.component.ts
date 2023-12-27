@@ -11,6 +11,8 @@ import {InventoryMovementType} from "../../enum/inventory.enum";
 import {Constants} from "../../utilities/constants";
 import { ConfigService } from 'src/app/service/config.service';
 import { InventoryAdjusmentDetail } from 'src/app/model/inventory-adjusment-detail';
+import { MessageValidatorService } from 'src/app/validator/message-validator.service';
+import { CustomValidators } from 'src/app/validator/sync/custom-validators';
 
 
 @Component({
@@ -32,10 +34,13 @@ export class InventoryAdjusmentComponent implements OnInit {
     movements = Object.keys(InventoryMovementType).map(key => ({ value: key, label: InventoryMovementType[key] }));
     @ViewChild('dt1') pTable: Table;
     inventorieAdjusment: InventoryAdjusment = {};
+    protected m: MessageValidatorService;
 
   constructor(private readonly inventoryAdjusmentService: InventoryAdjusmentService, private readonly productService: ProductService,
               public fb: FormBuilder, private readonly messageService: MessageService,
-              public readonly configService: ConfigService) { }
+              public readonly configService: ConfigService,
+              
+              ) { }
 
   ngOnInit(): void {
       this.sucursal = JSON.parse(localStorage.getItem('sucursal'));
@@ -46,11 +51,12 @@ export class InventoryAdjusmentComponent implements OnInit {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            product: [null, [ Validators.required ]],
-            amount: [ null, [Validators.required]],
+            product: [null, [ Validators.required]],
+            amount: [ null, [Validators.required, CustomValidators.number]],
             movement: [null, [Validators.required]],
-            observation: [null]
+            observation: [null, [CustomValidators.whiteSpaces]]
         });
+        this.m = new MessageValidatorService(this.modelForm);
     }
 
     get product() {

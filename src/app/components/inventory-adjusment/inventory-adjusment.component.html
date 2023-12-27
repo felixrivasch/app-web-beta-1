@@ -119,53 +119,73 @@
                       class="p-fluid">
 
                 <form *ngIf="modelForm" [formGroup]="modelForm" novalidate>
-                    <div class="grid">
-                        <div class="col-12">
-                            <div class="field">
-                                <label for="name">Nombre</label>
-                                <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true" filterBy="name"
-                                            [showClear]="true" placeholder="Seleccione un producto" [style]="{'width':'100%'}">
-                                    <ng-template pTemplate="selectedItem">
-                                        <div *ngIf="product?.value">
-                                            <div>{{product?.value.name}}</div>
-                                        </div>
-                                    </ng-template>
-                                    <ng-template let-product pTemplate="item">
-                                        <div class="product-item">
-                                            <div>{{product?.name}}</div>
-                                        </div>
-                                    </ng-template>
-                                </p-dropdown>
+                    <div class="grid-container-form-inventory">
+                        <div class="grid-subcontainer-form-inventory">
+                            <div class="grid-item-form-inventory">
+                                <span class="p-float-label">
+                                    <p-dropdown [options]="products" formControlName="product" optionLabel="name" [filter]="true" filterBy="name"
+                                                [showClear]="true" placeholder="Seleccione un producto" [style]="{'width':'100%'}">
+                                        <ng-template pTemplate="selectedItem">
+                                            <div *ngIf="product?.value">
+                                                <div>{{product?.value.name}}</div>
+                                            </div>
+                                        </ng-template>
+                                        <ng-template let-product pTemplate="item">
+                                            <div class="product-item">
+                                                <div>{{product?.name}}</div>
+                                            </div>
+                                        </ng-template>
+                                    </p-dropdown>
+                                    <label for="name">Nombre</label>
+                                </span>
+                                <span class="form-inventory--invalid" *ngIf="m.isValidField('product')">
+                                    {{ m.getFieldMessageError('product') }}
+                                </span>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <div class="field">
-                                <label for="name">Tipo Movimiento</label>
-                                <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="movements"
-                                            formControlName="movement" optionLabel="value" [showClear]="true"
-                                            [style]="{'width':'100%'}">
-                                </p-dropdown>
+                        <div class="grid-subcontainer-form-inventory">
+                            <div class="grid-item-form-inventory">
+                                <span class="p-float-label">
+                                    <p-dropdown inputId="dropdown" [autoDisplayFirst]="false" [options]="movements"
+                                                formControlName="movement" optionLabel="value" [showClear]="true"
+                                                [style]="{'width':'100%'}">
+                                    </p-dropdown>
+                                    <label for="name">Tipo Movimiento</label>
+                                </span>
+                                <span class="form-inventory--invalid" *ngIf="m.isValidField('movement')">
+                                    {{ m.getFieldMessageError('movement') }}
+                                </span>
+                            </div>
+                            <div class="grid-item-form-inventory">
+                                <span class="p-float-label">
+                                    <input type="text" pInputText id="amount" formControlName="amount" required  />
+                                    <label for="name">Cantidad</label>
+                                </span>
+                                <span class="form-inventory--invalid" *ngIf="m.isValidField('amount')">
+                                    {{ m.getFieldMessageError('amount') }}
+                                </span>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <div class="field">
-                                <label for="name">Cantidad</label>
-                                <input type="text" pInputText id="amount" formControlName="amount" required  />
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="field">
-                                <label for="name">Motivo</label>
-                                <input type="text" pInputText id="observation" formControlName="observation"  />
+                        <div class="grid-subcontainer-form-inventory">
+                            <div class="grid-item-form-inventory">
+                                <span class="p-float-label">
+                                    <input type="text" pInputText id="observation" formControlName="observation"  />
+                                    <label for="name">Motivo</label>
+                                </span>
+                                <span class="form-inventory--invalid" *ngIf="m.isValidField('observation')">
+                                    {{ m.getFieldMessageError('observation') }}
+                                </span>
                             </div>
                         </div>
                     </div>
                 </form>
 
                 <ng-template pTemplate="footer">
-                    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text"
+                    <button pButton pRipple label="Cancelar" icon="pi pi-times"
+                            class="p-button-danger p-button-outlined"
                             (click)="hideDialog()"></button>
-                    <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text"
+                    <button pButton pRipple label="Guardar" icon="pi pi-check"
+                            class="p-button-success p-button-outlined"
                             (click)="save()"></button>
                 </ng-template>
             </p-dialog>

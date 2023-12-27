@@ -3,8 +3,8 @@ import { FormGroup } from "@angular/forms";
 export class MessageValidators {
 
     static show(form: FormGroup, field: string | number): boolean {
-        return  form.controls[field].errors &&
-                form.controls[field].touched;
+        return  form.controls[field]?.errors &&
+                form.controls[field]?.touched;
     }
 
     static message(form: FormGroup, controlName: string | number, message?:string): string | null {
