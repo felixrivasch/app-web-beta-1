@@ -22,6 +22,7 @@ const routes: Routes = [
             { path: 'category', loadChildren: () => import('./components/category/category.module').then(m => m.CategoryModule) },
             { path: 'product', loadChildren: () => import('./components/product/product.module').then(m => m.ProductModule) },
             { path: 'voucher', loadChildren: () => import('./components/voucher-configuration/voucher-configuration.module').then(m => m.VoucherConfigurationModule) },
+            { path: 'spent', loadChildren: () => import('./components/spent/spent.module').then(m => m.SpentModule) },
             { path: 'purchase', loadChildren: () => import('./components/purchase/purchase.module').then(m => m.PurchaseModule) },
             { path: 'sale', loadChildren: () => import('./components/sale/sale.module').then(m => m.SaleModule) },
             { path: 'accounts-receivable', loadChildren: () => import('./components/accounts-receivable/accounts-receivable.module').then(m => m.AccountsReceivableModule) },

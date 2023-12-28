@@ -85,6 +85,13 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-sliders-h',
                 visible: false,
                 items: [
+                    { 
+                        label: 'Gastos', icon: 'pi pi-fw pi-calculator', rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: false,
+                        items: [
+                            { label: 'Ver Gastos', icon: 'pi pi-fw pi-book', routerLink: ['/main/spent/show-spent'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: false },
+                            { label: 'Registrar Gasto', icon: 'pi pi-fw pi pi-cart-plus', routerLink: ['/main/spent/register-spent'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: false },
+                        ]
+                    },
                     { label: 'Compras', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/main/purchase/register-purchase'], rol: ['SUPER_USUARIO', 'COMPRA_VER'], visible: false, },
                     { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale/register-sale'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false, },
                     { label: 'Cuentas por cobrar', icon: 'pi pi-fw pi-credit-card', routerLink: ['/main/accounts-receivable'], rol: ['SUPER_USUARIO', 'CUENTAS_COBRAR_VER'], visible: false, },

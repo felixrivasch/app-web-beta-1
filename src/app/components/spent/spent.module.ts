@@ -1,0 +1,44 @@
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+
+import {SpentRoutingModule} from './spent-routing.module';
+import {SpentComponent} from "./spent.component";
+
+import {ShowSpentComponent} from './components/show-spent/show-spent.component';
+import {RegisterSpentComponent} from './components/register-spent/register-spent.component';
+import {PurchaseService} from "../../service/purchase.service";
+import {PrimeNgModule} from "../shared/primeng.module";
+import {ComponentsModule} from "../../shared/components/components.module";
+import {VoucherTypeService} from "../../service/voucher-type.service";
+import {ProductService} from "../../service/product.service";
+import {SupplierService} from "../../service/supplier.service";
+import {SucursalService} from "../../service/sucursal.service";
+import {SaleStationService} from "../../service/sale-station.service";
+import {ParameterService} from "../../service/parameter.service";
+import { FileUploadModule } from 'primeng/fileupload';
+
+
+@NgModule({
+  declarations: [
+    SpentComponent,
+    RegisterSpentComponent,
+    ShowSpentComponent
+],
+  imports: [
+    CommonModule,
+    SpentRoutingModule,
+      PrimeNgModule,
+      ComponentsModule,
+      FileUploadModule,
+  ],
+    providers: [
+        PurchaseService,
+        VoucherTypeService,
+        ProductService,
+        SupplierService,
+        SucursalService,
+        SaleStationService,
+        ParameterService,
+    ]
+})
+export class SpentModule { }
