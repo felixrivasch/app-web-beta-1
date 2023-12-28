@@ -6,6 +6,7 @@ import {InventoryRecord} from "./inventory-record";
 export class Inventory {
 
     id?: number;
+    createdAt?: Date;
     company?: Company;
     product?: Product;
     sucursal?: Sucursal;

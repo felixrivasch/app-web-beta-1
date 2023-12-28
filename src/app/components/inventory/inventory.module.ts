@@ -7,6 +7,7 @@ import {InventoryComponent} from "./inventory.component";
 import {InventoryService} from "../../service/inventory.service";
 import {PrimeNgModule} from "../shared/primeng.module";
 import { ProductService } from 'src/app/service/product.service';
+import { ComponentsModule } from 'src/app/shared/components/components.module';
 
 
 @NgModule({
@@ -14,7 +15,8 @@ import { ProductService } from 'src/app/service/product.service';
   imports: [
     CommonModule,
     InventoryRoutingModule,
-      PrimeNgModule
+        PrimeNgModule,
+        ComponentsModule,
   ],
     providers: [
         InventoryService,

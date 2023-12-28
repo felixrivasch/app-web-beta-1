@@ -18,6 +18,8 @@ import { Product } from 'src/app/model/product';
 import { ProductService } from 'src/app/service/product.service';
 import {Constants} from "../../utilities/constants";
 import {ConfigService} from "../../service/config.service";
+import { ExcelExportService, LoadDataRequest } from 'src/app/service/excel-export.service';
+import { InventoryExcel } from 'src/app/model/inventory-excel';
 
 @Component({
   selector: 'app-inventory',
@@ -48,7 +50,9 @@ export class InventoryComponent implements OnInit {
     @ViewChild('dt2') pTableDetail: Table;
     constructor(private readonly messageService: MessageService, private readonly confirmationService: ConfirmationService, private readonly localStorageService: LocalStorageService,
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig, private readonly datepipe: DatePipe, private readonly productService: ProductService,
-                public fb: FormBuilder, private readonly inventoryService: InventoryService, private readonly configService: ConfigService) {
+                public fb: FormBuilder, private readonly inventoryService: InventoryService, private readonly configService: ConfigService,
+                readonly excelExportService: ExcelExportService<Inventory, InventoryExcel>,
+                ) {
 
     }
 
@@ -344,7 +348,20 @@ export class InventoryComponent implements OnInit {
         this.formSearchDetail.reset();
     }
     exportExcel() {
-
+        const loadDataRequest: LoadDataRequest<Inventory, InventoryExcel> = {
+            service: this.inventoryService,
+            generalExcel: new InventoryExcel(),
+            filterParams: this.filterParams,
+            rowsPerPage: 500,
+            filename: 'Inventory',
+            headerHeight: 21,
+            rowHeight: 18,
+            tableColor: '4444a3',
+            headerColor: 'FFFFFF',
+            horizontalRowAlign: 'center',
+            verticalRowAlign: 'middle'
+        }
+        this.excelExportService.exportExcel(loadDataRequest);
     }
     showMsg(type: string, msg: string) {
         this.messageService.add({ key: 'tst', severity: type, summary: 'Inventario', detail: msg });
