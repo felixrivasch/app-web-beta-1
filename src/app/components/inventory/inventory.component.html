@@ -97,10 +97,16 @@
                                     {{inventory.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
                                 </td>
                                 <td>{{inventory.product.name}} - {{inventory.product.description}}</td>
-                                <td *ngIf="inventory.stock > 0">{{inventory.stock}}  <i class="pi pi-box" style="color: green"></i></td>
-                                <td *ngIf="inventory.stock == 0">{{inventory.stock}}  <i class="pi pi-box" style="color: red"></i></td>
-                                <td *ngIf="inventory.oldStock > 0">{{inventory.oldStock}}  <i class="pi pi-box" style="color: green"></i></td>
-                                <td *ngIf="inventory.oldStock == 0">{{inventory.oldStock}}  <i class="pi pi-box" style="color: red"></i></td>
+                                <td [ngStyle]="{'color': inventory.stock == 0 ? '#ff0000' : (inventory.stock > 10 ? '#008000': '#ffb300')}">
+                                    <div class="stock">
+                                        <span>{{inventory.stock}}</span><i class="pi pi-box"></i>
+                                    </div>
+                                </td>
+                                <td [ngStyle]="{'color': inventory.oldStock == 0 ? '#ff0000' : (inventory.oldStock > 10 ? '#008000': '#ffb300')}">
+                                    <div class="stock">
+                                        <span>{{inventory.oldStock}}</span><i class="pi pi-box"></i>
+                                    </div>
+                                </td>
                                 <td>{{inventory.sucursal.name}}</td>
                             </tr>
                         </ng-template>
