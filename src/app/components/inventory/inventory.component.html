@@ -97,8 +97,10 @@
                                     {{inventory.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}
                                 </td>
                                 <td>{{inventory.product.name}} - {{inventory.product.description}}</td>
-                                <td>{{inventory.stock}}</td>
-                                <td>{{inventory.oldStock}}</td>
+                                <td *ngIf="inventory.stock > 0">{{inventory.stock}}  <i class="pi pi-box" style="color: green"></i></td>
+                                <td *ngIf="inventory.stock == 0">{{inventory.stock}}  <i class="pi pi-box" style="color: red"></i></td>
+                                <td *ngIf="inventory.oldStock > 0">{{inventory.oldStock}}  <i class="pi pi-box" style="color: green"></i></td>
+                                <td *ngIf="inventory.oldStock == 0">{{inventory.oldStock}}  <i class="pi pi-box" style="color: red"></i></td>
                                 <td>{{inventory.sucursal.name}}</td>
                             </tr>
                         </ng-template>
