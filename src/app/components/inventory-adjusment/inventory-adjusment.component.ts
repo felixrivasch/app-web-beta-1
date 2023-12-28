@@ -77,13 +77,13 @@ export class InventoryAdjusmentComponent implements OnInit {
             { field: 'actions', header: '#', width: '3rem', minWidth: '3rem' },
             { field: 'createdAt', header: 'Fecha registro', width: '20rem', minWidth: '10rem' },
             { field: 'product', header: 'Producto', width: '28rem', minWidth: '13rem' },
-            { field: 'inventoryMovementType', header: 'Tipo Movimiento', width: '11rem', minWidth: '11rem' },
-            { field: 'inventoryMovementConcept', header: 'Concepto', width: '9rem', minWidth: '9rem' },
+            { field: 'inventoryMovementType', header: 'Tipo Movimiento', width: '11.5rem', minWidth: '11.5rem' },
+            { field: 'inventoryMovementConcept', header: 'Concepto', width: '8rem', minWidth: '8rem' },
             { field: 'quantity', header: 'Cantidad', width: '8rem', minWidth: '8rem' },
             { field: 'stock', header: 'Stock', width: '7rem', minWidth: '7rem' },
             { field: 'oldStock', header: 'Stock anterior', width: '11rem', minWidth: '11rem' },
             { field: 'observation', header: 'Observacíon', width: '28rem', minWidth: '13rem' },
-            { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
+            // { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];
     }
 

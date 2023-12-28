@@ -84,29 +84,31 @@
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{inventory.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
                                 <td>{{inventory.product?.name}}</td>
-                                <td>{{inventory.inventoryMovementType}}</td>
+                                <td>
+                                    <span [class]="'inventory status-' + inventory.inventoryMovementType">{{inventory.inventoryMovementType}}</span>
+                                </td>
                                 <td>{{inventory.inventoryMovementConcept}}</td>
                                 <td>{{inventory.quantity}}</td>
                                 <td>{{inventory.stock}}</td>
                                 <td>{{inventory.oldStock}}</td>
                                 <td>{{inventory.observation}}</td>
-                                <td style="display: flex; align-content: center; justify-content: space-around;">
-                                    <!--                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"-->
-                                    <!--                                        (click)="edit(inventory)" pTooltip="editar"></button>-->
-                                    <!--                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"-->
-                                    <!--                                        (click)="delete(inventory)" pTooltip="eliminar"></button>-->
-                                </td>
+                                <!-- <td style="display: flex; align-content: center; justify-content: space-around;">
+                                                                   <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning p-mr-2"
+                                                                           (click)="edit(inventory)" pTooltip="editar"></button>
+                                                                   <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                                                                           (click)="delete(inventory)" pTooltip="eliminar"></button>
+                                </td> -->
                             </tr>
                         </ng-template>
 
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="10">No se encontro ajustes de inventario.</td>
+                                <td colspan="9">No se encontro ajustes de inventario.</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">
                             <tr>
-                                <td colspan="10">Cargando ajuste de inventario. Por favor esperar.</td>
+                                <td colspan="9">Cargando ajuste de inventario. Por favor esperar.</td>
                             </tr>
                         </ng-template>
                     </p-table>
@@ -182,10 +184,10 @@
 
                 <ng-template pTemplate="footer">
                     <button pButton pRipple label="Cancelar" icon="pi pi-times"
-                            class="p-button-danger p-button-outlined"
+                            class="p-button-danger p-button-outlined p-button-rounded"
                             (click)="hideDialog()"></button>
                     <button pButton pRipple label="Guardar" icon="pi pi-check"
-                            class="p-button-success p-button-outlined"
+                            class="p-button-success p-button-outlined p-button-rounded"
                             (click)="save()"></button>
                 </ng-template>
             </p-dialog>
