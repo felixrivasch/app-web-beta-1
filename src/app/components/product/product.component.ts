@@ -606,8 +606,6 @@ export class ProductComponent implements OnInit, OnDestroy {
 
     edit(product: Product) {
         this.product = {...product};
-        console.log('this.product: ', this.product);
-        
         this.builderForm();
         this.modelToForm(product);
         this.calculatePriceNotIgv();
@@ -618,9 +616,6 @@ export class ProductComponent implements OnInit, OnDestroy {
     }
 
     clickFactor() {
-        console.log('this.unitPurchase.value: ', this.unitPurchase.value);
-        console.log('this.unitSale.value: ', this.unitSale.value);
-        
         if (!this.unitPurchase.value) {
             this.showMsg('info', 'Por favor, seleccione la unidad de compra.');
             return;
