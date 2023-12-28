@@ -47,6 +47,7 @@ export class InventoryAdjusmentComponent implements OnInit {
       this.getItemTitle();
       this.buildColsTable();
       this.loadProducts();
+      this.changeSucursal();
   }
 
     builderForm() {
@@ -80,11 +81,18 @@ export class InventoryAdjusmentComponent implements OnInit {
             { field: 'inventoryMovementType', header: 'Tipo Movimiento', width: '11.5rem', minWidth: '11.5rem' },
             { field: 'inventoryMovementConcept', header: 'Concepto', width: '8rem', minWidth: '8rem' },
             { field: 'quantity', header: 'Cantidad', width: '8rem', minWidth: '8rem' },
-            { field: 'stock', header: 'Stock', width: '7rem', minWidth: '7rem' },
-            { field: 'oldStock', header: 'Stock anterior', width: '11rem', minWidth: '11rem' },
+            // { field: 'stock', header: 'Stock', width: '7rem', minWidth: '7rem' },
+            // { field: 'oldStock', header: 'Stock anterior', width: '11rem', minWidth: '11rem' },
             { field: 'observation', header: 'Observacíon', width: '28rem', minWidth: '13rem' },
             // { field: 'actions', header: '', width: '10rem', minWidth: '9rem' }
         ];
+    }
+
+    changeSucursal(){
+        this.configService.change.subscribe(data => {
+            this.sucursal = data;
+            this.refreshTable();
+        });
     }
 
     loadProducts() {
@@ -154,7 +162,7 @@ export class InventoryAdjusmentComponent implements OnInit {
     }
 
     formToModel() {
-        this.inventorieAdjusment.sucursal = this.sucursal ? this.sucursal : this.configService.getSucursal();
+        this.inventorieAdjusment.sucursal = this.sucursal;
         this.inventorieAdjusment.product = this.product.value;
         this.inventorieAdjusment.inventoryMovementType = this.movement?.value?.value;
         this.inventorieAdjusment.quantity = this.amount.value;
