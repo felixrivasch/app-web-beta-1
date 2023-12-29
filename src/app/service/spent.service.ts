@@ -16,4 +16,7 @@ export class SpentService {
         return this.http.get<Page<Spent>>(`${this.baseUrl}?${params}`);
     }
 
+    save(spent: Spent): Observable<Spent> {
+        return this.http.post<Spent>(`${this.baseUrl}`, spent);
+    }
 }

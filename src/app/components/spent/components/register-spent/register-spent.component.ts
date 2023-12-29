@@ -4,7 +4,6 @@ import {ConfirmationService, MenuItem, MessageService, PrimeNGConfig} from 'prim
 import {PuchaseType} from 'src/app/enum/purchase.emun';
 import {Product} from 'src/app/model/product';
 import {ProductPrice} from 'src/app/model/product-price';
-import {Purchase} from 'src/app/model/purchase';
 import {PurchaseDetail} from 'src/app/model/purchase-detail';
 import {SaleStation} from 'src/app/model/sale-station';
 import {Sucursal} from 'src/app/model/sucursal';
@@ -12,7 +11,6 @@ import {Supplier} from 'src/app/model/supplier';
 import {VoucherType} from 'src/app/model/voucher-type';
 import {LocalStorageService} from 'src/app/service/local-storage.service';
 import {ProductService} from 'src/app/service/product.service';
-import {PurchaseService} from 'src/app/service/purchase.service';
 import {SucursalService} from 'src/app/service/sucursal.service';
 import {SupplierService} from 'src/app/service/supplier.service';
 import {VoucherTypeService} from 'src/app/service/voucher-type.service';
@@ -33,6 +31,11 @@ import {findIndexById} from "../../../../utilities/function";
 import { FileService } from 'src/app/service/file.service';
 import { CONTAINER } from 'src/app/enum/storage.enum';
 import { FileUpload } from 'primeng/fileupload';
+import { SpentService } from 'src/app/service/spent.service';
+import { Spent } from 'src/app/model/spent';
+import { ConfigService } from 'src/app/service/config.service';
+import { SpentDetail } from 'src/app/model/spent-detail';
+import { SaleDetail } from 'src/app/model/sale-detail';
 
 @Component({
   selector: 'app-register-spent',
@@ -60,18 +63,18 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     equalUnits: any[] = [];
     precioCompraPorPiezaNeto: number;
     productPrice: ProductPrice;
-    purchaseDetails: PurchaseDetail[] = [];
+    spentDetails: SpentDetail[] = [];
     igvNew: boolean = true;
 
     cols: any = [];
     perPage: number = 10;
     totalRecords: number = 0;
 
-    purchases: Purchase[] = [];
+    spents: Spent[] = [];
     sucursal: Sucursal;
     saleStation: SaleStation;
     subscriptions: Subscription[] = [];
-    purchaseDetail: PurchaseDetail;
+    spentDetail: SpentDetail;
     indexPurchaseDetail: number = 0;
     igvValue: number;
 
@@ -84,7 +87,6 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     showCardType = false;
     showOperationNumber = false;
     showInstallements = false;
-    regExpDate = /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(\d{4})$/;
     items: MenuItem[];
     @ViewChild('fileUploadVoucher') fileUploadImage: FileUpload;
     uploadedFiles: any[] = [];
@@ -92,12 +94,13 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     suppliers: Supplier[];
 
     constructor(private readonly fb: FormBuilder, private readonly productService: ProductService, private readonly messageService: MessageService,
-                private readonly purchaseService: PurchaseService, private readonly voucherTypeService: VoucherTypeService,
+                private readonly spentService: SpentService, private readonly voucherTypeService: VoucherTypeService,
                 private readonly supplierService: SupplierService, private readonly localStorageService: LocalStorageService,
                 private readonly sucursalService: SucursalService, private readonly saleStationService: SaleStationService,
                 private readonly confirmationService: ConfirmationService, private readonly parameterService: ParameterService,
                 private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                 private readonly datePipe: DatePipe, private readonly fileService: FileService,
+                private readonly configService: ConfigService,
                 private router: Router) { }
 
     ngOnInit(): void {
@@ -109,6 +112,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
         this.buildCols();
         this.getPurchaseDetails();
         this.changeSucursal();
+        this.saleStation = JSON.parse(localStorage.getItem('saleStation'));
         this.changeSaleStation();
         this.setPurchasesType();
         this.getIgvValue(Constants.IGV);
@@ -149,9 +153,9 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
         ];
     }
     getPurchaseDetails() {
-        let purchaseDetail = this.localStorageService.get('purchaseDetails');
-        if (purchaseDetail) {
-            this.purchaseDetails = purchaseDetail;
+        let spentDetails = this.localStorageService.get('spentDetails');
+        if (spentDetails) {
+            this.spentDetails = spentDetails;
         }
     }
 
@@ -209,11 +213,11 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
         this.onChangesDiscounts();
     }
     get totalPayLetters () {
-        return NumerosALetras(this.getTotals(this.purchaseDetails));
+        return NumerosALetras(this.getTotals(this.spentDetails));
     }
     buildFormPayment() {
         this.formPayment = this.fb.group({
-            totalPayment: [{value: this.getTotals(this.purchaseDetails), disabled: true}, []],
+            totalPayment: [{value: this.getTotals(this.spentDetails), disabled: true}, []],
             methodPayment: [null, [Validators.required]],
             formPays: [null, [Validators.required]],
             installementNumbers: [{value: 0, disabled: true}, [Validators.required,
@@ -312,8 +316,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     }
 
     changeSaleStation(){
-        this.saleStation = JSON.parse(localStorage.getItem('saleStation'));
-        this.saleStationService.change.subscribe(data => {
+        this.configService.change.subscribe(data => {
             this.saleStation = data;
         });
     }
@@ -444,17 +447,17 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
                 this.showMsg('info', 'El producto ya se encuentra agregado');
                 return;
             }
-            this.purchaseDetails.push(this.formPurchaseDetailToModel());
+            this.spentDetails.push(this.formPurchaseDetailToModel());
         } else {
-            this.purchaseDetails[this.indexPurchaseDetail] = this.formPurchaseDetailToModel();
+            this.spentDetails[this.indexPurchaseDetail] = this.formPurchaseDetailToModel();
         }
-        this.localStorageService.set('purchaseDetails', this.purchaseDetails);
+        this.localStorageService.set('spentDetails', this.spentDetails);
         this.dialog = false;
     }
 
     removeItem (purchaseDetail: PurchaseDetail) {
-        this.purchaseDetails = this.purchaseDetails.filter(item => item.id !== purchaseDetail.id)
-        this.localStorageService.set('purchaseDetails', this.purchaseDetails);
+        this.spentDetails = this.spentDetails.filter(item => item.id !== purchaseDetail.id)
+        this.localStorageService.set('spentDetails', this.spentDetails);
     }
 
     removeItemByIndex (index: number, item: PurchaseDetail) {
@@ -468,8 +471,8 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
             rejectLabel: 'Cancelar',
             rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
-                this.purchaseDetails.splice(index, 1);
-                this.localStorageService.set('purchaseDetails', this.purchaseDetails);
+                this.spentDetails.splice(index, 1);
+                this.localStorageService.set('spentDetails', this.spentDetails);
             },
         });
     }
@@ -529,11 +532,11 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
             discount: modelDetail.discount,
         })
     }
-    edit(purchaseDetail: PurchaseDetail) {
+    edit(spenDetail: SpentDetail) {
         this.buildDetailForm();
-        this.purchaseDetail = {...purchaseDetail};
+        this.spentDetail = {...spenDetail};
         this.clearSalesPrice();
-        this.modelDetailToFormDetail(purchaseDetail);
+        this.modelDetailToFormDetail(spenDetail);
         this.calculatePriceNotIgv();
 
         this.dialogType = 'edit';
@@ -542,9 +545,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     get titleHeaderDetail(): string {
         return this.dialogType == 'add' ? 'Agregar Producto' : 'Editar Producto'
     }
-    delete(purchaseDetail: PurchaseDetail) {
 
-    }
     getPriceIgv(purchaseDetail: PurchaseDetail, index: number): number {
         this.indexPurchaseDetail = index;
         if (purchaseDetail?.product?.igv) {
@@ -552,20 +553,21 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
         }
         return (purchaseDetail.price * purchaseDetail.quantity);
     }
-    getTotal(purchaseDetail: PurchaseDetail): number {
-        return (purchaseDetail.quantity * purchaseDetail.price) - (purchaseDetail.discount || 0);
+
+    getTotal(spenDetail: SpentDetail): number {
+        return (spenDetail.quantity * spenDetail.price) - (spenDetail.discount || 0);
     }
 
-    getTotals(purchaseDetails: PurchaseDetail[]): number {
+    getTotals(saleDetails: SaleDetail[]): number {
         let totals = 0;
-        purchaseDetails.map(purchaseDetail => {
-            totals = totals + this.getTotal(purchaseDetail);
+        saleDetails.map(saleDetail => {
+            totals = totals + this.getTotal(saleDetail);
         });
         return totals;
     }
 
-    formPurchaseToModel(): Purchase {
-        let purchase: Purchase = {};
+    formSpentToModel(): Spent {
+        let spent: Spent = {};
         let paymentDetails = {
             methodPayment: this.formPayment.value.methodPayment,
             typePurchaseSale: this.formPayment.value.formPays,
@@ -584,15 +586,15 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
                 }
             })
         }
-        purchase = {
-            ...(this.modelForm.value as Purchase),
-            purchaseDetails: this.purchaseDetails,
+        spent = {
+            ...(this.modelForm.value as Spent),
+            spentDetails: this.spentDetails,
             sucursal: this.sucursal,
             saleStation: this.saleStation,
             // typePurchaseSale: this.typePurchaseSale.value.label,
             paymentDetail: paymentDetails,
         }
-        return purchase
+        return spent;
     }
 
     onChangeCardType() {
@@ -646,7 +648,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
         })
     }
     getInstallementFixed(indexInstallement: number, installementNumbers: number) {
-        const totals = this.getTotals(this.purchaseDetails);
+        const totals = this.getTotals(this.spentDetails);
         let installement: number;
         installement = totals/installementNumbers;
         if (indexInstallement == installementNumbers) {
@@ -678,7 +680,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
                         const formGroup =  this.fb.group({
                             name: [{value: `Cuota ${index}`, disabled: true}, [Validators.required]],
                             paymentFeeDate: [null, [Validators.required, CustomValidators.date]],
-                            amount: [this.calculateCuotas(this.getTotals(this.purchaseDetails),installementNumbers, index), [Validators.required, Validators.min(0.01)]]
+                            amount: [this.calculateCuotas(this.getTotals(this.spentDetails),installementNumbers, index), [Validators.required, Validators.min(0.01)]]
                         });
                         (this.formPayment.get('installments') as FormArray).push(formGroup);
                     }
@@ -687,37 +689,34 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
             }
         })
     }
-    payPurchase() {
+    paySpent() {
         if (this.isInvalidForm(this.modelForm)) return;
         if(this.invalidFormArrayNoVacio()) {
-            this.showMsg('warn', 'Por favor, agregue al menos un detalle de compra.');
+            this.showMsg('warn', 'Por favor, agregue al menos un item de gasto.');
             return;
         }
         this.showDialogPayment();
         this.buildFormPayment();
     }
+
     showDialogPayment() {
         this.dialogPay = true;
     }
-    savePurchase() {
+
+    saveSpent() {
         if (this.isInvalidForm(this.modelForm)) return;
         if (this.isPristineForm(this.modelForm)) return;
         if (this.isInvalidForm(this.formPayment)) return;
-        let purchase: Purchase;
-        purchase = this.formPurchaseToModel();
-        const purchaseId = purchase.id;
-        this.purchaseService.save(purchase).subscribe({
+        let spent: Spent;
+        spent = this.formSpentToModel()
+        this.spentService.save(spent).subscribe({
             next: data => {
-                if (purchaseId) {
-                    this.purchases[findIndexById(data.id, this.purchases)] = data;
-                    this.showMsg('success', 'Registro actualizado');
-                    this.router.navigateByUrl("/main/purchase/register-purchase")
-                } else {
-                    this.purchases.unshift(data);
-                    this.showMsg('success', 'Registro creado');
-                    this.router.navigateByUrl("/main/purchase/register-purchase")
-                }
-                this.localStorageService.removeItem('purchaseDetails');
+                this.spents.unshift(data);
+                this.showMsg('success', 'El gasto se ha creado correctamente');
+                this.hideDialogPayment()
+                this.modelForm.reset();
+                this.localStorageService.removeItem('spentDetails');
+                this.spentDetails = [];
             },
             error: (error: HttpErrorResponse) => {
                 const errorMessage =
@@ -728,27 +727,30 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
             }
         });
 
-        this.purchases = [...this.purchases];
+        this.spents = [...this.spents];
         this.dialog = false;
-        purchase = {};
+        spent = {};
     }
-    cancelPurchase() {
+    cancelSpent() {
         this.confirmationService.confirm({
             key: 'pv',
-            icon: 'pi pi-info-circle',
-            message: `Está seguro de cancelar la compra?`,
+            header: 'Cancelar',
+            message: `¿Está seguro de cancelar el registro del gasto?`,
+            icon: 'pi pi-exclamation-triangle',
+            acceptLabel: 'Sí',
+            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
+            rejectLabel: 'No',
+            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 this.modelForm.reset();
-                this.localStorageService.removeItem('purchaseDetails');
-                this.purchaseDetails = [];
-                this.router.navigateByUrl('main/purchase/register-purchase');
+                this.localStorageService.removeItem('spentDetails');
+                this.spentDetails = [];
             },
-            acceptLabel: 'Si',
-            rejectLabel: 'No'
         });
     }
+
     showMsg(type: 'success' | 'info' | 'warn' | 'error', msg: string) {
-        this.messageService.add({ key: 'tst-register-item', severity: type, summary: 'Compra', detail: msg });
+        this.messageService.add({ key: 'tst-register-item', severity: type, summary: 'Gasto', detail: msg });
     }
 
     deleteProductPrice(i:number) {
@@ -802,7 +804,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     }
 
     invalidFormArrayNoVacio() {
-        return this.purchaseDetails.length <= 0;
+        return this.spentDetails.length <= 0;
     }
 
     isInvalidForm(form: FormGroup): boolean {
@@ -821,7 +823,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     }
 
     existProduct() {
-        let idsProduct: number[] = this.purchaseDetails.map(purchaseDetail => purchaseDetail.product.id);
+        let idsProduct: number[] = this.spentDetails.map(purchaseDetail => purchaseDetail.product.id);
         return idsProduct.includes(this.product.value.id);
     }
 

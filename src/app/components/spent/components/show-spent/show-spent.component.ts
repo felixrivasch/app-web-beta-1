@@ -26,6 +26,7 @@ import {subtractDaysFromDate} from "../../../../utilities/dateUtil";
 import { ConfigService } from 'src/app/service/config.service';
 import { SpentService } from 'src/app/service/spent.service';
 import { Spent } from 'src/app/model/spent';
+import { SpentDetail } from 'src/app/model/spent-detail';
 
 @Component({
   selector: 'app-show-spent',
@@ -206,9 +207,10 @@ export class ShowSpentComponent implements OnInit {
         return params;
     }
 
-    totalAmount(purchaseDetails: PurchaseDetail []): number {
+    totalAmount(spentDetails: SpentDetail[]): number {
+        if(!spentDetails) return 0;
         let total= 0.0;
-        purchaseDetails.forEach(it => {
+        spentDetails.forEach(it => {
             let discount = it.discount ? it.discount : 0;
             total = total + (it.price * it.quantity) - discount;
         })

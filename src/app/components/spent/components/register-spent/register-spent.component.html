@@ -92,7 +92,7 @@
                 </div>
                 <div class="grid-container-detail">
                     <div class="grid-item-table">
-                        <p-table #dt1 [columns]="cols" [value]="purchaseDetails" dataKey="id" [rows]="perPage"
+                        <p-table #dt1 [columns]="cols" [value]="spentDetails" dataKey="id" [rows]="perPage"
                             [rowHover]="true" responsiveLayout="scroll"
                             styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm" [paginator]="true"
                             dataKey="id" [totalRecords]="totalRecords">
@@ -168,7 +168,7 @@
                                 <tr>
                                     <td colspan="7" class="text-right">Total</td>
                                     <td>
-                                        <p>{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</p>
+                                        <p>{{ getTotals(spentDetails) | currency:'S/ ':'symbol':'1.2-2' }}</p>
                                     </td>
                                 </tr>
                             </ng-template>
@@ -183,10 +183,10 @@
                 </div>
                 <div style="display: flex; justify-content: right; gap: 1rem; padding-top: 1rem;">
                     <button pButton pRipple label="Candelar" icon="pi pi-times" class="p-button-danger"
-                        (click)="cancelPurchase()">
+                        (click)="cancelSpent()">
                     </button>
                     <button pButton pRipple class="p-button-primary" style="display: flex; justify-content: center; gap: 1rem;"
-                        (click)="payPurchase()">
+                        (click)="paySpent()">
                         <img alt="Pagar" src="./assets/layout/images/util/icon_pay_v4_down.svg" style="width: 1.4rem;" />
                         <span>Pagar</span>
                     </button>
@@ -416,7 +416,7 @@
         <div class="grid-container-pay">
             <div class="grid-item-pay__title">
                 <div class="label">Total a pagar</div>
-                <div class="amount">{{ getTotals(purchaseDetails) | currency:'S/ ':'symbol':'1.2-2' }}</div>
+                <div class="amount">{{ getTotals(spentDetails) | currency:'S/ ':'symbol':'1.2-2' }}</div>
                 <div class="amount-letters">{{ totalPayLetters }}</div>
             </div>
             <div class="grid-item-pay__logo">
@@ -540,7 +540,7 @@
                 </p-message>
                 <div class="actions">
                     <button pButton pRipple style="display: flex; justify-content: center; gap: 1rem;"
-                            (click)="savePurchase()">
+                            (click)="saveSpent()">
                         <img alt="Pagar" src="./assets/layout/images/util/icon_pay_v4_down.svg" style="width: 1.4rem;" />
                         <span>Pagar</span>
                     </button>
