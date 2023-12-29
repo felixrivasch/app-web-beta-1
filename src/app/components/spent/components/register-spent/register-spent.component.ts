@@ -162,11 +162,11 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     builderForm() {
         this.modelForm = this.fb.group({
             purchaseDate: [new Date(), [Validators.required]],
-            supplier: [ null, [Validators.required]],
-            voucherType: [ null, [Validators.required]],
-            voucherNumber: [ null, [Validators.required, CustomValidators.number]],
+            supplier: [ null, []],
+            voucherType: [ null, []],
+            voucherNumber: [ null, [CustomValidators.number]],
             purchaseType: [null, []],
-            serie: [null, [Validators.required, CustomValidators.alphaNumeric]],
+            serie: [null, [CustomValidators.alphaNumeric]],
             purchaseDetails: this.fb.array([], []),
             urlVoucher: [{value: null, disabled: true}, []],
         });
@@ -439,16 +439,15 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     }
 
     addItem() {
-
-        if(this.isInvalidForm(this.modelDetailForm)) return;
-        if(this.isPristineForm(this.modelDetailForm)) return;
         if (this.dialogType == 'add') {
+            if(this.isInvalidForm(this.modelDetailForm)) return;
             if (this.existProduct()) {
                 this.showMsg('info', 'El producto ya se encuentra agregado');
                 return;
             }
             this.spentDetails.push(this.formPurchaseDetailToModel());
         } else {
+            if(this.isPristineForm(this.modelDetailForm)) return;
             this.spentDetails[this.indexPurchaseDetail] = this.formPurchaseDetailToModel();
         }
         this.localStorageService.set('spentDetails', this.spentDetails);
@@ -705,7 +704,6 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
 
     saveSpent() {
         if (this.isInvalidForm(this.modelForm)) return;
-        if (this.isPristineForm(this.modelForm)) return;
         if (this.isInvalidForm(this.formPayment)) return;
         let spent: Spent;
         spent = this.formSpentToModel()
