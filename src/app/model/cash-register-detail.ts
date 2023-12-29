@@ -2,6 +2,7 @@ import { ConceptoMovimientoCaja, FormaPagoMovimientoCaja, TipoMovimientoCaja, Ti
 import { PaymentDetail } from "./payment-detail";
 import { Purchase } from "./purchase";
 import { Sale } from "./sale";
+import { Spent } from "./spent";
 
 export interface CashRegisterDetail {
     movementType?: TipoMovimientoCaja;
@@ -13,4 +14,5 @@ export interface CashRegisterDetail {
     createdAt: Date;
     stateMovement: 'ACTIVO' | 'ANULADO';
     sale?: Sale;
+    spent?: Spent
 }

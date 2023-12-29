@@ -464,7 +464,8 @@ export class CashRegisterComponent implements OnInit {
                     .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.EGRESO)
                     .forEach(incomeExpense => {
                         if (incomeExpense.stateMovement == 'ACTIVO') {
-                            const methodPayment = incomeExpense.purchase.paymentDetail?.methodPayment;
+                            const methodPayment = incomeExpense.purchase?.paymentDetail?.methodPayment ||
+                                                incomeExpense.spent?.paymentDetail?.methodPayment;
                             const amount = incomeExpense.amount;
 
                             if (!groupedDataExpenses[methodPayment]) {
@@ -517,9 +518,14 @@ export class CashRegisterComponent implements OnInit {
     }
 
     getVoucherTypePrefix(detail: CashRegisterDetail): string {
-        return (detail.movementConcept == 'COMPRAS' || detail.movementConcept == 'OTROS_EGRESOS')
-                    ? detail.purchase.voucherType.prefix
-                    : detail.sale.voucherType.prefix
+        switch (detail.movementConcept) {
+            case 'COMPRAS':
+                return detail.purchase?.voucherType.prefix;
+            case 'OTROS_EGRESOS':
+                return detail.spent?.voucherType.prefix; 
+            default:
+                return detail.sale.voucherType.prefix
+        }
     }
     closeCashRegister() {
 
