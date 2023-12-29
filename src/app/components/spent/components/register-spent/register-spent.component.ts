@@ -316,7 +316,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
     }
 
     changeSaleStation(){
-        this.configService.change.subscribe(data => {
+        this.configService.changeSaleStation.subscribe(data => {
             this.saleStation = data;
         });
     }
