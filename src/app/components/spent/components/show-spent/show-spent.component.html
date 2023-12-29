@@ -54,7 +54,7 @@
                     </div>
                 </form>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))">
-                    <p-table #dt1 [columns]="cols" [value]="purchases" dataKey="id" [rows]="perPage" [rowHover]="true"
+                    <p-table #dt1 [columns]="cols" [value]="spents" dataKey="id" [rows]="perPage" [rowHover]="true"
                         styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm table_" [paginator]="true"
                         responsiveLayout="scroll" [lazy]="true" (onLazyLoad)="loadLazy($event)" dataKey="id"
                         [totalRecords]="totalRecords" [rowsPerPageOptions]="[10,25,50]" rowExpandMode="single"
@@ -107,10 +107,10 @@
                                 <td>{{purchase.observation}}</td>
                                 <td>
                                     <div style="display: flex; gap: .5rem; justify-content: space-between;">
-                                        <button pButton  [icon]="expanded ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+                                        <!-- <button pButton  [icon]="expanded ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
                                                 class="p-button-rounded p-button-secondary p-button-outlined"
                                                 [pRowToggler]="purchase" (click)="loadDetails(purchase)" pTooltip="Ver detalle">
-                                        </button>
+                                        </button> -->
                                         <button pButton  icon="pi pi-ban"  pTooltip="Anular" *ngIf="!purchase.canceled"
                                             class="p-button-rounded p-button-danger p-button-outlined" tooltipPosition="left"
                                             (click)="selectPurchaseToCancel(purchase)">
@@ -120,7 +120,7 @@
 
                             </tr>
                         </ng-template>
-                        <ng-template pTemplate="rowexpansion" let-detail>
+                        <!-- <ng-template pTemplate="rowexpansion" let-detail>
                             <tr>
                                 <td colspan="11">
                                     <div class="p-3">
@@ -128,37 +128,37 @@
                                                  (onLazyLoad)="loadLazyDetail($event)" [totalRecords]="totalDetailRecords"
                                                  currentPageReportTemplate="Total detalles {{totalDetailRecords}}">
                                             <ng-template pTemplate="header">
-                                            <tr>
-                                                <th pSortableColumn="product">Producto <p-sortIcon field="product"></p-sortIcon></th>
-                                                <th pSortableColumn="unitPurchase">Unidad Compra <p-sortIcon field="unitPurchase"></p-sortIcon></th>
-                                                <th pSortableColumn="quantity">Cantidad <p-sortIcon field="quantity"></p-sortIcon></th>
-                                                <th pSortableColumn="price">Precio <p-sortIcon field="price"></p-sortIcon></th>
-                                                <th pSortableColumn="price">Precio sin igv <p-sortIcon field="price"></p-sortIcon></th>
-                                                <th pSortableColumn="discount">Descuento <p-sortIcon field="discount"></p-sortIcon></th>
-                                                <th >Total </th>
-                                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-detail>
-                            <tr>
-                                <td>{{detail.product.name}} {{detail.product.description}}</td>
-                                <td>{{detail.product.unitPurchase?.description}}</td>
-                                <td>{{detail.quantity}}</td>
-                                <td>{{detail.price | currency:'S/ ':true:'1.2-2'}}</td>
-                                <td>{{getPriceIgv(detail) | currency:'S/ ':true:'1.2-2'}}</td>
-                                <td>{{detail.discount | currency:'S/ ':true:'1.2-2'}}</td>
-                                <td>{{getTotal(detail) | currency:'S/ ':true:'1.2-2'}}</td>
+                                                <tr>
+                                                    <th pSortableColumn="product">Producto <p-sortIcon field="product"></p-sortIcon></th>
+                                                    <th pSortableColumn="unitPurchase">Unidad Compra <p-sortIcon field="unitPurchase"></p-sortIcon></th>
+                                                    <th pSortableColumn="quantity">Cantidad <p-sortIcon field="quantity"></p-sortIcon></th>
+                                                    <th pSortableColumn="price">Precio <p-sortIcon field="price"></p-sortIcon></th>
+                                                    <th pSortableColumn="price">Precio sin igv <p-sortIcon field="price"></p-sortIcon></th>
+                                                    <th pSortableColumn="discount">Descuento <p-sortIcon field="discount"></p-sortIcon></th>
+                                                    <th >Total </th>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="body" let-detail>
+                                                <tr>
+                                                    <td>{{detail.product.name}} {{detail.product.description}}</td>
+                                                    <td>{{detail.product.unitPurchase?.description}}</td>
+                                                    <td>{{detail.quantity}}</td>
+                                                    <td>{{detail.price | currency:'S/ ':true:'1.2-2'}}</td>
+                                                    <td>{{getPriceIgv(detail) | currency:'S/ ':true:'1.2-2'}}</td>
+                                                    <td>{{detail.discount | currency:'S/ ':true:'1.2-2'}}</td>
+                                                    <td>{{getTotal(detail) | currency:'S/ ':true:'1.2-2'}}</td>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="emptymessage">
+                                                <tr>
+                                                    <td colspan="7">No se encontro detalles</td>
+                                                </tr>
+                                            </ng-template>
+                                        </p-table>
+                                    </div>
+                                </td>
                             </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                            <tr>
-                                <td colspan="7">No se encontro detalles</td>
-                            </tr>
-                        </ng-template>
-                        </p-table>
-                            </div>
-                            </td>
-                            </tr>
-                        </ng-template>
+                        </ng-template> -->
                         <ng-template pTemplate="emptymessage">
                             <tr>
                                 <td colspan="11">No se encontraron compras.</td>
@@ -195,9 +195,9 @@
             </div>
             <ng-template pTemplate="footer">
                 <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded" (click)="hideDialog()" ></button>
-                <button pButton pRipple label="Anular" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
+                <!-- <button pButton pRipple label="Anular" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
                         (click)="cancelPurchase()">
-                </button>
+                </button> -->
             </ng-template>
         </p-dialog>
     </div>

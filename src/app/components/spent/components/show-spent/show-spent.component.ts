@@ -24,6 +24,8 @@ import {PurchaseExcel} from 'src/app/model/purchase-excel';
 import {Constants} from "../../../../utilities/constants";
 import {subtractDaysFromDate} from "../../../../utilities/dateUtil";
 import { ConfigService } from 'src/app/service/config.service';
+import { SpentService } from 'src/app/service/spent.service';
+import { Spent } from 'src/app/model/spent';
 
 @Component({
   selector: 'app-show-spent',
@@ -43,7 +45,7 @@ export class ShowSpentComponent implements OnInit {
     supplier: Supplier;
     modelForm: FormGroup;
     purchase: Purchase;
-    purchases: Purchase[] = [];
+    spents: Spent[] = [];
     vouchersType: VoucherType[] = [];
     totalPrice: number;
     purchaseDetails: PurchaseDetail [] = [];
@@ -59,7 +61,7 @@ export class ShowSpentComponent implements OnInit {
     @ViewChild('dt1') pTable: Table;
     constructor( private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
                  private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
-                 private readonly confirmationService: ConfirmationService, private readonly purchaseService: PurchaseService,
+                 private readonly confirmationService: ConfirmationService, private readonly spentService: SpentService,
                  private readonly supplierService: SupplierService, private readonly productService: ProductService,
                  private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe,
                  readonly excelExportService: ExcelExportService<Purchase, PurchaseExcel>,
@@ -237,12 +239,12 @@ export class ShowSpentComponent implements OnInit {
 
         params = params.concat(this.filterParams);
 
-        this.purchaseService.findAllPage(params.join('&')).subscribe(data => {
-                this.purchases = data['content'];
+        this.spentService.findAllPage(params.join('&')).subscribe(data => {
+                this.spents = data['content'];
                 this.totalRecords = data['totalElements'];
             },
             error => {
-                this.purchases = [];
+                this.spents = [];
                 const errorMessage =
                     error.error.message !== undefined
                         ? error.error.message
@@ -332,20 +334,20 @@ export class ShowSpentComponent implements OnInit {
     }
 
     exportExcel(){
-        const LoadDataRequest: LoadDataRequest<Purchase, PurchaseExcel> = {
-            service: this.purchaseService,
-            generalExcel: new PurchaseExcel(),
-            filterParams: this.filterParams,
-            rowsPerPage: 500,
-            filename: 'Purchase',
-            headerHeight: 21,
-            rowHeight: 18,
-            tableColor: '4444a3',
-            headerColor: 'FFFFFF',
-            horizontalRowAlign: 'center',
-            verticalRowAlign: 'middle'
-        }
-        this.excelExportService.exportExcel(LoadDataRequest);
+        // const LoadDataRequest: LoadDataRequest<Purchase, PurchaseExcel> = {
+        //     service: this.purchaseService,
+        //     generalExcel: new PurchaseExcel(),
+        //     filterParams: this.filterParams,
+        //     rowsPerPage: 500,
+        //     filename: 'Purchase',
+        //     headerHeight: 21,
+        //     rowHeight: 18,
+        //     tableColor: '4444a3',
+        //     headerColor: 'FFFFFF',
+        //     horizontalRowAlign: 'center',
+        //     verticalRowAlign: 'middle'
+        // }
+        // this.excelExportService.exportExcel(LoadDataRequest);
     }
 
     search() {
@@ -361,68 +363,68 @@ export class ShowSpentComponent implements OnInit {
     isValidObs() {
         this.isObservationValid = !!this.observation
     }
-    cancelPurchase(){
-        if (!this.observation) {
-            this.isValidObs();
-            return;
-        }
-        this.cancelPurchaseDialog = true;
-        this.purchaseService.cancel(this.purchaseToCancel.id, this.observation).subscribe({
-            next: (resp) => {
-                this.cancelPurchaseDialog = false;
-                this.refreshTable();
-            },
-            error: (error: any) => {
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage);
-            }
-        })
-    }
+    // cancelPurchase(){
+    //     if (!this.observation) {
+    //         this.isValidObs();
+    //         return;
+    //     }
+    //     this.cancelPurchaseDialog = true;
+    //     this.spentService.cancel(this.purchaseToCancel.id, this.observation).subscribe({
+    //         next: (resp) => {
+    //             this.cancelPurchaseDialog = false;
+    //             this.refreshTable();
+    //         },
+    //         error: (error: any) => {
+    //             const errorMessage =
+    //                 error.error.message !== undefined
+    //                     ? error.error.message
+    //                     : Constants.ERROR_MESSAGE;
+    //             this.showMsg('error', errorMessage);
+    //         }
+    //     })
+    // }
 
     clearFilter(){
         this.buildFormSearch();
     }
 
-    loadDetails(purchase: Purchase){
-        this.purchase = purchase;
-        if (this.lazyLoadEventDetail) {
-            this.loadLazyDetail(this.lazyLoadEventDetail)
-        }
+    // loadDetails(purchase: Purchase){
+    //     this.purchase = purchase;
+    //     if (this.lazyLoadEventDetail) {
+    //         this.loadLazyDetail(this.lazyLoadEventDetail)
+    //     }
 
-    }
+    // }
 
-    loadLazyDetail(event: TableLazyLoadEvent){
-        const params = [];
-        this.lazyLoadEvent = event;
-        const pageNumber = event.first / this.perPage;
-        params.push(`pageNumber=${pageNumber}`);
-        params.push(`perPage=${this.perPage}`);
-        if (event.sortOrder) {
-            params.push(`sortOrder=${event.sortOrder}`);
-        }
-        if (event.sortField) {
-            params.push(`sortField=${event.sortField}`);
-        }
-        if (this.purchase !== undefined) {
-            params.push(`purchase_id=${this.purchase.id}`);
-        }
+    // loadLazyDetail(event: TableLazyLoadEvent){
+    //     const params = [];
+    //     this.lazyLoadEvent = event;
+    //     const pageNumber = event.first / this.perPage;
+    //     params.push(`pageNumber=${pageNumber}`);
+    //     params.push(`perPage=${this.perPage}`);
+    //     if (event.sortOrder) {
+    //         params.push(`sortOrder=${event.sortOrder}`);
+    //     }
+    //     if (event.sortField) {
+    //         params.push(`sortField=${event.sortField}`);
+    //     }
+    //     if (this.purchase !== undefined) {
+    //         params.push(`purchase_id=${this.purchase.id}`);
+    //     }
 
-        this.purchaseService.findAllPageDetail(params.join('&')).subscribe(data => {
-                this.purchaseDetails = data['content'];
-                this.totalDetailRecords = data['totalElements'];
-            },
-            error => {
-                this.purchaseDetails = [];
-                const errorMessage =
-                    error.error.message !== undefined
-                        ? error.error.message
-                        : Constants.ERROR_MESSAGE;
-                this.showMsg('error', errorMessage)
-            });
-    }
+    //     this.spentService.findAllPageDetail(params.join('&')).subscribe(data => {
+    //             this.purchaseDetails = data['content'];
+    //             this.totalDetailRecords = data['totalElements'];
+    //         },
+    //         error => {
+    //             this.purchaseDetails = [];
+    //             const errorMessage =
+    //                 error.error.message !== undefined
+    //                     ? error.error.message
+    //                     : Constants.ERROR_MESSAGE;
+    //             this.showMsg('error', errorMessage)
+    //         });
+    // }
 
     getPriceIgv(purchaseDetail: PurchaseDetail): number {
         let priceIgv: number = 0;

@@ -16,6 +16,7 @@ import {SucursalService} from "../../service/sucursal.service";
 import {SaleStationService} from "../../service/sale-station.service";
 import {ParameterService} from "../../service/parameter.service";
 import { FileUploadModule } from 'primeng/fileupload';
+import { SpentService } from 'src/app/service/spent.service';
 
 
 @NgModule({
@@ -39,6 +40,7 @@ import { FileUploadModule } from 'primeng/fileupload';
         SucursalService,
         SaleStationService,
         ParameterService,
+        SpentService
     ]
 })
 export class SpentModule { }
