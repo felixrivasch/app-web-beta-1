@@ -514,15 +514,16 @@ export class CashRegisterComponent implements OnInit {
     }
 
     getTotalCash(cashRegister: CashRegister): number {
-        return cashRegister.initialBalance + this.getTotalIncome(cashRegister) - this.getTotalExpense(cashRegister);
+        // return cashRegister.initialBalance + this.getTotalIncome(cashRegister) - this.getTotalExpense(cashRegister);
+        return (cashRegister?.initialBalance || 0) + (this.totalMovements?.totalIncome || 0) - (this.totalMovements?.totalExpenses || 0)
     }
 
     getVoucherTypePrefix(detail: CashRegisterDetail): string {
         switch (detail.movementConcept) {
             case 'COMPRAS':
-                return detail.purchase?.voucherType.prefix;
+                return detail.purchase.voucherType.prefix;
             case 'OTROS_EGRESOS':
-                return detail.spent?.voucherType.prefix; 
+                return detail.spent?.voucherType?.prefix; 
             default:
                 return detail.sale.voucherType.prefix
         }
