@@ -17,13 +17,18 @@ import {SaleStationService} from "../../service/sale-station.service";
 import {ParameterService} from "../../service/parameter.service";
 import { FileUploadModule } from 'primeng/fileupload';
 import { SpentService } from 'src/app/service/spent.service';
+import { ResourceComponent } from './components/resource/resource.component';
+import { CategoryService } from 'src/app/service/category.service';
+import { BrandService } from 'src/app/service/brand.service';
+import { UnitCodeService } from 'src/app/service/unit-code.service';
 
 
 @NgModule({
   declarations: [
     SpentComponent,
     RegisterSpentComponent,
-    ShowSpentComponent
+    ShowSpentComponent,
+    ResourceComponent,
 ],
   imports: [
     CommonModule,
@@ -40,7 +45,11 @@ import { SpentService } from 'src/app/service/spent.service';
         SucursalService,
         SaleStationService,
         ParameterService,
-        SpentService
+        SpentService,
+        CategoryService,
+        BrandService,
+        UnitCodeService,
+        
     ]
 })
 export class SpentModule { }

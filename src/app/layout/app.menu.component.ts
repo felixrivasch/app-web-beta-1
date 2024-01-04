@@ -88,6 +88,7 @@ export class AppMenuComponent implements OnInit {
                     { 
                         label: 'Gastos', icon: 'pi pi-fw pi-calculator', rol: ['SUPER_USUARIO', 'GASTO_VER'], visible: false,
                         items: [
+                            { label: 'Recursos', icon: 'pi pi-fw pi pi-image', routerLink: ['/main/spent/resource'], rol: ['SUPER_USUARIO', 'PRODUCTO_VER'], visible: false },
                             { label: 'Ver Gastos', icon: 'pi pi-fw pi-book', routerLink: ['/main/spent/show-spent'], rol: ['SUPER_USUARIO', 'GASTO_VER'], visible: false },
                             { label: 'Registrar Gasto', icon: 'pi pi-fw pi pi-cart-plus', routerLink: ['/main/spent/register-spent'], rol: ['SUPER_USUARIO', 'GASTO_CREAR'], visible: false },
                         ]

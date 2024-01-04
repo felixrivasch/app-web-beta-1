@@ -84,17 +84,17 @@ export class ShowSpentComponent implements OnInit {
 
     buildColums() {
         this.cols = [
-            { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
-            { field: 'purchaseDate', header: 'Fecha', width: '100px', minWidth: '7rem' },
-            { field: 'saleStation', header: 'Estación venta', width: '200px', minWidth: '10rem' },
+            { field: 'actions', header: '#', width: '3rem', minWidth: '3rem' },
+            { field: 'purchaseDate', header: 'Fecha', width: '12rem', minWidth: '12rem' },
+            { field: 'saleStation', header: 'Estación venta', width: '12rem', minWidth: '12rem' },
             { field: 'supplier', header: 'Proveedor', width: '200px', minWidth: '15rem' },
-            { field: 'typePurchaseSale', header: 'Tipo compra', width: '180px', minWidth: '10rem' },
-            { field: 'voucherType', header: 'Tipo comprobante', width: '180px', minWidth: '12rem' },
-            { field: 'voucherNumber', header: 'Comprobante', width: '150px', minWidth: '10rem' },
-            { field: 'total', header: 'Total', width: '170px', minWidth: '10rem' },
-            { field: 'canceled', header: 'Estado', width: '85px', minWidth: '9rem' },
-            { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
-            { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
+            { field: 'typePurchaseSale', header: 'Tipo compra', width: '9.5rem', minWidth: '9.5rem' },
+            { field: 'voucherType', header: 'Tipo comprobante', width: '13rem', minWidth: '13rem' },
+            { field: 'voucherNumber', header: 'Comprobante', width: '12rem', minWidth: '12rem' },
+            { field: 'total', header: 'Total', width: '8rem', minWidth: '8rem' },
+            // { field: 'canceled', header: 'Estado', width: '85px', minWidth: '9rem' },
+            // { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
+            // { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
         ];
     }
     getItemTitle(){

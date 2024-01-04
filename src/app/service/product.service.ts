@@ -19,7 +19,7 @@ export class ProductService implements DownloadData<Product> {
         return this.http.get<Product>(`${this.baseUrl}/${id}`);
     }
 
-    findAllPage(params: any): Observable<Page<Product>>  {
+    findAllPage(params: string): Observable<Page<Product>>  {
         return this.http.get<Page<Product>>(`${this.baseUrl}?${params}`);
     }
 
@@ -49,6 +49,10 @@ export class ProductService implements DownloadData<Product> {
 
     getUrlImage(file: any) {
         return this.http.post<{message: string, code: boolean}>(`${this.baseUrl}/upload`, file);
+    }
+
+    findSpent(params: string) {
+        return this.http.get<Page<Product>>(`${this.baseUrl}/find-spent?${params}`);
     }
 
     load(params: string, optionalValue?: any): Observable<Page<Product>> {
