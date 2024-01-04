@@ -158,10 +158,10 @@ export class RegisterPurchaseComponent implements OnInit, OnDestroy {
         this.modelForm = this.fb.group({
             purchaseDate: [new Date(), [Validators.required]],
             supplier: [null, [Validators.required]],
-            voucherType: [null, [Validators.required]],
-            voucherNumber: [null, [Validators.required, CustomValidators.number]],
+            voucherType: [null, []],
+            voucherNumber: [null, [CustomValidators.number]],
             purchaseType: [null, []],
-            serie: [null, [Validators.required, CustomValidators.alphaNumeric]],
+            serie: [null, [CustomValidators.alphaNumeric]],
             purchaseDetails: this.fb.array([], []),
             urlVoucher: [{ value: null, disabled: true }, []],
         });
