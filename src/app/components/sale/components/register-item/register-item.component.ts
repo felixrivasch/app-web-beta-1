@@ -576,6 +576,7 @@ export class RegisterItemComponent implements OnInit {
         }
         sale = {
             ...(this.modelForm.value as Sale),
+            customer: this.modelForm.value.customer || null,
             saleDetails: this.saleDetails,
             sucursal: this.sucursal,
             saleStation: this.saleStation,
