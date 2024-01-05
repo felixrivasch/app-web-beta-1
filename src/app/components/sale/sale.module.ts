@@ -11,11 +11,11 @@ import {SucursalService} from "../../service/sucursal.service";
 import {SaleStationService} from "../../service/sale-station.service";
 import {ParameterService} from "../../service/parameter.service";
 import {CustomerService} from "../../service/customer.service";
-import {RegisterSaleComponent} from "./components/register-sale/register-sale.component";
-import {RegisterItemComponent} from "./components/register-item/register-item.component";
 import {VoucherConfigurationService} from "../../service/voucher-configuration.service";
 import { CustomerRegisterComponent } from '../customer/customer-register/customer-register.component';
 import { ComponentsModule } from 'src/app/shared/components/components.module';
+import { RegisterSaleComponent } from './components/register-sale/register-sale.component';
+import { ShowSaleComponent } from './components/show-sale/show-sale.component';
 
 
 
@@ -24,7 +24,7 @@ import { ComponentsModule } from 'src/app/shared/components/components.module';
     declarations: [
         SaleComponent,
         RegisterSaleComponent,
-        RegisterItemComponent,
+        ShowSaleComponent,
     ],
     imports: [
         CommonModule,

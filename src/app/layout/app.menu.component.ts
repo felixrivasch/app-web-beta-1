@@ -100,7 +100,13 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Registrar Compra', icon: 'pi pi-fw pi pi-cart-plus', routerLink: ['/main/purchase/register-purchase'], rol: ['SUPER_USUARIO', 'COMPRA_CREAR'], visible: false },
                         ]
                     },
-                    { label: 'Ventas', icon: 'pi pi-fw pi-chart-line', routerLink: ['/main/sale/register-sale'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false, },
+                    { 
+                        label: 'Ventas', icon: 'pi pi-fw pi-chart-line', rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false,
+                        items: [
+                            { label: 'Ver Ventas', icon: 'pi pi-fw pi-book', routerLink: ['/main/sale/show-sale'], rol: ['SUPER_USUARIO', 'VENTA_VER'], visible: false },
+                            { label: 'Registrar Venta', icon: 'pi pi-fw pi pi-cart-plus', routerLink: ['/main/sale/register-sale'], rol: ['SUPER_USUARIO', 'VENTA_CREAR'], visible: false },
+                        ]
+                    },
                     { label: 'Cuentas por pagar', icon: 'pi pi-fw pi-wallet', routerLink: ['/main/accounts-payable'], rol: ['SUPER_USUARIO', 'CUENTAS_COBRAR_VER'], visible: false, },
                     { label: 'Cuentas por cobrar', icon: 'pi pi-fw pi-credit-card', routerLink: ['/main/accounts-receivable'], rol: ['SUPER_USUARIO', 'CUENTAS_COBRAR_VER'], visible: false, },
                     { label: 'Caja', icon: 'pi pi-fw pi-money-bill', routerLink: ['/main/cash-register'], rol: ['SUPER_USUARIO', 'CAJA_VER'], visible: false, },

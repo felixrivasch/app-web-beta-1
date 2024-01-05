@@ -6,12 +6,10 @@ describe('RegisterSaleComponent', () => {
   let component: RegisterSaleComponent;
   let fixture: ComponentFixture<RegisterSaleComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ RegisterSaleComponent ]
-    })
-    .compileComponents();
-
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      declarations: [RegisterSaleComponent]
+    });
     fixture = TestBed.createComponent(RegisterSaleComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
