@@ -87,9 +87,9 @@
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{purchase.purchaseDate | date: 'dd-MM-yyyy'}}</td>
                                 <td>{{purchase.saleStation.name}}</td>
-                                <td>{{purchase.supplier.fullName || purchase.supplier.businessName}}</td>
+                                <td>{{purchase.supplier?.fullName || purchase.supplier?.businessName}}</td>
                                 <td>{{purchase.typePurchaseSale}}</td>
-                                <td>{{purchase.voucherType.name}}</td>
+                                <td>{{purchase.voucherType?.name}}</td>
                                 <td>{{purchase.serie}} - {{purchase.voucherNumber}}</td>
                                 <td>{{totalAmount(purchase.purchaseDetails) | currency :'S/ ':true:'1.2-2'}}</td>
                                 <td>
