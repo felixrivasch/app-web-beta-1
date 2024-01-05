@@ -114,17 +114,17 @@
                             <ng-template pTemplate="caption">
                                 <div style="display: grid; grid-template-columns: 1fr 1fr;">
                                     <div style="display: flex; justify-content: left; gap: 1rem;">
-                                        <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
+                                        <!-- <button pButton pRipple class="p-button-success p-button-outlined p-button-rounded"
                                             (click)="exportExcel()" pTooltip="Exportar Excel" icon="pi pi-file-excel">
-                                        </button>
+                                        </button> -->
                                     </div>
                                     <div style="display: flex; justify-content: right; gap: 1rem;">
                                         <button pButton pRipple pTooltip="Nuevo cliente" label="Cliente" icon="pi pi-user-plus"
                                                 class="p-button-primary p-button-outlined p-button-rounded" tooltipPosition="left"
                                                 (click)="openCustomer()">
                                         </button>
-                                        <button pButton pRipple pTooltip="Agregar producto" label="Producto" icon="pi pi-plus"
-                                                class="p-button-primary p-button-outlined p-button-rounded"
+                                        <button pButton pRipple pTooltip="Agregar producto" label="Producto" icon="pi pi-cart-plus"
+                                                class="p-button-primary p-button-outlined p-button-rounded" tooltipPosition="left"
                                                 (click)="open()">
                                         </button>
                                     </div>
@@ -140,7 +140,7 @@
                                 <tr>
                                     <th colspan="10"> 
                                         <div style="display: flex; justify-content: space-between; gap: 2rem;">
-                                            <div>DETALLE DE LA VENTA:</div>
+                                            <div>Items de la venta:</div>
                                             <div>{{customerSelected}}
                                                 <i *ngIf="customerSelected" class="pi pi-trash" style="font-size: 1rem; color: red;"
                                                     pTooltip="Quitar cliente" tooltipPosition="left"

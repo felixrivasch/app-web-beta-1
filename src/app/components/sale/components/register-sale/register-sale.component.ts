@@ -702,7 +702,7 @@ export class RegisterSaleComponent implements OnInit {
                     this.showMsg('success', 'Registro actualizado');
                 } else {
                     this.sales.unshift(data);
-                    this.showMsg('success', 'Registro creado');
+                    this.showMsg('success', 'La venta se ha registrado correctamente');
                 }
                 this.localStorageService.removeItem('saleDetails');
                 this.modelForm.reset();
