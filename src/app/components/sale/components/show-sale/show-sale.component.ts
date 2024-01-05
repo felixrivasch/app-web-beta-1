@@ -292,7 +292,7 @@ export class ShowSaleComponent implements OnInit {
 
         this.cashRegisterService.findActive(params.join('&')).subscribe({
             next: data => {
-                this.router.navigateByUrl("/main/sale/register-item")
+                this.router.navigateByUrl("/main/sale/register-sale")
             },
             error: error => {
                 const errorMessage =
