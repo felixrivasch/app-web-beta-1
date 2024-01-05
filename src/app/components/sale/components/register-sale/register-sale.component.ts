@@ -700,13 +700,14 @@ export class RegisterSaleComponent implements OnInit {
                 if (saleId) {
                     this.sales[findIndexById(data.id, this.sales)] = data;
                     this.showMsg('success', 'Registro actualizado');
-                    this.router.navigateByUrl("/main/sale/register-sale")
                 } else {
                     this.sales.unshift(data);
                     this.showMsg('success', 'Registro creado');
-                    this.router.navigateByUrl("/main/sale/register-sale")
                 }
                 this.localStorageService.removeItem('saleDetails');
+                this.modelForm.reset();
+                this.saleDetails = []
+                this.hideDialogPayment();
             },
             error: (error: HttpErrorResponse) => {
                 const errorMessage =
