@@ -1,4 +1,5 @@
 import { FormaPagoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
+import { FeePayment } from "./FeePayment";
 import { PaymentType } from "./payment-type";
 
     export interface PaymentDetail {
@@ -9,4 +10,5 @@ import { PaymentType } from "./payment-type";
         operationNumber?: string;
         amount?: number;
         typePurchaseSale?: string;
+        feePayments?: FeePayment[];
     }

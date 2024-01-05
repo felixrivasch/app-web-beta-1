@@ -25,6 +25,7 @@ const routes: Routes = [
             { path: 'spent', loadChildren: () => import('./components/spent/spent.module').then(m => m.SpentModule) },
             { path: 'purchase', loadChildren: () => import('./components/purchase/purchase.module').then(m => m.PurchaseModule) },
             { path: 'sale', loadChildren: () => import('./components/sale/sale.module').then(m => m.SaleModule) },
+            { path: 'accounts-payable', loadChildren: () => import('./components/accounts-payable/accounts-payable.module').then(m => m.AccountsPayableModule) },
             { path: 'accounts-receivable', loadChildren: () => import('./components/accounts-receivable/accounts-receivable.module').then(m => m.AccountsReceivableModule) },
             { path: 'cash-register', loadChildren: () => import('./components/cash-register/cash-register.module').then(m => m.CashRegisterModule) },
             { path: 'sale-station', loadChildren: () => import('./components/sale-station/sale-station.module').then(m => m.SaleStationModule) },

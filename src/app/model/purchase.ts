@@ -27,4 +27,5 @@ export class Purchase {
     serie?: string;
     observation?: string;
     urlVoucher?: string;
+    paymentStatus?: string;
 }
