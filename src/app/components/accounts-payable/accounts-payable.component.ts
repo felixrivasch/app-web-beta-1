@@ -452,7 +452,7 @@ export class AccountsPayableComponent implements OnInit {
             rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
             accept: () => {
                 feePayment.paymentStatus = PaymentStatus.PAGADO;
-                this.accountPayableService.pay(feePayment).subscribe({
+                this.accountPayableService.payById(feePayment.id, this.sucursal.id, this.sucursal.id).subscribe({
                     next: (feePayment) => {
                         this.purchases.forEach((purchaseE) => {
                             if (purchase.id = purchaseE.id) {
