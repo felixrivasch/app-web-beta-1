@@ -20,7 +20,7 @@ export class AccountReceivableService {
         return this.http.put<FeePayment>(`${this.baseUrl}/restore-payment`, feePayment);
     }
 
-    chargeById(id: number, sucursalId: number, idSaleStation: number) {
+     chargeById(id: number, sucursalId: number, idSaleStation: number) {
         const params = new HttpParams()
             .set('sucursal_id', sucursalId)
             .set('id_sale_station', idSaleStation);
