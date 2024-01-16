@@ -30,6 +30,7 @@ import { Purchase } from 'src/app/model/purchase';
 import { PurchaseDetail } from 'src/app/model/purchase-detail';
 import { SupplierService } from 'src/app/service/supplier.service';
 import { AccountPayableService } from 'src/app/service/account-payable.service';
+import { ConfigService } from 'src/app/service/config.service';
 
 @Component({
     selector: 'app-accounts-payable',
@@ -71,7 +72,9 @@ export class AccountsPayableComponent implements OnInit {
         private readonly saleStationService: SaleStationService, private readonly datepipe: DatePipe,
         private readonly reportService: ReportService,
         private readonly accountPayableService: AccountPayableService,
-        private router: Router, private readonly cashRegisterService: CashRegisterService) { }
+        private router: Router, private readonly cashRegisterService: CashRegisterService,
+        private readonly configService: ConfigService,
+        ) { }
 
     ngOnInit(): void {
         this.translate('es');
@@ -87,14 +90,14 @@ export class AccountsPayableComponent implements OnInit {
 
     buildColums() {
         this.cols = [
-            { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
-            { field: 'saleDate', header: 'Fecha', width: '100px', minWidth: '7rem' },
-            { field: 'supplier', header: 'Proveedor', width: '200px', minWidth: '15rem' },
-            { field: 'voucherType', header: 'Tipo comprobante', width: '180px', minWidth: '12rem' },
-            { field: 'voucherNumber', header: 'Comprobante', width: '150px', minWidth: '10rem' },
-            { field: 'total', header: 'Total', width: '170px', minWidth: '10rem' },
-            { field: 'paymentStatus', header: 'Estado de pago', width: '85px', minWidth: '12rem' },
-            { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
+            { field: 'actions', header: '#', width: '3rem', minWidth: '3rem' },
+            { field: 'saleDate', header: 'Fecha', width: '7rem', minWidth: '7rem' },
+            { field: 'supplier', header: 'Proveedor', width: '10rem', minWidth: '10rem' },
+            { field: 'voucherType', header: 'Tipo comprobante', width: '11rem', minWidth: '11rem' },
+            { field: 'voucherNumber', header: 'Comprobante', width: '10rem', minWidth: '10rem' },
+            { field: 'total', header: 'Total', width: '7rem', minWidth: '7rem' },
+            { field: 'paymentStatus', header: 'Estado de pago', width: '8rem', minWidth: '8rem' },
+            { field: 'observation', header: 'Observación', width: '12rem', minWidth: '12rem' },
             { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
         ];
     }
@@ -224,6 +227,7 @@ export class AccountsPayableComponent implements OnInit {
         params.push(`pageNumber=${pageNumber}`);
         params.push(`perPage=${this.perPage}`);
         params.push(`type_purchase_sale=${'CREDITO'}`);
+        params.push(`payment_status=${'PENDIENTE'}`);
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
             params.push(`sortOrder=${event.sortOrder}`);
@@ -238,7 +242,7 @@ export class AccountsPayableComponent implements OnInit {
 
         params = params.concat(this.filterParams);
 
-        this.purchaseService.findAllPage(params.join('&')).subscribe({
+        this.accountPayableService.findAllPage(params.join('&')).subscribe({
             next: data => {
                 this.purchases = data['content'];
                 this.totalRecords = data['totalElements'];

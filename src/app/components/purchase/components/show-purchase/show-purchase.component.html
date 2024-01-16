@@ -93,7 +93,7 @@
                                 <td>{{purchase.serie}} - {{purchase.voucherNumber}}</td>
                                 <td>{{totalAmount(purchase.purchaseDetails) | currency :'S/ ':true:'1.2-2'}}</td>
                                 <td>
-                                    <span [class]="'purchase status-' + purchase.canceled">{{purchase.canceled ? 'Anulado' : ''}}</span>
+                                    <span [class]="'purchase status-' + purchase.paymentStatus">{{purchase.paymentStatus}}</span>
                                 </td>
                                 <td>{{purchase.observation}}</td>
                                 <td>

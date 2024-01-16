@@ -51,9 +51,21 @@
     font-size: 12px;
     letter-spacing: .3px;
 
-    &.status-true {
+    // &.status-PAGADO {
+    //     background: #C8E6C9;
+    //     color: rgb(55, 117, 198);
+    // }
+    &.status-ANULADO {
         background: #FFCDD2;
         color: #C63737;
+    }
+    &.status-PENDIENTE {
+        background: #fbfd8e;
+        color: rgb(163, 147, 0);
+    }
+    &.status-PAGADO {
+        background: #C8E6C9;
+        color: #256029;
     }
 
 }

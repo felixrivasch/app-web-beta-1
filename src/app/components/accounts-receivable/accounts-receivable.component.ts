@@ -83,14 +83,14 @@ export class AccountsReceivableComponent implements OnInit {
 
     buildColums() {
         this.cols = [
-            { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
+            { field: 'actions', header: '#', width: '3rem', minWidth: '3rem' },
             { field: 'saleDate', header: 'Fecha', width: '100px', minWidth: '7rem' },
-            { field: 'customer', header: 'Cliente', width: '200px', minWidth: '15rem' },
+            { field: 'customer', header: 'Cliente', width: '12rem', minWidth: '12rem' },
             { field: 'voucherType', header: 'Tipo comprobante', width: '180px', minWidth: '12rem' },
             { field: 'voucherNumber', header: 'Comprobante', width: '150px', minWidth: '10rem' },
-            { field: 'total', header: 'Total', width: '170px', minWidth: '10rem' },
+            { field: 'total', header: 'Total', width: '7rem', minWidth: '7rem' },
             { field: 'paymentStatus', header: 'Estado de pago', width: '85px', minWidth: '12rem' },
-            { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
+            { field: 'observation', header: 'Observación', width: '12rem', minWidth: '12rem' },
             { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
         ];
     }
@@ -220,6 +220,7 @@ export class AccountsReceivableComponent implements OnInit {
         params.push(`pageNumber=${pageNumber}`);
         params.push(`perPage=${this.perPage}`);
         params.push(`type_purchase_sale=${'CREDITO'}`);
+        params.push(`payment_status=${'PENDIENTE'}`);
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
             params.push(`sortOrder=${event.sortOrder}`);
@@ -234,7 +235,7 @@ export class AccountsReceivableComponent implements OnInit {
 
         params = params.concat(this.filterParams);
 
-        this.saleService.findAllPage(params.join('&')).subscribe({
+        this.accountReceivableService.findAllPage(params.join('&')).subscribe({
             next: data => {
                 this.sales = data['content'];
                 this.totalRecords = data['totalElements'];

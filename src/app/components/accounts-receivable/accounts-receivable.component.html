@@ -113,48 +113,50 @@
                         </ng-template>
                         <ng-template pTemplate="rowexpansion" let-detail let-sale>
                             <tr>
-                                <td colspan="9">
+                                <td></td>
+                                <td></td>
+                                <td colspan="6">
                                     <div class="p-3">
                                         <p-table [value]="detail.paymentDetail.feePayments" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
                                                  [totalRecords]="totalDetailRecords"
                                                  currentPageReportTemplate="Total detalles {{totalDetailRecords}}">
                                             <ng-template pTemplate="header">
-                            <tr>
-                                <th pSortableColumn="product">Nombre <p-sortIcon field="product"></p-sortIcon></th>
-                                <th pSortableColumn="product.unitSale">Fecha de pago <p-sortIcon field="product.unitSale"></p-sortIcon></th>
-                                <th pSortableColumn="quantity">Monto <p-sortIcon field="quantity"></p-sortIcon></th>
-                                <th pSortableColumn="price">Estado de Pago <p-sortIcon field="price"></p-sortIcon></th>
-                                <th > </th>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-detail>
-                            <tr>
-                                <td>{{detail.name}} </td>
-                                <td>{{detail.paymentFeeDate}}</td>
-                                <td>{{detail.amount | currency:'S/ ':true:'1.2-2'}}</td>
-                                <td> <span [class]="'purchase status-' + detail.paymentStatus">{{detail.paymentStatus}}</span></td>
-                                <td>
-                                    <div style="display: flex; gap: 1rem;">
-                                        <button *ngIf="detail.paymentStatus == 'PENDIENTE'" pButton  class="p-button-primary p-button-outlined p-button-rounded"
-                                                (click)="charge(sale, detail)" pTooltip="Cobrar" icon="pi pi-credit-card" tooltipPosition="left">
-                                        </button>
-                                        <button *ngIf="detail.paymentStatus == 'PAGADO'" pButton  class="p-button-primary p-button-outlined p-button-rounded"
-                                                (click)="restoreFeePayment(sale, detail)" pTooltip="Cancelar Cobro" icon="pi pi-step-backward-alt" tooltipPosition="left">
-                                        </button>
+                                                <tr>
+                                                    <th pSortableColumn="product">Nombre <p-sortIcon field="product"></p-sortIcon></th>
+                                                    <th pSortableColumn="product.unitSale">Fecha de pago <p-sortIcon field="product.unitSale"></p-sortIcon></th>
+                                                    <th pSortableColumn="quantity">Monto <p-sortIcon field="quantity"></p-sortIcon></th>
+                                                    <th pSortableColumn="price">Estado de Pago <p-sortIcon field="price"></p-sortIcon></th>
+                                                    <th > </th>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="body" let-detail>
+                                                <tr>
+                                                    <td>{{detail.name}} </td>
+                                                    <td>{{detail.paymentFeeDate}}</td>
+                                                    <td>{{detail.amount | currency:'S/ ':true:'1.2-2'}}</td>
+                                                    <td> <span [class]="'purchase status-' + detail.paymentStatus">{{detail.paymentStatus}}</span></td>
+                                                    <td>
+                                                        <div style="display: flex; gap: 1rem;">
+                                                            <button *ngIf="detail.paymentStatus == 'PENDIENTE'" pButton  class="p-button-primary p-button-outlined p-button-rounded"
+                                                                    (click)="charge(sale, detail)" pTooltip="Cobrar" icon="pi pi-credit-card" tooltipPosition="left">
+                                                            </button>
+                                                            <button *ngIf="detail.paymentStatus == 'PAGADO'" pButton  class="p-button-primary p-button-outlined p-button-rounded"
+                                                                    (click)="restoreFeePayment(sale, detail)" pTooltip="Cancelar Cobro" icon="pi pi-step-backward-alt" tooltipPosition="left">
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="emptymessage">
+                                                <tr>
+                                                    <td colspan="7">No se encontro detalles</td>
+                                                </tr>
+                                            </ng-template>
+                                        </p-table>
                                     </div>
                                 </td>
                             </tr>
                         </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                            <tr>
-                                <td colspan="7">No se encontro detalles</td>
-                            </tr>
-                        </ng-template>
-                    </p-table>
-                </div>
-                </td>
-                </tr>
-                </ng-template>
                 <ng-template pTemplate="emptymessage">
                     <tr>
                         <td colspan="9">No se encontraron cuentas por cobrar.</td>

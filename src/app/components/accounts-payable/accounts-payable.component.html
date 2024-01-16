@@ -113,7 +113,9 @@
                         </ng-template>
                         <ng-template pTemplate="rowexpansion" let-detail let-sale>
                             <tr>
-                                <td colspan="9">
+                                <td></td>
+                                <td></td>
+                                <td colspan="6">
                                     <div class="p-3">
                                         <p-table [value]="detail.paymentDetail.feePayments" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
                                                  [totalRecords]="totalDetailRecords"

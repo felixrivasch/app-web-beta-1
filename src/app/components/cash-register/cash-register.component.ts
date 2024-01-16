@@ -446,7 +446,7 @@ export class CashRegisterComponent implements OnInit {
                     .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.INGRESO)
                     .forEach(incomeExpense => {
                         if (incomeExpense.stateMovement == 'ACTIVO') {
-                            const methodPayment = incomeExpense.sale.paymentDetail?.methodPayment;
+                            const methodPayment = incomeExpense.sale?.paymentDetail?.methodPayment;
                             const amount = incomeExpense.amount;
 
                             if (!groupedDataIncome[methodPayment]) {
