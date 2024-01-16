@@ -14,7 +14,6 @@ export enum FormaPagoMovimientoCaja {
     YAPE = 'YAPE',
     PLIN = 'PLIN',
     TRANSFERENCIA = 'TRANSFERENCIA',
-    CREDITO = 'CREDITO',
 }
 
 

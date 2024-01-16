@@ -9,7 +9,6 @@ export interface CashRegisterDetail {
     movementConcept?: ConceptoMovimientoCaja;
     amount?: number;
     description?: string;
-    paymentDetails?: PaymentDetail[];
     purchase: Purchase;
     createdAt: Date;
     stateMovement: 'ACTIVO' | 'ANULADO';
