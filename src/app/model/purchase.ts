@@ -5,7 +5,6 @@ import {Supplier} from "./supplier";
 import {PurchaseDetail} from "./purchase-detail";
 import { SaleStation } from "./sale-station";
 import { CashRegisterDetail } from "./cash-register-detail";
-import { FormaPagoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
 import { PaymentDetail } from "./payment-detail";
 
 export class Purchase {

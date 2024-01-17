@@ -1,9 +1,9 @@
-import { FormaPagoMovimientoCaja, TipoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
+import { MethodPayment, TipoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
 import { Company } from "./company";
 
 export interface PaymentType {
     id?: number;
-    methodPayment?: FormaPagoMovimientoCaja;
+    methodPayment?: MethodPayment;
     cardType?: TipoTarjeta;
     name?: string;
     online?: boolean;

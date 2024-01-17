@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { LazyLoadEvent, MenuItem, MessageService } from 'primeng/api';
-import { FormaPagoMovimientoCaja, TipoMovimientoCaja, TipoTarjeta } from 'src/app/enum/cash-register';
+import { MethodPayment, TipoMovimientoCaja, TipoTarjeta } from 'src/app/enum/cash-register';
 import { PaymentType } from 'src/app/model/payment-type';
 import { PaymentTypeService } from 'src/app/service/payment-type.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
@@ -24,7 +24,7 @@ export class PaymentTypeComponent implements OnInit {
     totalRecords: number;
     lazyLoadEvent: TableLazyLoadEvent;
     paymentTypes: PaymentType[] = [];
-    formPays = Object.keys(FormaPagoMovimientoCaja).map(key => ({ value: key, label: FormaPagoMovimientoCaja[key] }));
+    formPays = Object.keys(MethodPayment).map(key => ({ value: key, label: MethodPayment[key] }));
     cardTypes = Object.keys(TipoTarjeta).map(key => ({ value: key, label: TipoTarjeta[key] }));
     movementTypes = Object.keys(TipoMovimientoCaja).map(key => ({ value: key, label: TipoMovimientoCaja[key] }));
 
@@ -107,7 +107,7 @@ export class PaymentTypeComponent implements OnInit {
     }
     buildFormRegister() {
         this.formRegister = this.fb.group({
-            methodPayment: [{value:FormaPagoMovimientoCaja.EFECTIVO, label:FormaPagoMovimientoCaja.EFECTIVO}, [ Validators.required]],
+            methodPayment: [{value:MethodPayment.EFECTIVO, label:MethodPayment.EFECTIVO}, [ Validators.required]],
             movementType: [{value:TipoMovimientoCaja.INGRESO, label:TipoMovimientoCaja.INGRESO}, [Validators.required]],
             name: [ null, []],
             cardType: [null, []],
@@ -140,24 +140,24 @@ export class PaymentTypeComponent implements OnInit {
                 this.showLogo = false;
                 if (!methodPayment) return;
                 switch (methodPayment.value) {
-                    case FormaPagoMovimientoCaja.TRANSFERENCIA:
+                    case MethodPayment.TRANSFERENCIA:
                         this.showName = true;
                         this.showLogo = true;
                         this.formRegister.get('name').addValidators(Validators.required);
                         this.formRegister.get('logo').addValidators(Validators.required);
                         this.formRegister.get('logo').updateValueAndValidity();
                         break;
-                    case FormaPagoMovimientoCaja.TARJETA:
+                    case MethodPayment.TARJETA:
                         this.showCardType = true
                         this.formRegister.get('cardType').addValidators(Validators.required);
                         this.formRegister.get('cardType').updateValueAndValidity();
                         break;
-                    case FormaPagoMovimientoCaja.YAPE:
+                    case MethodPayment.YAPE:
                         this.showLogo = true
                         this.formRegister.get('logo').addValidators(Validators.required);
                         this.formRegister.get('logo').updateValueAndValidity();
                         break;
-                    case FormaPagoMovimientoCaja.PLIN:
+                    case MethodPayment.PLIN:
                         this.showLogo = true
                         this.formRegister.get('logo').addValidators(Validators.required);
                         this.formRegister.get('logo').updateValueAndValidity();

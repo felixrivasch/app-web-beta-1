@@ -8,7 +8,7 @@ export enum ConceptoMovimientoCaja {
 
 
 
-export enum FormaPagoMovimientoCaja {
+export enum MethodPayment {
     EFECTIVO = 'EFECTIVO',
     TARJETA = 'TARJETA',
     YAPE = 'YAPE',

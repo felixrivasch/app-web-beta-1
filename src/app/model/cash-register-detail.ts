@@ -1,4 +1,4 @@
-import { ConceptoMovimientoCaja, FormaPagoMovimientoCaja, TipoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
+import { ConceptoMovimientoCaja, TipoMovimientoCaja } from "../enum/cash-register";
 import { PaymentDetail } from "./payment-detail";
 import { Purchase } from "./purchase";
 import { Sale } from "./sale";

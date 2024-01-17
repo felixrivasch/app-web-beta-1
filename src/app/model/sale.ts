@@ -3,7 +3,7 @@ import { VoucherType } from "./voucher-type";
 import { Company } from "./company";
 import { SaleStation } from "./sale-station";
 import { CashRegisterDetail } from "./cash-register-detail";
-import { FormaPagoMovimientoCaja, TipoTarjeta } from "../enum/cash-register";
+import { MethodPayment, TipoTarjeta } from "../enum/cash-register";
 import { Customer } from "./customer";
 import { SaleDetail } from "./sale-detail";
 import { FeePayment } from "./FeePayment";
@@ -22,7 +22,7 @@ export class Sale {
     total?: number;
     cashRegisterDetail?: CashRegisterDetail;
     paymentDetail?: {
-        methodPayment: FormaPagoMovimientoCaja,
+        methodPayment: MethodPayment,
         cardType: TipoTarjeta,
         feePayments: FeePayment[],
     };

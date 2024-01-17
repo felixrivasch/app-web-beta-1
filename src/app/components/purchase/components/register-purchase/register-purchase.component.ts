@@ -22,7 +22,6 @@ import { Router } from "@angular/router";
 import { ParameterService } from 'src/app/service/parameter.service';
 import { MessageValidators } from 'src/app/validator/message-validators';
 import { CustomValidators } from 'src/app/validator/sync/custom-validators';
-import { FormaPagoMovimientoCaja, TipoTarjeta } from 'src/app/enum/cash-register';
 import { HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
@@ -33,6 +32,7 @@ import { findIndexById } from "../../../../utilities/function";
 import { FileService } from 'src/app/service/file.service';
 import { CONTAINER } from 'src/app/enum/storage.enum';
 import { FileUpload } from 'primeng/fileupload';
+import { TipoTarjeta, MethodPayment } from 'src/app/enum/cash-register';
 
 @Component({
     selector: 'app-register-purchase',
@@ -77,7 +77,7 @@ export class RegisterPurchaseComponent implements OnInit, OnDestroy {
     dialogPay = false;
     formPayment: FormGroup;
 
-    methodPayments = Object.keys(FormaPagoMovimientoCaja).map(key => ({ value: key, label: FormaPagoMovimientoCaja[key] }));
+    methodPayments = Object.keys(MethodPayment).map(key => ({ value: key, label: MethodPayment[key] }));
     formPays = Object.keys(PuchaseType).map(key => ({ value: key, label: PuchaseType[key] }));
     cardTypes = Object.keys(TipoTarjeta).map(key => ({ value: key, label: TipoTarjeta[key] }));
     showCardType = false;
@@ -597,15 +597,15 @@ export class RegisterPurchaseComponent implements OnInit, OnDestroy {
     onChangeCardType() {
         this.formPayment.get('methodPayment').valueChanges.subscribe({
             next: methodPayment => {
-                if (methodPayment === FormaPagoMovimientoCaja.TARJETA) {
+                if (methodPayment === methodPayment.TARJETA) {
                     this.formPayment.get('cardType').addValidators([Validators.required]);
                     this.formPayment.get('operationNumber').clearValidators();
                     this.formPayment.get('operationNumber').reset();
                     this.showOperationNumber = false;
                     this.showCardType = true;
-                } else if (methodPayment === FormaPagoMovimientoCaja.YAPE
-                    || methodPayment === FormaPagoMovimientoCaja.PLIN
-                    || methodPayment === FormaPagoMovimientoCaja.TRANSFERENCIA) {
+                } else if (methodPayment === methodPayment.YAPE
+                    || methodPayment === methodPayment.PLIN
+                    || methodPayment === methodPayment.TRANSFERENCIA) {
                     this.formPayment.get('operationNumber').addValidators([Validators.required, CustomValidators.alphaNumeric]);
                     this.formPayment.get('cardType').clearValidators();
                     this.formPayment.get('cardType').reset();
