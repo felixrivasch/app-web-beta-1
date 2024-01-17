@@ -45,11 +45,11 @@ export class ShowSpentComponent implements OnInit {
     suppliers: Supplier[] = [];
     supplier: Supplier;
     modelForm: FormGroup;
-    purchase: Purchase;
+    spent: Spent;
     spents: Spent[] = [];
     vouchersType: VoucherType[] = [];
     totalPrice: number;
-    purchaseDetails: PurchaseDetail [] = [];
+    spentDetails: SpentDetail [] = [];
     sucursal: Sucursal;
     products: Product[];
     saleStation: SaleStation;
@@ -85,16 +85,17 @@ export class ShowSpentComponent implements OnInit {
     buildColums() {
         this.cols = [
             { field: 'actions', header: '#', width: '3rem', minWidth: '3rem' },
-            { field: 'purchaseDate', header: 'Fecha', width: '12rem', minWidth: '12rem' },
+            { field: 'createdAt', header: 'Fecha de creación', width: '12.5rem', minWidth: '12.5rem' },
+            { field: 'spentDate', header: 'Fecha de gasto', width: '11rem', minWidth: '11rem' },
             { field: 'saleStation', header: 'Estación venta', width: '12rem', minWidth: '12rem' },
-            { field: 'supplier', header: 'Proveedor', width: '200px', minWidth: '15rem' },
-            { field: 'typePurchaseSale', header: 'Tipo compra', width: '9.5rem', minWidth: '9.5rem' },
-            { field: 'voucherType', header: 'Tipo comprobante', width: '13rem', minWidth: '13rem' },
-            { field: 'voucherNumber', header: 'Comprobante', width: '12rem', minWidth: '12rem' },
+            { field: 'supplier', header: 'Proveedor', width: '12rem', minWidth: '12rem' },
+            { field: 'typePurchaseSale', header: 'Tipo gasto', width: '9.5rem', minWidth: '9.5rem' },
+            { field: 'voucherType', header: 'Tipo comprobante', width: '12.5rem', minWidth: '12.5rem' },
+            { field: 'voucherNumber', header: 'Comprobante', width: '11rem', minWidth: '11rem' },
             { field: 'total', header: 'Total', width: '8rem', minWidth: '8rem' },
-            // { field: 'canceled', header: 'Estado', width: '85px', minWidth: '9rem' },
-            // { field: 'observation', header: 'Observación', width: '200px', minWidth: '20rem' },
-            // { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
+            { field: 'canceled', header: 'Estado', width: '85px', minWidth: '9rem' },
+            { field: 'observation', header: 'Observación', width: '14rem', minWidth: '14rem' },
+            { field: 'actions', header: '', width: '70px', minWidth: '5rem' }
         ];
     }
     getItemTitle(){
@@ -128,20 +129,20 @@ export class ShowSpentComponent implements OnInit {
     }
 
     formToModel(): void {
-        this.purchase.purchaseDate = this.modelForm.value.purchaseDate;
-        this.purchase.supplier = this.modelForm.value.supplier;
-        this.purchase.voucherType = this.modelForm.value.voucherType;
-        this.purchase.voucherNumber = this.modelForm.value.voucherNumber;
-        this.purchase.sucursal = this.sucursal;
-        this.purchase.purchaseDetails = [];
-        this.modelFormDetails.getRawValue().forEach((detail:any) => this.purchase.purchaseDetails.push(detail.purchaseDetail));
-        this.purchase.saleStation = this.saleStation;
+        this.spent.createdAt = this.modelForm.value.purchaseDate;
+        this.spent.supplier = this.modelForm.value.supplier;
+        this.spent.voucherType = this.modelForm.value.voucherType;
+        this.spent.voucherNumber = this.modelForm.value.voucherNumber;
+        this.spent.sucursal = this.sucursal;
+        this.spent.spentDetails = [];
+        this.modelFormDetails.getRawValue().forEach((detail:any) => this.spent.spentDetails.push(detail.purchaseDetail));
+        this.spent.saleStation = this.saleStation;
 
     }
 
-    modelToForm(model: Purchase): void {
+    modelToForm(model: Spent): void {
         this.modelForm.patchValue({
-            purchaseDate: new Date(model.purchaseDate),
+            purchaseDate: new Date(model.spentDate),
             supplier: model.supplier,
             voucherType: model.voucherType,
             voucherNumber: model.voucherNumber
@@ -263,7 +264,7 @@ export class ShowSpentComponent implements OnInit {
             supplier: supplier,
         });
 
-        this.purchaseDetails.forEach(detail => {
+        this.spentDetails.forEach(detail => {
             this.addDetail(detail);
         });
 
@@ -305,11 +306,11 @@ export class ShowSpentComponent implements OnInit {
 
     }
 
-    edit(purchase: Purchase) {
-        this.purchase = {...purchase};
-        this.supplier = purchase.supplier;
-        this.modelToForm(purchase);
-        this.purchaseDetails = purchase.purchaseDetails;
+    edit(spent: Spent) {
+        this.spent = {...spent};
+        this.supplier = spent.supplier;
+        this.modelToForm(spent);
+        this.spentDetails = spent.spentDetails;
         this.dialog = true;
     }
 
@@ -365,68 +366,69 @@ export class ShowSpentComponent implements OnInit {
     isValidObs() {
         this.isObservationValid = !!this.observation
     }
-    // cancelPurchase(){
-    //     if (!this.observation) {
-    //         this.isValidObs();
-    //         return;
-    //     }
-    //     this.cancelPurchaseDialog = true;
-    //     this.spentService.cancel(this.purchaseToCancel.id, this.observation).subscribe({
-    //         next: (resp) => {
-    //             this.cancelPurchaseDialog = false;
-    //             this.refreshTable();
-    //         },
-    //         error: (error: any) => {
-    //             const errorMessage =
-    //                 error.error.message !== undefined
-    //                     ? error.error.message
-    //                     : Constants.ERROR_MESSAGE;
-    //             this.showMsg('error', errorMessage);
-    //         }
-    //     })
-    // }
+
+    cancelSpent(){
+        if (!this.observation) {
+            this.isValidObs();
+            return;
+        }
+        this.cancelPurchaseDialog = true;
+        this.spentService.cancel(this.purchaseToCancel.id, this.observation).subscribe({
+            next: (resp) => {
+                this.cancelPurchaseDialog = false;
+                this.refreshTable();
+            },
+            error: (error: any) => {
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage);
+            }
+        })
+    }
 
     clearFilter(){
         this.buildFormSearch();
     }
 
-    // loadDetails(purchase: Purchase){
-    //     this.purchase = purchase;
-    //     if (this.lazyLoadEventDetail) {
-    //         this.loadLazyDetail(this.lazyLoadEventDetail)
-    //     }
+    loadDetails(spent: Spent){
+        this.spent = spent;
+        if (this.lazyLoadEventDetail) {
+            this.loadLazyDetail(this.lazyLoadEventDetail)
+        }
 
-    // }
+    }
 
-    // loadLazyDetail(event: TableLazyLoadEvent){
-    //     const params = [];
-    //     this.lazyLoadEvent = event;
-    //     const pageNumber = event.first / this.perPage;
-    //     params.push(`pageNumber=${pageNumber}`);
-    //     params.push(`perPage=${this.perPage}`);
-    //     if (event.sortOrder) {
-    //         params.push(`sortOrder=${event.sortOrder}`);
-    //     }
-    //     if (event.sortField) {
-    //         params.push(`sortField=${event.sortField}`);
-    //     }
-    //     if (this.purchase !== undefined) {
-    //         params.push(`purchase_id=${this.purchase.id}`);
-    //     }
+    loadLazyDetail(event: TableLazyLoadEvent){
+        const params = [];
+        this.lazyLoadEvent = event;
+        const pageNumber = event.first / this.perPage;
+        params.push(`pageNumber=${pageNumber}`);
+        params.push(`perPage=${this.perPage}`);
+        if (event.sortOrder) {
+            params.push(`sortOrder=${event.sortOrder}`);
+        }
+        if (event.sortField) {
+            params.push(`sortField=${event.sortField}`);
+        }
+        if (this.spent !== undefined) {
+            params.push(`spent_id=${this.spent.id}`);
+        }
 
-    //     this.spentService.findAllPageDetail(params.join('&')).subscribe(data => {
-    //             this.purchaseDetails = data['content'];
-    //             this.totalDetailRecords = data['totalElements'];
-    //         },
-    //         error => {
-    //             this.purchaseDetails = [];
-    //             const errorMessage =
-    //                 error.error.message !== undefined
-    //                     ? error.error.message
-    //                     : Constants.ERROR_MESSAGE;
-    //             this.showMsg('error', errorMessage)
-    //         });
-    // }
+        this.spentService.findAllPageDetail(params.join('&')).subscribe(data => {
+                this.spentDetails = data['content'];
+                this.totalDetailRecords = data['totalElements'];
+            },
+            error => {
+                this.spentDetails = [];
+                const errorMessage =
+                    error.error.message !== undefined
+                        ? error.error.message
+                        : Constants.ERROR_MESSAGE;
+                this.showMsg('error', errorMessage)
+            });
+    }
 
     getPriceIgv(purchaseDetail: PurchaseDetail): number {
         let priceIgv: number = 0;

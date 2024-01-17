@@ -97,6 +97,7 @@
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{sale.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                <td>{{sale.saleDate | date: 'dd-MM-yyyy'}}</td>
                                 <td>{{sale.saleStation.name}}</td>
                                 <td>{{sale.customer?.fullName}}</td>
                                 <td>{{sale.typePurchaseSale}}</td>
@@ -127,7 +128,7 @@
                         </ng-template>
                         <ng-template pTemplate="rowexpansion" let-detail>
                             <tr>
-                                <td colspan="11">
+                                <td colspan="12">
                                     <div class="p-3">
                                         <p-table [value]="saleDetails" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
                                                  (onLazyLoad)="loadLazyDetail($event)" [totalRecords]="totalDetailRecords"
@@ -166,12 +167,12 @@
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="11">No se encontraron ventas.</td>
+                                <td colspan="12">No se encontraron ventas.</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">
                             <tr>
-                                <td colspan="11">Cargando compras. Por favor esperar.</td>
+                                <td colspan="12">Cargando compras. Por favor esperar.</td>
                             </tr>
                         </ng-template>
                     </p-table>

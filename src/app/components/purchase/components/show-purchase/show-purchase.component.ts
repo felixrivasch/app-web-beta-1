@@ -83,7 +83,8 @@ export class ShowPurchaseComponent implements OnInit {
     buildColums() {
         this.cols = [
             { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
-            { field: 'purchaseDate', header: 'Fecha', width: '100px', minWidth: '7rem' },
+            { field: 'createdAt', header: 'Fecha de registro', width: '11rem', minWidth: '11rem' },
+            { field: 'purchaseDate', header: 'Fecha de compra', width: '8rem', minWidth: '8rem' },
             { field: 'saleStation', header: 'Estación venta', width: '200px', minWidth: '10rem' },
             { field: 'supplier', header: 'Proveedor', width: '200px', minWidth: '15rem' },
             { field: 'typePurchaseSale', header: 'Tipo compra', width: '180px', minWidth: '10rem' },

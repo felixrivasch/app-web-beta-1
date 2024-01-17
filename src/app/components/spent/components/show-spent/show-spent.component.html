@@ -95,17 +95,18 @@
                             <tr>
                                 <td>{{rowIndex + 1}}</td>
                                 <td>{{purchase.createdAt | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                <td>{{purchase.spentDate | date: 'dd-MM-yyyy'}}</td>
                                 <td>{{purchase.saleStation.name}}</td>
                                 <td>{{purchase.supplier?.fullName || purchase.supplier?.businessName}}</td>
                                 <td>{{purchase.typePurchaseSale}}</td>
                                 <td>{{purchase.voucherType?.name}}</td>
                                 <td>{{purchase.serie}} - {{purchase.voucherNumber}}</td>
                                 <td>{{totalAmount(purchase.spentDetails) | currency :'S/ ':true:'1.2-2'}}</td>
-                                <!-- <td>
+                                <td>
                                     <span [class]="'purchase status-' + purchase.canceled">{{purchase.canceled ? 'Anulado' : ''}}</span>
-                                </td> -->
-                                <!-- <td>{{purchase.observation}}</td> -->
-                                <!-- <td>
+                                </td>
+                                <td>{{purchase.observation}}</td>
+                                <td>
                                     <div style="display: flex; gap: .5rem; justify-content: space-between;">
                                         <button pButton  [icon]="expanded ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
                                                 class="p-button-rounded p-button-secondary p-button-outlined"
@@ -116,15 +117,15 @@
                                             (click)="selectPurchaseToCancel(purchase)">
                                         </button>
                                     </div>
-                                </td> -->
+                                </td>
 
                             </tr>
                         </ng-template>
-                        <!-- <ng-template pTemplate="rowexpansion" let-detail>
+                        <ng-template pTemplate="rowexpansion" let-detail>
                             <tr>
-                                <td colspan="11">
+                                <td colspan="12">
                                     <div class="p-3">
-                                        <p-table [value]="purchaseDetails" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
+                                        <p-table [value]="spentDetails" dataKey="id" [paginator]="true" [lazy]="true" [rows]="perPage" [showCurrentPageReport]="true"
                                                  (onLazyLoad)="loadLazyDetail($event)" [totalRecords]="totalDetailRecords"
                                                  currentPageReportTemplate="Total detalles {{totalDetailRecords}}">
                                             <ng-template pTemplate="header">
@@ -158,7 +159,7 @@
                                     </div>
                                 </td>
                             </tr>
-                        </ng-template> -->
+                        </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
                                 <td colspan="8">No se encontraron gastos.</td>
@@ -195,9 +196,9 @@
             </div>
             <ng-template pTemplate="footer">
                 <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-danger p-button-outlined p-button-rounded" (click)="hideDialog()" ></button>
-                <!-- <button pButton pRipple label="Anular" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
-                        (click)="cancelPurchase()">
-                </button> -->
+                <button pButton pRipple label="Anular" icon="pi pi-check" class="p-button-success p-button-outlined p-button-rounded"
+                        (click)="cancelSpent()">
+                </button>
             </ng-template>
         </p-dialog>
     </div>

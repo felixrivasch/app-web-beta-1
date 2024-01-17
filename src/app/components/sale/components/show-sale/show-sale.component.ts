@@ -84,7 +84,8 @@ export class ShowSaleComponent implements OnInit {
     buildColums() {
         this.cols = [
             { field: 'actions', header: '#', width: '20px', minWidth: '4rem' },
-            { field: 'createdAt', header: 'Fecha de registro', width: '100px', minWidth: '11.7rem' },
+            { field: 'createdAt', header: 'Fecha de registro', width: '11.7rem', minWidth: '11.7rem' },
+            { field: 'saleDate', header: 'Fecha de venta', width: '11rem', minWidth: '11rem' },
             { field: 'saleStation', header: 'Estación venta', width: '200px', minWidth: '10.5rem' },
             { field: 'customer', header: 'Cliente', width: '200px', minWidth: '15rem' },
             { field: 'typePurchaseSale', header: 'Tipo venta', width: '180px', minWidth: '9rem' },

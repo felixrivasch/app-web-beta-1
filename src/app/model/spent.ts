@@ -10,6 +10,7 @@ import { VoucherType } from "./voucher-type";
 export interface Spent {
     id?: number;
     createdAt?: Date;
+    spentDate?: Date;
     company?: Company;
     supplier?: Supplier;
     sucursal?: Sucursal;
