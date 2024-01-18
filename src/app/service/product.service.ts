@@ -1,4 +1,4 @@
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
 import {Product} from "../model/product";
@@ -6,6 +6,7 @@ import {Observable} from "rxjs";
 import {Page} from "../model/page";
 import { DownloadData } from '../model/download-data';
 import { ProductExcel } from '../model/product-excel';
+import { ProductType } from '../enum/product.enum';
 
 @Injectable()
 export class ProductService implements DownloadData<Product> {
@@ -43,8 +44,11 @@ export class ProductService implements DownloadData<Product> {
         return this.http.get(this.baseUrl + '/generate-code-product', { responseType: 'text'});
     }
 
-    findName(name: any): Observable<Product[]> {
-        return this.http.get<Product[]>(`${this.baseUrl}/find-by-name?name=${name}`);
+    findByName(name: string, productType: ProductType): Observable<Product[]> {
+        const params = new HttpParams()
+                    .set('name', name)
+                    .set('product_type', ProductType[productType]);
+        return this.http.get<Product[]>(`${this.baseUrl}/find-by-name`, {params: params});
     }
 
     getUrlImage(file: any) {

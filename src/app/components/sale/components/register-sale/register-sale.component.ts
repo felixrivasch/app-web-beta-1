@@ -36,6 +36,7 @@ import { convertStringToDate } from "../../../../utilities/dateUtil";
 import { findIndexById } from "../../../../utilities/function";
 import { PurchaseDetail } from 'src/app/model/purchase-detail';
 import { ConfigService } from 'src/app/service/config.service';
+import { ProductType } from 'src/app/enum/product.enum';
 
 @Component({
     selector: 'app-register-sale',
@@ -757,7 +758,7 @@ export class RegisterSaleComponent implements OnInit {
 
     filterProductByName(event: any) {
         const query = event.query;
-        this.productService.findName(query).subscribe(data => {
+        this.productService.findByName(query, ProductType.ARTICULO).subscribe(data => {
             this.products = data;
         });
     }

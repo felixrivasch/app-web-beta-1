@@ -36,6 +36,7 @@ import { Spent } from 'src/app/model/spent';
 import { ConfigService } from 'src/app/service/config.service';
 import { SpentDetail } from 'src/app/model/spent-detail';
 import { SaleDetail } from 'src/app/model/sale-detail';
+import { ProductType } from 'src/app/enum/product.enum';
 
 @Component({
   selector: 'app-register-spent',
@@ -767,7 +768,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
 
     filterProductByName(event: any){
         const query = event.query;
-        this.productService.findName(query).subscribe(data => {
+        this.productService.findByName(query, ProductType.UTILITARIOS).subscribe(data => {
             this.products = data;
         });
     }

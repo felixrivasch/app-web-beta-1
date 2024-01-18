@@ -33,6 +33,7 @@ import { FileService } from 'src/app/service/file.service';
 import { CONTAINER } from 'src/app/enum/storage.enum';
 import { FileUpload } from 'primeng/fileupload';
 import { TipoTarjeta, MethodPayment } from 'src/app/enum/cash-register';
+import { ProductType } from 'src/app/enum/product.enum';
 
 @Component({
     selector: 'app-register-purchase',
@@ -765,7 +766,7 @@ export class RegisterPurchaseComponent implements OnInit, OnDestroy {
 
     filterProductByName(event: any) {
         const query = event.query;
-        this.productService.findName(query).subscribe(data => {
+        this.productService.findByName(query, ProductType.ARTICULO).subscribe(data => {
             this.products = data;
         });
     }
