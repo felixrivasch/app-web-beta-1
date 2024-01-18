@@ -249,15 +249,6 @@ export class CashRegisterComponent implements OnInit {
         this.cashRegisterDetailService.findAllPage(fullParams.join('&')).subscribe({
             next: (data) => {
                 this.cashRegisterDetails = data.content
-                    .filter(cashRegisterDetail => {
-                        if (cashRegisterDetail.sale) {
-                            return cashRegisterDetail.sale?.typePurchaseSale != 'CREDITO';
-                        } else if (cashRegisterDetail.purchase) {
-                            return cashRegisterDetail.purchase?.typePurchaseSale != 'CREDITO';
-                        } else {
-                            return cashRegisterDetail.spent?.typePurchaseSale != 'CREDITO'
-                        }
-                    });
                 this.totalRecordsDetail = data.totalElements;
             }
         })
@@ -453,12 +444,12 @@ export class CashRegisterComponent implements OnInit {
 
                     incomesExpenses
                     .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.INGRESO)
-                    .filter(incomeExpense => incomeExpense.purchase?.typePurchaseSale != 'CREDITO')
+                    .filter(incomeExpense => incomeExpense.paymentType != 'CREDITO')
                     .forEach(incomeExpense => {
                         if (incomeExpense.stateMovement == 'ACTIVO') {
-                            const methodPayment = incomeExpense.sale?.paymentDetail?.methodPayment;
+                            const methodPayment = incomeExpense.methodPayment;
                             const amount = incomeExpense.amount;
-
+                            if (!methodPayment) return;
                             if (!groupedDataIncome[methodPayment]) {
                                 groupedDataIncome[methodPayment] = 0;
                             }
@@ -472,13 +463,12 @@ export class CashRegisterComponent implements OnInit {
 
                     incomesExpenses
                     .filter(incomeExpense => incomeExpense.movementType == TipoMovimientoCaja.EGRESO)
-                    .filter(incomeExpense => incomeExpense.purchase?.typePurchaseSale != 'CREDITO')
+                    .filter(incomeExpense => incomeExpense.paymentType != 'CREDITO')
                     .forEach(incomeExpense => {
                         if (incomeExpense.stateMovement == 'ACTIVO') {
-                            const methodPayment = incomeExpense.purchase?.paymentDetail?.methodPayment ||
-                                                incomeExpense.spent?.paymentDetail?.methodPayment;
+                            const methodPayment = incomeExpense.methodPayment;
                             const amount = incomeExpense.amount;
-
+                            if (!methodPayment) return;
                             if (!groupedDataExpenses[methodPayment]) {
                                 groupedDataExpenses[methodPayment] = 0;
                             }

@@ -1,4 +1,4 @@
-import { ConceptoMovimientoCaja, TipoMovimientoCaja } from "../enum/cash-register";
+import { ConceptoMovimientoCaja, MethodPayment, TipoMovimientoCaja } from "../enum/cash-register";
 import { PaymentDetail } from "./payment-detail";
 import { Purchase } from "./purchase";
 import { Sale } from "./sale";
@@ -13,5 +13,7 @@ export interface CashRegisterDetail {
     createdAt: Date;
     stateMovement: 'ACTIVO' | 'ANULADO';
     sale?: Sale;
-    spent?: Spent
+    spent?: Spent;
+    methodPayment?: MethodPayment;
+    paymentType?: 'CONTADO' | 'CREDITO';
 }
