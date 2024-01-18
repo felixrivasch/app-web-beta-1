@@ -297,7 +297,7 @@ export class CustomerRegisterComponent implements OnInit {
         this.customer.businessName = this.modelForm.getRawValue().businessName;
         this.customer.documentType = this.modelForm.value.documentType;
         this.customer.documentNumber = this.modelForm.value.documentNumber;
-        this.customer.address = this.modelForm.value.address;
+        this.customer.address = this.modelForm.getRawValue().address;
         this.customer.ubigee = this.modelForm.value.ubigee || null;
         this.customer.email = this.modelForm.value.email;
         this.customer.cellphone = this.modelForm.value.cellphone;
