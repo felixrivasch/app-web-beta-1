@@ -8,11 +8,11 @@
                 <form [formGroup]="formSearch">
                     <div class="grid-container-form-filter">
                         <span class="grid-item-form-filter p-float-label">
-                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy" [showClear]="true"
+                            <p-calendar inputId="calendar" formControlName="date" dateFormat="dd-mm-yy" [showClear]="true"
                                         selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
                             <label for="calendar">Fecha</label>
-                            <span class="from_purchase__invalid" *ngIf="isValidField('dateFrom')">
-                                {{ getFieldMessageError('dateFrom') }}
+                            <span class="from_purchase__invalid" *ngIf="isValidField('date')">
+                                {{ getFieldMessageError('date') }}
                             </span>
                         </span>
                         <div class="grid-item-form-filter">
@@ -47,8 +47,8 @@
                         </span>
                         <div class="grid-item-form-filter">
                             <div class="buttons">
-                                <button style="width: 100%;" pButton label="buscar" icon="pi pi-search" class="p-button-primary p-button-outlined p-button-rounded" (click)="search()"></button>
-                                <button style="width: 100%;" pButton label="limpiar" icon="pi pi-filter-slash" class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilter()"></button>
+                                <button style="width: 100%;" pButton label="Buscar" icon="pi pi-search" class="p-button-primary p-button-outlined p-button-rounded" (click)="search()"></button>
+                                <button style="width: 100%;" pButton label="Limpiar" icon="pi pi-filter-slash" class="p-button-warning p-button-outlined p-button-rounded" (click)="clearFilter()"></button>
                             </div>
                         </div>
                     </div>
