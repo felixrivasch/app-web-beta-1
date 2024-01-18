@@ -116,7 +116,7 @@ export class ShowPurchaseComponent implements OnInit {
 
     buildFormSearch() {
         this.formSearch = this.fb.group({
-            dateFrom: [[subtractDaysFromDate(new Date(), 7), new Date()], []],
+            date: [null, []],
             supplier: [null, []],
             voucherType: [null, []],
             voucherNumber: [null, []]
@@ -168,7 +168,7 @@ export class ShowPurchaseComponent implements OnInit {
 
 
     get dateSearch() {
-        return this.formSearch.get('dateFrom');
+        return this.formSearch.get('date');
     }
 
     get supplierSearch() {
@@ -186,7 +186,7 @@ export class ShowPurchaseComponent implements OnInit {
 
     get filterParams(): string[] {
         const params = [];
-        if (this.dateSearch.value !== undefined && this.dateSearch.value.length > 0) {
+        if (this.dateSearch.value != undefined && this.dateSearch.value.length > 0) {
             let dateFrom = this.datepipe.transform(this.dateSearch.value[0], 'dd-MM-yyyy');
             params.push(`date_from=${dateFrom}`);
             let dateTo = this.dateSearch.value[1] != null
@@ -357,7 +357,7 @@ export class ShowPurchaseComponent implements OnInit {
     }
 
     search() {
-        this.pTable.reset();
+        this.loadLazy(this.lazyLoadEvent);
     }
 
     selectPurchaseToCancel(purchase: Purchase) {

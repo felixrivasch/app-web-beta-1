@@ -8,11 +8,11 @@
                 <form [formGroup]="formSearch">
                     <div class="grid-container-form-filter">
                         <span class="grid-item-form-filter p-float-label">
-                            <p-calendar inputId="calendar" formControlName="dateFrom" dateFormat="dd-mm-yy" [showClear]="true"
+                            <p-calendar inputId="calendar" formControlName="date" dateFormat="dd-mm-yy" [showClear]="true"
                                         selectionMode="range" [style]="{'width':'100%'}" [readonlyInput]="true"></p-calendar>
                             <label for="calendar">Fecha</label>
-                            <span class="from_purchase__invalid" *ngIf="isValidField('dateFrom')">
-                                {{ getFieldMessageError('dateFrom') }}
+                            <span class="from_purchase__invalid" *ngIf="isValidField('date')">
+                                {{ getFieldMessageError('date') }}
                             </span>
                         </span>
                         <span class="grid-item-form-filter p-float-label">
