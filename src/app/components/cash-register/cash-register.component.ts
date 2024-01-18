@@ -522,11 +522,11 @@ export class CashRegisterComponent implements OnInit {
     getVoucherTypePrefix(detail: CashRegisterDetail): string {
         switch (detail.movementConcept) {
             case 'COMPRAS':
-                return detail.purchase?.voucherType.prefix;
+                return detail.purchase?.voucherType?.prefix || '';
             case 'OTROS_EGRESOS':
-                return detail.spent?.voucherType?.prefix; 
+                return detail.spent?.voucherType?.prefix || ''; 
             default:
-                return detail.sale?.voucherType.prefix
+                return detail.sale?.voucherType?.prefix || '';
         }
     }
     closeCashRegister() {
