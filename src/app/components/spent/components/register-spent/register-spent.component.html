@@ -8,14 +8,14 @@
                 <div class="grid-container-purchase">
                     <div class="grid-item-purchase">
                         <span class="p-float-label">
-                            <p-calendar id="purchaseDate" formControlName="purchaseDate" inputId="date"
+                            <p-calendar id="spentDate" formControlName="spentDate" inputId="date"
                                 [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" dateFormat="dd-mm-yy"
                                 [readonlyInput]="true" [showIcon]="true">
                             </p-calendar>
-                            <label for="purchaseDate">Fecha</label>
+                            <label for="spentDate">Fecha</label>
                         </span>
-                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'purchaseDate')">
-                            {{ getFieldMessageError(modelForm, 'purchaseDate') }}
+                        <span class="from_purchase__invalid" *ngIf="isValidField(modelForm, 'spentDate')">
+                            {{ getFieldMessageError(modelForm, 'spentDate') }}
                         </span>
                     </div>
                     <div class="grid-item-purchase">

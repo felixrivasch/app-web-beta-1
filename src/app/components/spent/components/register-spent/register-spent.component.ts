@@ -162,7 +162,7 @@ export class RegisterSpentComponent implements OnInit, OnDestroy {
 
     builderForm() {
         this.modelForm = this.fb.group({
-            purchaseDate: [new Date(), [Validators.required]],
+            spentDate: [new Date(), [Validators.required]],
             supplier: [ null, []],
             voucherType: [ null, []],
             voucherNumber: [ null, [CustomValidators.number]],
