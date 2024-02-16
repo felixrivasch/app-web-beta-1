@@ -115,7 +115,7 @@ export class AccountsReceivableComponent implements OnInit {
 
     buildFormSearch() {
         this.formSearch = this.fb.group({
-            dateFrom: [[subtractDaysFromDate(new Date(), 7), new Date()], []],
+            dateFrom: [null, []],
             customer: [null, []],
             paymentStatus: [null, []]
         })
@@ -181,7 +181,7 @@ export class AccountsReceivableComponent implements OnInit {
 
     get filterParams(): string[] {
         const params = [];
-        if (this.dateSearch.value !== undefined && this.dateSearch.value.length > 0) {
+        if (this.dateSearch.value != undefined && this.dateSearch.value.length > 0) {
             let dateFrom = this.datepipe.transform(this.dateSearch.value[0], 'dd-MM-yyyy');
             params.push(`date_from=${dateFrom}`);
             let dateTo = this.dateSearch.value[1] != null
