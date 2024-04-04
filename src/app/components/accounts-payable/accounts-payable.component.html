@@ -123,7 +123,8 @@
                                             <ng-template pTemplate="header">
                             <tr>
                                 <th pSortableColumn="product">Nombre <p-sortIcon field="product"></p-sortIcon></th>
-                                <th pSortableColumn="product.unitSale">Fecha de pago <p-sortIcon field="product.unitSale"></p-sortIcon></th>
+                                <th pSortableColumn="product.unitSale">Fecha de cuota <p-sortIcon field="product.unitSale"></p-sortIcon></th>
+                                <th pSortableColumn="product.unitSale">Fecha de cobro <p-sortIcon field="product.unitSale"></p-sortIcon></th>
                                 <th pSortableColumn="quantity">Monto <p-sortIcon field="quantity"></p-sortIcon></th>
                                 <th pSortableColumn="price">Estado de Pago <p-sortIcon field="price"></p-sortIcon></th>
                                 <th > </th>
@@ -133,12 +134,13 @@
                             <tr>
                                 <td>{{detail.name}} </td>
                                 <td>{{detail.paymentFeeDate}}</td>
+                                <td>{{detail.datePaymentPayable}}</td>
                                 <td>{{detail.amount | currency:'S/ ':true:'1.2-2'}}</td>
                                 <td> <span [class]="'purchase status-' + detail.paymentStatus">{{detail.paymentStatus}}</span></td>
                                 <td>
                                     <div style="display: flex; gap: 1rem;">
                                         <button *ngIf="detail.paymentStatus == 'PENDIENTE'" pButton  class="p-button-primary p-button-outlined p-button-rounded"
-                                                (click)="pay(sale, detail)" pTooltip="Pagar" icon="pi pi-credit-card" tooltipPosition="left">
+                                                (click)="showDialogPay(sale, detail)" pTooltip="Pagar" icon="pi pi-credit-card" tooltipPosition="left">
                                         </button>
                                         <button *ngIf="detail.paymentStatus == 'PAGADO'" pButton  class="p-button-primary p-button-outlined p-button-rounded"
                                                 (click)="restoreFeePayment(sale, detail)" pTooltip="Cancelar pago" icon="pi pi-step-backward-alt" tooltipPosition="left">
@@ -201,4 +203,39 @@
 </div>
 
 </div>
+
 <p-confirmDialog [style]="{width: '450px'}" key="chargeFeePayment"></p-confirmDialog>
+
+<p-dialog [(visible)]="chargeFeePaymentDialog" [style]="{width: '350px'}"
+    [modal]="true" [draggable]="false" >
+    <ng-template pTemplate="header">
+        <div class="title-dialog"><span>Pago de Cuota</span></div>
+    </ng-template>
+    <div style="display: grid; grid-template-columns: 1fr; align-items: center; margin-top: 1.2rem; row-gap: 3rem;">
+        <!-- <div>Confirmación de pago de la <strong>{{feePayment.name}}</strong></div> -->
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <label for="activeDatePaymentReceived">Cambiar la fecha de pago de la <strong>{{feePayment?.name}}</strong></label>
+            <p-checkbox [(ngModel)]="activeDatePaymentPayable"
+                (ngModelChange)="changeActiveDatePaymentPayable($event)"
+                name="activeDatePaymentPayable"
+                [binary]="true"
+                inputId="activeDatePaymentPayable">
+            </p-checkbox>
+        </div>
+        <div *ngIf="activeDatePaymentPayable" style="height: 320px; align-self: center;">
+            <span class="grid-item-form-filter p-float-label">
+                <p-calendar type="text" id="voucherNumber" [(ngModel)]="datePaymentPayable"
+                    [style]="{width: '100%'}">
+                </p-calendar>
+                <label for="inputtext-left">Fecha de pago</label>
+            </span>
+            <span class="from_purchase__invalid" *ngIf="!isObservationValid">
+                *Este campo es requerido
+            </span>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-danger" (click)="hideChargeFeeDialog()"></button>
+        <button pButton pRipple label="Confirmar" icon="pi pi-check" class="p-button-text"(click)="payFee()"></button>
+    </ng-template>
+</p-dialog>

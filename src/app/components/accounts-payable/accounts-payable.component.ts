@@ -64,6 +64,11 @@ export class AccountsPayableComponent implements OnInit {
     purchaseToCancel: Purchase;
     observation: string = '';
     isObservationValid: boolean = true;
+    chargeFeePaymentDialog: boolean = false;
+    activeDatePaymentPayable: boolean;
+    datePaymentPayable: Date;
+    purchasePayment: Purchase;
+    feePayment: FeePayment;
     @ViewChild('dt1') pTable: Table;
     constructor(private readonly translateService: TranslateService, private readonly config: PrimeNGConfig,
         private readonly fb: FormBuilder, private readonly voucherTypeService: VoucherTypeService, private readonly messageService: MessageService,
@@ -320,8 +325,15 @@ export class AccountsPayableComponent implements OnInit {
 
     hideDialog() {
         this.cancelPurchaseDialog = false;
+        this.chargeFeePaymentDialog = false;
     }
 
+    hideChargeFeeDialog() {
+        this.chargeFeePaymentDialog = false;
+        this.activeDatePaymentPayable = false;
+        this.datePaymentPayable = null;
+    }
+    
     changeSaleStation() {
         this.saleStationService.change.subscribe(data => {
             this.saleStation = data;
@@ -444,37 +456,43 @@ export class AccountsPayableComponent implements OnInit {
 
     }
 
-    pay(purchase: Purchase, feePayment: FeePayment) {
-        this.confirmationService.confirm({
-            message: `¿Está seguro que desea confirmar el pago de la <strong>${feePayment.name}</strong>?`,
-            header: 'Confirmar',
-            icon: 'pi pi-exclamation-triangle',
-            key: 'chargeFeePayment',
-            acceptLabel: 'Aceptar',
-            acceptButtonStyleClass: 'p-button-success p-button-outlined p-button-rounded',
-            rejectLabel: 'Cancelar',
-            rejectButtonStyleClass: 'p-button-danger p-button-outlined p-button-rounded',
-            accept: () => {
-                feePayment.paymentStatus = PaymentStatus.PAGADO;
-                this.accountPayableService.payById(feePayment.id, this.sucursal.id, this.saleStation.id).subscribe({
-                    next: (feePayment) => {
-                        this.purchases.forEach((purchaseE) => {
-                            if (purchase.id = purchaseE.id) {
-                                purchaseE.paymentDetail.feePayments.forEach(feePaymentE => {
-                                    if (feePaymentE.id == feePayment.id) {
-                                        return feePayment;
-                                    }
-                                    return feePaymentE
-                                });
-                                const feePaymentDebt = purchaseE.paymentDetail.feePayments.find((feePayment) => feePayment.paymentStatus == PaymentStatus.PENDIENTE);
-                                purchaseE.paymentStatus = feePaymentDebt ? PaymentStatus.PENDIENTE : PaymentStatus.PAGADO;
-                                return purchaseE;
+    showDialogPay(purchase: Purchase, feePayment: FeePayment) {
+        this.chargeFeePaymentDialog = true;
+        this.purchasePayment = purchase;
+        this.feePayment = feePayment;
+    }
+
+    changeActiveDatePaymentPayable(activeDatePaymentPayable: boolean) {
+        if (!activeDatePaymentPayable) {
+            this.datePaymentPayable = null;
+        }
+    }
+
+    payFee() {
+        this.feePayment.paymentStatus = PaymentStatus.PAGADO;
+        let datePaymentPayable = this.datepipe.transform(this.datePaymentPayable, 'dd-MM-yyyy');
+        this.accountPayableService.payById(this.feePayment.id, this.sucursal.id, this.saleStation.id, datePaymentPayable).subscribe({
+            next: (feePayment) => {
+                this.purchases.forEach((purchaseE) => {
+                    if (this.purchasePayment.id = purchaseE.id) {
+                        purchaseE.paymentDetail.feePayments.forEach(feePaymentE => {
+                            if (feePaymentE.id == feePayment.id) {
+                                return feePayment;
                             }
-                            return purchaseE;
+                            return feePaymentE
                         });
+                        const feePaymentDebt = purchaseE.paymentDetail.feePayments.find((feePayment) => feePayment.paymentStatus == PaymentStatus.PENDIENTE);
+                        purchaseE.paymentStatus = feePaymentDebt ? PaymentStatus.PENDIENTE : PaymentStatus.PAGADO;
+                        return purchaseE;
                     }
-                })
+                    return purchaseE;
+                });
+                this.hideChargeFeeDialog();
+                this.showMsg('info', "El Pago de la cuota se procesó correctamente");
             },
+            error: (error) => {
+                this.showMsg('error', "Ocurrió un problema al procesar el pago de la cuota");
+            }
         });
     }
 

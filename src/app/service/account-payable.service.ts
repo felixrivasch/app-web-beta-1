@@ -25,11 +25,13 @@ export class AccountPayableService {
         return this.http.put<FeePayment>(`${this.baseUrl}/restore-payment`, feePayment);
     }
 
-    payById(id: number, sucursalId: number, idSaleStation: number) {
-        const params = new HttpParams()
+    payById(id: number, sucursalId: number, idSaleStation: number, datePaymentPayable: string) {
+        let params = new HttpParams()
             .set('sucursal_id', sucursalId)
             .set('id_sale_station', idSaleStation);
-
+        if (datePaymentPayable) {
+            params = params.append('datePaymentPayable', datePaymentPayable);
+        }
         return this.http.patch<FeePayment>(`${this.baseUrl}/${id}`, null, {params: params});
     }
 }
