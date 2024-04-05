@@ -225,7 +225,7 @@ export class AccountsReceivableComponent implements OnInit {
         params.push(`pageNumber=${pageNumber}`);
         params.push(`perPage=${this.perPage}`);
         params.push(`type_purchase_sale=${'CREDITO'}`);
-        params.push(`payment_status=${'PENDIENTE'}`);
+
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
             params.push(`sortOrder=${event.sortOrder}`);

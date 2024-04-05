@@ -96,7 +96,7 @@ export class AccountsPayableComponent implements OnInit {
     buildColums() {
         this.cols = [
             { field: 'actions', header: '#', width: '3rem', minWidth: '3rem' },
-            { field: 'saleDate', header: 'Fecha', width: '7rem', minWidth: '7rem' },
+            { field: 'purchaseDate', header: 'Fecha', width: '7rem', minWidth: '7rem' },
             { field: 'supplier', header: 'Proveedor', width: '10rem', minWidth: '10rem' },
             { field: 'voucherType', header: 'Tipo comprobante', width: '11rem', minWidth: '11rem' },
             { field: 'voucherNumber', header: 'Comprobante', width: '10rem', minWidth: '10rem' },
@@ -232,7 +232,6 @@ export class AccountsPayableComponent implements OnInit {
         params.push(`pageNumber=${pageNumber}`);
         params.push(`perPage=${this.perPage}`);
         params.push(`type_purchase_sale=${'CREDITO'}`);
-        params.push(`payment_status=${'PENDIENTE'}`);
         if (event.sortField) {
             params.push(`sortField=${event.sortField}`);
             params.push(`sortOrder=${event.sortOrder}`);

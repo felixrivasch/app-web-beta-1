@@ -7,4 +7,5 @@ export interface FeePayment {
     paymentFeeDate: Date;
     createdAt: Date;
     paymentStatus: PaymentStatus;
+    datePaymentReceived: Date;
 }
