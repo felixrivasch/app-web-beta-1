@@ -466,12 +466,12 @@ export class AccountsReceivableComponent implements OnInit {
         this.accountReceivableService.chargeById(this.feePayment.id, this.sucursal.id, this.saleStation.id, datePaymentReceived).subscribe({
             next: (feePayment) => {
                 this.sales.forEach((saleE) => {
-                    if (this.salePayment.id = saleE.id) {
-                        saleE.paymentDetail.feePayments.forEach(feePaymentE => {
+                    if (this.salePayment.id == saleE.id) {
+                        saleE.paymentDetail.feePayments = saleE.paymentDetail.feePayments.map(feePaymentE => {
                             if(feePaymentE.id == feePayment.id) {
                                 return feePayment;
                             }
-                            return feePaymentE
+                            return feePaymentE;
                         });
                         const feePaymentDebt = saleE.paymentDetail.feePayments.find((feePayment) => feePayment.paymentStatus == PaymentStatus.PENDIENTE);
                         saleE.paymentStatus = feePaymentDebt ? PaymentStatus.PENDIENTE : PaymentStatus.PAGADO;
@@ -505,7 +505,7 @@ export class AccountsReceivableComponent implements OnInit {
                     next: (feePayment) => {
                         this.sales.forEach((saleE) => {
                             if (sale.id = saleE.id) {
-                                saleE.paymentDetail.feePayments.forEach(feePaymentE => {
+                                saleE.paymentDetail.feePayments = saleE.paymentDetail.feePayments.map(feePaymentE => {
                                     if(feePaymentE.id == feePayment.id) {
                                         return feePayment;
                                     }

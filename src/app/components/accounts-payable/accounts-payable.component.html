@@ -134,7 +134,7 @@
                             <tr>
                                 <td>{{detail.name}} </td>
                                 <td>{{detail.paymentFeeDate}}</td>
-                                <td>{{detail.datePaymentReceived}}</td>
+                                <td>{{detail.datePaymentReceived | date: 'yyyy-MM-dd'}}</td>
                                 <td>{{detail.amount | currency:'S/ ':true:'1.2-2'}}</td>
                                 <td> <span [class]="'purchase status-' + detail.paymentStatus">{{detail.paymentStatus}}</span></td>
                                 <td>

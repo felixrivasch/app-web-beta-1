@@ -474,7 +474,7 @@ export class AccountsPayableComponent implements OnInit {
             next: (feePayment) => {
                 this.purchases.forEach((purchaseE) => {
                     if (this.purchasePayment.id = purchaseE.id) {
-                        purchaseE.paymentDetail.feePayments.forEach(feePaymentE => {
+                        purchaseE.paymentDetail.feePayments = purchaseE.paymentDetail.feePayments.map(feePaymentE => {
                             if (feePaymentE.id == feePayment.id) {
                                 return feePayment;
                             }
@@ -511,7 +511,7 @@ export class AccountsPayableComponent implements OnInit {
                     next: (feePayment) => {
                         this.purchases.forEach((purchaseE) => {
                             if (purchase.id = purchaseE.id) {
-                                purchaseE.paymentDetail.feePayments.forEach(feePaymentE => {
+                                purchaseE.paymentDetail.feePayments = purchaseE.paymentDetail.feePayments.map(feePaymentE => {
                                     if (feePaymentE.id == feePayment.id) {
                                         return feePayment;
                                     }
