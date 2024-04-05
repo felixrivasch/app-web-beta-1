@@ -32,7 +32,7 @@ export class AccountReceivableService {
             .set('sucursal_id', sucursalId)
             .set('id_sale_station', idSaleStation);
         if (datePaymentReceived) {
-            params = params.append('datePaymentReceived', datePaymentReceived);
+            params = params.append('date_payment_received', datePaymentReceived);
         }
 
         return this.http.patch<FeePayment>(`${this.baseUrl}/${id}`, null, {params: params});

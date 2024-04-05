@@ -30,7 +30,7 @@ export class AccountPayableService {
             .set('sucursal_id', sucursalId)
             .set('id_sale_station', idSaleStation);
         if (datePaymentPayable) {
-            params = params.append('datePaymentPayable', datePaymentPayable);
+            params = params.append('date_payment_received', datePaymentPayable);
         }
         return this.http.patch<FeePayment>(`${this.baseUrl}/${id}`, null, {params: params});
     }
