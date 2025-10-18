@@ -1,4 +1,7 @@
-# ApolloNgx
+# app-web-bussinesworld Beta 1.3
+This is a beta project(open source) for adminitracion of companies(users, profiles, access, sudsidiary and resources).
+
+# ApolloNgx (initial template)
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.0.0.
 
